@@ -93,36 +93,6 @@ VALUES
 -- UPDATE student SET graduation_year = 2026;
 -- DELETE FROM student;</code></pre><p class="intent"><strong>这个例子在干什么：</strong>围绕“多行插入与执行顺序提醒（补充示例）”，用最小可识别 SQL 展示本章关键字在语句中的位置、参数顺序和作用对象。</p><p class="effect"><strong>我们达成了哪些效果：</strong>示例把下面 note 说明的语法点落地到可识别 SQL 中：VALUES 后可用逗号分隔多行；真实写操作前应先确认定位条件和影响范围。 同时可以直接对照关键字位置，判断该操作作用于库、表、行、结果集还是函数返回值。</p><p class="note">VALUES 后可用逗号分隔多行；真实写操作前应先确认定位条件和影响范围。</p><p class="gap"><strong>哪些还没有完美诠释：</strong>示例没有演示事务提交/回滚、批量写入性能、外键或 CHECK 约束触发失败的报错和错误处理；真实写操作还要先核对影响行数、备份、审计和权限。</p></section></div>
 
-<div class="card animation-card">
-  <h2>动画图解：DML — 数据操纵语言</h2>
-  <div id="scene" class="scene"><svg class="flow-svg" viewBox="0 0 900 250" role="img" aria-label="DML — 数据操纵语言 流程图"><rect class="flow-box" x="20" y="24" width="230" height="34" rx="14"/><text class="flow-text" x="36" y="46">INSERT INTO ... VALUES</text><path class="flow-arrow" d="M258 41 L334 41 M326 35 L334 41 L326 47"/><rect class="flow-box" x="350" y="24" width="230" height="34" rx="14"/><text class="flow-text" x="366" y="46">新增一行</text><path class="flow-arrow" d="M588 41 L654 41 M646 35 L654 41 L646 47"/><rect class="flow-box" x="670" y="24" width="210" height="34" rx="14"/><text class="flow-text" x="686" y="46">(1, &#x27;Alice&#x27;)</text><rect class="flow-box-2" x="20" y="72" width="230" height="34" rx="14"/><text class="flow-text" x="36" y="94">UPDATE ... SET</text><path class="flow-arrow" d="M258 89 L334 89 M326 83 L334 89 L326 95"/><rect class="flow-box-2" x="350" y="72" width="230" height="34" rx="14"/><text class="flow-text" x="366" y="94">修改已有行列值</text><path class="flow-arrow" d="M588 89 L654 89 M646 83 L654 89 L646 95"/><rect class="flow-box-2" x="670" y="72" width="210" height="34" rx="14"/><text class="flow-text" x="686" y="94">email = &#x27;...&#x27;</text><rect class="flow-box" x="20" y="120" width="230" height="34" rx="14"/><text class="flow-text" x="36" y="142">DELETE</text><path class="flow-arrow" d="M258 137 L334 137 M326 131 L334 137 L326 143"/><rect class="flow-box" x="350" y="120" width="230" height="34" rx="14"/><text class="flow-text" x="366" y="142">移除满足条件的行</text><path class="flow-arrow" d="M588 137 L654 137 M646 131 L654 137 L646 143"/><rect class="flow-box" x="670" y="120" width="210" height="34" rx="14"/><text class="flow-text" x="686" y="142">student_id = 1</text><rect class="flow-box-2" x="20" y="168" width="230" height="34" rx="14"/><text class="flow-text" x="36" y="190">对比 TRUNCATE</text><path class="flow-arrow" d="M258 185 L334 185 M326 179 L334 185 L326 191"/><rect class="flow-box-2" x="350" y="168" width="230" height="34" rx="14"/><text class="flow-text" x="366" y="190">DDL 清空整表</text><path class="flow-arrow" d="M588 185 L654 185 M646 179 L654 185 L646 191"/><rect class="flow-box-2" x="670" y="168" width="210" height="34" rx="14"/><text class="flow-text" x="686" y="190">不可按普通条件逐行删除</text></svg><div class="table-wrap"><table><thead><tr><th>INSERT INTO ... VALUES</th><th>新增一行</th><th>(1, &#x27;Alice&#x27;)</th></tr></thead><tbody><tr><td><code>UPDATE ... SET</code></td><td>修改已有行列值</td><td>email = &#x27;...&#x27;</td></tr><tr><td><code>DELETE</code></td><td>移除满足条件的行</td><td>student_id = 1</td></tr><tr><td><code>对比 TRUNCATE</code></td><td>DDL 清空整表</td><td>不可按普通条件逐行删除</td></tr></tbody></table></div></div>
-  <div class="step-bar">
-    <button id="prevBtn" type="button">上一步</button>
-    <button id="playBtn" type="button">播放</button>
-    <button id="nextBtn" type="button">下一步</button>
-    <span id="stepBadge" class="badge"></span>
-  </div>
-  <p id="stepCaption" class="step-caption"></p>
-</div>
-<script>
-const ANIM_STEPS = ["第 1 步：修改已有行列值。email = '...'", "第 2 步：移除满足条件的行。student_id = 1", "第 3 步：DDL 清空整表。不可按普通条件逐行删除"];
-let animStep = 0;
-function renderAnim() {
-  document.getElementById('stepBadge').textContent = `步骤 ${animStep + 1} / ${ANIM_STEPS.length}`;
-  document.getElementById('stepCaption').textContent = ANIM_STEPS[animStep];
-  document.getElementById('prevBtn').disabled = animStep === 0;
-  document.getElementById('nextBtn').disabled = animStep === ANIM_STEPS.length - 1;
-}
-document.getElementById('prevBtn').onclick = () => { animStep = Math.max(0, animStep - 1); renderAnim(); };
-document.getElementById('nextBtn').onclick = () => { animStep = Math.min(ANIM_STEPS.length - 1, animStep + 1); renderAnim(); };
-let animTimer = null;
-document.getElementById('playBtn').onclick = () => {
-  if (animTimer) { clearInterval(animTimer); animTimer = null; document.getElementById('playBtn').textContent = '播放'; return; }
-  document.getElementById('playBtn').textContent = '暂停';
-  animTimer = setInterval(() => { animStep = (animStep + 1) % ANIM_STEPS.length; renderAnim(); }, 1600);
-};
-renderAnim();
-</script>
 
 
 <div class="card quiz-card">
