@@ -84,36 +84,6 @@ button:hover:not(:disabled) { border-color: var(--primary); color: var(--primary
   COLLATE utf8mb4_0900_ai_ci;</code></pre><p class="effect"><strong>这个例子达成的效果：</strong>明确字符串比较、排序和去重时是否区分大小写或口音，让查询结果的排序行为可预期。</p><p class="gap"><strong>还没有完美诠释 / 边界：</strong>COLLATE 不能替代字符集；选错字符集仍可能导致无法保存字符。示例只展示数据库级排序规则，列级排序规则、排序规则冲突和表达式排序未展开。</p><details class="source source-inline"><summary>仓库出处</summary><p>`S7_practice_db.sql`（练习脚本，无页码）</p></details></section></div>
 
 
-<div class="card animation-card">
-  <h2>动画图解：DDL — 数据库对象定义</h2>
-  <div id="scene" class="scene"><svg class="flow-svg" viewBox="0 0 900 250" role="img" aria-label="DDL — 数据库对象定义 流程图"><rect class="flow-box" x="20" y="24" width="230" height="34" rx="14"/><text class="flow-text" x="36" y="46">CREATE DATABASE</text><path class="flow-arrow" d="M258 41 L334 41 M326 35 L334 41 L326 47"/><rect class="flow-box" x="350" y="24" width="230" height="34" rx="14"/><text class="flow-text" x="366" y="46">定义数据库边界</text><path class="flow-arrow" d="M588 41 L654 41 M646 35 L654 41 L646 47"/><rect class="flow-box" x="670" y="24" width="210" height="34" rx="14"/><text class="flow-text" x="686" y="46">school</text><rect class="flow-box-2" x="20" y="72" width="230" height="34" rx="14"/><text class="flow-text" x="36" y="94">CREATE TABLE</text><path class="flow-arrow" d="M258 89 L334 89 M326 83 L334 89 L326 95"/><rect class="flow-box-2" x="350" y="72" width="230" height="34" rx="14"/><text class="flow-text" x="366" y="94">定义表结构</text><path class="flow-arrow" d="M588 89 L654 89 M646 83 L654 89 L646 95"/><rect class="flow-box-2" x="670" y="72" width="210" height="34" rx="14"/><text class="flow-text" x="686" y="94">student(...)</text><rect class="flow-box" x="20" y="120" width="230" height="34" rx="14"/><text class="flow-text" x="36" y="142">列定义</text><path class="flow-arrow" d="M258 137 L334 137 M326 131 L334 137 L326 143"/><rect class="flow-box" x="350" y="120" width="230" height="34" rx="14"/><text class="flow-text" x="366" y="142">定义字段类型</text><path class="flow-arrow" d="M588 137 L654 137 M646 131 L654 137 L646 143"/><rect class="flow-box" x="670" y="120" width="210" height="34" rx="14"/><text class="flow-text" x="686" y="142">student_id INT</text><rect class="flow-box-2" x="20" y="168" width="230" height="34" rx="14"/><text class="flow-text" x="36" y="190">ALTER / DROP / RENAME</text><path class="flow-arrow" d="M258 185 L334 185 M326 179 L334 185 L326 191"/><rect class="flow-box-2" x="350" y="168" width="230" height="34" rx="14"/><text class="flow-text" x="366" y="190">修改或删除对象</text><path class="flow-arrow" d="M588 185 L654 185 M646 179 L654 185 L646 191"/><rect class="flow-box-2" x="670" y="168" width="210" height="34" rx="14"/><text class="flow-text" x="686" y="190">结构变化</text></svg><div class="table-wrap"><table><thead><tr><th>CREATE DATABASE</th><th>定义数据库边界</th><th>school</th></tr></thead><tbody><tr><td><code>CREATE TABLE</code></td><td>定义表结构</td><td>student(...)</td></tr><tr><td><code>列定义</code></td><td>定义字段类型</td><td>student_id INT</td></tr><tr><td><code>ALTER / DROP / RENAME</code></td><td>修改或删除对象</td><td>结构变化</td></tr></tbody></table></div></div>
-  <div class="step-bar">
-    <button id="prevBtn" type="button">上一步</button>
-    <button id="playBtn" type="button">播放</button>
-    <button id="nextBtn" type="button">下一步</button>
-    <span id="stepBadge" class="badge"></span>
-  </div>
-  <p id="stepCaption" class="step-caption"></p>
-</div>
-<script>
-const ANIM_STEPS = ["第 1 步：定义表结构。student(...)", "第 2 步：定义字段类型。student_id INT", "第 3 步：修改或删除对象。结构变化"];
-let animStep = 0;
-function renderAnim() {
-  document.getElementById('stepBadge').textContent = `步骤 ${animStep + 1} / ${ANIM_STEPS.length}`;
-  document.getElementById('stepCaption').textContent = ANIM_STEPS[animStep];
-  document.getElementById('prevBtn').disabled = animStep === 0;
-  document.getElementById('nextBtn').disabled = animStep === ANIM_STEPS.length - 1;
-}
-document.getElementById('prevBtn').onclick = () => { animStep = Math.max(0, animStep - 1); renderAnim(); };
-document.getElementById('nextBtn').onclick = () => { animStep = Math.min(ANIM_STEPS.length - 1, animStep + 1); renderAnim(); };
-let animTimer = null;
-document.getElementById('playBtn').onclick = () => {
-  if (animTimer) { clearInterval(animTimer); animTimer = null; document.getElementById('playBtn').textContent = '播放'; return; }
-  document.getElementById('playBtn').textContent = '暂停';
-  animTimer = setInterval(() => { animStep = (animStep + 1) % ANIM_STEPS.length; renderAnim(); }, 1600);
-};
-renderAnim();
-</script>
 
 
 <div class="card quiz-card">
