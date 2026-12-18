@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>字符串函数 | MySQL 讲解手册</title>
+<style>
+:root {
+  --bg: #f4f7fb; --card: #ffffff; --ink: #172033; --muted: #5b657a; --line: #d9e4ef;
+  --primary: #2563eb; --primary-2: #0ea5a4; --soft: #e8f0fe; --code: #0f172a; --code-ink: #e2e8f0;
+  --good: #16a34a; --bad: #dc2626; --warning: #d97706; --shadow: 0 10px 30px rgba(23,32,51,.10);
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', sans-serif; line-height: 1.72; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 28px 22px 64px; }
+header.hero { background: linear-gradient(135deg, #1d4ed8, #0ea5a4); color: white; border-radius: 24px; padding: 30px; box-shadow: var(--shadow); margin-bottom: 22px; }
+header.hero h1 { margin: 0 0 8px; font-size: 30px; }
+header.hero p { margin: 6px 0; opacity: .94; }
+.nav { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0; }
+.nav a, .nav span { text-decoration: none; color: var(--primary); background: white; border: 1px solid var(--line); border-radius: 999px; padding: 8px 14px; font-size: 14px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 22px; margin: 18px 0; box-shadow: var(--shadow); }
+h2 { margin-top: 0; font-size: 22px; } h3 { margin-bottom: 8px; color: #1e3a8a; }
+.muted, .note { color: var(--muted); }
+.boundary { border-left: 4px solid var(--primary-2); background: #ecfdf5; padding: 12px 16px; border-radius: 12px; }
+pre { background: var(--code); color: var(--code-ink); border-radius: 16px; padding: 18px; overflow-x: auto; }
+code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+pre code { background: transparent; padding: 0; }
+.table-wrap { overflow-x: auto; } table { border-collapse: collapse; width: 100%; font-size: 14px; } th, td { border-bottom: 1px solid var(--line); padding: 10px 12px; vertical-align: top; } th { color: #334155; background: #f8fafc; }
+.badge { display: inline-flex; align-items: center; border-radius: 999px; background: var(--soft); color: var(--primary); padding: 6px 12px; font-size: 13px; }
+.step-bar { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin: 14px 0; }
+button { border: 1px solid var(--line); background: white; border-radius: 12px; padding: 9px 14px; cursor: pointer; color: var(--ink); }
+button:hover:not(:disabled) { border-color: var(--primary); color: var(--primary); } button:disabled { opacity: .45; cursor: not-allowed; }
+.scene { background: #f8fafc; border: 1px dashed var(--line); border-radius: 16px; padding: 16px; }
+.flow-svg { width: 100%; height: auto; margin-bottom: 14px; background: white; border-radius: 16px; }
+.flow-box { fill: #e8f0fe; stroke: #2563eb; stroke-width: 1.5; }
+.flow-box-2 { fill: #ecfdf5; stroke: #0ea5a4; stroke-width: 1.5; }
+.flow-arrow { stroke: #64748b; stroke-width: 2; fill: none; }
+.flow-text { font: 13px -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', sans-serif; fill: #172033; }
+.step-caption { min-height: 52px; background: var(--soft); border-radius: 14px; padding: 12px 16px; }
+.source summary, .source-sql summary { cursor: pointer; color: var(--primary); }
+.source p { margin: 8px 0; }
+.options { display: grid; gap: 10px; margin: 12px 0; }
+.options button { text-align: left; }
+.options .correct { background: #ecfdf5; border-color: var(--good); color: var(--good); }
+.options .wrong { background: #fef2f2; border-color: var(--bad); color: var(--bad); }
+.explanation { border: 1px solid var(--line); border-radius: 14px; padding: 14px; background: #f8fafc; }
+.hidden { display: none; }
+.join-tables { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.null-cell { color: var(--bad); font-style: italic; }
+#joinResult { margin-top: 16px; }
+.example { border-top: 1px solid var(--line); padding-top: 14px; }
+.example:first-of-type { border-top: 0; padding-top: 0; }
+.footer-links { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
+@media (max-width: 760px) { .join-tables { grid-template-columns: 1fr; } .wrap { padding: 16px; } }
+</style>
+</head>
+<body><div class="wrap">
+<header class="hero">
+  <h1>第 11 章：字符串函数</h1>
+  <p>字符串函数处理文本：大小写转换、长度统计、截取、拼接、替换、查找位置、重复和反转等。本章使用之前查询结构，不引入日期函数、类型转换或 NULL 处理函数。</p>
+  <p class="boundary">本章使用之前章节语法；示例不提前调用日期函数、CAST、IFNULL、CASE 等后续内容。</p>
+</header>
+<nav class="nav"><a href="01-data-types.html">1. 数据类型</a><a href="02-ddl.html">2. DDL — 数据库对象定义</a><a href="03-constraints.html">3. 表约束 Constraints</a><a href="04-dml.html">4. DML — 数据操纵语言</a><a href="05-dql-basics.html">5. DQL — 查询基础子句</a><a href="06-operators.html">6. 条件、比较与逻辑运算符</a><a href="07-aggregate.html">7. 聚合函数与分组</a><a href="08-joins.html">8. 表连接与结果合并</a><a href="09-subqueries.html">9. 子查询概念与写法</a><a href="10-numeric-functions.html">10. 数值函数</a><a href="11-string-functions.html">11. 字符串函数</a><a href="12-date-time-functions.html">12. 日期与时间函数</a><a href="13-conversion-null.html">13. 高级函数、类型转换与 NULL 处理</a><a href="14-tcl-dcl.html">14. TCL / DCL — 事务与权限</a><a href="15-other-syntax.html">15. 其他语法元素</a><a href="16-integrated-review.html">综合复习</a></nav>
+<div class="card"><h2>本章节关键字与用途</h2><div class="table-wrap"><table><thead><tr><th>关键字 / 函数</th><th>层级</th><th>用途</th><th>仓库溯源</th></tr></thead><tbody><tr><td><code>UPPER / UCASE</code></td><td>【课件】</td><td>转大写</td><td><details class="source"><summary>仓库出处</summary><p>`Data Query Language with SQL.pdf`，第 20 页（完整知识点块）</p><details class="source-sql"><summary>原始溯源 SQL / 知识点摘录</summary><pre><code>UPDATE Statements (10 Questions)
+Update a student&#x27;s level:
+Change Chen Wei&#x27;s level from A2 to B1
+Use student ID in WHERE clause
+Increase a course fee:
+Add 10% to course ID 3&#x27;s fee
+Update only this specific course
+Give an instructor a raise:
+Increase salary by 2000 RMB for instructor ID 3
+Update only this instructor
+Correct a student&#x27;s phone number:
+Change phone number for student ID 8 to &#x27;+86-139-1234-5678&#x27;
+Update only this student
+Extend a course end date:
+Change end date for course ID 1 to 2024-07-15
+Update only this course
+Update student attendance:
+Set attendance to 95% for assignment ID 1
+Update only this assignment record
+Activate a course:
+Set is_active to TRUE for course ID 2
+Update only this course
+Change instructor specialization:
+Update instructor ID 3&#x27;s specialization to &quot;Business French&quot;
+Update only this instructor
+Update a student&#x27;s level:
+Change student ID 6&#x27;s level from A1 to A2
+Update only this student
+Update instructor email:
+Change email domain from @fci.edu.cn to @fci-institute.cn for instructor ID 1
+Update only this instructor
+DELETE Statements (10 Questions)
+Remove a specific student:
+Delete student ID 6 from the database
+Use primary key in WHERE clause
+Delete</code></pre><p class="muted">原始摘录可能包含课程后段的综合写法；本章节正式练习只使用本章及前置章节语法。</p></details></details></td></tr><tr><td><code>LOWER / LCASE</code></td><td>【课件】</td><td>转小写</td><td><details class="source"><summary>仓库出处</summary><p>`Data Query Language with SQL.pdf`，第 20 页（完整知识点块）</p></details></td></tr><tr><td><code>LENGTH</code></td><td>【课件】</td><td>字节长度</td><td><details class="source"><summary>仓库出处</summary><p>`DDL.pdf`，第 16 页（完整知识点块）</p></details></td></tr><tr><td><code>CHAR_LENGTH</code></td><td>【课件】</td><td>字符长度（多字节字符与 LENGTH 不同）</td><td><details class="source"><summary>仓库出处</summary><p>`Data Query Language with SQL.pdf`，第 21 页（完整知识点块）</p></details></td></tr><tr><td><code>LEFT(串, n)</code></td><td>【课件】</td><td>取左侧 n 个字符</td><td><details class="source"><summary>仓库出处</summary><p>`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）</p><details class="source-sql"><summary>原始溯源 SQL / 知识点摘录</summary><pre><code>SELECT PT.TrackId, PT.PlaylistId, TR.Name, TR.Composer
+FROM PlaylistTrack PT LEFT JOIN Track TR ON PT.TrackId = TR.TrackId</code></pre><p class="muted">原始摘录可能包含课程后段的综合写法；本章节正式练习只使用本章及前置章节语法。</p></details></details></td></tr><tr><td><code>RIGHT(串, n)</code></td><td>【课件】</td><td>取右侧 n 个字符</td><td><details class="source"><summary>仓库出处</summary><p>`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）</p><details class="source-sql"><summary>原始溯源 SQL / 知识点摘录</summary><pre><code>SELECT rt.movieId, rating, userId, genres
+ FROM movies AS mv RIGHT JOIN ratings AS rt
+ ON mv.movieId = rt.movieId</code></pre><p class="muted">原始摘录可能包含课程后段的综合写法；本章节正式练习只使用本章及前置章节语法。</p></details></details></td></tr><tr><td><code>TRIM(串)</code></td><td>【课件】</td><td>去除首尾空格</td><td><details class="source"><summary>仓库出处</summary><p>`Data Query Language with SQL.pdf`，第 21 页（完整知识点块）</p></details></td></tr><tr><td><code>REPLACE(串, 旧, 新)</code></td><td>【课件】</td><td>替换子串</td><td><details class="source"><summary>仓库出处</summary><p>`S7_practice_db.sql`（脚本注释，无页码）</p></details></td></tr><tr><td><code>SUBSTRING(串, 位置, 长度)</code></td><td>【课件】</td><td>截取子串</td><td><details class="source"><summary>仓库出处</summary><p>`Data Query Language with SQL.pdf`，第 21 页（完整知识点块）</p></details></td></tr><tr><td><code>CONCAT(...)</code></td><td>【课件】</td><td>拼接字符串</td><td><details class="source"><summary>仓库出处</summary><p>`Final Project Assignment Instructions.pdf`，第 2 页（完整知识点块）</p></details></td></tr><tr><td><code>INSTR / LOCATE</code></td><td>【课件】</td><td>查找子串位置</td><td><details class="source"><summary>仓库出处</summary><p>`DDL.pdf`，第 12 页（完整知识点块）</p></details></td></tr><tr><td><code>REPEAT(串, n)</code></td><td>【课件】</td><td>重复字符串 n 次</td><td><details class="source"><summary>仓库出处</summary><p>`Data Query Language with SQL.pdf`，第 21 页（完整知识点块）</p></details></td></tr><tr><td><code>REVERSE(串)</code></td><td>【课件】</td><td>反转字符串</td><td><details class="source"><summary>仓库出处</summary><p>`Data Query Language with SQL.pdf`，第 21 页（完整知识点块）</p></details></td></tr><tr><td><code>FORMAT(x, 位数)</code></td><td>【课件】</td><td>数值格式化为千分位字符串</td><td><details class="source"><summary>仓库出处</summary><p>`Advanced-Data Manipulation 1.pdf`，第 26 页（完整知识点块）</p></details></td></tr><tr><td><code>ASCII(字符)</code></td><td>【课件】</td><td>返回字符的 ASCII 码</td><td><details class="source"><summary>仓库出处</summary><p>`Data Query Language with SQL.pdf`，第 21 页（完整知识点块）</p></details></td></tr><tr><td><code>INSERT(串, 位置, 长度, 新串)</code></td><td>【课件】</td><td>在指定位置插入 / 替换子串</td><td><details class="source"><summary>仓库出处</summary><p>`S7_practice_db.sql`（练习脚本，无页码）</p><details class="source-sql"><summary>原始溯源 SQL / 知识点摘录</summary><pre><code>INSERT INTO customers_raw VALUES
+(101, &#x27; Li Wei&#x27;, &#x27;li.wei@hit.edu.cn&#x27;, &#x27;Harbin&#x27;, &#x27;+86 138 0000 1111&#x27;, &#x27;05/01/2024&#x27;, 1734686100),
+(102, &#x27;MARIE DUPONT&#x27;, &#x27;marie.dupont@em-lyon.com&#x27;, &#x27;Lyon&#x27;, &#x27;06-12-34-56-78&#x27;, &#x27;17/02/2024&#x27;, 1730572800),
+(103, &#x27;zhang min&#x27;, &#x27;Zhang.Min@Example.com&#x27;, &#x27;harbin &#x27;, &#x27;13900002222&#x27;, &#x27;29/02/2024&#x27;, 1735596300),
+(104, &#x27;Tom Baker&#x27;, &#x27;tom.baker@example.com&#x27;, NULL, NULL, &#x27;11/03/2024&#x27;, NULL),
+(105, &#x27;Anna Schmidt&#x27;, &#x27;anna.schmidt@example.de&#x27;, &#x27;N/A&#x27;, &#x27;+49 30 1234567&#x27;, &#x27;02/04/2024&#x27;, 1720944000),
+(106, &#x27;Marie Dupont&#x27;, &#x27;MARIE.DUPONT@em-lyon.com &#x27;, &#x27;Lyon&#x27;, &#x27;0612345678&#x27;, &#x27;20/04/2024&#x27;, 1728649800),
+(107, &#x27;Chen Jie&#x27;, &#x27;chen.jie@hit.edu.cn&#x27;, &#x27;&#x27;, &#x27;138-0000-3333&#x27;, &#x27;08/05/2024&#x27;, 1733384700),
+(108, &#x27;Omar Haddad&#x27;, NULL, &#x27;Paris&#x27;, &#x27;+33 6 98 76 54 32&#x27;, &#x27;30/05/2024&#x27;, 1725207600),
+(109, &#x27;zhang min&#x27;, &#x27;zhang.min@example.com&#x27;, &#x27;Harbin&#x27;, &#x27;139 0000 2222&#x27;, &#x27;2024-06-14&#x27;, 1735380000),
+(110, &#x27;Sofia Rossi&#x27;, &#x27;sofia.rossi@example.it&#x27;, &#x27;Milan&#x27;, &#x27;N/A&#x27;, &#x27;01/07/2024&#x27;, 1724076600),
+(111, &#x27;Li Wei&#x27;, &#x27;li.wei@hit.edu.cn&#x27;, &#x27;Harbin&#x27;, &#x27;+86 138 0000 1111&#x27;, &#x27;05/01/2024&#x27;, 1717413060),
+(112, &#x27;Lucas Martin&#x27;, &#x27;lucas.martin@example.fr&#x27;, &#x27;NULL&#x27;, &#x27;0700000000&#x27;, &#x27;13/07/2024&#x27;, 1735687800)</code></pre><p class="muted">原始摘录可能包含课程后段的综合写法；本章节正式练习只使用本章及前置章节语法。</p></details></details></td></tr></tbody></table></div></div>
+<div class="card"><h2>受控示例</h2><section class="example"><h3>大小写、长度、截取和拼接（补充示例）</h3><pre><code>SELECT
+  UPPER(&#x27;alice&#x27;)        AS upper_name,
+  LOWER(&#x27;ALICE&#x27;)        AS lower_name,
+  LENGTH(&#x27;Alice&#x27;)       AS byte_length,
+  CHAR_LENGTH(&#x27;Alice&#x27;)  AS char_length,
+  LEFT(&#x27;MySQL&#x27;, 2)      AS left_part,
+  RIGHT(&#x27;MySQL&#x27;, 3)     AS right_part,
+  CONCAT(first_name, &#x27; &#x27;, last_name) AS full_name
+FROM student;</code></pre><p class="note">UPPER/UCASE 转大写，LOWER/LCASE 转小写；LENGTH 关注字节长度，CHAR_LENGTH 关注字符长度；CONCAT 拼接字符串。</p></section><section class="example"><h3>清理、替换、查找、重复和反转（补充示例）</h3><pre><code>SELECT
+  TRIM(&#x27;  Bob  &#x27;)               AS trimmed_name,
+  REPLACE(&#x27;a-b-c&#x27;, &#x27;-&#x27;, &#x27;_&#x27;)    AS replaced_text,
+  SUBSTRING(&#x27;Database&#x27;, 5, 4)   AS substring_text,
+  INSTR(&#x27;Database&#x27;, &#x27;base&#x27;)      AS instr_position,
+  LOCATE(&#x27;base&#x27;, &#x27;Database&#x27;)     AS locate_position,
+  REPEAT(&#x27;Ab&#x27;, 3)                AS repeated_text,
+  REVERSE(&#x27;ABC&#x27;)                 AS reversed_text,
+  FORMAT(1234567.891, 2)        AS formatted_number
+FROM product;</code></pre><p class="note">TRIM 去首尾空格；REPLACE 替换子串；SUBSTRING 截取；INSTR/LOCATE 找位置；REPEAT 重复；REVERSE 反转；FORMAT 把数值格式化为千分位字符串。</p></section></div>
+
+<div class="card animation-card">
+  <h2>动画图解：字符串函数</h2>
+  <div id="scene" class="scene"><svg class="flow-svg" viewBox="0 0 900 250" role="img" aria-label="字符串函数 流程图"><rect class="flow-box" x="20" y="24" width="230" height="34" rx="14"/><text class="flow-text" x="36" y="46">&#x27;  Bob  &#x27;</text><path class="flow-arrow" d="M258 41 L334 41 M326 35 L334 41 L326 47"/><rect class="flow-box" x="350" y="24" width="230" height="34" rx="14"/><text class="flow-text" x="366" y="46">TRIM</text><path class="flow-arrow" d="M588 41 L654 41 M646 35 L654 41 L646 47"/><rect class="flow-box" x="670" y="24" width="210" height="34" rx="14"/><text class="flow-text" x="686" y="46">&#x27;Bob&#x27;</text><rect class="flow-box-2" x="20" y="72" width="230" height="34" rx="14"/><text class="flow-text" x="36" y="94">&#x27;Database&#x27;</text><path class="flow-arrow" d="M258 89 L334 89 M326 83 L334 89 L326 95"/><rect class="flow-box-2" x="350" y="72" width="230" height="34" rx="14"/><text class="flow-text" x="366" y="94">SUBSTRING(...,5,4)</text><path class="flow-arrow" d="M588 89 L654 89 M646 83 L654 89 L646 95"/><rect class="flow-box-2" x="670" y="72" width="210" height="34" rx="14"/><text class="flow-text" x="686" y="94">&#x27;base&#x27;</text><rect class="flow-box" x="20" y="120" width="230" height="34" rx="14"/><text class="flow-text" x="36" y="142">first_name, last_name</text><path class="flow-arrow" d="M258 137 L334 137 M326 131 L334 137 L326 143"/><rect class="flow-box" x="350" y="120" width="230" height="34" rx="14"/><text class="flow-text" x="366" y="142">CONCAT</text><path class="flow-arrow" d="M588 137 L654 137 M646 131 L654 137 L646 143"/><rect class="flow-box" x="670" y="120" width="210" height="34" rx="14"/><text class="flow-text" x="686" y="142">&#x27;First Last&#x27;</text><rect class="flow-box-2" x="20" y="168" width="230" height="34" rx="14"/><text class="flow-text" x="36" y="190">&#x27;a-b-c&#x27;</text><path class="flow-arrow" d="M258 185 L334 185 M326 179 L334 185 L326 191"/><rect class="flow-box-2" x="350" y="168" width="230" height="34" rx="14"/><text class="flow-text" x="366" y="190">REPLACE(&#x27;-&#x27;,&#x27;_&#x27;)</text><path class="flow-arrow" d="M588 185 L654 185 M646 179 L654 185 L646 191"/><rect class="flow-box-2" x="670" y="168" width="210" height="34" rx="14"/><text class="flow-text" x="686" y="190">&#x27;a_b_c&#x27;</text></svg><div class="table-wrap"><table><thead><tr><th>原始文本</th><th>字符串函数</th><th>处理结果</th></tr></thead><tbody><tr><td><code>&#x27;  Bob  &#x27;</code></td><td>TRIM</td><td>&#x27;Bob&#x27;</td></tr><tr><td><code>&#x27;Database&#x27;</code></td><td>SUBSTRING(...,5,4)</td><td>&#x27;base&#x27;</td></tr><tr><td><code>first_name, last_name</code></td><td>CONCAT</td><td>&#x27;First Last&#x27;</td></tr><tr><td><code>&#x27;a-b-c&#x27;</code></td><td>REPLACE(&#x27;-&#x27;,&#x27;_&#x27;)</td><td>&#x27;a_b_c&#x27;</td></tr></tbody></table></div></div>
+  <div class="step-bar">
+    <button id="prevBtn" type="button">上一步</button>
+    <button id="playBtn" type="button">播放</button>
+    <button id="nextBtn" type="button">下一步</button>
+    <span id="stepBadge" class="badge"></span>
+  </div>
+  <p id="stepCaption" class="step-caption"></p>
+</div>
+<script>
+const ANIM_STEPS = ["第 1 步：TRIM。'Bob'", "第 2 步：SUBSTRING(...,5,4)。'base'", "第 3 步：CONCAT。'First Last'", "第 4 步：REPLACE('-','_')。'a_b_c'"];
+let animStep = 0;
+function renderAnim() {
+  document.getElementById('stepBadge').textContent = `步骤 ${animStep + 1} / ${ANIM_STEPS.length}`;
+  document.getElementById('stepCaption').textContent = ANIM_STEPS[animStep];
+  document.getElementById('prevBtn').disabled = animStep === 0;
+  document.getElementById('nextBtn').disabled = animStep === ANIM_STEPS.length - 1;
+}
+document.getElementById('prevBtn').onclick = () => { animStep = Math.max(0, animStep - 1); renderAnim(); };
+document.getElementById('nextBtn').onclick = () => { animStep = Math.min(ANIM_STEPS.length - 1, animStep + 1); renderAnim(); };
+let animTimer = null;
+document.getElementById('playBtn').onclick = () => {
+  if (animTimer) { clearInterval(animTimer); animTimer = null; document.getElementById('playBtn').textContent = '播放'; return; }
+  document.getElementById('playBtn').textContent = '暂停';
+  animTimer = setInterval(() => { animStep = (animStep + 1) % ANIM_STEPS.length; renderAnim(); }, 1600);
+};
+renderAnim();
+</script>
+
+
+<div class="card quiz-card">
+  <h2>章节测验（按前置条件激活）</h2>
+  <p class="muted">当前页面已掌握概念：<code>c1 c2 c3 c4 c5 c6 c7 c8 c9 c10 c11</code>。题目只有在 <code>requires</code> 全部满足时才会进入正式测验；综合题会自动推迟到满足条件的章节或综合复习页。</p>
+  <div id="quizList"></div>
+</div>
+<script>
+const LEARNED = new Set(["c1", "c2", "c3", "c4", "c5", "c6", "c7", "c8", "c9", "c10", "c11"]);
+const QUESTIONS = [{"q": "CHAR_LENGTH 和 LENGTH 的典型区别是？", "options": ["没有区别", "CHAR_LENGTH 关注字符数，LENGTH 关注字节数", "LENGTH 只统计英文字母，CHAR_LENGTH 统计中文", "CHAR_LENGTH 只能用于数字"], "answer": 1, "explain": "多字节字符下，字符数和字节数可能不同。", "requires": ["c11"]}, {"q": "TRIM('  Hello  ') 的结果是？", "options": ["'Hello  '", "'  Hello'", "'Hello'", "'HelloHello'"], "answer": 2, "explain": "TRIM 去除字符串首尾空格。", "requires": ["c11"]}, {"q": "SUBSTRING('Database', 5, 4) 从第 5 个字符开始取 4 个字符，结果是？", "options": ["'Data'", "'base'", "'Data'", "'abase'"], "answer": 1, "explain": "Database 从 1 开始计数：D a t a b a s e，第 5 位起取 4 个字符为 base。", "requires": ["c11"]}, {"q": "CONCAT 函数的作用是？", "options": ["把字符串转换成数字", "把多个文本值拼接成一个字符串", "删除字符串中的重复字符", "查找字符串出现次数"], "answer": 1, "explain": "CONCAT 按顺序拼接输入文本。", "requires": ["c11"]}];
+function isActivated(q) { return q.requires.every(id => LEARNED.has(id)); }
+function renderQuiz() {
+  const list = document.getElementById('quizList');
+  list.innerHTML = '';
+  QUESTIONS.filter(isActivated).forEach((q, idx) => {
+    const card = document.createElement('section');
+    card.className = 'quiz-question';
+    const options = q.options.map((opt, i) => `<button type="button" data-i="${i}">${String.fromCharCode(65+i)}. ${opt}</button>`).join('');
+    card.innerHTML = `<h3>${idx+1}. ${q.q}</h3><div class="options">${options}</div><div class="explanation hidden"></div>`;
+    card.querySelectorAll('button').forEach(btn => btn.onclick = () => {
+      const chosen = Number(btn.dataset.i);
+      card.querySelectorAll('button').forEach((b, bi) => { b.disabled = true; if (bi === q.answer) b.classList.add('correct'); });
+      if (chosen !== q.answer) btn.classList.add('wrong');
+      const ex = card.querySelector('.explanation');
+      ex.className = 'explanation';
+      ex.innerHTML = `<strong>解析：</strong>${q.explain}<br><span class="muted">激活条件：${q.requires.join(', ')}</span>`;
+    });
+    list.appendChild(card);
+  });
+}
+renderQuiz();
+</script>
+<div class="footer-links">
+  <a class="nav" href="10-numeric-functions.html">上一章 / 返回目录</a>
+  <a class="nav" href="12-date-time-functions.html">下一章 / 综合复习</a>
+</div>
+</div></body></html>

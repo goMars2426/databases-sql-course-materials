@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TCL / DCL — 事务与权限 | MySQL 讲解手册</title>
+<style>
+:root {
+  --bg: #f4f7fb; --card: #ffffff; --ink: #172033; --muted: #5b657a; --line: #d9e4ef;
+  --primary: #2563eb; --primary-2: #0ea5a4; --soft: #e8f0fe; --code: #0f172a; --code-ink: #e2e8f0;
+  --good: #16a34a; --bad: #dc2626; --warning: #d97706; --shadow: 0 10px 30px rgba(23,32,51,.10);
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', sans-serif; line-height: 1.72; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 28px 22px 64px; }
+header.hero { background: linear-gradient(135deg, #1d4ed8, #0ea5a4); color: white; border-radius: 24px; padding: 30px; box-shadow: var(--shadow); margin-bottom: 22px; }
+header.hero h1 { margin: 0 0 8px; font-size: 30px; }
+header.hero p { margin: 6px 0; opacity: .94; }
+.nav { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0; }
+.nav a, .nav span { text-decoration: none; color: var(--primary); background: white; border: 1px solid var(--line); border-radius: 999px; padding: 8px 14px; font-size: 14px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 22px; margin: 18px 0; box-shadow: var(--shadow); }
+h2 { margin-top: 0; font-size: 22px; } h3 { margin-bottom: 8px; color: #1e3a8a; }
+.muted, .note { color: var(--muted); }
+.boundary { border-left: 4px solid var(--primary-2); background: #ecfdf5; padding: 12px 16px; border-radius: 12px; }
+pre { background: var(--code); color: var(--code-ink); border-radius: 16px; padding: 18px; overflow-x: auto; }
+code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+pre code { background: transparent; padding: 0; }
+.table-wrap { overflow-x: auto; } table { border-collapse: collapse; width: 100%; font-size: 14px; } th, td { border-bottom: 1px solid var(--line); padding: 10px 12px; vertical-align: top; } th { color: #334155; background: #f8fafc; }
+.badge { display: inline-flex; align-items: center; border-radius: 999px; background: var(--soft); color: var(--primary); padding: 6px 12px; font-size: 13px; }
+.step-bar { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin: 14px 0; }
+button { border: 1px solid var(--line); background: white; border-radius: 12px; padding: 9px 14px; cursor: pointer; color: var(--ink); }
+button:hover:not(:disabled) { border-color: var(--primary); color: var(--primary); } button:disabled { opacity: .45; cursor: not-allowed; }
+.scene { background: #f8fafc; border: 1px dashed var(--line); border-radius: 16px; padding: 16px; }
+.flow-svg { width: 100%; height: auto; margin-bottom: 14px; background: white; border-radius: 16px; }
+.flow-box { fill: #e8f0fe; stroke: #2563eb; stroke-width: 1.5; }
+.flow-box-2 { fill: #ecfdf5; stroke: #0ea5a4; stroke-width: 1.5; }
+.flow-arrow { stroke: #64748b; stroke-width: 2; fill: none; }
+.flow-text { font: 13px -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', sans-serif; fill: #172033; }
+.step-caption { min-height: 52px; background: var(--soft); border-radius: 14px; padding: 12px 16px; }
+.source summary, .source-sql summary { cursor: pointer; color: var(--primary); }
+.source p { margin: 8px 0; }
+.options { display: grid; gap: 10px; margin: 12px 0; }
+.options button { text-align: left; }
+.options .correct { background: #ecfdf5; border-color: var(--good); color: var(--good); }
+.options .wrong { background: #fef2f2; border-color: var(--bad); color: var(--bad); }
+.explanation { border: 1px solid var(--line); border-radius: 14px; padding: 14px; background: #f8fafc; }
+.hidden { display: none; }
+.join-tables { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.null-cell { color: var(--bad); font-style: italic; }
+#joinResult { margin-top: 16px; }
+.example { border-top: 1px solid var(--line); padding-top: 14px; }
+.example:first-of-type { border-top: 0; padding-top: 0; }
+.footer-links { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
+@media (max-width: 760px) { .join-tables { grid-template-columns: 1fr; } .wrap { padding: 16px; } }
+</style>
+</head>
+<body><div class="wrap">
+<header class="hero">
+  <h1>第 14 章：TCL / DCL — 事务与权限</h1>
+  <p>TCL（事务控制语言）管理一组数据库改动的提交和回滚；DCL（数据控制语言）管理用户权限。事务保证一组操作要么一起生效，要么一起撤销；GRANT 把指定权限授予用户。</p>
+  <p class="boundary">本章使用之前章节的数据操作和查询；不引入其他语法元素之外的新概念。</p>
+</header>
+<nav class="nav"><a href="01-data-types.html">1. 数据类型</a><a href="02-ddl.html">2. DDL — 数据库对象定义</a><a href="03-constraints.html">3. 表约束 Constraints</a><a href="04-dml.html">4. DML — 数据操纵语言</a><a href="05-dql-basics.html">5. DQL — 查询基础子句</a><a href="06-operators.html">6. 条件、比较与逻辑运算符</a><a href="07-aggregate.html">7. 聚合函数与分组</a><a href="08-joins.html">8. 表连接与结果合并</a><a href="09-subqueries.html">9. 子查询概念与写法</a><a href="10-numeric-functions.html">10. 数值函数</a><a href="11-string-functions.html">11. 字符串函数</a><a href="12-date-time-functions.html">12. 日期与时间函数</a><a href="13-conversion-null.html">13. 高级函数、类型转换与 NULL 处理</a><a href="14-tcl-dcl.html">14. TCL / DCL — 事务与权限</a><a href="15-other-syntax.html">15. 其他语法元素</a><a href="16-integrated-review.html">综合复习</a></nav>
+<div class="card"><h2>本章节关键字与用途</h2><div class="table-wrap"><table><thead><tr><th>关键字 / 函数</th><th>层级</th><th>用途</th><th>仓库溯源</th></tr></thead><tbody><tr><td><code>COMMIT</code></td><td>【课件】</td><td>提交当前事务，使改动永久生效</td><td><details class="source"><summary>仓库出处</summary><p>`Session 10.pdf`，第 15 页（完整知识点块）</p></details></td></tr><tr><td><code>ROLLBACK</code></td><td>【课件】</td><td>回滚当前事务，撤销未提交改动</td><td><details class="source"><summary>仓库出处</summary><p>`Session 7 with Solutions.pdf`，第 10 页（完整知识点块）</p></details></td></tr><tr><td><code>SAVEPOINT</code></td><td>【课件】</td><td>设置事务回滚保存点</td><td><details class="source"><summary>仓库出处</summary><p>`Session 7 with Solutions.pdf`，第 10 页（完整知识点块）</p></details></td></tr><tr><td><code>TRANSACTION / SET TRANSACTION</code></td><td>【课件】</td><td>事务边界与事务隔离设置</td><td></td></tr><tr><td><code>GRANT</code></td><td>【课件】</td><td>授予用户数据访问权限（DCL）</td><td><details class="source"><summary>仓库出处</summary><p>`Session 7 with Solutions.pdf`，第 10 页（完整知识点块）</p></details></td></tr></tbody></table></div></div>
+<div class="card"><h2>受控示例</h2><section class="example"><h3>提交、回滚、保存点（补充示例）</h3><pre><code>START TRANSACTION;
+
+UPDATE account SET balance = balance - 100 WHERE account_id = 1;
+UPDATE account SET balance = balance + 100 WHERE account_id = 2;
+
+SAVEPOINT after_debit;
+
+-- 检查无误后提交；COMMIT 使改动永久生效
+COMMIT;
+
+-- 如果中间出现错误，可以撤销未提交改动：
+-- ROLLBACK;
+-- 也可以回滚到保存点：
+-- ROLLBACK TO SAVEPOINT after_debit;</code></pre><p class="note">COMMIT 提交事务，ROLLBACK 撤销未提交改动，SAVEPOINT 设置回滚点；TRANSACTION / SET TRANSACTION 用于事务边界和隔离设置。</p></section><section class="example"><h3>权限授予（补充示例）</h3><pre><code>GRANT SELECT, INSERT, UPDATE
+ON school.student
+TO &#x27;course_reviewer&#x27;@&#x27;localhost&#x27;;</code></pre><p class="note">GRANT 授予用户在指定对象上的操作权限；DCL 关注“谁可以做什么”，与 TCL 关注“改动如何提交或撤销”不同。</p></section></div>
+
+<div class="card animation-card">
+  <h2>动画图解：TCL / DCL — 事务与权限</h2>
+  <div id="scene" class="scene"><svg class="flow-svg" viewBox="0 0 900 298" role="img" aria-label="TCL / DCL — 事务与权限 流程图"><rect class="flow-box" x="20" y="24" width="230" height="34" rx="14"/><text class="flow-text" x="36" y="46">START TRANSACTION</text><path class="flow-arrow" d="M258 41 L334 41 M326 35 L334 41 L326 47"/><rect class="flow-box" x="350" y="24" width="230" height="34" rx="14"/><text class="flow-text" x="366" y="46">开始事务</text><path class="flow-arrow" d="M588 41 L654 41 M646 35 L654 41 L646 47"/><rect class="flow-box" x="670" y="24" width="210" height="34" rx="14"/><text class="flow-text" x="686" y="46">一组改动</text><rect class="flow-box-2" x="20" y="72" width="230" height="34" rx="14"/><text class="flow-text" x="36" y="94">多条 UPDATE</text><path class="flow-arrow" d="M258 89 L334 89 M326 83 L334 89 L326 95"/><rect class="flow-box-2" x="350" y="72" width="230" height="34" rx="14"/><text class="flow-text" x="366" y="94">事务内操作</text><path class="flow-arrow" d="M588 89 L654 89 M646 83 L654 89 L646 95"/><rect class="flow-box-2" x="670" y="72" width="210" height="34" rx="14"/><text class="flow-text" x="686" y="94">转账扣款与入账</text><rect class="flow-box" x="20" y="120" width="230" height="34" rx="14"/><text class="flow-text" x="36" y="142">COMMIT</text><path class="flow-arrow" d="M258 137 L334 137 M326 131 L334 137 L326 143"/><rect class="flow-box" x="350" y="120" width="230" height="34" rx="14"/><text class="flow-text" x="366" y="142">永久生效</text><path class="flow-arrow" d="M588 137 L654 137 M646 131 L654 137 L646 143"/><rect class="flow-box" x="670" y="120" width="210" height="34" rx="14"/><text class="flow-text" x="686" y="142">改动提交</text><rect class="flow-box-2" x="20" y="168" width="230" height="34" rx="14"/><text class="flow-text" x="36" y="190">ROLLBACK / SAVEPOINT</text><path class="flow-arrow" d="M258 185 L334 185 M326 179 L334 185 L326 191"/><rect class="flow-box-2" x="350" y="168" width="230" height="34" rx="14"/><text class="flow-text" x="366" y="190">撤销或回滚到保存点</text><path class="flow-arrow" d="M588 185 L654 185 M646 179 L654 185 L646 191"/><rect class="flow-box-2" x="670" y="168" width="210" height="34" rx="14"/><text class="flow-text" x="686" y="190">错误恢复</text><rect class="flow-box" x="20" y="216" width="230" height="34" rx="14"/><text class="flow-text" x="36" y="238">GRANT</text><path class="flow-arrow" d="M258 233 L334 233 M326 227 L334 233 L326 239"/><rect class="flow-box" x="350" y="216" width="230" height="34" rx="14"/><text class="flow-text" x="366" y="238">授予权限</text><path class="flow-arrow" d="M588 233 L654 233 M646 227 L654 233 L646 239"/><rect class="flow-box" x="670" y="216" width="210" height="34" rx="14"/><text class="flow-text" x="686" y="238">用户可执行的操作</text></svg><div class="table-wrap"><table><thead><tr><th>START TRANSACTION</th><th>开始事务</th><th>一组改动</th></tr></thead><tbody><tr><td><code>多条 UPDATE</code></td><td>事务内操作</td><td>转账扣款与入账</td></tr><tr><td><code>COMMIT</code></td><td>永久生效</td><td>改动提交</td></tr><tr><td><code>ROLLBACK / SAVEPOINT</code></td><td>撤销或回滚到保存点</td><td>错误恢复</td></tr><tr><td><code>GRANT</code></td><td>授予权限</td><td>用户可执行的操作</td></tr></tbody></table></div></div>
+  <div class="step-bar">
+    <button id="prevBtn" type="button">上一步</button>
+    <button id="playBtn" type="button">播放</button>
+    <button id="nextBtn" type="button">下一步</button>
+    <span id="stepBadge" class="badge"></span>
+  </div>
+  <p id="stepCaption" class="step-caption"></p>
+</div>
+<script>
+const ANIM_STEPS = ["第 1 步：事务内操作。转账扣款与入账", "第 2 步：永久生效。改动提交", "第 3 步：撤销或回滚到保存点。错误恢复", "第 4 步：授予权限。用户可执行的操作"];
+let animStep = 0;
+function renderAnim() {
+  document.getElementById('stepBadge').textContent = `步骤 ${animStep + 1} / ${ANIM_STEPS.length}`;
+  document.getElementById('stepCaption').textContent = ANIM_STEPS[animStep];
+  document.getElementById('prevBtn').disabled = animStep === 0;
+  document.getElementById('nextBtn').disabled = animStep === ANIM_STEPS.length - 1;
+}
+document.getElementById('prevBtn').onclick = () => { animStep = Math.max(0, animStep - 1); renderAnim(); };
+document.getElementById('nextBtn').onclick = () => { animStep = Math.min(ANIM_STEPS.length - 1, animStep + 1); renderAnim(); };
+let animTimer = null;
+document.getElementById('playBtn').onclick = () => {
+  if (animTimer) { clearInterval(animTimer); animTimer = null; document.getElementById('playBtn').textContent = '播放'; return; }
+  document.getElementById('playBtn').textContent = '暂停';
+  animTimer = setInterval(() => { animStep = (animStep + 1) % ANIM_STEPS.length; renderAnim(); }, 1600);
+};
+renderAnim();
+</script>
+
+
+<div class="card quiz-card">
+  <h2>章节测验（按前置条件激活）</h2>
+  <p class="muted">当前页面已掌握概念：<code>c1 c2 c3 c4 c5 c6 c7 c8 c9 c10 c11 c12 c13 c14</code>。题目只有在 <code>requires</code> 全部满足时才会进入正式测验；综合题会自动推迟到满足条件的章节或综合复习页。</p>
+  <div id="quizList"></div>
+</div>
+<script>
+const LEARNED = new Set(["c1", "c2", "c3", "c4", "c5", "c6", "c7", "c8", "c9", "c10", "c11", "c12", "c13", "c14"]);
+const QUESTIONS = [{"q": "COMMIT 的作用是？", "options": ["撤销当前事务全部改动", "使当前事务改动永久生效", "创建新表", "授予查询权限"], "answer": 1, "explain": "COMMIT 提交事务；ROLLBACK 撤销未提交改动。", "requires": ["c14"]}, {"q": "SAVEPOINT 的作用是？", "options": ["保存数据库备份文件", "设置事务中的回滚点", "授予保存权限", "创建索引快照"], "answer": 1, "explain": "保存点允许事务后续回滚到该位置，而不必撤销整个事务。", "requires": ["c14"]}, {"q": "GRANT 属于哪类语言？", "options": ["DDL", "DML", "DCL", "DQL"], "answer": 2, "explain": "DCL 数据控制语言管理权限，GRANT 授予权限。", "requires": ["c14"]}, {"q": "事务中的一组更新如果中途失败并回滚，理想结果是？", "options": ["已提交的部分永久保留，未提交部分撤销", "未提交改动一起撤销，不留下半完成状态", "自动授予其他用户权限", "自动创建新表保存错误行"], "answer": 1, "explain": "事务提供原子性：一组改动要么一起提交，要么一起撤销。", "requires": ["c14"]}];
+function isActivated(q) { return q.requires.every(id => LEARNED.has(id)); }
+function renderQuiz() {
+  const list = document.getElementById('quizList');
+  list.innerHTML = '';
+  QUESTIONS.filter(isActivated).forEach((q, idx) => {
+    const card = document.createElement('section');
+    card.className = 'quiz-question';
+    const options = q.options.map((opt, i) => `<button type="button" data-i="${i}">${String.fromCharCode(65+i)}. ${opt}</button>`).join('');
+    card.innerHTML = `<h3>${idx+1}. ${q.q}</h3><div class="options">${options}</div><div class="explanation hidden"></div>`;
+    card.querySelectorAll('button').forEach(btn => btn.onclick = () => {
+      const chosen = Number(btn.dataset.i);
+      card.querySelectorAll('button').forEach((b, bi) => { b.disabled = true; if (bi === q.answer) b.classList.add('correct'); });
+      if (chosen !== q.answer) btn.classList.add('wrong');
+      const ex = card.querySelector('.explanation');
+      ex.className = 'explanation';
+      ex.innerHTML = `<strong>解析：</strong>${q.explain}<br><span class="muted">激活条件：${q.requires.join(', ')}</span>`;
+    });
+    list.appendChild(card);
+  });
+}
+renderQuiz();
+</script>
+<div class="footer-links">
+  <a class="nav" href="13-conversion-null.html">上一章 / 返回目录</a>
+  <a class="nav" href="15-other-syntax.html">下一章 / 综合复习</a>
+</div>
+</div></body></html>

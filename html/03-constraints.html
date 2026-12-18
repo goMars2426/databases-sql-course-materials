@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>表约束 Constraints | MySQL 讲解手册</title>
+<style>
+:root {
+  --bg: #f4f7fb; --card: #ffffff; --ink: #172033; --muted: #5b657a; --line: #d9e4ef;
+  --primary: #2563eb; --primary-2: #0ea5a4; --soft: #e8f0fe; --code: #0f172a; --code-ink: #e2e8f0;
+  --good: #16a34a; --bad: #dc2626; --warning: #d97706; --shadow: 0 10px 30px rgba(23,32,51,.10);
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', sans-serif; line-height: 1.72; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 28px 22px 64px; }
+header.hero { background: linear-gradient(135deg, #1d4ed8, #0ea5a4); color: white; border-radius: 24px; padding: 30px; box-shadow: var(--shadow); margin-bottom: 22px; }
+header.hero h1 { margin: 0 0 8px; font-size: 30px; }
+header.hero p { margin: 6px 0; opacity: .94; }
+.nav { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0; }
+.nav a, .nav span { text-decoration: none; color: var(--primary); background: white; border: 1px solid var(--line); border-radius: 999px; padding: 8px 14px; font-size: 14px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 22px; margin: 18px 0; box-shadow: var(--shadow); }
+h2 { margin-top: 0; font-size: 22px; } h3 { margin-bottom: 8px; color: #1e3a8a; }
+.muted, .note { color: var(--muted); }
+.boundary { border-left: 4px solid var(--primary-2); background: #ecfdf5; padding: 12px 16px; border-radius: 12px; }
+pre { background: var(--code); color: var(--code-ink); border-radius: 16px; padding: 18px; overflow-x: auto; }
+code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+pre code { background: transparent; padding: 0; }
+.table-wrap { overflow-x: auto; } table { border-collapse: collapse; width: 100%; font-size: 14px; } th, td { border-bottom: 1px solid var(--line); padding: 10px 12px; vertical-align: top; } th { color: #334155; background: #f8fafc; }
+.badge { display: inline-flex; align-items: center; border-radius: 999px; background: var(--soft); color: var(--primary); padding: 6px 12px; font-size: 13px; }
+.step-bar { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin: 14px 0; }
+button { border: 1px solid var(--line); background: white; border-radius: 12px; padding: 9px 14px; cursor: pointer; color: var(--ink); }
+button:hover:not(:disabled) { border-color: var(--primary); color: var(--primary); } button:disabled { opacity: .45; cursor: not-allowed; }
+.scene { background: #f8fafc; border: 1px dashed var(--line); border-radius: 16px; padding: 16px; }
+.flow-svg { width: 100%; height: auto; margin-bottom: 14px; background: white; border-radius: 16px; }
+.flow-box { fill: #e8f0fe; stroke: #2563eb; stroke-width: 1.5; }
+.flow-box-2 { fill: #ecfdf5; stroke: #0ea5a4; stroke-width: 1.5; }
+.flow-arrow { stroke: #64748b; stroke-width: 2; fill: none; }
+.flow-text { font: 13px -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', sans-serif; fill: #172033; }
+.step-caption { min-height: 52px; background: var(--soft); border-radius: 14px; padding: 12px 16px; }
+.source summary, .source-sql summary { cursor: pointer; color: var(--primary); }
+.source p { margin: 8px 0; }
+.options { display: grid; gap: 10px; margin: 12px 0; }
+.options button { text-align: left; }
+.options .correct { background: #ecfdf5; border-color: var(--good); color: var(--good); }
+.options .wrong { background: #fef2f2; border-color: var(--bad); color: var(--bad); }
+.explanation { border: 1px solid var(--line); border-radius: 14px; padding: 14px; background: #f8fafc; }
+.hidden { display: none; }
+.join-tables { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.null-cell { color: var(--bad); font-style: italic; }
+#joinResult { margin-top: 16px; }
+.example { border-top: 1px solid var(--line); padding-top: 14px; }
+.example:first-of-type { border-top: 0; padding-top: 0; }
+.footer-links { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
+@media (max-width: 760px) { .join-tables { grid-template-columns: 1fr; } .wrap { padding: 16px; } }
+</style>
+</head>
+<body><div class="wrap">
+<header class="hero">
+  <h1>第 3 章：表约束 Constraints</h1>
+  <p>约束是数据库保证数据正确性的规则：主键唯一标识一行，外键维护表间参照完整性，唯一、非空、检查、默认值和自增分别限制列值。约束让错误数据在写入前就被拒绝。</p>
+  <p class="boundary">本章使用第 1–2 章内容和约束定义；不提前写 DML 或查询。</p>
+</header>
+<nav class="nav"><a href="01-data-types.html">1. 数据类型</a><a href="02-ddl.html">2. DDL — 数据库对象定义</a><a href="03-constraints.html">3. 表约束 Constraints</a><a href="04-dml.html">4. DML — 数据操纵语言</a><a href="05-dql-basics.html">5. DQL — 查询基础子句</a><a href="06-operators.html">6. 条件、比较与逻辑运算符</a><a href="07-aggregate.html">7. 聚合函数与分组</a><a href="08-joins.html">8. 表连接与结果合并</a><a href="09-subqueries.html">9. 子查询概念与写法</a><a href="10-numeric-functions.html">10. 数值函数</a><a href="11-string-functions.html">11. 字符串函数</a><a href="12-date-time-functions.html">12. 日期与时间函数</a><a href="13-conversion-null.html">13. 高级函数、类型转换与 NULL 处理</a><a href="14-tcl-dcl.html">14. TCL / DCL — 事务与权限</a><a href="15-other-syntax.html">15. 其他语法元素</a><a href="16-integrated-review.html">综合复习</a></nav>
+<div class="card"><h2>本章节关键字与用途</h2><div class="table-wrap"><table><thead><tr><th>关键字 / 函数</th><th>层级</th><th>用途</th><th>仓库溯源</th></tr></thead><tbody><tr><td><code>PRIMARY KEY</code></td><td>【实操】</td><td>主键：唯一标识表中每行，非空且唯一</td><td><details class="source"><summary>仓库出处</summary><p>`S7_practice_db.sql`（练习脚本，无页码）</p><details class="source-sql"><summary>原始溯源 SQL / 知识点摘录</summary><pre><code>CREATE TABLE customers_raw (
+ customer_id INT PRIMARY KEY,
+ full_name VARCHAR(60),
+ email VARCHAR(80),
+ city VARCHAR(40),
+ phone VARCHAR(25),
+ signup_date VARCHAR(20), -- text! mostly DD/MM/YYYY
+ last_login_unix INT -- Unix timestamp (seconds since 1970-01-01 UTC)
+)</code></pre><p class="muted">原始摘录可能包含课程后段的综合写法；本章节正式练习只使用本章及前置章节语法。</p></details></details></td></tr><tr><td><code>FOREIGN KEY</code></td><td>【课件】</td><td>外键：引用另一表主键，维护表间参照完整性</td><td><details class="source"><summary>仓库出处</summary><p>`Advanced-Data Manipulation 1.pdf`，第 18 页（完整知识点块）</p><details class="source-sql"><summary>原始溯源 SQL / 知识点摘录</summary><pre><code>SQL Script copy:
+-- Create Database
+CREATE DATABASE FCI_Institute;
+USE FCI_Institute;
+-- Table 1: Students information
+CREATE TABLE Students (
+student_id INT PRIMARY KEY AUTO_INCREMENT,
+student_code VARCHAR(20) UNIQUE NOT NULL,
+full_name VARCHAR(100) NOT NULL,
+gender ENUM(&#x27;Male&#x27;, &#x27;Female&#x27;),
+date_of_birth DATE,
+nationality VARCHAR(50),
+id_number VARCHAR(18) UNIQUE,
+wechat_id VARCHAR(50),
+phone_number VARCHAR(20),
+enrollment_date DATE,
+current_level ENUM(&#x27;A1&#x27;, &#x27;A2&#x27;, &#x27;B1&#x27;, &#x27;B2&#x27;, &#x27;C1&#x27;)
+);
+-- Table 2: Courses information
+CREATE TABLE Courses (
+course_id INT PRIMARY KEY AUTO_INCREMENT,
+course_code VARCHAR(20) UNIQUE NOT NULL,
+course_name VARCHAR(100) NOT NULL,
+language_level ENUM(&#x27;A1&#x27;, &#x27;A2&#x27;, &#x27;B1&#x27;, &#x27;B2&#x27;, &#x27;C1&#x27;),
+course_hours INT,
+fee_amount DECIMAL(10,2),
+start_date DATE,
+end_date DATE,
+schedule_info VARCHAR(100),
+max_capacity INT,
+is_active BOOLEAN DEFAULT TRUE
+);
+-- Table 3: Instructors information
+CREATE TABLE Instructors (
+instructor_id INT PRIMARY KEY AUTO_INCREMENT,
+employee_code VARCHAR(20) UNIQUE NOT NULL,
+full_name VARCHAR(100) NOT NULL,
+nationality VARCHAR(50),
+specialization VARCHAR(100),
+hire_date DATE,
+phone_number VARCHAR(20),
+email VARCHAR(100),
+monthly_salary DECIMAL(10,2),</code></pre><p class="muted">原始摘录可能包含课程后段的综合写法；本章节正式练习只使用本章及前置章节语法。</p></details></details></td></tr><tr><td><code>REFERENCES</code></td><td>【课件】</td><td>外键子句中指明被引用的父表与列</td><td><details class="source"><summary>仓库出处</summary><p>`Advanced-Data Manipulation 1.pdf`，第 13 页（完整知识点块）</p><details class="source-sql"><summary>原始溯源 SQL / 知识点摘录</summary><pre><code>SQL Script copy:
+-- Create Database
+CREATE DATABASE FCI_Institute;
+USE FCI_Institute;
+-- Table 1: Students information
+CREATE TABLE Students (
+student_id INT PRIMARY KEY AUTO_INCREMENT,
+student_code VARCHAR(20) UNIQUE NOT NULL,
+full_name VARCHAR(100) NOT NULL,
+gender ENUM(&#x27;Male&#x27;, &#x27;Female&#x27;),
+date_of_birth DATE,
+nationality VARCHAR(50),
+id_number VARCHAR(18) UNIQUE,
+wechat_id VARCHAR(50),
+phone_number VARCHAR(20),
+enrollment_date DATE,
+current_level ENUM(&#x27;A1&#x27;, &#x27;A2&#x27;, &#x27;B1&#x27;, &#x27;B2&#x27;, &#x27;C1&#x27;)
+);
+-- Table 2: Courses information
+CREATE TABLE Courses (
+course_id INT PRIMARY KEY AUTO_INCREMENT,
+course_code VARCHAR(20) UNIQUE NOT NULL,
+course_name VARCHAR(100) NOT NULL,
+language_level ENUM(&#x27;A1&#x27;, &#x27;A2&#x27;, &#x27;B1&#x27;, &#x27;B2&#x27;, &#x27;C1&#x27;),
+course_hours INT,
+fee_amount DECIMAL(10,2),
+start_date DATE,
+end_date DATE,
+schedule_info VARCHAR(100),
+max_capacity INT,
+is_active BOOLEAN DEFAULT TRUE
+);
+-- Table 3: Instructors information
+CREATE TABLE Instructors (
+instructor_id INT PRIMARY KEY AUTO_INCREMENT,
+employee_code VARCHAR(20) UNIQUE NOT NULL,
+full_name VARCHAR(100) NOT NULL,
+nationality VARCHAR(50),
+specialization VARCHAR(100),
+hire_date DATE,
+phone_number VARCHAR(20),
+email VARCHAR(100),
+monthly_salary DECIMAL(10,2),</code></pre><p class="muted">原始摘录可能包含课程后段的综合写法；本章节正式练习只使用本章及前置章节语法。</p></details></details></td></tr><tr><td><code>UNIQUE</code></td><td>【课件】</td><td>唯一约束：该列值不可重复</td><td><details class="source"><summary>仓库出处</summary><p>`DDL.pdf`，第 22 页（完整知识点块）</p><details class="source-sql"><summary>原始溯源 SQL / 知识点摘录</summary><pre><code>UPDATE Statements (10 Questions)
+Update a student&#x27;s level:
+Change Chen Wei&#x27;s level from A2 to B1
+Use student ID in WHERE clause
+Increase a course fee:
+Add 10% to course ID 3&#x27;s fee
+Update only this specific course
+Give an instructor a raise:
+Increase salary by 2000 RMB for instructor ID 3
+Update only this instructor
+Correct a student&#x27;s phone number:
+Change phone number for student ID 8 to &#x27;+86-139-1234-5678&#x27;
+Update only this student
+Extend a course end date:
+Change end date for course ID 1 to 2024-07-15
+Update only this course
+Update student attendance:
+Set attendance to 95% for assignment ID 1
+Update only this assignment record
+Activate a course:
+Set is_active to TRUE for course ID 2
+Update only this course
+Change instructor specialization:
+Update instructor ID 3&#x27;s specialization to &quot;Business French&quot;
+Update only this instructor
+Update a student&#x27;s level:
+Change student ID 6&#x27;s level from A1 to A2
+Update only this student
+Update instructor email:
+Change email domain from @fci.edu.cn to @fci-institute.cn for instructor ID 1
+Update only this instructor
+DELETE Statements (10 Questions)
+Remove a specific student:
+Delete student ID 6 from the database
+Use primary key in WHERE clause
+Delete</code></pre><p class="muted">原始摘录可能包含课程后段的综合写法；本章节正式练习只使用本章及前置章节语法。</p></details></details></td></tr><tr><td><code>NOT NULL</code></td><td>【课件】</td><td>非空约束：该列不允许 NULL</td><td><details class="source"><summary>仓库出处</summary><p>`1. Class excercise nested queries (Q&amp;A).docx`（练习题文档：参考答案汇总 / 建表脚本）</p><details class="source-sql"><summary>原始溯源 SQL / 知识点摘录</summary><pre><code>Part 1:
+-- Q1 Solution
+SELECT student_code, full_name, enrollment_date
+FROM Students
+WHERE enrollment_date &gt; (SELECT MIN(enrollment_date) FROM Students);
+-- Q2 Solution
+SELECT course_code, course_name
+FROM Courses
+WHERE course_id IN (SELECT DISTINCT course_id FROM Course_Assignments);
+-- Q3 Solution
+SELECT
+full_name,
+enrollment_date,
+(SELECT AVG(enrollment_date) FROM Students) as avg_enrollment_date
+FROM Students;
+-- Q4 Solution
+SELECT DISTINCT s.full_name, ca.attendance_rate
+FROM Students s, Course_Assignments ca
+WHERE s.student_id = ca.student_id
+AND ca.attendance_rate &gt; (SELECT AVG(attendance_rate) FROM Course_Assignments);
+-- Q5 Solution
+SELECT employee_code, full_name
+FROM Instructors
+WHERE instructor_id NOT IN (SELECT DISTINCT instructor_id FROM Course_Assignments WHERE instructor_id IS NOT NULL);
+-- Q6 Solution
+SELECT student_code, full_name
+FROM Students s
+WHERE EXISTS (
+SELECT 1
+FROM Course_Assignments ca
+WHERE ca.student_id = s.student_id
+AND ca.final_grade &gt; 85
+);
+-- Q7 Solution
+SELECT course_code, course_name, fee_amount
+FROM Courses
+WHERE fee_amount = (SELECT MAX(fee_amount) FROM Courses);
+-- Q8 Solution
+SELECT full_name
+FROM Students
+WHERE student_id IN (
+SELECT stude</code></pre><p class="muted">原始摘录可能包含课程后段的综合写法；本章节正式练习只使用本章及前置章节语法。</p></details></details></td></tr><tr><td><code>CHECK</code></td><td>【课件】</td><td>检查约束：限制列取值必须满足条件</td><td><details class="source"><summary>仓库出处</summary><p>`S7_practice_db.sql`（脚本注释，无页码）</p><details class="source-sql"><summary>原始溯源 SQL / 知识点摘录</summary><pre><code>UPDATE Statements (10 Questions)
+Update a student&#x27;s level:
+Change Chen Wei&#x27;s level from A2 to B1
+Use student ID in WHERE clause
+Increase a course fee:
+Add 10% to course ID 3&#x27;s fee
+Update only this specific course
+Give an instructor a raise:
+Increase salary by 2000 RMB for instructor ID 3
+Update only this instructor
+Correct a student&#x27;s phone number:
+Change phone number for student ID 8 to &#x27;+86-139-1234-5678&#x27;
+Update only this student
+Extend a course end date:
+Change end date for course ID 1 to 2024-07-15
+Update only this course
+Update student attendance:
+Set attendance to 95% for assignment ID 1
+Update only this assignment record
+Activate a course:
+Set is_active to TRUE for course ID 2
+Update only this course
+Change instructor specialization:
+Update instructor ID 3&#x27;s specialization to &quot;Business French&quot;
+Update only this instructor
+Update a student&#x27;s level:
+Change student ID 6&#x27;s level from A1 to A2
+Update only this student
+Update instructor email:
+Change email domain from @fci.edu.cn to @fci-institute.cn for instructor ID 1
+Update only this instructor
+DELETE Statements (10 Questions)
+Remove a specific student:
+Delete student ID 6 from the database
+Use primary key in WHERE clause
+Delete</code></pre><p class="muted">原始摘录可能包含课程后段的综合写法；本章节正式练习只使用本章及前置章节语法。</p></details></details></td></tr><tr><td><code>DEFAULT</code></td><td>【课件】</td><td>默认值：插入未指定该列时取默认值</td><td><details class="source"><summary>仓库出处</summary><p>`DDL.pdf`，第 2 页（完整知识点块）</p><details class="source-sql"><summary>原始溯源 SQL / 知识点摘录</summary><pre><code>SQL Script copy:
+-- Create Database
+CREATE DATABASE FCI_Institute;
+USE FCI_Institute;
+-- Table 1: Students information
+CREATE TABLE Students (
+student_id INT PRIMARY KEY AUTO_INCREMENT,
+student_code VARCHAR(20) UNIQUE NOT NULL,
+full_name VARCHAR(100) NOT NULL,
+gender ENUM(&#x27;Male&#x27;, &#x27;Female&#x27;),
+date_of_birth DATE,
+nationality VARCHAR(50),
+id_number VARCHAR(18) UNIQUE,
+wechat_id VARCHAR(50),
+phone_number VARCHAR(20),
+enrollment_date DATE,
+current_level ENUM(&#x27;A1&#x27;, &#x27;A2&#x27;, &#x27;B1&#x27;, &#x27;B2&#x27;, &#x27;C1&#x27;)
+);
+-- Table 2: Courses information
+CREATE TABLE Courses (
+course_id INT PRIMARY KEY AUTO_INCREMENT,
+course_code VARCHAR(20) UNIQUE NOT NULL,
+course_name VARCHAR(100) NOT NULL,
+language_level ENUM(&#x27;A1&#x27;, &#x27;A2&#x27;, &#x27;B1&#x27;, &#x27;B2&#x27;, &#x27;C1&#x27;),
+course_hours INT,
+fee_amount DECIMAL(10,2),
+start_date DATE,
+end_date DATE,
+schedule_info VARCHAR(100),
+max_capacity INT,
+is_active BOOLEAN DEFAULT TRUE
+);
+-- Table 3: Instructors information
+CREATE TABLE Instructors (
+instructor_id INT PRIMARY KEY AUTO_INCREMENT,
+employee_code VARCHAR(20) UNIQUE NOT NULL,
+full_name VARCHAR(100) NOT NULL,
+nationality VARCHAR(50),
+specialization VARCHAR(100),
+hire_date DATE,
+phone_number VARCHAR(20),
+email VARCHAR(100),
+monthly_salary DECIMAL(10,2),</code></pre><p class="muted">原始摘录可能包含课程后段的综合写法；本章节正式练习只使用本章及前置章节语法。</p></details></details></td></tr><tr><td><code>AUTO_INCREMENT</code></td><td>【课件】</td><td>自增：整数主键自动生成递增编号</td><td><details class="source"><summary>仓库出处</summary><p>`1. Class excercise nested queries (Q&amp;A).docx`（练习题文档：参考答案汇总 / 建表脚本）</p><details class="source-sql"><summary>原始溯源 SQL / 知识点摘录</summary><pre><code>SQL Script copy:
+-- Create Database
+CREATE DATABASE FCI_Institute;
+USE FCI_Institute;
+-- Table 1: Students information
+CREATE TABLE Students (
+student_id INT PRIMARY KEY AUTO_INCREMENT,
+student_code VARCHAR(20) UNIQUE NOT NULL,
+full_name VARCHAR(100) NOT NULL,
+gender ENUM(&#x27;Male&#x27;, &#x27;Female&#x27;),
+date_of_birth DATE,
+nationality VARCHAR(50),
+id_number VARCHAR(18) UNIQUE,
+wechat_id VARCHAR(50),
+phone_number VARCHAR(20),
+enrollment_date DATE,
+current_level ENUM(&#x27;A1&#x27;, &#x27;A2&#x27;, &#x27;B1&#x27;, &#x27;B2&#x27;, &#x27;C1&#x27;)
+);
+-- Table 2: Courses information
+CREATE TABLE Courses (
+course_id INT PRIMARY KEY AUTO_INCREMENT,
+course_code VARCHAR(20) UNIQUE NOT NULL,
+course_name VARCHAR(100) NOT NULL,
+language_level ENUM(&#x27;A1&#x27;, &#x27;A2&#x27;, &#x27;B1&#x27;, &#x27;B2&#x27;, &#x27;C1&#x27;),
+course_hours INT,
+fee_amount DECIMAL(10,2),
+start_date DATE,
+end_date DATE,
+schedule_info VARCHAR(100),
+max_capacity INT,
+is_active BOOLEAN DEFAULT TRUE
+);
+-- Table 3: Instructors information
+CREATE TABLE Instructors (
+instructor_id INT PRIMARY KEY AUTO_INCREMENT,
+employee_code VARCHAR(20) UNIQUE NOT NULL,
+full_name VARCHAR(100) NOT NULL,
+nationality VARCHAR(50),
+specialization VARCHAR(100),
+hire_date DATE,
+phone_number VARCHAR(20),
+email VARCHAR(100),
+monthly_salary DECIMAL(10,2),</code></pre><p class="muted">原始摘录可能包含课程后段的综合写法；本章节正式练习只使用本章及前置章节语法。</p></details></details></td></tr></tbody></table></div></div>
+<div class="card"><h2>受控示例</h2><section class="example"><h3>学生表与选课表约束（补充示例）</h3><pre><code>CREATE TABLE student (
+  student_id   INT NOT NULL,
+  student_name VARCHAR(60) NOT NULL,
+  email        VARCHAR(80) UNIQUE,
+  gender       ENUM(&#x27;F&#x27;, &#x27;M&#x27;, &#x27;O&#x27;),
+  birth_year   YEAR DEFAULT NULL,
+  student_no   INT AUTO_INCREMENT,
+  PRIMARY KEY (student_id),
+  CHECK (birth_year IS NULL OR birth_year BETWEEN 1990 AND 2026)
+);
+
+CREATE TABLE enrollment (
+  student_id    INT,
+  course_code   VARCHAR(10),
+  score         DECIMAL(5,2) DEFAULT 0.00,
+  PRIMARY KEY (student_id, course_code),
+  FOREIGN KEY (student_id) REFERENCES student(student_id)
+);</code></pre><p class="note">PRIMARY KEY 同时要求唯一和非空；UNIQUE 允许一行 NULL；FOREIGN KEY 指向另一张表的被引用列；CHECK 限制合法取值；DEFAULT 在未提供值时生效；AUTO_INCREMENT 常用于整数代理主键。</p></section></div>
+
+<div class="card animation-card">
+  <h2>动画图解：表约束 Constraints</h2>
+  <div id="scene" class="scene"><svg class="flow-svg" viewBox="0 0 900 298" role="img" aria-label="表约束 Constraints 流程图"><rect class="flow-box" x="20" y="24" width="230" height="34" rx="14"/><text class="flow-text" x="36" y="46">PRIMARY KEY</text><path class="flow-arrow" d="M258 41 L334 41 M326 35 L334 41 L326 47"/><rect class="flow-box" x="350" y="24" width="230" height="34" rx="14"/><text class="flow-text" x="366" y="46">唯一标识一行</text><path class="flow-arrow" d="M588 41 L654 41 M646 35 L654 41 L646 47"/><rect class="flow-box" x="670" y="24" width="210" height="34" rx="14"/><text class="flow-text" x="686" y="46">student_id</text><rect class="flow-box-2" x="20" y="72" width="230" height="34" rx="14"/><text class="flow-text" x="36" y="94">NOT NULL</text><path class="flow-arrow" d="M258 89 L334 89 M326 83 L334 89 L326 95"/><rect class="flow-box-2" x="350" y="72" width="230" height="34" rx="14"/><text class="flow-text" x="366" y="94">禁止空值</text><path class="flow-arrow" d="M588 89 L654 89 M646 83 L654 89 L646 95"/><rect class="flow-box-2" x="670" y="72" width="210" height="34" rx="14"/><text class="flow-text" x="686" y="94">student_name</text><rect class="flow-box" x="20" y="120" width="230" height="34" rx="14"/><text class="flow-text" x="36" y="142">UNIQUE</text><path class="flow-arrow" d="M258 137 L334 137 M326 131 L334 137 L326 143"/><rect class="flow-box" x="350" y="120" width="230" height="34" rx="14"/><text class="flow-text" x="366" y="142">禁止重复值</text><path class="flow-arrow" d="M588 137 L654 137 M646 131 L654 137 L646 143"/><rect class="flow-box" x="670" y="120" width="210" height="34" rx="14"/><text class="flow-text" x="686" y="142">email</text><rect class="flow-box-2" x="20" y="168" width="230" height="34" rx="14"/><text class="flow-text" x="36" y="190">FOREIGN KEY</text><path class="flow-arrow" d="M258 185 L334 185 M326 179 L334 185 L326 191"/><rect class="flow-box-2" x="350" y="168" width="230" height="34" rx="14"/><text class="flow-text" x="366" y="190">引用父表</text><path class="flow-arrow" d="M588 185 L654 185 M646 179 L654 185 L646 191"/><rect class="flow-box-2" x="670" y="168" width="210" height="34" rx="14"/><text class="flow-text" x="686" y="190">student_id → student</text><rect class="flow-box" x="20" y="216" width="230" height="34" rx="14"/><text class="flow-text" x="36" y="238">CHECK / DEFAULT / AUTO_I</text><path class="flow-arrow" d="M258 233 L334 233 M326 227 L334 233 L326 239"/><rect class="flow-box" x="350" y="216" width="230" height="34" rx="14"/><text class="flow-text" x="366" y="238">取值规则</text><path class="flow-arrow" d="M588 233 L654 233 M646 227 L654 233 L646 239"/><rect class="flow-box" x="670" y="216" width="210" height="34" rx="14"/><text class="flow-text" x="686" y="238">条件 / 默认值 / 自增</text></svg><div class="table-wrap"><table><thead><tr><th>PRIMARY KEY</th><th>唯一标识一行</th><th>student_id</th></tr></thead><tbody><tr><td><code>NOT NULL</code></td><td>禁止空值</td><td>student_name</td></tr><tr><td><code>UNIQUE</code></td><td>禁止重复值</td><td>email</td></tr><tr><td><code>FOREIGN KEY</code></td><td>引用父表</td><td>student_id → student</td></tr><tr><td><code>CHECK / DEFAULT / AUTO_INCREMENT</code></td><td>取值规则</td><td>条件 / 默认值 / 自增</td></tr></tbody></table></div></div>
+  <div class="step-bar">
+    <button id="prevBtn" type="button">上一步</button>
+    <button id="playBtn" type="button">播放</button>
+    <button id="nextBtn" type="button">下一步</button>
+    <span id="stepBadge" class="badge"></span>
+  </div>
+  <p id="stepCaption" class="step-caption"></p>
+</div>
+<script>
+const ANIM_STEPS = ["第 1 步：禁止空值。student_name", "第 2 步：禁止重复值。email", "第 3 步：引用父表。student_id → student", "第 4 步：取值规则。条件 / 默认值 / 自增"];
+let animStep = 0;
+function renderAnim() {
+  document.getElementById('stepBadge').textContent = `步骤 ${animStep + 1} / ${ANIM_STEPS.length}`;
+  document.getElementById('stepCaption').textContent = ANIM_STEPS[animStep];
+  document.getElementById('prevBtn').disabled = animStep === 0;
+  document.getElementById('nextBtn').disabled = animStep === ANIM_STEPS.length - 1;
+}
+document.getElementById('prevBtn').onclick = () => { animStep = Math.max(0, animStep - 1); renderAnim(); };
+document.getElementById('nextBtn').onclick = () => { animStep = Math.min(ANIM_STEPS.length - 1, animStep + 1); renderAnim(); };
+let animTimer = null;
+document.getElementById('playBtn').onclick = () => {
+  if (animTimer) { clearInterval(animTimer); animTimer = null; document.getElementById('playBtn').textContent = '播放'; return; }
+  document.getElementById('playBtn').textContent = '暂停';
+  animTimer = setInterval(() => { animStep = (animStep + 1) % ANIM_STEPS.length; renderAnim(); }, 1600);
+};
+renderAnim();
+</script>
+
+
+<div class="card quiz-card">
+  <h2>章节测验（按前置条件激活）</h2>
+  <p class="muted">当前页面已掌握概念：<code>c1 c2 c3</code>。题目只有在 <code>requires</code> 全部满足时才会进入正式测验；综合题会自动推迟到满足条件的章节或综合复习页。</p>
+  <div id="quizList"></div>
+</div>
+<script>
+const LEARNED = new Set(["c1", "c2", "c3"]);
+const QUESTIONS = [{"q": "关于 PRIMARY KEY，正确的是？", "options": ["可以重复，但必须非空", "可以为空，但必须唯一", "自动唯一且非空，用于标识一行", "只能由一个列组成，不能是联合主键"], "answer": 2, "explain": "主键唯一标识表中每行；MySQL 中主键列隐式非空；联合主键可由多列组成。", "requires": ["c3"]}, {"q": "外键 FOREIGN KEY 的主要作用是？", "options": ["加快所有查询速度", "维护引用完整性，保证引用的父表记录存在", "保证一列不能重复", "把文本转换成日期类型"], "answer": 1, "explain": "外键约束子表列引用父表主键或唯一键，避免出现找不到父记录的孤儿引用。", "requires": ["c3"]}, {"q": "插入行时没有给某列提供值，希望数据库自动填入预设值，应使用？", "options": ["UNIQUE", "NOT NULL", "DEFAULT", "CHECK"], "answer": 2, "explain": "DEFAULT 定义列的默认值；UNIQUE 防重复，NOT NULL 禁止空值，CHECK 限制取值条件。", "requires": ["c3"]}, {"q": "email 列允许为 NULL，但一旦有值就不能重复，应使用？", "options": ["PRIMARY KEY", "UNIQUE", "NOT NULL", "AUTO_INCREMENT"], "answer": 1, "explain": "唯一约束在非空值上防止重复；主键还会隐式要求非空。", "requires": ["c3"]}];
+function isActivated(q) { return q.requires.every(id => LEARNED.has(id)); }
+function renderQuiz() {
+  const list = document.getElementById('quizList');
+  list.innerHTML = '';
+  QUESTIONS.filter(isActivated).forEach((q, idx) => {
+    const card = document.createElement('section');
+    card.className = 'quiz-question';
+    const options = q.options.map((opt, i) => `<button type="button" data-i="${i}">${String.fromCharCode(65+i)}. ${opt}</button>`).join('');
+    card.innerHTML = `<h3>${idx+1}. ${q.q}</h3><div class="options">${options}</div><div class="explanation hidden"></div>`;
+    card.querySelectorAll('button').forEach(btn => btn.onclick = () => {
+      const chosen = Number(btn.dataset.i);
+      card.querySelectorAll('button').forEach((b, bi) => { b.disabled = true; if (bi === q.answer) b.classList.add('correct'); });
+      if (chosen !== q.answer) btn.classList.add('wrong');
+      const ex = card.querySelector('.explanation');
+      ex.className = 'explanation';
+      ex.innerHTML = `<strong>解析：</strong>${q.explain}<br><span class="muted">激活条件：${q.requires.join(', ')}</span>`;
+    });
+    list.appendChild(card);
+  });
+}
+renderQuiz();
+</script>
+<div class="footer-links">
+  <a class="nav" href="02-ddl.html">上一章 / 返回目录</a>
+  <a class="nav" href="04-dml.html">下一章 / 综合复习</a>
+</div>
+</div></body></html>

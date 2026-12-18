@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>数值函数 | MySQL 讲解手册</title>
+<style>
+:root {
+  --bg: #f4f7fb; --card: #ffffff; --ink: #172033; --muted: #5b657a; --line: #d9e4ef;
+  --primary: #2563eb; --primary-2: #0ea5a4; --soft: #e8f0fe; --code: #0f172a; --code-ink: #e2e8f0;
+  --good: #16a34a; --bad: #dc2626; --warning: #d97706; --shadow: 0 10px 30px rgba(23,32,51,.10);
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', sans-serif; line-height: 1.72; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 28px 22px 64px; }
+header.hero { background: linear-gradient(135deg, #1d4ed8, #0ea5a4); color: white; border-radius: 24px; padding: 30px; box-shadow: var(--shadow); margin-bottom: 22px; }
+header.hero h1 { margin: 0 0 8px; font-size: 30px; }
+header.hero p { margin: 6px 0; opacity: .94; }
+.nav { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0; }
+.nav a, .nav span { text-decoration: none; color: var(--primary); background: white; border: 1px solid var(--line); border-radius: 999px; padding: 8px 14px; font-size: 14px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 22px; margin: 18px 0; box-shadow: var(--shadow); }
+h2 { margin-top: 0; font-size: 22px; } h3 { margin-bottom: 8px; color: #1e3a8a; }
+.muted, .note { color: var(--muted); }
+.boundary { border-left: 4px solid var(--primary-2); background: #ecfdf5; padding: 12px 16px; border-radius: 12px; }
+pre { background: var(--code); color: var(--code-ink); border-radius: 16px; padding: 18px; overflow-x: auto; }
+code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+pre code { background: transparent; padding: 0; }
+.table-wrap { overflow-x: auto; } table { border-collapse: collapse; width: 100%; font-size: 14px; } th, td { border-bottom: 1px solid var(--line); padding: 10px 12px; vertical-align: top; } th { color: #334155; background: #f8fafc; }
+.badge { display: inline-flex; align-items: center; border-radius: 999px; background: var(--soft); color: var(--primary); padding: 6px 12px; font-size: 13px; }
+.step-bar { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin: 14px 0; }
+button { border: 1px solid var(--line); background: white; border-radius: 12px; padding: 9px 14px; cursor: pointer; color: var(--ink); }
+button:hover:not(:disabled) { border-color: var(--primary); color: var(--primary); } button:disabled { opacity: .45; cursor: not-allowed; }
+.scene { background: #f8fafc; border: 1px dashed var(--line); border-radius: 16px; padding: 16px; }
+.flow-svg { width: 100%; height: auto; margin-bottom: 14px; background: white; border-radius: 16px; }
+.flow-box { fill: #e8f0fe; stroke: #2563eb; stroke-width: 1.5; }
+.flow-box-2 { fill: #ecfdf5; stroke: #0ea5a4; stroke-width: 1.5; }
+.flow-arrow { stroke: #64748b; stroke-width: 2; fill: none; }
+.flow-text { font: 13px -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', sans-serif; fill: #172033; }
+.step-caption { min-height: 52px; background: var(--soft); border-radius: 14px; padding: 12px 16px; }
+.source summary, .source-sql summary { cursor: pointer; color: var(--primary); }
+.source p { margin: 8px 0; }
+.options { display: grid; gap: 10px; margin: 12px 0; }
+.options button { text-align: left; }
+.options .correct { background: #ecfdf5; border-color: var(--good); color: var(--good); }
+.options .wrong { background: #fef2f2; border-color: var(--bad); color: var(--bad); }
+.explanation { border: 1px solid var(--line); border-radius: 14px; padding: 14px; background: #f8fafc; }
+.hidden { display: none; }
+.join-tables { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.null-cell { color: var(--bad); font-style: italic; }
+#joinResult { margin-top: 16px; }
+.example { border-top: 1px solid var(--line); padding-top: 14px; }
+.example:first-of-type { border-top: 0; padding-top: 0; }
+.footer-links { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
+@media (max-width: 760px) { .join-tables { grid-template-columns: 1fr; } .wrap { padding: 16px; } }
+</style>
+</head>
+<body><div class="wrap">
+<header class="hero">
+  <h1>第 10 章：数值函数</h1>
+  <p>数值函数处理数字输入并返回数字结果：绝对值、符号、平方根、最大最小值等。本章函数只作用于数值，不提前引入字符串、日期或类型转换函数。</p>
+  <p class="boundary">本章使用之前章节的查询和子查询语法；不引入后续字符串、日期、CAST、NULL 处理函数。</p>
+</header>
+<nav class="nav"><a href="01-data-types.html">1. 数据类型</a><a href="02-ddl.html">2. DDL — 数据库对象定义</a><a href="03-constraints.html">3. 表约束 Constraints</a><a href="04-dml.html">4. DML — 数据操纵语言</a><a href="05-dql-basics.html">5. DQL — 查询基础子句</a><a href="06-operators.html">6. 条件、比较与逻辑运算符</a><a href="07-aggregate.html">7. 聚合函数与分组</a><a href="08-joins.html">8. 表连接与结果合并</a><a href="09-subqueries.html">9. 子查询概念与写法</a><a href="10-numeric-functions.html">10. 数值函数</a><a href="11-string-functions.html">11. 字符串函数</a><a href="12-date-time-functions.html">12. 日期与时间函数</a><a href="13-conversion-null.html">13. 高级函数、类型转换与 NULL 处理</a><a href="14-tcl-dcl.html">14. TCL / DCL — 事务与权限</a><a href="15-other-syntax.html">15. 其他语法元素</a><a href="16-integrated-review.html">综合复习</a></nav>
+<div class="card"><h2>本章节关键字与用途</h2><div class="table-wrap"><table><thead><tr><th>关键字 / 函数</th><th>层级</th><th>用途</th><th>仓库溯源</th></tr></thead><tbody><tr><td><code>ABS(x)</code></td><td>【课件】</td><td>绝对值</td><td><details class="source"><summary>仓库出处</summary><p>`Data Query Language with SQL.pdf`，第 18 页（完整知识点块）</p></details></td></tr><tr><td><code>SIGN(x)</code></td><td>【课件】</td><td>返回符号：正 1、负 -1、零 0</td><td><details class="source"><summary>仓库出处</summary><p>`S7_practice_db.sql`（练习脚本，无页码）</p><details class="source-sql"><summary>原始溯源 SQL / 知识点摘录</summary><pre><code>CREATE TABLE customers_raw (
+ customer_id INT PRIMARY KEY,
+ full_name VARCHAR(60),
+ email VARCHAR(80),
+ city VARCHAR(40),
+ phone VARCHAR(25),
+ signup_date VARCHAR(20), -- text! mostly DD/MM/YYYY
+ last_login_unix INT -- Unix timestamp (seconds since 1970-01-01 UTC)
+)</code></pre><p class="muted">原始摘录可能包含课程后段的综合写法；本章节正式练习只使用本章及前置章节语法。</p></details></details></td></tr><tr><td><code>SQRT(x)</code></td><td>【课件】</td><td>平方根</td><td><details class="source"><summary>仓库出处</summary><p>`Data Query Language with SQL.pdf`，第 18 页（完整知识点块）</p></details></td></tr><tr><td><code>GREATEST(...)</code></td><td>【课件】</td><td>取列表最大值</td><td><details class="source"><summary>仓库出处</summary><p>`Data Query Language with SQL.pdf`，第 18 页（完整知识点块）</p></details></td></tr><tr><td><code>LEAST(...)</code></td><td>【课件】</td><td>取列表最小值</td><td><details class="source"><summary>仓库出处</summary><p>`Advanced-Data Manipulation 1.pdf`，第 12 页（完整知识点块）</p></details></td></tr></tbody></table></div></div>
+<div class="card"><h2>受控示例</h2><section class="example"><h3>常见数值函数（补充示例）</h3><pre><code>SELECT
+  ABS(-12)        AS abs_value,
+  SIGN(-8)        AS sign_negative,
+  SIGN(0)         AS sign_zero,
+  SIGN(5)         AS sign_positive,
+  SQRT(16)        AS square_root,
+  GREATEST(3, 9, 5) AS greatest_value,
+  LEAST(3, 9, 5)    AS least_value;</code></pre><p class="note">ABS 返回绝对值；SIGN 返回 1、-1、0；SQRT 返回平方根；GREATEST 取列表最大，LEAST 取列表最小。</p></section><section class="example"><h3>在查询结果中使用数值函数（补充示例）</h3><pre><code>SELECT student_id,
+       score,
+       ABS(score - 60) AS distance_from_pass,
+       GREATEST(score, 0) AS non_negative_score
+FROM student
+ORDER BY distance_from_pass;</code></pre><p class="note">数值函数常放在 SELECT 列或 WHERE/ORDER BY 的表达式中；函数输入来自已有列或字面量。</p></section></div>
+
+<div class="card animation-card">
+  <h2>动画图解：数值函数</h2>
+  <div id="scene" class="scene"><svg class="flow-svg" viewBox="0 0 900 250" role="img" aria-label="数值函数 流程图"><rect class="flow-box" x="20" y="24" width="230" height="34" rx="14"/><text class="flow-text" x="36" y="46">-12</text><path class="flow-arrow" d="M258 41 L334 41 M326 35 L334 41 L326 47"/><rect class="flow-box" x="350" y="24" width="230" height="34" rx="14"/><text class="flow-text" x="366" y="46">ABS</text><path class="flow-arrow" d="M588 41 L654 41 M646 35 L654 41 L646 47"/><rect class="flow-box" x="670" y="24" width="210" height="34" rx="14"/><text class="flow-text" x="686" y="46">12</text><rect class="flow-box-2" x="20" y="72" width="230" height="34" rx="14"/><text class="flow-text" x="36" y="94">-8</text><path class="flow-arrow" d="M258 89 L334 89 M326 83 L334 89 L326 95"/><rect class="flow-box-2" x="350" y="72" width="230" height="34" rx="14"/><text class="flow-text" x="366" y="94">SIGN</text><path class="flow-arrow" d="M588 89 L654 89 M646 83 L654 89 L646 95"/><rect class="flow-box-2" x="670" y="72" width="210" height="34" rx="14"/><text class="flow-text" x="686" y="94">-1</text><rect class="flow-box" x="20" y="120" width="230" height="34" rx="14"/><text class="flow-text" x="36" y="142">16</text><path class="flow-arrow" d="M258 137 L334 137 M326 131 L334 137 L326 143"/><rect class="flow-box" x="350" y="120" width="230" height="34" rx="14"/><text class="flow-text" x="366" y="142">SQRT</text><path class="flow-arrow" d="M588 137 L654 137 M646 131 L654 137 L646 143"/><rect class="flow-box" x="670" y="120" width="210" height="34" rx="14"/><text class="flow-text" x="686" y="142">4</text><rect class="flow-box-2" x="20" y="168" width="230" height="34" rx="14"/><text class="flow-text" x="36" y="190">3, 9, 5</text><path class="flow-arrow" d="M258 185 L334 185 M326 179 L334 185 L326 191"/><rect class="flow-box-2" x="350" y="168" width="230" height="34" rx="14"/><text class="flow-text" x="366" y="190">GREATEST / LEAST</text><path class="flow-arrow" d="M588 185 L654 185 M646 179 L654 185 L646 191"/><rect class="flow-box-2" x="670" y="168" width="210" height="34" rx="14"/><text class="flow-text" x="686" y="190">9 / 3</text></svg><div class="table-wrap"><table><thead><tr><th>输入数值</th><th>函数</th><th>输出结果</th></tr></thead><tbody><tr><td><code>-12</code></td><td>ABS</td><td>12</td></tr><tr><td><code>-8</code></td><td>SIGN</td><td>-1</td></tr><tr><td><code>16</code></td><td>SQRT</td><td>4</td></tr><tr><td><code>3, 9, 5</code></td><td>GREATEST / LEAST</td><td>9 / 3</td></tr></tbody></table></div></div>
+  <div class="step-bar">
+    <button id="prevBtn" type="button">上一步</button>
+    <button id="playBtn" type="button">播放</button>
+    <button id="nextBtn" type="button">下一步</button>
+    <span id="stepBadge" class="badge"></span>
+  </div>
+  <p id="stepCaption" class="step-caption"></p>
+</div>
+<script>
+const ANIM_STEPS = ["第 1 步：ABS。12", "第 2 步：SIGN。-1", "第 3 步：SQRT。4", "第 4 步：GREATEST / LEAST。9 / 3"];
+let animStep = 0;
+function renderAnim() {
+  document.getElementById('stepBadge').textContent = `步骤 ${animStep + 1} / ${ANIM_STEPS.length}`;
+  document.getElementById('stepCaption').textContent = ANIM_STEPS[animStep];
+  document.getElementById('prevBtn').disabled = animStep === 0;
+  document.getElementById('nextBtn').disabled = animStep === ANIM_STEPS.length - 1;
+}
+document.getElementById('prevBtn').onclick = () => { animStep = Math.max(0, animStep - 1); renderAnim(); };
+document.getElementById('nextBtn').onclick = () => { animStep = Math.min(ANIM_STEPS.length - 1, animStep + 1); renderAnim(); };
+let animTimer = null;
+document.getElementById('playBtn').onclick = () => {
+  if (animTimer) { clearInterval(animTimer); animTimer = null; document.getElementById('playBtn').textContent = '播放'; return; }
+  document.getElementById('playBtn').textContent = '暂停';
+  animTimer = setInterval(() => { animStep = (animStep + 1) % ANIM_STEPS.length; renderAnim(); }, 1600);
+};
+renderAnim();
+</script>
+
+
+<div class="card quiz-card">
+  <h2>章节测验（按前置条件激活）</h2>
+  <p class="muted">当前页面已掌握概念：<code>c1 c2 c3 c4 c5 c6 c7 c8 c9 c10</code>。题目只有在 <code>requires</code> 全部满足时才会进入正式测验；综合题会自动推迟到满足条件的章节或综合复习页。</p>
+  <div id="quizList"></div>
+</div>
+<script>
+const LEARNED = new Set(["c1", "c2", "c3", "c4", "c5", "c6", "c7", "c8", "c9", "c10"]);
+const QUESTIONS = [{"q": "ABS(-7.5) 的结果是？", "options": ["-7.5", "7.5", "0", "1"], "answer": 1, "explain": "ABS 返回绝对值，负数去掉负号。", "requires": ["c10"]}, {"q": "SIGN(-3) 返回？", "options": ["1", "-1", "0", "3"], "answer": 1, "explain": "SIGN 对负数返回 -1，正数返回 1，零返回 0。", "requires": ["c10"]}, {"q": "LEAST(12, 4, 9) 的结果是？", "options": ["12", "9", "4", "25"], "answer": 2, "explain": "LEAST 返回列表最小值；GREATEST 返回最大值。", "requires": ["c10"]}];
+function isActivated(q) { return q.requires.every(id => LEARNED.has(id)); }
+function renderQuiz() {
+  const list = document.getElementById('quizList');
+  list.innerHTML = '';
+  QUESTIONS.filter(isActivated).forEach((q, idx) => {
+    const card = document.createElement('section');
+    card.className = 'quiz-question';
+    const options = q.options.map((opt, i) => `<button type="button" data-i="${i}">${String.fromCharCode(65+i)}. ${opt}</button>`).join('');
+    card.innerHTML = `<h3>${idx+1}. ${q.q}</h3><div class="options">${options}</div><div class="explanation hidden"></div>`;
+    card.querySelectorAll('button').forEach(btn => btn.onclick = () => {
+      const chosen = Number(btn.dataset.i);
+      card.querySelectorAll('button').forEach((b, bi) => { b.disabled = true; if (bi === q.answer) b.classList.add('correct'); });
+      if (chosen !== q.answer) btn.classList.add('wrong');
+      const ex = card.querySelector('.explanation');
+      ex.className = 'explanation';
+      ex.innerHTML = `<strong>解析：</strong>${q.explain}<br><span class="muted">激活条件：${q.requires.join(', ')}</span>`;
+    });
+    list.appendChild(card);
+  });
+}
+renderQuiz();
+</script>
+<div class="footer-links">
+  <a class="nav" href="09-subqueries.html">上一章 / 返回目录</a>
+  <a class="nav" href="11-string-functions.html">下一章 / 综合复习</a>
+</div>
+</div></body></html>

@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>条件、比较与逻辑运算符 | MySQL 讲解手册</title>
+<style>
+:root {
+  --bg: #f4f7fb; --card: #ffffff; --ink: #172033; --muted: #5b657a; --line: #d9e4ef;
+  --primary: #2563eb; --primary-2: #0ea5a4; --soft: #e8f0fe; --code: #0f172a; --code-ink: #e2e8f0;
+  --good: #16a34a; --bad: #dc2626; --warning: #d97706; --shadow: 0 10px 30px rgba(23,32,51,.10);
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', sans-serif; line-height: 1.72; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 28px 22px 64px; }
+header.hero { background: linear-gradient(135deg, #1d4ed8, #0ea5a4); color: white; border-radius: 24px; padding: 30px; box-shadow: var(--shadow); margin-bottom: 22px; }
+header.hero h1 { margin: 0 0 8px; font-size: 30px; }
+header.hero p { margin: 6px 0; opacity: .94; }
+.nav { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0; }
+.nav a, .nav span { text-decoration: none; color: var(--primary); background: white; border: 1px solid var(--line); border-radius: 999px; padding: 8px 14px; font-size: 14px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 22px; margin: 18px 0; box-shadow: var(--shadow); }
+h2 { margin-top: 0; font-size: 22px; } h3 { margin-bottom: 8px; color: #1e3a8a; }
+.muted, .note { color: var(--muted); }
+.boundary { border-left: 4px solid var(--primary-2); background: #ecfdf5; padding: 12px 16px; border-radius: 12px; }
+pre { background: var(--code); color: var(--code-ink); border-radius: 16px; padding: 18px; overflow-x: auto; }
+code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+pre code { background: transparent; padding: 0; }
+.table-wrap { overflow-x: auto; } table { border-collapse: collapse; width: 100%; font-size: 14px; } th, td { border-bottom: 1px solid var(--line); padding: 10px 12px; vertical-align: top; } th { color: #334155; background: #f8fafc; }
+.badge { display: inline-flex; align-items: center; border-radius: 999px; background: var(--soft); color: var(--primary); padding: 6px 12px; font-size: 13px; }
+.step-bar { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin: 14px 0; }
+button { border: 1px solid var(--line); background: white; border-radius: 12px; padding: 9px 14px; cursor: pointer; color: var(--ink); }
+button:hover:not(:disabled) { border-color: var(--primary); color: var(--primary); } button:disabled { opacity: .45; cursor: not-allowed; }
+.scene { background: #f8fafc; border: 1px dashed var(--line); border-radius: 16px; padding: 16px; }
+.flow-svg { width: 100%; height: auto; margin-bottom: 14px; background: white; border-radius: 16px; }
+.flow-box { fill: #e8f0fe; stroke: #2563eb; stroke-width: 1.5; }
+.flow-box-2 { fill: #ecfdf5; stroke: #0ea5a4; stroke-width: 1.5; }
+.flow-arrow { stroke: #64748b; stroke-width: 2; fill: none; }
+.flow-text { font: 13px -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', sans-serif; fill: #172033; }
+.step-caption { min-height: 52px; background: var(--soft); border-radius: 14px; padding: 12px 16px; }
+.source summary, .source-sql summary { cursor: pointer; color: var(--primary); }
+.source p { margin: 8px 0; }
+.options { display: grid; gap: 10px; margin: 12px 0; }
+.options button { text-align: left; }
+.options .correct { background: #ecfdf5; border-color: var(--good); color: var(--good); }
+.options .wrong { background: #fef2f2; border-color: var(--bad); color: var(--bad); }
+.explanation { border: 1px solid var(--line); border-radius: 14px; padding: 14px; background: #f8fafc; }
+.hidden { display: none; }
+.join-tables { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.null-cell { color: var(--bad); font-style: italic; }
+#joinResult { margin-top: 16px; }
+.example { border-top: 1px solid var(--line); padding-top: 14px; }
+.example:first-of-type { border-top: 0; padding-top: 0; }
+.footer-links { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
+@media (max-width: 760px) { .join-tables { grid-template-columns: 1fr; } .wrap { padding: 16px; } }
+</style>
+</head>
+<body><div class="wrap">
+<header class="hero">
+  <h1>第 6 章：条件、比较与逻辑运算符</h1>
+  <p>运算符决定一行是否满足条件：比较符判断大小和相等，AND/OR/NOT 组合条件，IN、BETWEEN、LIKE、IS NULL 处理列表、范围、模式和空值。本章不引入表连接、聚合或子查询。</p>
+  <p class="boundary">本章使用第 5 章查询骨架；不提前写 JOIN、UNION、聚合函数或子查询。</p>
+</header>
+<nav class="nav"><a href="01-data-types.html">1. 数据类型</a><a href="02-ddl.html">2. DDL — 数据库对象定义</a><a href="03-constraints.html">3. 表约束 Constraints</a><a href="04-dml.html">4. DML — 数据操纵语言</a><a href="05-dql-basics.html">5. DQL — 查询基础子句</a><a href="06-operators.html">6. 条件、比较与逻辑运算符</a><a href="07-aggregate.html">7. 聚合函数与分组</a><a href="08-joins.html">8. 表连接与结果合并</a><a href="09-subqueries.html">9. 子查询概念与写法</a><a href="10-numeric-functions.html">10. 数值函数</a><a href="11-string-functions.html">11. 字符串函数</a><a href="12-date-time-functions.html">12. 日期与时间函数</a><a href="13-conversion-null.html">13. 高级函数、类型转换与 NULL 处理</a><a href="14-tcl-dcl.html">14. TCL / DCL — 事务与权限</a><a href="15-other-syntax.html">15. 其他语法元素</a><a href="16-integrated-review.html">综合复习</a></nav>
+<div class="card"><h2>本章节关键字与用途</h2><div class="table-wrap"><table><thead><tr><th>关键字 / 函数</th><th>层级</th><th>用途</th><th>仓库溯源</th></tr></thead><tbody><tr><td><code>=</code></td><td>【实操】</td><td>等于</td><td><details class="source"><summary>仓库出处</summary><p>`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）</p><details class="source-sql"><summary>原始溯源 SQL / 知识点摘录</summary><pre><code>SELECT PlaylistId, COUNT(TrackId) AS Nb_Track
+FROM PlaylistTrack
+GROUP BY PlaylistId
+ORDER BY Nb_Track DESC</code></pre><p class="muted">原始摘录可能包含课程后段的综合写法；本章节正式练习只使用本章及前置章节语法。</p></details></details></td></tr><tr><td><code>&lt;&gt; / !=</code></td><td>【实操】</td><td>不等于</td><td><details class="source"><summary>仓库出处</summary><p>`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）</p><details class="source-sql"><summary>原始溯源 SQL / 知识点摘录</summary><pre><code>SELECT PlaylistId, COUNT(TrackId) AS Nb_Track
+FROM PlaylistTrack
+GROUP BY PlaylistId
+ORDER BY Nb_Track DESC</code></pre><p class="muted">原始摘录可能包含课程后段的综合写法；本章节正式练习只使用本章及前置章节语法。</p></details></details></td></tr><tr><td><code>&gt; &lt; &gt;= &lt;=</code></td><td>【课件】</td><td>大于 / 小于 / 大于等于 / 小于等于</td><td><details class="source"><summary>仓库出处</summary><p>`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）</p><details class="source-sql"><summary>原始溯源 SQL / 知识点摘录</summary><pre><code>SELECT PlaylistId, COUNT(TrackId) AS Nb_Track
+FROM PlaylistTrack
+GROUP BY PlaylistId
+ORDER BY Nb_Track DESC</code></pre><p class="muted">原始摘录可能包含课程后段的综合写法；本章节正式练习只使用本章及前置章节语法。</p></details></details></td></tr><tr><td><code>AND</code></td><td>【实操】</td><td>逻辑与：两个条件同时成立</td><td><details class="source"><summary>仓库出处</summary><p>`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）</p><details class="source-sql"><summary>原始溯源 SQL / 知识点摘录</summary><pre><code>SELECT PlaylistId, COUNT(TrackId) AS Nb_Tracks
+FROM PlaylistTrack
+GROUP BY PlaylistId
+HAVING PlaylistId %2 != 0 AND Nb_Tracks &lt; 50
+ORDER BY Nb_Tracks DESC</code></pre><p class="muted">原始摘录可能包含课程后段的综合写法；本章节正式练习只使用本章及前置章节语法。</p></details></details></td></tr><tr><td><code>OR</code></td><td>【课件】</td><td>逻辑或：任一条件成立</td><td><details class="source"><summary>仓库出处</summary><p>`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）</p><details class="source-sql"><summary>原始溯源 SQL / 知识点摘录</summary><pre><code>SELECT PlaylistId, COUNT(TrackId) AS Nb_Track
+FROM PlaylistTrack
+GROUP BY PlaylistId
+ORDER BY Nb_Track DESC</code></pre><p class="muted">原始摘录可能包含课程后段的综合写法；本章节正式练习只使用本章及前置章节语法。</p></details></details></td></tr><tr><td><code>NOT</code></td><td>【课件】</td><td>逻辑非：取反</td><td><details class="source"><summary>仓库出处</summary><p>`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）</p><details class="source-sql"><summary>原始溯源 SQL / 知识点摘录</summary><pre><code>/*Again here, your query first performs a JOIN to form a table
+then retrieves the data you have asked for in the SELECT clause
+Did you notice that you can shortern the query by using aliases?*/
+SELECT * FROM Playlist</code></pre><p class="muted">原始摘录可能包含课程后段的综合写法；本章节正式练习只使用本章及前置章节语法。</p></details></details></td></tr><tr><td><code>IN</code></td><td>【实操】</td><td>匹配列表中任一值</td><td><details class="source"><summary>仓库出处</summary><p>`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）</p><details class="source-sql"><summary>原始溯源 SQL / 知识点摘录</summary><pre><code>SELECT *
+FROM Chinook.PlaylistTrack</code></pre><p class="muted">原始摘录可能包含课程后段的综合写法；本章节正式练习只使用本章及前置章节语法。</p></details></details></td></tr><tr><td><code>NOT IN</code></td><td>【课件】</td><td>不匹配列表中任一值</td><td><details class="source"><summary>仓库出处</summary><p>`Advanced-Data Manipulation 1.pdf`，第 13 页（完整知识点块）</p></details></td></tr><tr><td><code>BETWEEN ... AND ...</code></td><td>【课件】</td><td>取值落在某闭区间内</td><td></td></tr><tr><td><code>LIKE</code></td><td>【课件】</td><td>模式匹配：`%` 匹配零到多字符，`_` 匹配单字符</td><td><details class="source"><summary>仓库出处</summary><p>`DDL.pdf`，第 12 页（完整知识点块）</p></details></td></tr><tr><td><code>IS NULL</code></td><td>【实操】</td><td>判断列值为 NULL</td><td><details class="source"><summary>仓库出处</summary><p>`Data Query Language with SQL.pdf`，第 24 页（完整知识点块）</p></details></td></tr><tr><td><code>IS NOT NULL</code></td><td>【课件】</td><td>判断列值非 NULL</td><td><details class="source"><summary>仓库出处</summary><p>`1. Class excercise nested queries (Q&amp;A).docx`（练习题文档：参考答案汇总 / 建表脚本）</p><details class="source-sql"><summary>原始溯源 SQL / 知识点摘录</summary><pre><code>Part 1:
+-- Q1 Solution
+SELECT student_code, full_name, enrollment_date
+FROM Students
+WHERE enrollment_date &gt; (SELECT MIN(enrollment_date) FROM Students);
+-- Q2 Solution
+SELECT course_code, course_name
+FROM Courses
+WHERE course_id IN (SELECT DISTINCT course_id FROM Course_Assignments);
+-- Q3 Solution
+SELECT
+full_name,
+enrollment_date,
+(SELECT AVG(enrollment_date) FROM Students) as avg_enrollment_date
+FROM Students;
+-- Q4 Solution
+SELECT DISTINCT s.full_name, ca.attendance_rate
+FROM Students s, Course_Assignments ca
+WHERE s.student_id = ca.student_id
+AND ca.attendance_rate &gt; (SELECT AVG(attendance_rate) FROM Course_Assignments);
+-- Q5 Solution
+SELECT employee_code, full_name
+FROM Instructors
+WHERE instructor_id NOT IN (SELECT DISTINCT instructor_id FROM Course_Assignments WHERE instructor_id IS NOT NULL);
+-- Q6 Solution
+SELECT student_code, full_name
+FROM Students s
+WHERE EXISTS (
+SELECT 1
+FROM Course_Assignments ca
+WHERE ca.student_id = s.student_id
+AND ca.final_grade &gt; 85
+);
+-- Q7 Solution
+SELECT course_code, course_name, fee_amount
+FROM Courses
+WHERE fee_amount = (SELECT MAX(fee_amount) FROM Courses);
+-- Q8 Solution
+SELECT full_name
+FROM Students
+WHERE student_id IN (
+SELECT stude</code></pre><p class="muted">原始摘录可能包含课程后段的综合写法；本章节正式练习只使用本章及前置章节语法。</p></details></details></td></tr><tr><td><code>EXISTS</code></td><td>【实操】</td><td>子查询是否存在返回行（存在性判断）</td><td><details class="source"><summary>仓库出处</summary><p>`S7_practice_db.sql`（练习脚本，无页码）</p><details class="source-sql"><summary>原始溯源 SQL / 知识点摘录</summary><pre><code>DROP DATABASE IF EXISTS s7_practice</code></pre><p class="muted">原始摘录可能包含课程后段的综合写法；本章节正式练习只使用本章及前置章节语法。</p></details></details></td></tr><tr><td><code>ANY</code></td><td>【课件】</td><td>与子查询列表中任一值比较成立即可</td><td><details class="source"><summary>仓库出处</summary><p>`Advanced-Data Manipulation 1.pdf`，第 10 页（完整知识点块）</p></details></td></tr><tr><td><code>SOME</code></td><td>【课件】</td><td>`ANY` 的同义词</td><td><details class="source"><summary>仓库出处</summary><p>`Advanced-Data Manipulation 1.pdf`，第 10 页（完整知识点块）</p></details></td></tr><tr><td><code>ALL</code></td><td>【课件】</td><td>与子查询列表中所有值比较都成立</td><td><details class="source"><summary>仓库出处</summary><p>`S7_practice_db.sql`（练习脚本，无页码）</p><details class="source-sql"><summary>原始溯源 SQL / 知识点摘录</summary><pre><code>SELECT &#x27;customers_raw&#x27; AS table_name, COUNT(*) AS nb_rows FROM customers_raw
+UNION ALL SELECT &#x27;orders&#x27;, COUNT(*) FROM orders
+UNION ALL SELECT &#x27;employees&#x27;, COUNT(*) FROM employees
+UNION ALL SELECT &#x27;products_raw&#x27;, COUNT(*) FROM products_raw</code></pre><p class="muted">原始摘录可能包含课程后段的综合写法；本章节正式练习只使用本章及前置章节语法。</p></details></details></td></tr><tr><td><code>+ - * /</code></td><td>【课件】</td><td>算术加、减、乘、除</td><td><details class="source"><summary>仓库出处</summary><p>`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）</p><details class="source-sql"><summary>原始溯源 SQL / 知识点摘录</summary><pre><code>SELECT PlaylistId, COUNT(TrackId) AS Nb_Track
+FROM PlaylistTrack
+GROUP BY PlaylistId
+ORDER BY Nb_Track DESC</code></pre><p class="muted">原始摘录可能包含课程后段的综合写法；本章节正式练习只使用本章及前置章节语法。</p></details></details></td></tr><tr><td><code>DIV</code></td><td>【课件】</td><td>整数除法</td><td><details class="source"><summary>仓库出处</summary><p>`Advanced-Data Manipulation 1.pdf`，第 5 页（完整知识点块）</p></details></td></tr><tr><td><code>MOD / %</code></td><td>【实操】</td><td>取模（求余数）；脚本用 `%` 判断奇偶</td><td><details class="source"><summary>仓库出处</summary><p>`Advanced-Data Manipulation 1.pdf`，第 5 页（完整知识点块）</p></details></td></tr></tbody></table></div></div>
+<div class="card"><h2>受控示例</h2><section class="example"><h3>比较、逻辑和范围条件（补充示例）</h3><pre><code>SELECT student_name, birth_year, score
+FROM student
+WHERE graduation_year = 2026
+  AND score &gt;= 60
+  AND city &lt;&gt; &#x27;Online&#x27;
+ORDER BY score DESC;</code></pre><p class="note">= 等于，&lt;&gt; 或 != 不等于，&gt;=/&lt;= 表示大小边界；AND 要求两个条件同时成立，OR 表示任一成立，NOT 取反。</p></section><section class="example"><h3>IN、BETWEEN、LIKE、NULL 判断（补充示例）</h3><pre><code>SELECT student_name, email, phone
+FROM student
+WHERE city IN (&#x27;Beijing&#x27;, &#x27;Tianjin&#x27;, &#x27;Harbin&#x27;)
+  OR score BETWEEN 60 AND 100
+  OR student_name LIKE &#x27;A%&#x27;
+  OR email IS NOT NULL;</code></pre><p class="note">IN 匹配列表任一值；BETWEEN ... AND ... 表示闭区间；LIKE 中 % 匹配零到多个字符，_ 匹配单个字符；判断 NULL 必须用 IS NULL / IS NOT NULL，不能用 = NULL。</p></section></div>
+
+<div class="card animation-card">
+  <h2>动画图解：条件、比较与逻辑运算符</h2>
+  <div id="scene" class="scene"><svg class="flow-svg" viewBox="0 0 900 250" role="img" aria-label="条件、比较与逻辑运算符 流程图"><rect class="flow-box" x="20" y="24" width="230" height="34" rx="14"/><text class="flow-text" x="36" y="46">比较符</text><path class="flow-arrow" d="M258 41 L334 41 M326 35 L334 41 L326 47"/><rect class="flow-box" x="350" y="24" width="230" height="34" rx="14"/><text class="flow-text" x="366" y="46">判断相等或大小</text><path class="flow-arrow" d="M588 41 L654 41 M646 35 L654 41 L646 47"/><rect class="flow-box" x="670" y="24" width="210" height="34" rx="14"/><text class="flow-text" x="686" y="46">score &gt;= 60</text><rect class="flow-box-2" x="20" y="72" width="230" height="34" rx="14"/><text class="flow-text" x="36" y="94">AND / OR / NOT</text><path class="flow-arrow" d="M258 89 L334 89 M326 83 L334 89 L326 95"/><rect class="flow-box-2" x="350" y="72" width="230" height="34" rx="14"/><text class="flow-text" x="366" y="94">组合条件</text><path class="flow-arrow" d="M588 89 L654 89 M646 83 L654 89 L646 95"/><rect class="flow-box-2" x="670" y="72" width="210" height="34" rx="14"/><text class="flow-text" x="686" y="94">同时 / 任一 / 取反</text><rect class="flow-box" x="20" y="120" width="230" height="34" rx="14"/><text class="flow-text" x="36" y="142">IN / BETWEEN / LIKE</text><path class="flow-arrow" d="M258 137 L334 137 M326 131 L334 137 L326 143"/><rect class="flow-box" x="350" y="120" width="230" height="34" rx="14"/><text class="flow-text" x="366" y="142">列表 / 范围 / 模式</text><path class="flow-arrow" d="M588 137 L654 137 M646 131 L654 137 L646 143"/><rect class="flow-box" x="670" y="120" width="210" height="34" rx="14"/><text class="flow-text" x="686" y="142">city IN (...)</text><rect class="flow-box-2" x="20" y="168" width="230" height="34" rx="14"/><text class="flow-text" x="36" y="190">IS NULL</text><path class="flow-arrow" d="M258 185 L334 185 M326 179 L334 185 L326 191"/><rect class="flow-box-2" x="350" y="168" width="230" height="34" rx="14"/><text class="flow-text" x="366" y="190">判断空值</text><path class="flow-arrow" d="M588 185 L654 185 M646 179 L654 185 L646 191"/><rect class="flow-box-2" x="670" y="168" width="210" height="34" rx="14"/><text class="flow-text" x="686" y="190">email IS NULL</text></svg><div class="table-wrap"><table><thead><tr><th>比较符</th><th>判断相等或大小</th><th>score &gt;= 60</th></tr></thead><tbody><tr><td><code>AND / OR / NOT</code></td><td>组合条件</td><td>同时 / 任一 / 取反</td></tr><tr><td><code>IN / BETWEEN / LIKE</code></td><td>列表 / 范围 / 模式</td><td>city IN (...)</td></tr><tr><td><code>IS NULL</code></td><td>判断空值</td><td>email IS NULL</td></tr></tbody></table></div></div>
+  <div class="step-bar">
+    <button id="prevBtn" type="button">上一步</button>
+    <button id="playBtn" type="button">播放</button>
+    <button id="nextBtn" type="button">下一步</button>
+    <span id="stepBadge" class="badge"></span>
+  </div>
+  <p id="stepCaption" class="step-caption"></p>
+</div>
+<script>
+const ANIM_STEPS = ["第 1 步：组合条件。同时 / 任一 / 取反", "第 2 步：列表 / 范围 / 模式。city IN (...)", "第 3 步：判断空值。email IS NULL"];
+let animStep = 0;
+function renderAnim() {
+  document.getElementById('stepBadge').textContent = `步骤 ${animStep + 1} / ${ANIM_STEPS.length}`;
+  document.getElementById('stepCaption').textContent = ANIM_STEPS[animStep];
+  document.getElementById('prevBtn').disabled = animStep === 0;
+  document.getElementById('nextBtn').disabled = animStep === ANIM_STEPS.length - 1;
+}
+document.getElementById('prevBtn').onclick = () => { animStep = Math.max(0, animStep - 1); renderAnim(); };
+document.getElementById('nextBtn').onclick = () => { animStep = Math.min(ANIM_STEPS.length - 1, animStep + 1); renderAnim(); };
+let animTimer = null;
+document.getElementById('playBtn').onclick = () => {
+  if (animTimer) { clearInterval(animTimer); animTimer = null; document.getElementById('playBtn').textContent = '播放'; return; }
+  document.getElementById('playBtn').textContent = '暂停';
+  animTimer = setInterval(() => { animStep = (animStep + 1) % ANIM_STEPS.length; renderAnim(); }, 1600);
+};
+renderAnim();
+</script>
+
+
+<div class="card quiz-card">
+  <h2>章节测验（按前置条件激活）</h2>
+  <p class="muted">当前页面已掌握概念：<code>c1 c2 c3 c4 c5 c6</code>。题目只有在 <code>requires</code> 全部满足时才会进入正式测验；综合题会自动推迟到满足条件的章节或综合复习页。</p>
+  <div id="quizList"></div>
+</div>
+<script>
+const LEARNED = new Set(["c1", "c2", "c3", "c4", "c5", "c6"]);
+const QUESTIONS = [{"q": "判断某列是否为 NULL，正确写法是？", "options": ["column = NULL", "column IS NULL", "column == NULL", "NULL = column"], "answer": 1, "explain": "NULL 与任何值的普通比较结果都不是普通 TRUE/FALSE；判断空值必须使用 IS NULL 或 IS NOT NULL。", "requires": ["c6"]}, {"q": "LIKE 'A%' 匹配的是？", "options": ["恰好以 A 开头、长度为 1 的字符串", "以 A 开头，后面可以有零个或多个字符的字符串", "只包含 A 的字符串", "第二个字符是 A 的字符串"], "answer": 1, "explain": "在 LIKE 中，% 匹配零到多个字符；_ 匹配单个字符。", "requires": ["c6"]}, {"q": "BETWEEN 60 AND 100 表示的范围是？", "options": ["开区间，不包含 60 和 100", "闭区间，包含 60 和 100", "只包含 60", "只包含 100"], "answer": 1, "explain": "SQL 的 BETWEEN ... AND ... 通常包含两端边界。", "requires": ["c6"]}, {"q": "AND 和 OR 同时出现时，为避免歧义最稳妥的做法是？", "options": ["把想先判断的条件用括号括起来", "永远只写 OR", "把所有条件改成 LIKE", "用 DEFAULT 改变优先级"], "answer": 0, "explain": "AND 优先级高于 OR，但业务条件复杂时应使用括号明确组合逻辑。", "requires": ["c6"]}];
+function isActivated(q) { return q.requires.every(id => LEARNED.has(id)); }
+function renderQuiz() {
+  const list = document.getElementById('quizList');
+  list.innerHTML = '';
+  QUESTIONS.filter(isActivated).forEach((q, idx) => {
+    const card = document.createElement('section');
+    card.className = 'quiz-question';
+    const options = q.options.map((opt, i) => `<button type="button" data-i="${i}">${String.fromCharCode(65+i)}. ${opt}</button>`).join('');
+    card.innerHTML = `<h3>${idx+1}. ${q.q}</h3><div class="options">${options}</div><div class="explanation hidden"></div>`;
+    card.querySelectorAll('button').forEach(btn => btn.onclick = () => {
+      const chosen = Number(btn.dataset.i);
+      card.querySelectorAll('button').forEach((b, bi) => { b.disabled = true; if (bi === q.answer) b.classList.add('correct'); });
+      if (chosen !== q.answer) btn.classList.add('wrong');
+      const ex = card.querySelector('.explanation');
+      ex.className = 'explanation';
+      ex.innerHTML = `<strong>解析：</strong>${q.explain}<br><span class="muted">激活条件：${q.requires.join(', ')}</span>`;
+    });
+    list.appendChild(card);
+  });
+}
+renderQuiz();
+</script>
+<div class="footer-links">
+  <a class="nav" href="05-dql-basics.html">上一章 / 返回目录</a>
+  <a class="nav" href="07-aggregate.html">下一章 / 综合复习</a>
+</div>
+</div></body></html>

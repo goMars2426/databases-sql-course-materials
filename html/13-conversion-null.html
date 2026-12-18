@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>高级函数、类型转换与 NULL 处理 | MySQL 讲解手册</title>
+<style>
+:root {
+  --bg: #f4f7fb; --card: #ffffff; --ink: #172033; --muted: #5b657a; --line: #d9e4ef;
+  --primary: #2563eb; --primary-2: #0ea5a4; --soft: #e8f0fe; --code: #0f172a; --code-ink: #e2e8f0;
+  --good: #16a34a; --bad: #dc2626; --warning: #d97706; --shadow: 0 10px 30px rgba(23,32,51,.10);
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', sans-serif; line-height: 1.72; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 28px 22px 64px; }
+header.hero { background: linear-gradient(135deg, #1d4ed8, #0ea5a4); color: white; border-radius: 24px; padding: 30px; box-shadow: var(--shadow); margin-bottom: 22px; }
+header.hero h1 { margin: 0 0 8px; font-size: 30px; }
+header.hero p { margin: 6px 0; opacity: .94; }
+.nav { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0; }
+.nav a, .nav span { text-decoration: none; color: var(--primary); background: white; border: 1px solid var(--line); border-radius: 999px; padding: 8px 14px; font-size: 14px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 22px; margin: 18px 0; box-shadow: var(--shadow); }
+h2 { margin-top: 0; font-size: 22px; } h3 { margin-bottom: 8px; color: #1e3a8a; }
+.muted, .note { color: var(--muted); }
+.boundary { border-left: 4px solid var(--primary-2); background: #ecfdf5; padding: 12px 16px; border-radius: 12px; }
+pre { background: var(--code); color: var(--code-ink); border-radius: 16px; padding: 18px; overflow-x: auto; }
+code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+pre code { background: transparent; padding: 0; }
+.table-wrap { overflow-x: auto; } table { border-collapse: collapse; width: 100%; font-size: 14px; } th, td { border-bottom: 1px solid var(--line); padding: 10px 12px; vertical-align: top; } th { color: #334155; background: #f8fafc; }
+.badge { display: inline-flex; align-items: center; border-radius: 999px; background: var(--soft); color: var(--primary); padding: 6px 12px; font-size: 13px; }
+.step-bar { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin: 14px 0; }
+button { border: 1px solid var(--line); background: white; border-radius: 12px; padding: 9px 14px; cursor: pointer; color: var(--ink); }
+button:hover:not(:disabled) { border-color: var(--primary); color: var(--primary); } button:disabled { opacity: .45; cursor: not-allowed; }
+.scene { background: #f8fafc; border: 1px dashed var(--line); border-radius: 16px; padding: 16px; }
+.flow-svg { width: 100%; height: auto; margin-bottom: 14px; background: white; border-radius: 16px; }
+.flow-box { fill: #e8f0fe; stroke: #2563eb; stroke-width: 1.5; }
+.flow-box-2 { fill: #ecfdf5; stroke: #0ea5a4; stroke-width: 1.5; }
+.flow-arrow { stroke: #64748b; stroke-width: 2; fill: none; }
+.flow-text { font: 13px -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', sans-serif; fill: #172033; }
+.step-caption { min-height: 52px; background: var(--soft); border-radius: 14px; padding: 12px 16px; }
+.source summary, .source-sql summary { cursor: pointer; color: var(--primary); }
+.source p { margin: 8px 0; }
+.options { display: grid; gap: 10px; margin: 12px 0; }
+.options button { text-align: left; }
+.options .correct { background: #ecfdf5; border-color: var(--good); color: var(--good); }
+.options .wrong { background: #fef2f2; border-color: var(--bad); color: var(--bad); }
+.explanation { border: 1px solid var(--line); border-radius: 14px; padding: 14px; background: #f8fafc; }
+.hidden { display: none; }
+.join-tables { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.null-cell { color: var(--bad); font-style: italic; }
+#joinResult { margin-top: 16px; }
+.example { border-top: 1px solid var(--line); padding-top: 14px; }
+.example:first-of-type { border-top: 0; padding-top: 0; }
+.footer-links { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
+@media (max-width: 760px) { .join-tables { grid-template-columns: 1fr; } .wrap { padding: 16px; } }
+</style>
+</head>
+<body><div class="wrap">
+<header class="hero">
+  <h1>第 13 章：高级函数、类型转换与 NULL 处理</h1>
+  <p>本章处理条件分支、类型转换和缺失值：CASE 分支，IF 简单判断，IFNULL/NULLIF/ISNULL 处理 NULL，CAST/CONVERT 转换类型。NULL 在普通运算中常会传播，需要主动处理。</p>
+  <p class="boundary">本章使用之前章节语法；不引入事务、权限、注释等后续章节内容。</p>
+</header>
+<nav class="nav"><a href="01-data-types.html">1. 数据类型</a><a href="02-ddl.html">2. DDL — 数据库对象定义</a><a href="03-constraints.html">3. 表约束 Constraints</a><a href="04-dml.html">4. DML — 数据操纵语言</a><a href="05-dql-basics.html">5. DQL — 查询基础子句</a><a href="06-operators.html">6. 条件、比较与逻辑运算符</a><a href="07-aggregate.html">7. 聚合函数与分组</a><a href="08-joins.html">8. 表连接与结果合并</a><a href="09-subqueries.html">9. 子查询概念与写法</a><a href="10-numeric-functions.html">10. 数值函数</a><a href="11-string-functions.html">11. 字符串函数</a><a href="12-date-time-functions.html">12. 日期与时间函数</a><a href="13-conversion-null.html">13. 高级函数、类型转换与 NULL 处理</a><a href="14-tcl-dcl.html">14. TCL / DCL — 事务与权限</a><a href="15-other-syntax.html">15. 其他语法元素</a><a href="16-integrated-review.html">综合复习</a></nav>
+<div class="card"><h2>本章节关键字与用途</h2><div class="table-wrap"><table><thead><tr><th>关键字 / 函数</th><th>层级</th><th>用途</th><th>仓库溯源</th></tr></thead><tbody><tr><td><code>CASE</code></td><td>【课件】</td><td>条件分支，返回首个满足条件的值</td><td><details class="source"><summary>仓库出处</summary><p>`DDL.pdf`，第 17 页（完整知识点块）</p></details></td></tr><tr><td><code>IF(条件, 真值, 假值)</code></td><td>【课件】</td><td>简单条件判断</td><td><details class="source"><summary>仓库出处</summary><p>`S7_practice_db.sql`（练习脚本，无页码）</p><details class="source-sql"><summary>原始溯源 SQL / 知识点摘录</summary><pre><code>DROP DATABASE IF EXISTS s7_practice</code></pre><p class="muted">原始摘录可能包含课程后段的综合写法；本章节正式练习只使用本章及前置章节语法。</p></details></details></td></tr><tr><td><code>IFNULL(表达式, 替换值)</code></td><td>【课件】</td><td>表达式为 NULL 时返回指定替换值</td><td><details class="source"><summary>仓库出处</summary><p>`Data Query Language with SQL.pdf`，第 24 页（完整知识点块）</p></details></td></tr><tr><td><code>NULLIF(a, b)</code></td><td>【课件】</td><td>两表达式相等时返回 NULL，否则返回第一个</td><td><details class="source"><summary>仓库出处</summary><p>`Data Query Language with SQL.pdf`，第 24 页（完整知识点块）</p></details></td></tr><tr><td><code>ISNULL</code></td><td>【课件】</td><td>判断表达式是否为 NULL</td><td><details class="source"><summary>仓库出处</summary><p>`Data Query Language with SQL.pdf`，第 24 页（完整知识点块）</p></details></td></tr><tr><td><code>REGEXP_REPLACE</code></td><td>【课件】</td><td>正则表达式替换（数据清洗；练习库脚本注释中要求 MySQL 8.0+ 支持）</td><td><details class="source"><summary>仓库出处</summary><p>`S7_practice_db.sql`（脚本注释，无页码）</p></details></td></tr><tr><td><code>VERSION()</code></td><td>【课件】</td><td>查询当前 MySQL 版本</td><td><details class="source"><summary>仓库出处</summary><p>`S7_practice_db.sql`（脚本注释，无页码）</p></details></td></tr><tr><td><code>DATABASE()</code></td><td>【课件】</td><td>返回当前数据库名</td><td><details class="source"><summary>仓库出处</summary><p>`S7_practice_db.sql`（练习脚本，无页码）</p><details class="source-sql"><summary>原始溯源 SQL / 知识点摘录</summary><pre><code>DROP DATABASE IF EXISTS s7_practice</code></pre><p class="muted">原始摘录可能包含课程后段的综合写法；本章节正式练习只使用本章及前置章节语法。</p></details></details></td></tr><tr><td><code>BIN</code></td><td>【课件】</td><td>转二进制表示</td><td><details class="source"><summary>仓库出处</summary><p>`S7_practice_db.sql`（练习脚本，无页码）</p><details class="source-sql"><summary>原始溯源 SQL / 知识点摘录</summary><pre><code>INSERT INTO customers_raw VALUES
+(101, &#x27; Li Wei&#x27;, &#x27;li.wei@hit.edu.cn&#x27;, &#x27;Harbin&#x27;, &#x27;+86 138 0000 1111&#x27;, &#x27;05/01/2024&#x27;, 1734686100),
+(102, &#x27;MARIE DUPONT&#x27;, &#x27;marie.dupont@em-lyon.com&#x27;, &#x27;Lyon&#x27;, &#x27;06-12-34-56-78&#x27;, &#x27;17/02/2024&#x27;, 1730572800),
+(103, &#x27;zhang min&#x27;, &#x27;Zhang.Min@Example.com&#x27;, &#x27;harbin &#x27;, &#x27;13900002222&#x27;, &#x27;29/02/2024&#x27;, 1735596300),
+(104, &#x27;Tom Baker&#x27;, &#x27;tom.baker@example.com&#x27;, NULL, NULL, &#x27;11/03/2024&#x27;, NULL),
+(105, &#x27;Anna Schmidt&#x27;, &#x27;anna.schmidt@example.de&#x27;, &#x27;N/A&#x27;, &#x27;+49 30 1234567&#x27;, &#x27;02/04/2024&#x27;, 1720944000),
+(106, &#x27;Marie Dupont&#x27;, &#x27;MARIE.DUPONT@em-lyon.com &#x27;, &#x27;Lyon&#x27;, &#x27;0612345678&#x27;, &#x27;20/04/2024&#x27;, 1728649800),
+(107, &#x27;Chen Jie&#x27;, &#x27;chen.jie@hit.edu.cn&#x27;, &#x27;&#x27;, &#x27;138-0000-3333&#x27;, &#x27;08/05/2024&#x27;, 1733384700),
+(108, &#x27;Omar Haddad&#x27;, NULL, &#x27;Paris&#x27;, &#x27;+33 6 98 76 54 32&#x27;, &#x27;30/05/2024&#x27;, 1725207600),
+(109, &#x27;zhang min&#x27;, &#x27;zhang.min@example.com&#x27;, &#x27;Harbin&#x27;, &#x27;139 0000 2222&#x27;, &#x27;2024-06-14&#x27;, 1735380000),
+(110, &#x27;Sofia Rossi&#x27;, &#x27;sofia.rossi@example.it&#x27;, &#x27;Milan&#x27;, &#x27;N/A&#x27;, &#x27;01/07/2024&#x27;, 1724076600),
+(111, &#x27;Li Wei&#x27;, &#x27;li.wei@hit.edu.cn&#x27;, &#x27;Harbin&#x27;, &#x27;+86 138 0000 1111&#x27;, &#x27;05/01/2024&#x27;, 1717413060),
+(112, &#x27;Lucas Martin&#x27;, &#x27;lucas.martin@example.fr&#x27;, &#x27;NULL&#x27;, &#x27;0700000000&#x27;, &#x27;13/07/2024&#x27;, 1735687800)</code></pre><p class="muted">原始摘录可能包含课程后段的综合写法；本章节正式练习只使用本章及前置章节语法。</p></details></details></td></tr><tr><td><code>BINARY</code></td><td>【课件】</td><td>把字符串作为二进制串处理（区分大小写比较）</td><td><details class="source"><summary>仓库出处</summary><p>`DDL.pdf`，第 17 页（完整知识点块）</p></details></td></tr><tr><td><code>CONV</code></td><td>【课件】</td><td>进制转换</td><td><details class="source"><summary>仓库出处</summary><p>`DDL.pdf`，第 32 页（完整知识点块）</p></details></td></tr><tr><td><code>CONNECTION_ID</code></td><td>【课件】</td><td>返回当前连接 ID</td><td><details class="source"><summary>仓库出处</summary><p>`Data Query Language with SQL.pdf`，第 24 页（完整知识点块）</p></details></td></tr><tr><td><code>CURRENT_USER</code></td><td>【课件】</td><td>返回当前认证用户</td><td><details class="source"><summary>仓库出处</summary><p>`Data Query Language with SQL.pdf`，第 24 页（完整知识点块）</p></details></td></tr></tbody></table></div></div>
+<div class="card"><h2>受控示例</h2><section class="example"><h3>CASE、IF 与 NULL 处理（补充示例）</h3><pre><code>SELECT student_name, score,
+  CASE
+    WHEN score &gt;= 90 THEN &#x27;A&#x27;
+    WHEN score &gt;= 80 THEN &#x27;B&#x27;
+    WHEN score &gt;= 60 THEN &#x27;C&#x27;
+    ELSE &#x27;F&#x27;
+  END AS grade,
+  IF(score &gt;= 60, &#x27;Pass&#x27;, &#x27;Fail&#x27;) AS pass_status,
+  IFNULL(email, &#x27;No email provided&#x27;) AS safe_email,
+  NULLIF(bonus, 0) AS bonus_or_null
+FROM student;</code></pre><p class="note">CASE 返回首个满足条件的值；IF 是简单条件判断；IFNULL 在表达式为 NULL 时给替换值；NULLIF 两表达式相等时返回 NULL，否则返回第一个；ISNULL 判断表达式是否为 NULL。</p></section><section class="example"><h3>CAST、CONVERT 与数据库元信息函数（补充示例）</h3><pre><code>SELECT
+  CAST(score AS CHAR)        AS score_as_text,
+  CONVERT(&#x27;2025-01-31&#x27;, DATE) AS text_to_date,
+  CAST(price_text AS DECIMAL(10,2)) AS price_number,
+  VERSION()                 AS mysql_version,
+  DATABASE()                AS current_database,
+  CONNECTION_ID()           AS connection_id,
+  CURRENT_USER              AS current_user
+FROM product;</code></pre><p class="note">CAST 显式转换类型；CONVERT 可转换类型或字符集；VERSION、DATABASE、CONNECTION_ID、CURRENT_USER 返回当前会话或数据库信息。BIN、BINARY、CONV 用于二进制或进制相关转换；REGEXP_REPLACE 用于正则数据清洗。</p></section></div>
+
+<div class="card animation-card">
+  <h2>动画图解：高级函数、类型转换与 NULL 处理</h2>
+  <div id="scene" class="scene"><svg class="flow-svg" viewBox="0 0 900 250" role="img" aria-label="高级函数、类型转换与 NULL 处理 流程图"><rect class="flow-box" x="20" y="24" width="230" height="34" rx="14"/><text class="flow-text" x="36" y="46">score 区间</text><path class="flow-arrow" d="M258 41 L334 41 M326 35 L334 41 L326 47"/><rect class="flow-box" x="350" y="24" width="230" height="34" rx="14"/><text class="flow-text" x="366" y="46">CASE / IF</text><path class="flow-arrow" d="M588 41 L654 41 M646 35 L654 41 L646 47"/><rect class="flow-box" x="670" y="24" width="210" height="34" rx="14"/><text class="flow-text" x="686" y="46">等级 / 是否通过</text><rect class="flow-box-2" x="20" y="72" width="230" height="34" rx="14"/><text class="flow-text" x="36" y="94">email 为 NULL</text><path class="flow-arrow" d="M258 89 L334 89 M326 83 L334 89 L326 95"/><rect class="flow-box-2" x="350" y="72" width="230" height="34" rx="14"/><text class="flow-text" x="366" y="94">IFNULL</text><path class="flow-arrow" d="M588 89 L654 89 M646 83 L654 89 L646 95"/><rect class="flow-box-2" x="670" y="72" width="210" height="34" rx="14"/><text class="flow-text" x="686" y="94">替换提示文本</text><rect class="flow-box" x="20" y="120" width="230" height="34" rx="14"/><text class="flow-text" x="36" y="142">bonus = 0</text><path class="flow-arrow" d="M258 137 L334 137 M326 131 L334 137 L326 143"/><rect class="flow-box" x="350" y="120" width="230" height="34" rx="14"/><text class="flow-text" x="366" y="142">NULLIF</text><path class="flow-arrow" d="M588 137 L654 137 M646 131 L654 137 L646 143"/><rect class="flow-box" x="670" y="120" width="210" height="34" rx="14"/><text class="flow-text" x="686" y="142">返回 NULL</text><rect class="flow-box-2" x="20" y="168" width="230" height="34" rx="14"/><text class="flow-text" x="36" y="190">score 或 price_text</text><path class="flow-arrow" d="M258 185 L334 185 M326 179 L334 185 L326 191"/><rect class="flow-box-2" x="350" y="168" width="230" height="34" rx="14"/><text class="flow-text" x="366" y="190">CAST / CONVERT</text><path class="flow-arrow" d="M588 185 L654 185 M646 179 L654 185 L646 191"/><rect class="flow-box-2" x="670" y="168" width="210" height="34" rx="14"/><text class="flow-text" x="686" y="190">目标类型</text></svg><div class="table-wrap"><table><thead><tr><th>表达式</th><th>处理函数</th><th>安全结果</th></tr></thead><tbody><tr><td><code>score 区间</code></td><td>CASE / IF</td><td>等级 / 是否通过</td></tr><tr><td><code>email 为 NULL</code></td><td>IFNULL</td><td>替换提示文本</td></tr><tr><td><code>bonus = 0</code></td><td>NULLIF</td><td>返回 NULL</td></tr><tr><td><code>score 或 price_text</code></td><td>CAST / CONVERT</td><td>目标类型</td></tr></tbody></table></div></div>
+  <div class="step-bar">
+    <button id="prevBtn" type="button">上一步</button>
+    <button id="playBtn" type="button">播放</button>
+    <button id="nextBtn" type="button">下一步</button>
+    <span id="stepBadge" class="badge"></span>
+  </div>
+  <p id="stepCaption" class="step-caption"></p>
+</div>
+<script>
+const ANIM_STEPS = ["第 1 步：CASE / IF。等级 / 是否通过", "第 2 步：IFNULL。替换提示文本", "第 3 步：NULLIF。返回 NULL", "第 4 步：CAST / CONVERT。目标类型"];
+let animStep = 0;
+function renderAnim() {
+  document.getElementById('stepBadge').textContent = `步骤 ${animStep + 1} / ${ANIM_STEPS.length}`;
+  document.getElementById('stepCaption').textContent = ANIM_STEPS[animStep];
+  document.getElementById('prevBtn').disabled = animStep === 0;
+  document.getElementById('nextBtn').disabled = animStep === ANIM_STEPS.length - 1;
+}
+document.getElementById('prevBtn').onclick = () => { animStep = Math.max(0, animStep - 1); renderAnim(); };
+document.getElementById('nextBtn').onclick = () => { animStep = Math.min(ANIM_STEPS.length - 1, animStep + 1); renderAnim(); };
+let animTimer = null;
+document.getElementById('playBtn').onclick = () => {
+  if (animTimer) { clearInterval(animTimer); animTimer = null; document.getElementById('playBtn').textContent = '播放'; return; }
+  document.getElementById('playBtn').textContent = '暂停';
+  animTimer = setInterval(() => { animStep = (animStep + 1) % ANIM_STEPS.length; renderAnim(); }, 1600);
+};
+renderAnim();
+</script>
+
+
+<div class="card quiz-card">
+  <h2>章节测验（按前置条件激活）</h2>
+  <p class="muted">当前页面已掌握概念：<code>c1 c2 c3 c4 c5 c6 c7 c8 c9 c10 c11 c12 c13</code>。题目只有在 <code>requires</code> 全部满足时才会进入正式测验；综合题会自动推迟到满足条件的章节或综合复习页。</p>
+  <div id="quizList"></div>
+</div>
+<script>
+const LEARNED = new Set(["c1", "c2", "c3", "c4", "c5", "c6", "c7", "c8", "c9", "c10", "c11", "c12", "c13"]);
+const QUESTIONS = [{"q": "IFNULL(email, 'No email') 的含义是？", "options": ["email 为 NULL 时返回 'No email'，否则返回 email", "email 不为 NULL 时返回 'No email'", "把 email 固定改成 NULL", "判断 email 是否等于 'No email'"], "answer": 0, "explain": "IFNULL(expression, replacement) 在表达式为 NULL 时返回替换值。", "requires": ["c13"]}, {"q": "CAST(score AS CHAR) 的作用是？", "options": ["把字符转换为整数", "把 score 显式转换为字符类型", "删除 score 中的 NULL", "给 score 设置默认值"], "answer": 1, "explain": "CAST(表达式 AS 类型) 进行显式类型转换。", "requires": ["c13"]}, {"q": "CASE 表达式遇到多个 WHEN 同时满足时，通常返回？", "options": ["所有满足条件的值拼接", "首个满足条件的 THEN 值", "最后一个满足条件的值", "随机一个值"], "answer": 1, "explain": "CASE 按顺序判断，返回首个满足条件的分支值。", "requires": ["c13"]}, {"q": "NULLIF(bonus, 0) 的含义是？", "options": ["bonus 为 0 时返回 NULL，否则返回 bonus", "bonus 为 NULL 时返回 0", "把所有 bonus 变成 0", "判断 bonus 是否为空"], "answer": 0, "explain": "NULLIF(a,b) 在 a = b 时返回 NULL，否则返回 a。", "requires": ["c13"]}, {"q": "综合：把产品价格文本清洗为 DECIMAL，去除首尾空格，并用 IFNULL 给缺失价格一个默认值。该题依赖字符串函数、类型转换和 NULL 处理。", "options": ["可以放在第 1 章数据类型", "应在字符串函数、类型转换和 NULL 处理都讲完后激活", "属于 TCL 事务题", "属于 DDL 建表题"], "answer": 1, "explain": "题目用到 TRIM/字符串处理、CAST/CONVERT、IFNULL 等后置知识点，满足条件后再进入综合练习。", "requires": ["c11", "c13"]}];
+function isActivated(q) { return q.requires.every(id => LEARNED.has(id)); }
+function renderQuiz() {
+  const list = document.getElementById('quizList');
+  list.innerHTML = '';
+  QUESTIONS.filter(isActivated).forEach((q, idx) => {
+    const card = document.createElement('section');
+    card.className = 'quiz-question';
+    const options = q.options.map((opt, i) => `<button type="button" data-i="${i}">${String.fromCharCode(65+i)}. ${opt}</button>`).join('');
+    card.innerHTML = `<h3>${idx+1}. ${q.q}</h3><div class="options">${options}</div><div class="explanation hidden"></div>`;
+    card.querySelectorAll('button').forEach(btn => btn.onclick = () => {
+      const chosen = Number(btn.dataset.i);
+      card.querySelectorAll('button').forEach((b, bi) => { b.disabled = true; if (bi === q.answer) b.classList.add('correct'); });
+      if (chosen !== q.answer) btn.classList.add('wrong');
+      const ex = card.querySelector('.explanation');
+      ex.className = 'explanation';
+      ex.innerHTML = `<strong>解析：</strong>${q.explain}<br><span class="muted">激活条件：${q.requires.join(', ')}</span>`;
+    });
+    list.appendChild(card);
+  });
+}
+renderQuiz();
+</script>
+<div class="footer-links">
+  <a class="nav" href="12-date-time-functions.html">上一章 / 返回目录</a>
+  <a class="nav" href="14-tcl-dcl.html">下一章 / 综合复习</a>
+</div>
+</div></body></html>

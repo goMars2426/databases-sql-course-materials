@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DDL — 数据库对象定义 | MySQL 讲解手册</title>
+<style>
+:root {
+  --bg: #f4f7fb; --card: #ffffff; --ink: #172033; --muted: #5b657a; --line: #d9e4ef;
+  --primary: #2563eb; --primary-2: #0ea5a4; --soft: #e8f0fe; --code: #0f172a; --code-ink: #e2e8f0;
+  --good: #16a34a; --bad: #dc2626; --warning: #d97706; --shadow: 0 10px 30px rgba(23,32,51,.10);
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', sans-serif; line-height: 1.72; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 28px 22px 64px; }
+header.hero { background: linear-gradient(135deg, #1d4ed8, #0ea5a4); color: white; border-radius: 24px; padding: 30px; box-shadow: var(--shadow); margin-bottom: 22px; }
+header.hero h1 { margin: 0 0 8px; font-size: 30px; }
+header.hero p { margin: 6px 0; opacity: .94; }
+.nav { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0; }
+.nav a, .nav span { text-decoration: none; color: var(--primary); background: white; border: 1px solid var(--line); border-radius: 999px; padding: 8px 14px; font-size: 14px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 22px; margin: 18px 0; box-shadow: var(--shadow); }
+h2 { margin-top: 0; font-size: 22px; } h3 { margin-bottom: 8px; color: #1e3a8a; }
+.muted, .note { color: var(--muted); }
+.boundary { border-left: 4px solid var(--primary-2); background: #ecfdf5; padding: 12px 16px; border-radius: 12px; }
+pre { background: var(--code); color: var(--code-ink); border-radius: 16px; padding: 18px; overflow-x: auto; }
+code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+pre code { background: transparent; padding: 0; }
+.table-wrap { overflow-x: auto; } table { border-collapse: collapse; width: 100%; font-size: 14px; } th, td { border-bottom: 1px solid var(--line); padding: 10px 12px; vertical-align: top; } th { color: #334155; background: #f8fafc; }
+.badge { display: inline-flex; align-items: center; border-radius: 999px; background: var(--soft); color: var(--primary); padding: 6px 12px; font-size: 13px; }
+.step-bar { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin: 14px 0; }
+button { border: 1px solid var(--line); background: white; border-radius: 12px; padding: 9px 14px; cursor: pointer; color: var(--ink); }
+button:hover:not(:disabled) { border-color: var(--primary); color: var(--primary); } button:disabled { opacity: .45; cursor: not-allowed; }
+.scene { background: #f8fafc; border: 1px dashed var(--line); border-radius: 16px; padding: 16px; }
+.flow-svg { width: 100%; height: auto; margin-bottom: 14px; background: white; border-radius: 16px; }
+.flow-box { fill: #e8f0fe; stroke: #2563eb; stroke-width: 1.5; }
+.flow-box-2 { fill: #ecfdf5; stroke: #0ea5a4; stroke-width: 1.5; }
+.flow-arrow { stroke: #64748b; stroke-width: 2; fill: none; }
+.flow-text { font: 13px -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', sans-serif; fill: #172033; }
+.step-caption { min-height: 52px; background: var(--soft); border-radius: 14px; padding: 12px 16px; }
+.source summary, .source-sql summary { cursor: pointer; color: var(--primary); }
+.source p { margin: 8px 0; }
+.options { display: grid; gap: 10px; margin: 12px 0; }
+.options button { text-align: left; }
+.options .correct { background: #ecfdf5; border-color: var(--good); color: var(--good); }
+.options .wrong { background: #fef2f2; border-color: var(--bad); color: var(--bad); }
+.explanation { border: 1px solid var(--line); border-radius: 14px; padding: 14px; background: #f8fafc; }
+.hidden { display: none; }
+.join-tables { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.null-cell { color: var(--bad); font-style: italic; }
+#joinResult { margin-top: 16px; }
+.example { border-top: 1px solid var(--line); padding-top: 14px; }
+.example:first-of-type { border-top: 0; padding-top: 0; }
+.footer-links { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
+@media (max-width: 760px) { .join-tables { grid-template-columns: 1fr; } .wrap { padding: 16px; } }
+</style>
+</head>
+<body><div class="wrap">
+<header class="hero">
+  <h1>第 2 章：DDL — 数据库对象定义</h1>
+  <p>DDL（Data Definition Language）定义数据库结构：创建、删除、修改数据库和表。本章掌握数据库、表、列、字符集、注释和索引等结构对象的概念；主键、外键等约束在下一章展开。</p>
+  <p class="boundary">本章可以使用第 1 章类型和 DDL 语句；不提前写约束、DML 数据变更或 SELECT 查询。</p>
+</header>
+<nav class="nav"><a href="01-data-types.html">1. 数据类型</a><a href="02-ddl.html">2. DDL — 数据库对象定义</a><a href="03-constraints.html">3. 表约束 Constraints</a><a href="04-dml.html">4. DML — 数据操纵语言</a><a href="05-dql-basics.html">5. DQL — 查询基础子句</a><a href="06-operators.html">6. 条件、比较与逻辑运算符</a><a href="07-aggregate.html">7. 聚合函数与分组</a><a href="08-joins.html">8. 表连接与结果合并</a><a href="09-subqueries.html">9. 子查询概念与写法</a><a href="10-numeric-functions.html">10. 数值函数</a><a href="11-string-functions.html">11. 字符串函数</a><a href="12-date-time-functions.html">12. 日期与时间函数</a><a href="13-conversion-null.html">13. 高级函数、类型转换与 NULL 处理</a><a href="14-tcl-dcl.html">14. TCL / DCL — 事务与权限</a><a href="15-other-syntax.html">15. 其他语法元素</a><a href="16-integrated-review.html">综合复习</a></nav>
+<div class="card"><h2>本章节关键字与用途</h2><div class="table-wrap"><table><thead><tr><th>关键字 / 函数</th><th>层级</th><th>用途</th><th>仓库溯源</th></tr></thead><tbody><tr><td><code>CREATE DATABASE</code></td><td>【实操】</td><td>创建数据库</td><td><details class="source"><summary>仓库出处</summary><p>`S7_practice_db.sql`（练习脚本，无页码）</p><details class="source-sql"><summary>原始溯源 SQL / 知识点摘录</summary><pre><code>CREATE DATABASE s7_practice
+ CHARACTER SET utf8mb4
+ COLLATE utf8mb4_0900_ai_ci</code></pre><p class="muted">原始摘录可能包含课程后段的综合写法；本章节正式练习只使用本章及前置章节语法。</p></details></details></td></tr><tr><td><code>USE</code></td><td>【实操】</td><td>切换当前默认数据库</td><td><details class="source"><summary>仓库出处</summary><p>`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）</p><details class="source-sql"><summary>原始溯源 SQL / 知识点摘录</summary><pre><code>USE movies</code></pre><p class="muted">原始摘录可能包含课程后段的综合写法；本章节正式练习只使用本章及前置章节语法。</p></details></details></td></tr><tr><td><code>DROP DATABASE IF EXISTS</code></td><td>【实操】</td><td>删除数据库（存在才删，避免报错）</td><td><details class="source"><summary>仓库出处</summary><p>`S7_practice_db.sql`（练习脚本，无页码）</p><details class="source-sql"><summary>原始溯源 SQL / 知识点摘录</summary><pre><code>DROP DATABASE IF EXISTS s7_practice</code></pre><p class="muted">原始摘录可能包含课程后段的综合写法；本章节正式练习只使用本章及前置章节语法。</p></details></details></td></tr><tr><td><code>DROP TABLE IF EXISTS</code></td><td>【实操】</td><td>删除表（存在才删）</td><td><details class="source"><summary>仓库出处</summary><p>`subquery_practise.sql`（练习脚本，无页码）</p><details class="source-sql"><summary>原始溯源 SQL / 知识点摘录</summary><pre><code>DROP TABLE IF EXISTS Employees</code></pre><p class="muted">原始摘录可能包含课程后段的综合写法；本章节正式练习只使用本章及前置章节语法。</p></details></details></td></tr><tr><td><code>ALTER TABLE</code></td><td>【课件】</td><td>修改已有表结构（加列、改列、改约束）</td><td><details class="source"><summary>仓库出处</summary><p>`DDL.pdf`，第 26 页（完整知识点块）</p></details></td></tr><tr><td><code>TRUNCATE</code></td><td>【课件】</td><td>清空表全部记录并回收记录占用空间（DDL，不是 DML）</td><td><details class="source"><summary>仓库出处</summary><p>`DDL.pdf`，第 12 页（完整知识点块）</p></details></td></tr><tr><td><code>RENAME</code></td><td>【课件】</td><td>重命名数据库对象</td><td><details class="source"><summary>仓库出处</summary><p>`DDL.pdf`，第 12 页（完整知识点块）</p></details></td></tr><tr><td><code>COMMENT</code></td><td>【课件】</td><td>向数据字典添加注释</td><td><details class="source"><summary>仓库出处</summary><p>`DDL.pdf`，第 12 页（完整知识点块）</p></details></td></tr><tr><td><code>INDEX</code></td><td>【课件】</td><td>创建索引，优化访问路径</td><td><details class="source"><summary>仓库出处</summary><p>`Advanced-Data Manipulation 1.pdf`，第 6 页（完整知识点块）</p></details></td></tr><tr><td><code>CONSTRAINT</code></td><td>【课件】</td><td>显式定义约束（主键、外键、唯一、检查等）</td><td><details class="source"><summary>仓库出处</summary><p>`Advanced-Data Manipulation 1.pdf`，第 18 页（完整知识点块）</p></details></td></tr><tr><td><code>CHARACTER SET</code></td><td>【实操】</td><td>指定数据库/列的字符集（脚本用 `utf8mb4`）</td><td><details class="source"><summary>仓库出处</summary><p>`S7_practice_db.sql`（练习脚本，无页码）</p><details class="source-sql"><summary>原始溯源 SQL / 知识点摘录</summary><pre><code>CREATE DATABASE s7_practice
+ CHARACTER SET utf8mb4
+ COLLATE utf8mb4_0900_ai_ci</code></pre><p class="muted">原始摘录可能包含课程后段的综合写法；本章节正式练习只使用本章及前置章节语法。</p></details></details></td></tr><tr><td><code>COLLATE</code></td><td>【实操】</td><td>指定排序规则（脚本用 `utf8mb4_0900_ai_ci`）</td><td><details class="source"><summary>仓库出处</summary><p>`S7_practice_db.sql`（练习脚本，无页码）</p><details class="source-sql"><summary>原始溯源 SQL / 知识点摘录</summary><pre><code>CREATE DATABASE s7_practice
+ CHARACTER SET utf8mb4
+ COLLATE utf8mb4_0900_ai_ci</code></pre><p class="muted">原始摘录可能包含课程后段的综合写法；本章节正式练习只使用本章及前置章节语法。</p></details></details></td></tr></tbody></table></div></div>
+<div class="card"><h2>受控示例</h2><section class="example"><h3>创建数据库与表结构（补充示例，约束留到第 3 章）</h3><pre><code>CREATE DATABASE school
+  CHARACTER SET utf8mb4
+  COLLATE utf8mb4_0900_ai_ci;
+
+USE school;
+
+CREATE TABLE student (
+  student_id   INT,
+  student_name VARCHAR(60),
+  birth_date   DATE,
+  tuition      DECIMAL(10,2),
+  email        VARCHAR(80)
+);
+
+DROP TABLE IF EXISTS student;</code></pre><p class="note">CREATE DATABASE 定义库；CREATE TABLE 定义表和列；USE 切换当前默认数据库；IF EXISTS 用于删除前避免对象不存在时报错。</p></section><section class="example"><h3>常见 DDL 结构操作（补充示例，只看语句结构）</h3><pre><code>-- 修改已有表结构：新增一列
+ALTER TABLE student ADD COLUMN email VARCHAR(80);
+
+-- 清空表中全部记录并回收记录占用空间；它属于 DDL，不是 DML
+TRUNCATE TABLE student;
+
+-- 重命名表
+RENAME TABLE student TO learners;
+
+-- 为列或表添加注释；创建索引用于优化访问路径
+COMMENT ON TABLE student IS &#x27;Student profile table&#x27;;
+CREATE INDEX idx_student_name ON student(student_name);</code></pre><p class="note">ALTER TABLE、TRUNCATE、RENAME、COMMENT、INDEX 都作用于结构或对象元数据，而不是逐行修改业务数据。</p></section></div>
+
+<div class="card animation-card">
+  <h2>动画图解：DDL — 数据库对象定义</h2>
+  <div id="scene" class="scene"><svg class="flow-svg" viewBox="0 0 900 250" role="img" aria-label="DDL — 数据库对象定义 流程图"><rect class="flow-box" x="20" y="24" width="230" height="34" rx="14"/><text class="flow-text" x="36" y="46">CREATE DATABASE</text><path class="flow-arrow" d="M258 41 L334 41 M326 35 L334 41 L326 47"/><rect class="flow-box" x="350" y="24" width="230" height="34" rx="14"/><text class="flow-text" x="366" y="46">定义数据库边界</text><path class="flow-arrow" d="M588 41 L654 41 M646 35 L654 41 L646 47"/><rect class="flow-box" x="670" y="24" width="210" height="34" rx="14"/><text class="flow-text" x="686" y="46">school</text><rect class="flow-box-2" x="20" y="72" width="230" height="34" rx="14"/><text class="flow-text" x="36" y="94">CREATE TABLE</text><path class="flow-arrow" d="M258 89 L334 89 M326 83 L334 89 L326 95"/><rect class="flow-box-2" x="350" y="72" width="230" height="34" rx="14"/><text class="flow-text" x="366" y="94">定义表结构</text><path class="flow-arrow" d="M588 89 L654 89 M646 83 L654 89 L646 95"/><rect class="flow-box-2" x="670" y="72" width="210" height="34" rx="14"/><text class="flow-text" x="686" y="94">student(...)</text><rect class="flow-box" x="20" y="120" width="230" height="34" rx="14"/><text class="flow-text" x="36" y="142">列定义</text><path class="flow-arrow" d="M258 137 L334 137 M326 131 L334 137 L326 143"/><rect class="flow-box" x="350" y="120" width="230" height="34" rx="14"/><text class="flow-text" x="366" y="142">定义字段类型</text><path class="flow-arrow" d="M588 137 L654 137 M646 131 L654 137 L646 143"/><rect class="flow-box" x="670" y="120" width="210" height="34" rx="14"/><text class="flow-text" x="686" y="142">student_id INT</text><rect class="flow-box-2" x="20" y="168" width="230" height="34" rx="14"/><text class="flow-text" x="36" y="190">ALTER / DROP / RENAME</text><path class="flow-arrow" d="M258 185 L334 185 M326 179 L334 185 L326 191"/><rect class="flow-box-2" x="350" y="168" width="230" height="34" rx="14"/><text class="flow-text" x="366" y="190">修改或删除对象</text><path class="flow-arrow" d="M588 185 L654 185 M646 179 L654 185 L646 191"/><rect class="flow-box-2" x="670" y="168" width="210" height="34" rx="14"/><text class="flow-text" x="686" y="190">结构变化</text></svg><div class="table-wrap"><table><thead><tr><th>CREATE DATABASE</th><th>定义数据库边界</th><th>school</th></tr></thead><tbody><tr><td><code>CREATE TABLE</code></td><td>定义表结构</td><td>student(...)</td></tr><tr><td><code>列定义</code></td><td>定义字段类型</td><td>student_id INT</td></tr><tr><td><code>ALTER / DROP / RENAME</code></td><td>修改或删除对象</td><td>结构变化</td></tr></tbody></table></div></div>
+  <div class="step-bar">
+    <button id="prevBtn" type="button">上一步</button>
+    <button id="playBtn" type="button">播放</button>
+    <button id="nextBtn" type="button">下一步</button>
+    <span id="stepBadge" class="badge"></span>
+  </div>
+  <p id="stepCaption" class="step-caption"></p>
+</div>
+<script>
+const ANIM_STEPS = ["第 1 步：定义表结构。student(...)", "第 2 步：定义字段类型。student_id INT", "第 3 步：修改或删除对象。结构变化"];
+let animStep = 0;
+function renderAnim() {
+  document.getElementById('stepBadge').textContent = `步骤 ${animStep + 1} / ${ANIM_STEPS.length}`;
+  document.getElementById('stepCaption').textContent = ANIM_STEPS[animStep];
+  document.getElementById('prevBtn').disabled = animStep === 0;
+  document.getElementById('nextBtn').disabled = animStep === ANIM_STEPS.length - 1;
+}
+document.getElementById('prevBtn').onclick = () => { animStep = Math.max(0, animStep - 1); renderAnim(); };
+document.getElementById('nextBtn').onclick = () => { animStep = Math.min(ANIM_STEPS.length - 1, animStep + 1); renderAnim(); };
+let animTimer = null;
+document.getElementById('playBtn').onclick = () => {
+  if (animTimer) { clearInterval(animTimer); animTimer = null; document.getElementById('playBtn').textContent = '播放'; return; }
+  document.getElementById('playBtn').textContent = '暂停';
+  animTimer = setInterval(() => { animStep = (animStep + 1) % ANIM_STEPS.length; renderAnim(); }, 1600);
+};
+renderAnim();
+</script>
+
+
+<div class="card quiz-card">
+  <h2>章节测验（按前置条件激活）</h2>
+  <p class="muted">当前页面已掌握概念：<code>c1 c2</code>。题目只有在 <code>requires</code> 全部满足时才会进入正式测验；综合题会自动推迟到满足条件的章节或综合复习页。</p>
+  <div id="quizList"></div>
+</div>
+<script>
+const LEARNED = new Set(["c1", "c2"]);
+const QUESTIONS = [{"q": "下列哪一组都属于 DDL 关注的对象或操作？", "options": ["CREATE DATABASE、CREATE TABLE、ALTER TABLE", "INSERT、UPDATE、DELETE", "SELECT、WHERE、ORDER BY", "COMMIT、ROLLBACK、GRANT"], "answer": 0, "explain": "DDL 定义和修改数据库结构；INSERT/UPDATE/DELETE 是 DML，COMMIT/ROLLBACK 是 TCL，GRANT 是 DCL。", "requires": ["c2"]}, {"q": "USE school; 的作用是？", "options": ["删除 school 数据库", "把 school 设为当前默认数据库", "给 school 授权", "备份 school 表"], "answer": 1, "explain": "USE 切换后续语句默认操作的数据库。", "requires": ["c2"]}, {"q": "TRUNCATE TABLE 属于哪一类语句？", "options": ["DML，因为它删除数据行", "DDL，因为它操作表结构和存储定义", "DCL，因为它控制权限", "TCL，因为它提交事务"], "answer": 1, "explain": "TRUNCATE 清空表并回收空间，行为上属于 DDL；它不能像普通 DELETE 那样按条件逐行删除。", "requires": ["c2"]}];
+function isActivated(q) { return q.requires.every(id => LEARNED.has(id)); }
+function renderQuiz() {
+  const list = document.getElementById('quizList');
+  list.innerHTML = '';
+  QUESTIONS.filter(isActivated).forEach((q, idx) => {
+    const card = document.createElement('section');
+    card.className = 'quiz-question';
+    const options = q.options.map((opt, i) => `<button type="button" data-i="${i}">${String.fromCharCode(65+i)}. ${opt}</button>`).join('');
+    card.innerHTML = `<h3>${idx+1}. ${q.q}</h3><div class="options">${options}</div><div class="explanation hidden"></div>`;
+    card.querySelectorAll('button').forEach(btn => btn.onclick = () => {
+      const chosen = Number(btn.dataset.i);
+      card.querySelectorAll('button').forEach((b, bi) => { b.disabled = true; if (bi === q.answer) b.classList.add('correct'); });
+      if (chosen !== q.answer) btn.classList.add('wrong');
+      const ex = card.querySelector('.explanation');
+      ex.className = 'explanation';
+      ex.innerHTML = `<strong>解析：</strong>${q.explain}<br><span class="muted">激活条件：${q.requires.join(', ')}</span>`;
+    });
+    list.appendChild(card);
+  });
+}
+renderQuiz();
+</script>
+<div class="footer-links">
+  <a class="nav" href="01-data-types.html">上一章 / 返回目录</a>
+  <a class="nav" href="03-constraints.html">下一章 / 综合复习</a>
+</div>
+</div></body></html>

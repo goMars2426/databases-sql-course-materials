@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>日期与时间函数 | MySQL 讲解手册</title>
+<style>
+:root {
+  --bg: #f4f7fb; --card: #ffffff; --ink: #172033; --muted: #5b657a; --line: #d9e4ef;
+  --primary: #2563eb; --primary-2: #0ea5a4; --soft: #e8f0fe; --code: #0f172a; --code-ink: #e2e8f0;
+  --good: #16a34a; --bad: #dc2626; --warning: #d97706; --shadow: 0 10px 30px rgba(23,32,51,.10);
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', sans-serif; line-height: 1.72; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 28px 22px 64px; }
+header.hero { background: linear-gradient(135deg, #1d4ed8, #0ea5a4); color: white; border-radius: 24px; padding: 30px; box-shadow: var(--shadow); margin-bottom: 22px; }
+header.hero h1 { margin: 0 0 8px; font-size: 30px; }
+header.hero p { margin: 6px 0; opacity: .94; }
+.nav { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0; }
+.nav a, .nav span { text-decoration: none; color: var(--primary); background: white; border: 1px solid var(--line); border-radius: 999px; padding: 8px 14px; font-size: 14px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 22px; margin: 18px 0; box-shadow: var(--shadow); }
+h2 { margin-top: 0; font-size: 22px; } h3 { margin-bottom: 8px; color: #1e3a8a; }
+.muted, .note { color: var(--muted); }
+.boundary { border-left: 4px solid var(--primary-2); background: #ecfdf5; padding: 12px 16px; border-radius: 12px; }
+pre { background: var(--code); color: var(--code-ink); border-radius: 16px; padding: 18px; overflow-x: auto; }
+code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+pre code { background: transparent; padding: 0; }
+.table-wrap { overflow-x: auto; } table { border-collapse: collapse; width: 100%; font-size: 14px; } th, td { border-bottom: 1px solid var(--line); padding: 10px 12px; vertical-align: top; } th { color: #334155; background: #f8fafc; }
+.badge { display: inline-flex; align-items: center; border-radius: 999px; background: var(--soft); color: var(--primary); padding: 6px 12px; font-size: 13px; }
+.step-bar { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin: 14px 0; }
+button { border: 1px solid var(--line); background: white; border-radius: 12px; padding: 9px 14px; cursor: pointer; color: var(--ink); }
+button:hover:not(:disabled) { border-color: var(--primary); color: var(--primary); } button:disabled { opacity: .45; cursor: not-allowed; }
+.scene { background: #f8fafc; border: 1px dashed var(--line); border-radius: 16px; padding: 16px; }
+.flow-svg { width: 100%; height: auto; margin-bottom: 14px; background: white; border-radius: 16px; }
+.flow-box { fill: #e8f0fe; stroke: #2563eb; stroke-width: 1.5; }
+.flow-box-2 { fill: #ecfdf5; stroke: #0ea5a4; stroke-width: 1.5; }
+.flow-arrow { stroke: #64748b; stroke-width: 2; fill: none; }
+.flow-text { font: 13px -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', sans-serif; fill: #172033; }
+.step-caption { min-height: 52px; background: var(--soft); border-radius: 14px; padding: 12px 16px; }
+.source summary, .source-sql summary { cursor: pointer; color: var(--primary); }
+.source p { margin: 8px 0; }
+.options { display: grid; gap: 10px; margin: 12px 0; }
+.options button { text-align: left; }
+.options .correct { background: #ecfdf5; border-color: var(--good); color: var(--good); }
+.options .wrong { background: #fef2f2; border-color: var(--bad); color: var(--bad); }
+.explanation { border: 1px solid var(--line); border-radius: 14px; padding: 14px; background: #f8fafc; }
+.hidden { display: none; }
+.join-tables { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.null-cell { color: var(--bad); font-style: italic; }
+#joinResult { margin-top: 16px; }
+.example { border-top: 1px solid var(--line); padding-top: 14px; }
+.example:first-of-type { border-top: 0; padding-top: 0; }
+.footer-links { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
+@media (max-width: 760px) { .join-tables { grid-template-columns: 1fr; } .wrap { padding: 16px; } }
+</style>
+</head>
+<body><div class="wrap">
+<header class="hero">
+  <h1>第 12 章：日期与时间函数</h1>
+  <p>日期时间函数处理时间值：取当前日期/时间、提取年月日、给日期或时间加上间隔。本章在已有日期类型和查询语法上展开，不提前引入类型转换或 NULL 处理。</p>
+  <p class="boundary">本章使用之前章节语法；不提前使用 CAST、CONVERT、IFNULL、CASE、NULLIF。</p>
+</header>
+<nav class="nav"><a href="01-data-types.html">1. 数据类型</a><a href="02-ddl.html">2. DDL — 数据库对象定义</a><a href="03-constraints.html">3. 表约束 Constraints</a><a href="04-dml.html">4. DML — 数据操纵语言</a><a href="05-dql-basics.html">5. DQL — 查询基础子句</a><a href="06-operators.html">6. 条件、比较与逻辑运算符</a><a href="07-aggregate.html">7. 聚合函数与分组</a><a href="08-joins.html">8. 表连接与结果合并</a><a href="09-subqueries.html">9. 子查询概念与写法</a><a href="10-numeric-functions.html">10. 数值函数</a><a href="11-string-functions.html">11. 字符串函数</a><a href="12-date-time-functions.html">12. 日期与时间函数</a><a href="13-conversion-null.html">13. 高级函数、类型转换与 NULL 处理</a><a href="14-tcl-dcl.html">14. TCL / DCL — 事务与权限</a><a href="15-other-syntax.html">15. 其他语法元素</a><a href="16-integrated-review.html">综合复习</a></nav>
+<div class="card"><h2>本章节关键字与用途</h2><div class="table-wrap"><table><thead><tr><th>关键字 / 函数</th><th>层级</th><th>用途</th><th>仓库溯源</th></tr></thead><tbody><tr><td><code>ADDDATE</code></td><td>【课件】</td><td>给日期加时间 / 日间隔</td><td><details class="source"><summary>仓库出处</summary><p>`Data Query Language with SQL.pdf`，第 22 页（完整知识点块）</p></details></td></tr><tr><td><code>ADDTIME</code></td><td>【课件】</td><td>给时间加时间间隔</td><td><details class="source"><summary>仓库出处</summary><p>`Data Query Language with SQL.pdf`，第 22 页（完整知识点块）</p></details></td></tr><tr><td><code>CURDATE / CURRENT_DATE</code></td><td>【课件】</td><td>当前日期</td><td><details class="source"><summary>仓库出处</summary><p>`Data Query Language with SQL.pdf`，第 22 页（完整知识点块）</p><details class="source-sql"><summary>原始溯源 SQL / 知识点摘录</summary><pre><code>INSERT INTO Course_Assignments (course_id, instructor_id, student_id, enrollment_date)
+VALUES (2, 1, 1, CURDATE());
+DIY Questions</code></pre><p class="muted">原始摘录可能包含课程后段的综合写法；本章节正式练习只使用本章及前置章节语法。</p></details></details></td></tr><tr><td><code>CURRENT_TIME / CURTIME</code></td><td>【课件】</td><td>当前时间</td><td><details class="source"><summary>仓库出处</summary><p>`Data Query Language with SQL.pdf`，第 22 页（完整知识点块）</p></details></td></tr><tr><td><code>CURRENT_TIMESTAMP</code></td><td>【课件】</td><td>当前日期时间戳</td><td><details class="source"><summary>仓库出处</summary><p>`Data Query Language with SQL.pdf`，第 22 页（完整知识点块）</p></details></td></tr><tr><td><code>NOW()</code></td><td>【课件】</td><td>当前日期时间</td><td><details class="source"><summary>仓库出处</summary><p>`DDL.pdf`，第 15 页（完整知识点块）</p></details></td></tr><tr><td><code>YEAR() MONTH() DAY()</code></td><td>【课件】</td><td>提取日期中的年 / 月 / 日</td><td><details class="source"><summary>仓库出处</summary><p>`DDL.pdf`，第 19 页（完整知识点块）</p></details></td></tr></tbody></table></div></div>
+<div class="card"><h2>受控示例</h2><section class="example"><h3>当前时间与日期提取（补充示例）</h3><pre><code>SELECT
+  CURDATE()             AS current_date,
+  CURRENT_DATE          AS current_date_alias,
+  CURTIME()             AS current_time,
+  CURRENT_TIME          AS current_time_alias,
+  CURRENT_TIMESTAMP     AS current_timestamp,
+  NOW()                 AS now_value,
+  YEAR(enrollment_date)   AS year_part,
+  MONTH(enrollment_date)  AS month_part,
+  DAY(enrollment_date)    AS day_part
+FROM enrollment;</code></pre><p class="note">CURDATE/CURRENT_DATE 取当前日期；CURTIME/CURRENT_TIME 取当前时间；NOW/CURRENT_TIMESTAMP 取当前日期时间；YEAR/MONTH/DAY 提取日期组成部分。</p></section><section class="example"><h3>日期和时间加法（补充示例）</h3><pre><code>SELECT
+  ADDDATE(enrollment_date, INTERVAL 7 DAY) AS due_date,
+  ADDTIME(start_time, &#x27;01:30:00&#x27;)          AS end_time
+FROM course_schedule;</code></pre><p class="note">ADDDATE 给日期加日间隔；ADDTIME 给时间加时间间隔；DATE 既可表示日期类型，也可用于日期提取相关上下文。</p></section></div>
+
+<div class="card animation-card">
+  <h2>动画图解：日期与时间函数</h2>
+  <div id="scene" class="scene"><svg class="flow-svg" viewBox="0 0 900 202" role="img" aria-label="日期与时间函数 流程图"><rect class="flow-box" x="20" y="24" width="230" height="34" rx="14"/><text class="flow-text" x="36" y="46">enrollment_date</text><path class="flow-arrow" d="M258 41 L334 41 M326 35 L334 41 L326 47"/><rect class="flow-box" x="350" y="24" width="230" height="34" rx="14"/><text class="flow-text" x="366" y="46">YEAR / MONTH / DAY</text><path class="flow-arrow" d="M588 41 L654 41 M646 35 L654 41 L646 47"/><rect class="flow-box" x="670" y="24" width="210" height="34" rx="14"/><text class="flow-text" x="686" y="46">年 / 月 / 日</text><rect class="flow-box-2" x="20" y="72" width="230" height="34" rx="14"/><text class="flow-text" x="36" y="94">CURDATE / CURTIME / NOW</text><path class="flow-arrow" d="M258 89 L334 89 M326 83 L334 89 L326 95"/><rect class="flow-box-2" x="350" y="72" width="230" height="34" rx="14"/><text class="flow-text" x="366" y="94">当前时间</text><path class="flow-arrow" d="M588 89 L654 89 M646 83 L654 89 L646 95"/><rect class="flow-box-2" x="670" y="72" width="210" height="34" rx="14"/><text class="flow-text" x="686" y="94">日期 / 时间 / 日期时间</text><rect class="flow-box" x="20" y="120" width="230" height="34" rx="14"/><text class="flow-text" x="36" y="142">order_date</text><path class="flow-arrow" d="M258 137 L334 137 M326 131 L334 137 L326 143"/><rect class="flow-box" x="350" y="120" width="230" height="34" rx="14"/><text class="flow-text" x="366" y="142">ADDDATE(INTERVAL 7 DAY)</text><path class="flow-arrow" d="M588 137 L654 137 M646 131 L654 137 L646 143"/><rect class="flow-box" x="670" y="120" width="210" height="34" rx="14"/><text class="flow-text" x="686" y="142">7 天后到期日</text></svg><div class="table-wrap"><table><thead><tr><th>日期时间值</th><th>日期函数</th><th>提取或计算结果</th></tr></thead><tbody><tr><td><code>enrollment_date</code></td><td>YEAR / MONTH / DAY</td><td>年 / 月 / 日</td></tr><tr><td><code>CURDATE / CURTIME / NOW</code></td><td>当前时间</td><td>日期 / 时间 / 日期时间</td></tr><tr><td><code>order_date</code></td><td>ADDDATE(INTERVAL 7 DAY)</td><td>7 天后到期日</td></tr></tbody></table></div></div>
+  <div class="step-bar">
+    <button id="prevBtn" type="button">上一步</button>
+    <button id="playBtn" type="button">播放</button>
+    <button id="nextBtn" type="button">下一步</button>
+    <span id="stepBadge" class="badge"></span>
+  </div>
+  <p id="stepCaption" class="step-caption"></p>
+</div>
+<script>
+const ANIM_STEPS = ["第 1 步：YEAR / MONTH / DAY。年 / 月 / 日", "第 2 步：当前时间。日期 / 时间 / 日期时间", "第 3 步：ADDDATE(INTERVAL 7 DAY)。7 天后到期日"];
+let animStep = 0;
+function renderAnim() {
+  document.getElementById('stepBadge').textContent = `步骤 ${animStep + 1} / ${ANIM_STEPS.length}`;
+  document.getElementById('stepCaption').textContent = ANIM_STEPS[animStep];
+  document.getElementById('prevBtn').disabled = animStep === 0;
+  document.getElementById('nextBtn').disabled = animStep === ANIM_STEPS.length - 1;
+}
+document.getElementById('prevBtn').onclick = () => { animStep = Math.max(0, animStep - 1); renderAnim(); };
+document.getElementById('nextBtn').onclick = () => { animStep = Math.min(ANIM_STEPS.length - 1, animStep + 1); renderAnim(); };
+let animTimer = null;
+document.getElementById('playBtn').onclick = () => {
+  if (animTimer) { clearInterval(animTimer); animTimer = null; document.getElementById('playBtn').textContent = '播放'; return; }
+  document.getElementById('playBtn').textContent = '暂停';
+  animTimer = setInterval(() => { animStep = (animStep + 1) % ANIM_STEPS.length; renderAnim(); }, 1600);
+};
+renderAnim();
+</script>
+
+
+<div class="card quiz-card">
+  <h2>章节测验（按前置条件激活）</h2>
+  <p class="muted">当前页面已掌握概念：<code>c1 c2 c3 c4 c5 c6 c7 c8 c9 c10 c11 c12</code>。题目只有在 <code>requires</code> 全部满足时才会进入正式测验；综合题会自动推迟到满足条件的章节或综合复习页。</p>
+  <div id="quizList"></div>
+</div>
+<script>
+const LEARNED = new Set(["c1", "c2", "c3", "c4", "c5", "c6", "c7", "c8", "c9", "c10", "c11", "c12"]);
+const QUESTIONS = [{"q": "NOW() 返回的是？", "options": ["仅当前日期", "仅当前时间", "当前日期和时间", "1970-01-01 以来的固定时间戳"], "answer": 2, "explain": "NOW() 返回当前日期时间；CURDATE 只返回日期，CURTIME 只返回时间。", "requires": ["c12"]}, {"q": "要从 enrollment_date 中提取月份，应使用？", "options": ["MONTH(enrollment_date)", "DAY(enrollment_date)", "YEAR(enrollment_date)", "DATE(enrollment_date)"], "answer": 0, "explain": "MONTH 提取月份；DAY 提取日，YEAR 提取年。", "requires": ["c12"]}, {"q": "ADDDATE(order_date, INTERVAL 7 DAY) 的作用是？", "options": ["把日期减去 7 天", "把日期加上 7 天", "提取日期中的 7 号", "把时间格式化为 7 位字符串"], "answer": 1, "explain": "ADDDATE 用于给日期添加时间/日间隔。", "requires": ["c12"]}];
+function isActivated(q) { return q.requires.every(id => LEARNED.has(id)); }
+function renderQuiz() {
+  const list = document.getElementById('quizList');
+  list.innerHTML = '';
+  QUESTIONS.filter(isActivated).forEach((q, idx) => {
+    const card = document.createElement('section');
+    card.className = 'quiz-question';
+    const options = q.options.map((opt, i) => `<button type="button" data-i="${i}">${String.fromCharCode(65+i)}. ${opt}</button>`).join('');
+    card.innerHTML = `<h3>${idx+1}. ${q.q}</h3><div class="options">${options}</div><div class="explanation hidden"></div>`;
+    card.querySelectorAll('button').forEach(btn => btn.onclick = () => {
+      const chosen = Number(btn.dataset.i);
+      card.querySelectorAll('button').forEach((b, bi) => { b.disabled = true; if (bi === q.answer) b.classList.add('correct'); });
+      if (chosen !== q.answer) btn.classList.add('wrong');
+      const ex = card.querySelector('.explanation');
+      ex.className = 'explanation';
+      ex.innerHTML = `<strong>解析：</strong>${q.explain}<br><span class="muted">激活条件：${q.requires.join(', ')}</span>`;
+    });
+    list.appendChild(card);
+  });
+}
+renderQuiz();
+</script>
+<div class="footer-links">
+  <a class="nav" href="11-string-functions.html">上一章 / 返回目录</a>
+  <a class="nav" href="13-conversion-null.html">下一章 / 综合复习</a>
+</div>
+</div></body></html>

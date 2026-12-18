@@ -849,3 +849,8 @@ lesson-repo/
 - `Syllabus.pdf` 与 `Syllabus(3).pdf` 为重复副本，README 已合并说明。
 - 两个数据压缩包内的 `__MACOSX` 目录与 `.DS_Store` 为 macOS 系统垃圾文件，未单独清理，解压时可忽略。
 - 仓库未包含任何个人身份信息；试卷与练习答案仅供本人复习使用，遵守课程学术诚信规定。
+
+## HTML 讲解版
+
+- 目录页：[`html/index.html`](./html/index.html)
+- 15 个章节 HTML 按学习顺序组织，包含受控示例、SVG/动画图解和按前置条件激活的测验；综合复习页见 [`html/16-integrated-review.html`](./html/16-integrated-review.html)。

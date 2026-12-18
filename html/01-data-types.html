@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>数据类型 | MySQL 讲解手册</title>
+<style>
+:root {
+  --bg: #f4f7fb; --card: #ffffff; --ink: #172033; --muted: #5b657a; --line: #d9e4ef;
+  --primary: #2563eb; --primary-2: #0ea5a4; --soft: #e8f0fe; --code: #0f172a; --code-ink: #e2e8f0;
+  --good: #16a34a; --bad: #dc2626; --warning: #d97706; --shadow: 0 10px 30px rgba(23,32,51,.10);
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', sans-serif; line-height: 1.72; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 28px 22px 64px; }
+header.hero { background: linear-gradient(135deg, #1d4ed8, #0ea5a4); color: white; border-radius: 24px; padding: 30px; box-shadow: var(--shadow); margin-bottom: 22px; }
+header.hero h1 { margin: 0 0 8px; font-size: 30px; }
+header.hero p { margin: 6px 0; opacity: .94; }
+.nav { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0; }
+.nav a, .nav span { text-decoration: none; color: var(--primary); background: white; border: 1px solid var(--line); border-radius: 999px; padding: 8px 14px; font-size: 14px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 22px; margin: 18px 0; box-shadow: var(--shadow); }
+h2 { margin-top: 0; font-size: 22px; } h3 { margin-bottom: 8px; color: #1e3a8a; }
+.muted, .note { color: var(--muted); }
+.boundary { border-left: 4px solid var(--primary-2); background: #ecfdf5; padding: 12px 16px; border-radius: 12px; }
+pre { background: var(--code); color: var(--code-ink); border-radius: 16px; padding: 18px; overflow-x: auto; }
+code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+pre code { background: transparent; padding: 0; }
+.table-wrap { overflow-x: auto; } table { border-collapse: collapse; width: 100%; font-size: 14px; } th, td { border-bottom: 1px solid var(--line); padding: 10px 12px; vertical-align: top; } th { color: #334155; background: #f8fafc; }
+.badge { display: inline-flex; align-items: center; border-radius: 999px; background: var(--soft); color: var(--primary); padding: 6px 12px; font-size: 13px; }
+.step-bar { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin: 14px 0; }
+button { border: 1px solid var(--line); background: white; border-radius: 12px; padding: 9px 14px; cursor: pointer; color: var(--ink); }
+button:hover:not(:disabled) { border-color: var(--primary); color: var(--primary); } button:disabled { opacity: .45; cursor: not-allowed; }
+.scene { background: #f8fafc; border: 1px dashed var(--line); border-radius: 16px; padding: 16px; }
+.flow-svg { width: 100%; height: auto; margin-bottom: 14px; background: white; border-radius: 16px; }
+.flow-box { fill: #e8f0fe; stroke: #2563eb; stroke-width: 1.5; }
+.flow-box-2 { fill: #ecfdf5; stroke: #0ea5a4; stroke-width: 1.5; }
+.flow-arrow { stroke: #64748b; stroke-width: 2; fill: none; }
+.flow-text { font: 13px -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', sans-serif; fill: #172033; }
+.step-caption { min-height: 52px; background: var(--soft); border-radius: 14px; padding: 12px 16px; }
+.source summary, .source-sql summary { cursor: pointer; color: var(--primary); }
+.source p { margin: 8px 0; }
+.options { display: grid; gap: 10px; margin: 12px 0; }
+.options button { text-align: left; }
+.options .correct { background: #ecfdf5; border-color: var(--good); color: var(--good); }
+.options .wrong { background: #fef2f2; border-color: var(--bad); color: var(--bad); }
+.explanation { border: 1px solid var(--line); border-radius: 14px; padding: 14px; background: #f8fafc; }
+.hidden { display: none; }
+.join-tables { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.null-cell { color: var(--bad); font-style: italic; }
+#joinResult { margin-top: 16px; }
+.example { border-top: 1px solid var(--line); padding-top: 14px; }
+.example:first-of-type { border-top: 0; padding-top: 0; }
+.footer-links { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
+@media (max-width: 760px) { .join-tables { grid-template-columns: 1fr; } .wrap { padding: 16px; } }
+</style>
+</head>
+<body><div class="wrap">
+<header class="hero">
+  <h1>第 1 章：数据类型</h1>
+  <p>类型决定一列能保存什么值、值以什么方式存储，以及数据库可以怎样比较和计算它。本章先建立“字段→类型→样本值”的对应关系；完整建表语句和查询语句在后续章节出现。</p>
+  <p class="boundary">本章只使用类型、字面量和类型选择概念；不写完整 DDL、约束、DML 或 DQL。</p>
+</header>
+<nav class="nav"><a href="01-data-types.html">1. 数据类型</a><a href="02-ddl.html">2. DDL — 数据库对象定义</a><a href="03-constraints.html">3. 表约束 Constraints</a><a href="04-dml.html">4. DML — 数据操纵语言</a><a href="05-dql-basics.html">5. DQL — 查询基础子句</a><a href="06-operators.html">6. 条件、比较与逻辑运算符</a><a href="07-aggregate.html">7. 聚合函数与分组</a><a href="08-joins.html">8. 表连接与结果合并</a><a href="09-subqueries.html">9. 子查询概念与写法</a><a href="10-numeric-functions.html">10. 数值函数</a><a href="11-string-functions.html">11. 字符串函数</a><a href="12-date-time-functions.html">12. 日期与时间函数</a><a href="13-conversion-null.html">13. 高级函数、类型转换与 NULL 处理</a><a href="14-tcl-dcl.html">14. TCL / DCL — 事务与权限</a><a href="15-other-syntax.html">15. 其他语法元素</a><a href="16-integrated-review.html">综合复习</a></nav>
+<div class="card"><h2>本章节关键字与用途</h2><div class="table-wrap"><table><thead><tr><th>关键字 / 函数</th><th>层级</th><th>用途</th><th>仓库溯源</th></tr></thead><tbody><tr><td><code>INT</code></td><td>【实操】</td><td>整数</td><td><details class="source"><summary>仓库出处</summary><p>`S7_practice_db.sql`（练习脚本，无页码）</p><details class="source-sql"><summary>原始溯源 SQL / 知识点摘录</summary><pre><code>CREATE TABLE customers_raw (
+ customer_id INT PRIMARY KEY,
+ full_name VARCHAR(60),
+ email VARCHAR(80),
+ city VARCHAR(40),
+ phone VARCHAR(25),
+ signup_date VARCHAR(20), -- text! mostly DD/MM/YYYY
+ last_login_unix INT -- Unix timestamp (seconds since 1970-01-01 UTC)
+)</code></pre><p class="muted">原始摘录可能包含课程后段的综合写法；本章节正式练习只使用本章及前置章节语法。</p></details></details></td></tr><tr><td><code>FLOAT</code></td><td>【课件】</td><td>单精度浮点（精度可达 24 位）</td><td><details class="source"><summary>仓库出处</summary><p>`DDL.pdf`，第 16 页（完整知识点块）</p></details></td></tr><tr><td><code>DOUBLE</code></td><td>【课件】</td><td>双精度浮点（精度可达 53 位）</td><td><details class="source"><summary>仓库出处</summary><p>`DDL.pdf`，第 16 页（完整知识点块）</p></details></td></tr><tr><td><code>DECIMAL(M,D)</code></td><td>【实操】</td><td>解压十进制，适合金额等定点数</td><td><details class="source"><summary>仓库出处</summary><p>`S7_practice_db.sql`（练习脚本，无页码）</p><details class="source-sql"><summary>原始溯源 SQL / 知识点摘录</summary><pre><code>CREATE TABLE orders (
+ order_id INT PRIMARY KEY,
+ customer_id INT,
+ order_date DATE,
+ amount DECIMAL(10,2),
+ status VARCHAR(12)
+)</code></pre><p class="muted">原始摘录可能包含课程后段的综合写法；本章节正式练习只使用本章及前置章节语法。</p></details></details></td></tr><tr><td><code>CHAR(M)</code></td><td>【课件】</td><td>定长字符串，右侧空格补齐</td><td><details class="source"><summary>仓库出处</summary><p>`S7_practice_db.sql`（练习脚本，无页码）</p><details class="source-sql"><summary>原始溯源 SQL / 知识点摘录</summary><pre><code>CREATE DATABASE s7_practice
+ CHARACTER SET utf8mb4
+ COLLATE utf8mb4_0900_ai_ci</code></pre><p class="muted">原始摘录可能包含课程后段的综合写法；本章节正式练习只使用本章及前置章节语法。</p></details></details></td></tr><tr><td><code>VARCHAR(M)</code></td><td>【实操】</td><td>变长字符串，必须指定长度</td><td><details class="source"><summary>仓库出处</summary><p>`S7_practice_db.sql`（练习脚本，无页码）</p><details class="source-sql"><summary>原始溯源 SQL / 知识点摘录</summary><pre><code>CREATE TABLE customers_raw (
+ customer_id INT PRIMARY KEY,
+ full_name VARCHAR(60),
+ email VARCHAR(80),
+ city VARCHAR(40),
+ phone VARCHAR(25),
+ signup_date VARCHAR(20), -- text! mostly DD/MM/YYYY
+ last_login_unix INT -- Unix timestamp (seconds since 1970-01-01 UTC)
+)</code></pre><p class="muted">原始摘录可能包含课程后段的综合写法；本章节正式练习只使用本章及前置章节语法。</p></details></details></td></tr><tr><td><code>BLOB</code></td><td>【课件】</td><td>二进制大对象（图片、文件），区分大小写</td><td><details class="source"><summary>仓库出处</summary><p>`DDL.pdf`，第 17 页（完整知识点块）</p></details></td></tr><tr><td><code>TEXT</code></td><td>【课件】</td><td>长文本，不区分大小写</td><td><details class="source"><summary>仓库出处</summary><p>`S7_practice_db.sql`（练习脚本，无页码）</p><details class="source-sql"><summary>原始溯源 SQL / 知识点摘录</summary><pre><code>CREATE TABLE customers_raw (
+ customer_id INT PRIMARY KEY,
+ full_name VARCHAR(60),
+ email VARCHAR(80),
+ city VARCHAR(40),
+ phone VARCHAR(25),
+ signup_date VARCHAR(20), -- text! mostly DD/MM/YYYY
+ last_login_unix INT -- Unix timestamp (seconds since 1970-01-01 UTC)
+)</code></pre><p class="muted">原始摘录可能包含课程后段的综合写法；本章节正式练习只使用本章及前置章节语法。</p></details></details></td></tr><tr><td><code>ENUM(&#x27;a&#x27;,&#x27;b&#x27;,...)</code></td><td>【课件】</td><td>枚举，取值只能是列表项或 NULL</td><td><details class="source"><summary>仓库出处</summary><p>`DDL.pdf`，第 17 页（完整知识点块）</p><details class="source-sql"><summary>原始溯源 SQL / 知识点摘录</summary><pre><code>SQL Script copy:
+-- Create Database
+CREATE DATABASE FCI_Institute;
+USE FCI_Institute;
+-- Table 1: Students information
+CREATE TABLE Students (
+student_id INT PRIMARY KEY AUTO_INCREMENT,
+student_code VARCHAR(20) UNIQUE NOT NULL,
+full_name VARCHAR(100) NOT NULL,
+gender ENUM(&#x27;Male&#x27;, &#x27;Female&#x27;),
+date_of_birth DATE,
+nationality VARCHAR(50),
+id_number VARCHAR(18) UNIQUE,
+wechat_id VARCHAR(50),
+phone_number VARCHAR(20),
+enrollment_date DATE,
+current_level ENUM(&#x27;A1&#x27;, &#x27;A2&#x27;, &#x27;B1&#x27;, &#x27;B2&#x27;, &#x27;C1&#x27;)
+);
+-- Table 2: Courses information
+CREATE TABLE Courses (
+course_id INT PRIMARY KEY AUTO_INCREMENT,
+course_code VARCHAR(20) UNIQUE NOT NULL,
+course_name VARCHAR(100) NOT NULL,
+language_level ENUM(&#x27;A1&#x27;, &#x27;A2&#x27;, &#x27;B1&#x27;, &#x27;B2&#x27;, &#x27;C1&#x27;),
+course_hours INT,
+fee_amount DECIMAL(10,2),
+start_date DATE,
+end_date DATE,
+schedule_info VARCHAR(100),
+max_capacity INT,
+is_active BOOLEAN DEFAULT TRUE
+);
+-- Table 3: Instructors information
+CREATE TABLE Instructors (
+instructor_id INT PRIMARY KEY AUTO_INCREMENT,
+employee_code VARCHAR(20) UNIQUE NOT NULL,
+full_name VARCHAR(100) NOT NULL,
+nationality VARCHAR(50),
+specialization VARCHAR(100),
+hire_date DATE,
+phone_number VARCHAR(20),
+email VARCHAR(100),
+monthly_salary DECIMAL(10,2),</code></pre><p class="muted">原始摘录可能包含课程后段的综合写法；本章节正式练习只使用本章及前置章节语法。</p></details></details></td></tr><tr><td><code>DATE</code></td><td>【实操】</td><td>日期 `YYYY-MM-DD`</td><td><details class="source"><summary>仓库出处</summary><p>`S7_practice_db.sql`（练习脚本，无页码）</p><details class="source-sql"><summary>原始溯源 SQL / 知识点摘录</summary><pre><code>CREATE TABLE customers_raw (
+ customer_id INT PRIMARY KEY,
+ full_name VARCHAR(60),
+ email VARCHAR(80),
+ city VARCHAR(40),
+ phone VARCHAR(25),
+ signup_date VARCHAR(20), -- text! mostly DD/MM/YYYY
+ last_login_unix INT -- Unix timestamp (seconds since 1970-01-01 UTC)
+)</code></pre><p class="muted">原始摘录可能包含课程后段的综合写法；本章节正式练习只使用本章及前置章节语法。</p></details></details></td></tr><tr><td><code>DATETIME</code></td><td>【课件】</td><td>日期时间 `YYYY-MM-DD HH:MM:SS`</td><td><details class="source"><summary>仓库出处</summary><p>`DDL.pdf`，第 19 页（完整知识点块）</p></details></td></tr><tr><td><code>TIMESTAMP</code></td><td>【课件】</td><td>时间戳（1970-01-01 UTC 起）</td><td><details class="source"><summary>仓库出处</summary><p>`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）</p><details class="source-sql"><summary>原始溯源 SQL / 知识点摘录</summary><pre><code>SELECT most_rated.movieId, Nb_ratings, tag, userId, timestamp
+ FROM tags
+ RIGHT JOIN (SELECT movieId, COUNT(rating) AS Nb_ratings FROM ratings
+ GROUP BY movieId ORDER BY Nb_ratings DESC LIMIT 5) AS most_rated
+ ON tags.movieId = most_rated.movieId</code></pre><p class="muted">原始摘录可能包含课程后段的综合写法；本章节正式练习只使用本章及前置章节语法。</p></details></details></td></tr><tr><td><code>TIME</code></td><td>【课件】</td><td>时间 `HH:MM:SS`</td><td><details class="source"><summary>仓库出处</summary><p>`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）</p><details class="source-sql"><summary>原始溯源 SQL / 知识点摘录</summary><pre><code>SELECT most_rated.movieId, Nb_ratings, tag, userId, timestamp
+ FROM tags
+ RIGHT JOIN (SELECT movieId, COUNT(rating) AS Nb_ratings FROM ratings
+ GROUP BY movieId ORDER BY Nb_ratings DESC LIMIT 5) AS most_rated
+ ON tags.movieId = most_rated.movieId</code></pre><p class="muted">原始摘录可能包含课程后段的综合写法；本章节正式练习只使用本章及前置章节语法。</p></details></details></td></tr><tr><td><code>YEAR</code></td><td>【课件】</td><td>年份（两位或四位）</td><td><details class="source"><summary>仓库出处</summary><p>`DDL.pdf`，第 19 页（完整知识点块）</p></details></td></tr></tbody></table></div></div>
+<div class="card"><h2>受控示例</h2><section class="example"><h3>字段类型选择对照表（补充示例，本章不要求执行完整建表）</h3><pre><code>-- student_id: INT            整数编号，不需要小数
+-- score:      DOUBLE          近似小数，适合实验测量值
+-- tuition:    DECIMAL(10,2)    定点小数，适合金额
+-- nickname:   VARCHAR(30)      变长短文本
+-- birth_date: DATE            日期，格式 YYYY-MM-DD
+-- profile:    TEXT             较长文本</code></pre><p class="note">金额优先使用 DECIMAL，避免浮点精度误差；日期使用 DATE/DATETIME/TIME，而不是先存成普通文本。</p></section><section class="example"><h3>字面量与类型直觉（补充示例）</h3><pre><code>123          -- INT 风格的整数字面量
+3.14         -- 近似小数字面量
+19.99        -- 金额在数据库中应使用 DECIMAL 保存
+&#x27;Alice&#x27;      -- 字符串字面量
+&#x27;2025-01-31&#x27; -- 日期字面量，真正存储类型应是 DATE
+NULL         -- 缺失或未知值</code></pre><p class="note">带引号的字符串和不带引号的数字不是一回事；日期看起来像字符串，但字段类型应选择日期类型。</p></section></div>
+
+<div class="card animation-card">
+  <h2>动画图解：数据类型</h2>
+  <div id="scene" class="scene"><svg class="flow-svg" viewBox="0 0 900 298" role="img" aria-label="数据类型 流程图"><rect class="flow-box" x="20" y="24" width="230" height="34" rx="14"/><text class="flow-text" x="36" y="46">INT</text><path class="flow-arrow" d="M258 41 L334 41 M326 35 L334 41 L326 47"/><rect class="flow-box" x="350" y="24" width="230" height="34" rx="14"/><text class="flow-text" x="366" y="46">整数编号</text><path class="flow-arrow" d="M588 41 L654 41 M646 35 L654 41 L646 47"/><rect class="flow-box" x="670" y="24" width="210" height="34" rx="14"/><text class="flow-text" x="686" y="46">student_id: 101</text><rect class="flow-box-2" x="20" y="72" width="230" height="34" rx="14"/><text class="flow-text" x="36" y="94">DECIMAL</text><path class="flow-arrow" d="M258 89 L334 89 M326 83 L334 89 L326 95"/><rect class="flow-box-2" x="350" y="72" width="230" height="34" rx="14"/><text class="flow-text" x="366" y="94">定点金额</text><path class="flow-arrow" d="M588 89 L654 89 M646 83 L654 89 L646 95"/><rect class="flow-box-2" x="670" y="72" width="210" height="34" rx="14"/><text class="flow-text" x="686" y="94">tuition: 19.99</text><rect class="flow-box" x="20" y="120" width="230" height="34" rx="14"/><text class="flow-text" x="36" y="142">VARCHAR</text><path class="flow-arrow" d="M258 137 L334 137 M326 131 L334 137 L326 143"/><rect class="flow-box" x="350" y="120" width="230" height="34" rx="14"/><text class="flow-text" x="366" y="142">变长文本</text><path class="flow-arrow" d="M588 137 L654 137 M646 131 L654 137 L646 143"/><rect class="flow-box" x="670" y="120" width="210" height="34" rx="14"/><text class="flow-text" x="686" y="142">name: &#x27;Alice&#x27;</text><rect class="flow-box-2" x="20" y="168" width="230" height="34" rx="14"/><text class="flow-text" x="36" y="190">DATE</text><path class="flow-arrow" d="M258 185 L334 185 M326 179 L334 185 L326 191"/><rect class="flow-box-2" x="350" y="168" width="230" height="34" rx="14"/><text class="flow-text" x="366" y="190">日期值</text><path class="flow-arrow" d="M588 185 L654 185 M646 179 L654 185 L646 191"/><rect class="flow-box-2" x="670" y="168" width="210" height="34" rx="14"/><text class="flow-text" x="686" y="190">birthday: &#x27;2004-05-01&#x27;</text><rect class="flow-box" x="20" y="216" width="230" height="34" rx="14"/><text class="flow-text" x="36" y="238">NULL</text><path class="flow-arrow" d="M258 233 L334 233 M326 227 L334 233 L326 239"/><rect class="flow-box" x="350" y="216" width="230" height="34" rx="14"/><text class="flow-text" x="366" y="238">缺失值</text><path class="flow-arrow" d="M588 233 L654 233 M646 227 L654 233 L646 239"/><rect class="flow-box" x="670" y="216" width="210" height="34" rx="14"/><text class="flow-text" x="686" y="238">email: NULL</text></svg><div class="table-wrap"><table><thead><tr><th>INT</th><th>整数编号</th><th>student_id: 101</th></tr></thead><tbody><tr><td><code>DECIMAL</code></td><td>定点金额</td><td>tuition: 19.99</td></tr><tr><td><code>VARCHAR</code></td><td>变长文本</td><td>name: &#x27;Alice&#x27;</td></tr><tr><td><code>DATE</code></td><td>日期值</td><td>birthday: &#x27;2004-05-01&#x27;</td></tr><tr><td><code>NULL</code></td><td>缺失值</td><td>email: NULL</td></tr></tbody></table></div></div>
+  <div class="step-bar">
+    <button id="prevBtn" type="button">上一步</button>
+    <button id="playBtn" type="button">播放</button>
+    <button id="nextBtn" type="button">下一步</button>
+    <span id="stepBadge" class="badge"></span>
+  </div>
+  <p id="stepCaption" class="step-caption"></p>
+</div>
+<script>
+const ANIM_STEPS = ["第 1 步：定点金额。tuition: 19.99", "第 2 步：变长文本。name: 'Alice'", "第 3 步：日期值。birthday: '2004-05-01'", "第 4 步：缺失值。email: NULL"];
+let animStep = 0;
+function renderAnim() {
+  document.getElementById('stepBadge').textContent = `步骤 ${animStep + 1} / ${ANIM_STEPS.length}`;
+  document.getElementById('stepCaption').textContent = ANIM_STEPS[animStep];
+  document.getElementById('prevBtn').disabled = animStep === 0;
+  document.getElementById('nextBtn').disabled = animStep === ANIM_STEPS.length - 1;
+}
+document.getElementById('prevBtn').onclick = () => { animStep = Math.max(0, animStep - 1); renderAnim(); };
+document.getElementById('nextBtn').onclick = () => { animStep = Math.min(ANIM_STEPS.length - 1, animStep + 1); renderAnim(); };
+let animTimer = null;
+document.getElementById('playBtn').onclick = () => {
+  if (animTimer) { clearInterval(animTimer); animTimer = null; document.getElementById('playBtn').textContent = '播放'; return; }
+  document.getElementById('playBtn').textContent = '暂停';
+  animTimer = setInterval(() => { animStep = (animStep + 1) % ANIM_STEPS.length; renderAnim(); }, 1600);
+};
+renderAnim();
+</script>
+
+
+<div class="card quiz-card">
+  <h2>章节测验（按前置条件激活）</h2>
+  <p class="muted">当前页面已掌握概念：<code>c1</code>。题目只有在 <code>requires</code> 全部满足时才会进入正式测验；综合题会自动推迟到满足条件的章节或综合复习页。</p>
+  <div id="quizList"></div>
+</div>
+<script>
+const LEARNED = new Set(["c1"]);
+const QUESTIONS = [{"q": "金额、价格等定点小数最适合优先选择哪种类型？", "options": ["FLOAT", "DOUBLE", "DECIMAL(M,D)", "TEXT"], "answer": 2, "explain": "DECIMAL 以定点方式保存小数，适合金额；FLOAT/DOUBLE 是近似浮点类型。", "requires": ["c1"]}, {"q": "VARCHAR(30) 中的 30 表示什么？", "options": ["最多 30 字节磁盘占用", "最多可保存 30 个字符长度的提示上限", "每行必须填满 30 个字符", "30 位小数"], "answer": 1, "explain": "VARCHAR(M) 是变长字符串，M 表示长度上限；CHAR 才更接近定长补齐。", "requires": ["c1"]}, {"q": "表示缺失或未知值应使用哪个字面量？", "options": ["空字符串 ''", "0", "NULL", "UNKNOWN 关键字"], "answer": 2, "explain": "NULL 表示缺失/未知；空字符串是一个真实存在的文本值。", "requires": ["c1"]}];
+function isActivated(q) { return q.requires.every(id => LEARNED.has(id)); }
+function renderQuiz() {
+  const list = document.getElementById('quizList');
+  list.innerHTML = '';
+  QUESTIONS.filter(isActivated).forEach((q, idx) => {
+    const card = document.createElement('section');
+    card.className = 'quiz-question';
+    const options = q.options.map((opt, i) => `<button type="button" data-i="${i}">${String.fromCharCode(65+i)}. ${opt}</button>`).join('');
+    card.innerHTML = `<h3>${idx+1}. ${q.q}</h3><div class="options">${options}</div><div class="explanation hidden"></div>`;
+    card.querySelectorAll('button').forEach(btn => btn.onclick = () => {
+      const chosen = Number(btn.dataset.i);
+      card.querySelectorAll('button').forEach((b, bi) => { b.disabled = true; if (bi === q.answer) b.classList.add('correct'); });
+      if (chosen !== q.answer) btn.classList.add('wrong');
+      const ex = card.querySelector('.explanation');
+      ex.className = 'explanation';
+      ex.innerHTML = `<strong>解析：</strong>${q.explain}<br><span class="muted">激活条件：${q.requires.join(', ')}</span>`;
+    });
+    list.appendChild(card);
+  });
+}
+renderQuiz();
+</script>
+<div class="footer-links">
+  <a class="nav" href="index.html">上一章 / 返回目录</a>
+  <a class="nav" href="02-ddl.html">下一章 / 综合复习</a>
+</div>
+</div></body></html>

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset='utf-8'><meta name='viewport' content='width=device-width, initial-scale=1'><title>综合复习 | MySQL 讲解手册</title><style>
+:root {
+  --bg: #f4f7fb; --card: #ffffff; --ink: #172033; --muted: #5b657a; --line: #d9e4ef;
+  --primary: #2563eb; --primary-2: #0ea5a4; --soft: #e8f0fe; --code: #0f172a; --code-ink: #e2e8f0;
+  --good: #16a34a; --bad: #dc2626; --warning: #d97706; --shadow: 0 10px 30px rgba(23,32,51,.10);
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', sans-serif; line-height: 1.72; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 28px 22px 64px; }
+header.hero { background: linear-gradient(135deg, #1d4ed8, #0ea5a4); color: white; border-radius: 24px; padding: 30px; box-shadow: var(--shadow); margin-bottom: 22px; }
+header.hero h1 { margin: 0 0 8px; font-size: 30px; }
+header.hero p { margin: 6px 0; opacity: .94; }
+.nav { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0; }
+.nav a, .nav span { text-decoration: none; color: var(--primary); background: white; border: 1px solid var(--line); border-radius: 999px; padding: 8px 14px; font-size: 14px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 22px; margin: 18px 0; box-shadow: var(--shadow); }
+h2 { margin-top: 0; font-size: 22px; } h3 { margin-bottom: 8px; color: #1e3a8a; }
+.muted, .note { color: var(--muted); }
+.boundary { border-left: 4px solid var(--primary-2); background: #ecfdf5; padding: 12px 16px; border-radius: 12px; }
+pre { background: var(--code); color: var(--code-ink); border-radius: 16px; padding: 18px; overflow-x: auto; }
+code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+pre code { background: transparent; padding: 0; }
+.table-wrap { overflow-x: auto; } table { border-collapse: collapse; width: 100%; font-size: 14px; } th, td { border-bottom: 1px solid var(--line); padding: 10px 12px; vertical-align: top; } th { color: #334155; background: #f8fafc; }
+.badge { display: inline-flex; align-items: center; border-radius: 999px; background: var(--soft); color: var(--primary); padding: 6px 12px; font-size: 13px; }
+.step-bar { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin: 14px 0; }
+button { border: 1px solid var(--line); background: white; border-radius: 12px; padding: 9px 14px; cursor: pointer; color: var(--ink); }
+button:hover:not(:disabled) { border-color: var(--primary); color: var(--primary); } button:disabled { opacity: .45; cursor: not-allowed; }
+.scene { background: #f8fafc; border: 1px dashed var(--line); border-radius: 16px; padding: 16px; }
+.flow-svg { width: 100%; height: auto; margin-bottom: 14px; background: white; border-radius: 16px; }
+.flow-box { fill: #e8f0fe; stroke: #2563eb; stroke-width: 1.5; }
+.flow-box-2 { fill: #ecfdf5; stroke: #0ea5a4; stroke-width: 1.5; }
+.flow-arrow { stroke: #64748b; stroke-width: 2; fill: none; }
+.flow-text { font: 13px -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', sans-serif; fill: #172033; }
+.step-caption { min-height: 52px; background: var(--soft); border-radius: 14px; padding: 12px 16px; }
+.source summary, .source-sql summary { cursor: pointer; color: var(--primary); }
+.source p { margin: 8px 0; }
+.options { display: grid; gap: 10px; margin: 12px 0; }
+.options button { text-align: left; }
+.options .correct { background: #ecfdf5; border-color: var(--good); color: var(--good); }
+.options .wrong { background: #fef2f2; border-color: var(--bad); color: var(--bad); }
+.explanation { border: 1px solid var(--line); border-radius: 14px; padding: 14px; background: #f8fafc; }
+.hidden { display: none; }
+.join-tables { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.null-cell { color: var(--bad); font-style: italic; }
+#joinResult { margin-top: 16px; }
+.example { border-top: 1px solid var(--line); padding-top: 14px; }
+.example:first-of-type { border-top: 0; padding-top: 0; }
+.footer-links { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
+@media (max-width: 760px) { .join-tables { grid-template-columns: 1fr; } .wrap { padding: 16px; } }
+</style></head>
+<body><div class='wrap'><header class='hero'><h1>综合复习与后置综合题</h1><p>本页承接所有在单章前置条件尚未满足、但在 15 章主线完成后可以激活的综合题。激活规则：题目 <code>requires</code> 中的概念必须全部出现在已掌握集合中。</p></header>
+<nav class='nav'><a href="01-data-types.html">1. 数据类型</a><a href="02-ddl.html">2. DDL — 数据库对象定义</a><a href="03-constraints.html">3. 表约束 Constraints</a><a href="04-dml.html">4. DML — 数据操纵语言</a><a href="05-dql-basics.html">5. DQL — 查询基础子句</a><a href="06-operators.html">6. 条件、比较与逻辑运算符</a><a href="07-aggregate.html">7. 聚合函数与分组</a><a href="08-joins.html">8. 表连接与结果合并</a><a href="09-subqueries.html">9. 子查询概念与写法</a><a href="10-numeric-functions.html">10. 数值函数</a><a href="11-string-functions.html">11. 字符串函数</a><a href="12-date-time-functions.html">12. 日期与时间函数</a><a href="13-conversion-null.html">13. 高级函数、类型转换与 NULL 处理</a><a href="14-tcl-dcl.html">14. TCL / DCL — 事务与权限</a><a href="15-other-syntax.html">15. 其他语法元素</a><a href='16-integrated-review.html'>综合复习</a></nav>
+<div class='card'><h2>布尔激活函数</h2><pre><code>const LEARNED = new Set(["c1", "c2", "c3", "c4", "c5", "c6", "c7", "c8", "c9", "c10", "c11", "c12", "c13", "c14", "c15"]);
+const isActivated = (question) => question.requires.every(id => LEARNED.has(id));
+const activeQuestions = ALL_QUESTIONS.filter(isActivated);</code></pre><p class='muted'>未激活题目不会出现在早章正式测验；生成器会把它自动分配到第一个满足全部前置条件的章节，若单章都不满足，则放入本综合复习页。</p></div>
+<div class='card quiz-card'><h2>综合测验</h2><div id='quizList'><section class='quiz-question'><h3>1. 期末综合项目：设计学生选课库表并选择类型与约束，插入和更新数据，完成分组聚合、表连接、子查询、字符串与日期清洗、NULL 处理，最后用事务保证一组写操作一起提交或回滚。该题需要全部主线章节前置条件。</h3><div class='muted'>激活条件：c1, c2, c3, c4, c5, c6, c7, c8, c9, c10, c11, c12, c13, c14, c15</div><div class='options'><button type='button' data-i='0'>A. 可以放在第 1 章作为入门题</button><button type='button' data-i='1'>B. 应在全部 15 章主线内容完成后，在综合复习页激活</button><button type='button' data-i='2'>C. 只属于 DDL 约束题</button><button type='button' data-i='3'>D. 只要学过 SELECT 就可以完成</button></div><div class='explanation hidden'></div></section></div></div>
+<div class='footer-links'><a class='nav' href='15-other-syntax.html'>上一章</a><a class='nav' href='index.html'>返回目录</a></div>
+</div>
+<script>
+const QUESTIONS = [{"q": "期末综合项目：设计学生选课库表并选择类型与约束，插入和更新数据，完成分组聚合、表连接、子查询、字符串与日期清洗、NULL 处理，最后用事务保证一组写操作一起提交或回滚。该题需要全部主线章节前置条件。", "options": ["可以放在第 1 章作为入门题", "应在全部 15 章主线内容完成后，在综合复习页激活", "只属于 DDL 约束题", "只要学过 SELECT 就可以完成"], "answer": 1, "explain": "题目同时依赖类型、DDL、约束、DML、DQL、运算符、聚合、连接、子查询、函数、NULL 处理、TCL/DCL 等概念；requires 全部满足后才解锁。", "requires": ["c1", "c2", "c3", "c4", "c5", "c6", "c7", "c8", "c9", "c10", "c11", "c12", "c13", "c14", "c15"], "review": true}];
+document.querySelectorAll('.quiz-question').forEach((card, idx) => {
+  const q = QUESTIONS[idx];
+  card.querySelectorAll('button').forEach(btn => btn.onclick = () => {
+    const chosen = Number(btn.dataset.i);
+    card.querySelectorAll('button').forEach((b, bi) => { b.disabled = true; if (bi === q.answer) b.classList.add('correct'); });
+    if (chosen !== q.answer) btn.classList.add('wrong');
+    const ex = card.querySelector('.explanation'); ex.className='explanation'; ex.innerHTML = `<strong>解析：</strong>${q.explain}<br><span class='muted'>激活条件：${q.requires.join(', ')}</span>`;
+  });
+});
+</script></body></html>

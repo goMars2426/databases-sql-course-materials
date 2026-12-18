@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>子查询概念与写法 | MySQL 讲解手册</title>
+<style>
+:root {
+  --bg: #f4f7fb; --card: #ffffff; --ink: #172033; --muted: #5b657a; --line: #d9e4ef;
+  --primary: #2563eb; --primary-2: #0ea5a4; --soft: #e8f0fe; --code: #0f172a; --code-ink: #e2e8f0;
+  --good: #16a34a; --bad: #dc2626; --warning: #d97706; --shadow: 0 10px 30px rgba(23,32,51,.10);
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', sans-serif; line-height: 1.72; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 28px 22px 64px; }
+header.hero { background: linear-gradient(135deg, #1d4ed8, #0ea5a4); color: white; border-radius: 24px; padding: 30px; box-shadow: var(--shadow); margin-bottom: 22px; }
+header.hero h1 { margin: 0 0 8px; font-size: 30px; }
+header.hero p { margin: 6px 0; opacity: .94; }
+.nav { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0; }
+.nav a, .nav span { text-decoration: none; color: var(--primary); background: white; border: 1px solid var(--line); border-radius: 999px; padding: 8px 14px; font-size: 14px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 22px; margin: 18px 0; box-shadow: var(--shadow); }
+h2 { margin-top: 0; font-size: 22px; } h3 { margin-bottom: 8px; color: #1e3a8a; }
+.muted, .note { color: var(--muted); }
+.boundary { border-left: 4px solid var(--primary-2); background: #ecfdf5; padding: 12px 16px; border-radius: 12px; }
+pre { background: var(--code); color: var(--code-ink); border-radius: 16px; padding: 18px; overflow-x: auto; }
+code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+pre code { background: transparent; padding: 0; }
+.table-wrap { overflow-x: auto; } table { border-collapse: collapse; width: 100%; font-size: 14px; } th, td { border-bottom: 1px solid var(--line); padding: 10px 12px; vertical-align: top; } th { color: #334155; background: #f8fafc; }
+.badge { display: inline-flex; align-items: center; border-radius: 999px; background: var(--soft); color: var(--primary); padding: 6px 12px; font-size: 13px; }
+.step-bar { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin: 14px 0; }
+button { border: 1px solid var(--line); background: white; border-radius: 12px; padding: 9px 14px; cursor: pointer; color: var(--ink); }
+button:hover:not(:disabled) { border-color: var(--primary); color: var(--primary); } button:disabled { opacity: .45; cursor: not-allowed; }
+.scene { background: #f8fafc; border: 1px dashed var(--line); border-radius: 16px; padding: 16px; }
+.flow-svg { width: 100%; height: auto; margin-bottom: 14px; background: white; border-radius: 16px; }
+.flow-box { fill: #e8f0fe; stroke: #2563eb; stroke-width: 1.5; }
+.flow-box-2 { fill: #ecfdf5; stroke: #0ea5a4; stroke-width: 1.5; }
+.flow-arrow { stroke: #64748b; stroke-width: 2; fill: none; }
+.flow-text { font: 13px -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', sans-serif; fill: #172033; }
+.step-caption { min-height: 52px; background: var(--soft); border-radius: 14px; padding: 12px 16px; }
+.source summary, .source-sql summary { cursor: pointer; color: var(--primary); }
+.source p { margin: 8px 0; }
+.options { display: grid; gap: 10px; margin: 12px 0; }
+.options button { text-align: left; }
+.options .correct { background: #ecfdf5; border-color: var(--good); color: var(--good); }
+.options .wrong { background: #fef2f2; border-color: var(--bad); color: var(--bad); }
+.explanation { border: 1px solid var(--line); border-radius: 14px; padding: 14px; background: #f8fafc; }
+.hidden { display: none; }
+.join-tables { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.null-cell { color: var(--bad); font-style: italic; }
+#joinResult { margin-top: 16px; }
+.example { border-top: 1px solid var(--line); padding-top: 14px; }
+.example:first-of-type { border-top: 0; padding-top: 0; }
+.footer-links { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
+@media (max-width: 760px) { .join-tables { grid-template-columns: 1fr; } .wrap { padding: 16px; } }
+</style>
+</head>
+<body><div class="wrap">
+<header class="hero">
+  <h1>第 9 章：子查询概念与写法</h1>
+  <p>子查询是嵌套在另一个查询中的查询。非相关子查询可以独立执行一次；相关子查询引用外层查询列，对外层每行执行一次。单行子查询用比较符，多行子查询配合 IN、EXISTS、ANY、ALL；CTE 用 WITH 命名临时结果集。</p>
+  <p class="boundary">本章使用第 8 章连接和之前内容；函数类章节还未展开，不在子查询示例中提前调用后续函数。</p>
+</header>
+<nav class="nav"><a href="01-data-types.html">1. 数据类型</a><a href="02-ddl.html">2. DDL — 数据库对象定义</a><a href="03-constraints.html">3. 表约束 Constraints</a><a href="04-dml.html">4. DML — 数据操纵语言</a><a href="05-dql-basics.html">5. DQL — 查询基础子句</a><a href="06-operators.html">6. 条件、比较与逻辑运算符</a><a href="07-aggregate.html">7. 聚合函数与分组</a><a href="08-joins.html">8. 表连接与结果合并</a><a href="09-subqueries.html">9. 子查询概念与写法</a><a href="10-numeric-functions.html">10. 数值函数</a><a href="11-string-functions.html">11. 字符串函数</a><a href="12-date-time-functions.html">12. 日期与时间函数</a><a href="13-conversion-null.html">13. 高级函数、类型转换与 NULL 处理</a><a href="14-tcl-dcl.html">14. TCL / DCL — 事务与权限</a><a href="15-other-syntax.html">15. 其他语法元素</a><a href="16-integrated-review.html">综合复习</a></nav>
+<div class="card"><h2>本章节关键字与用途</h2><div class="table-wrap"><table><thead><tr><th>关键字 / 函数</th><th>层级</th><th>用途</th><th>仓库溯源</th></tr></thead><tbody><tr><td><code>单行子查询</code></td><td>【实操】</td><td>内层只返回一行，外层用 `=` `&gt;` `&lt;` 等比较符</td><td><details class="source"><summary>仓库出处</summary><p>`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）</p><details class="source-sql"><summary>原始溯源 SQL / 知识点摘录</summary><pre><code>SELECT PlaylistId, COUNT(TrackId) AS Nb_Track
+FROM PlaylistTrack
+GROUP BY PlaylistId
+ORDER BY Nb_Track DESC</code></pre><p class="muted">原始摘录可能包含课程后段的综合写法；本章节正式练习只使用本章及前置章节语法。</p></details></details></td></tr><tr><td><code>多行子查询</code></td><td>【实操】</td><td>内层返回多行，外层配合 `IN / EXISTS / ANY / ALL`</td><td><details class="source"><summary>仓库出处</summary><p>`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）</p><details class="source-sql"><summary>原始溯源 SQL / 知识点摘录</summary><pre><code>SELECT PlaylistId, COUNT(TrackId) AS Nb_Track
+FROM PlaylistTrack
+GROUP BY PlaylistId
+ORDER BY Nb_Track DESC</code></pre><p class="muted">原始摘录可能包含课程后段的综合写法；本章节正式练习只使用本章及前置章节语法。</p></details></details></td></tr><tr><td><code>相关子查询（Correlated）</code></td><td>【实操】</td><td>内层引用外层查询的列，对外层每行执行一次</td><td></td></tr><tr><td><code>非相关子查询</code></td><td>【课件】</td><td>内层独立于外层，只执行一次</td><td><details class="source"><summary>仓库出处</summary><p>`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）</p><details class="source-sql"><summary>原始溯源 SQL / 知识点摘录</summary><pre><code>SELECT PlaylistId, COUNT(TrackId) AS Nb_Track
+FROM PlaylistTrack
+GROUP BY PlaylistId
+ORDER BY Nb_Track DESC</code></pre><p class="muted">原始摘录可能包含课程后段的综合写法；本章节正式练习只使用本章及前置章节语法。</p></details></details></td></tr><tr><td><code>WHERE 中的子查询</code></td><td>【实操】</td><td>把内层结果作为外层 WHERE 的比较值</td><td><details class="source"><summary>仓库出处</summary><p>`subquery_practise.sql`（练习脚本，无页码）</p><details class="source-sql"><summary>原始溯源 SQL / 知识点摘录</summary><pre><code>SELECT name, salary
+FROM Employees
+WHERE salary &gt; (SELECT AVG(salary) FROM Employees)</code></pre><p class="muted">原始摘录可能包含课程后段的综合写法；本章节正式练习只使用本章及前置章节语法。</p></details></details></td></tr><tr><td><code>SELECT 列中的子查询</code></td><td>【实操】</td><td>在结果列中直接带出聚合对照值（如部门平均工资）</td><td><details class="source"><summary>仓库出处</summary><p>`subquery_practise.sql`（练习脚本，无页码）</p><details class="source-sql"><summary>原始溯源 SQL / 知识点摘录</summary><pre><code>SELECT
+ name,
+ salary,
+ department_id,
+ (SELECT AVG(salary) FROM Employees e2 WHERE e2.department_id = e1.department_id) as dept_avg_salary
+FROM Employees e1</code></pre><p class="muted">原始摘录可能包含课程后段的综合写法；本章节正式练习只使用本章及前置章节语法。</p></details></details></td></tr><tr><td><code>SELECT 1 配合 EXISTS</code></td><td>【实操】</td><td>只判断存在性，不关心返回具体列</td><td></td></tr><tr><td><code>CTE（WITH 子句）</code></td><td>【课件】</td><td>把复杂嵌套拆成命名临时结果集，提高可读性</td><td><details class="source"><summary>仓库出处</summary><p>`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）</p><details class="source-sql"><summary>原始溯源 SQL / 知识点摘录</summary><pre><code>/*The last question: Show the country of origin for each Director and their Gross earnings rounded to 0
+used to answer this question, even without needing to use a SELF JOIN - for example by grouping the data */
+USE movies</code></pre><p class="muted">原始摘录可能包含课程后段的综合写法；本章节正式练习只使用本章及前置章节语法。</p></details></details></td></tr></tbody></table></div></div>
+<div class="card"><h2>受控示例</h2><section class="example"><h3>单行子查询、多行子查询和相关子查询（补充示例）</h3><pre><code>-- 单行子查询：内层返回一个平均工资，外层用 &gt; 比较
+SELECT student_name, score
+FROM student
+WHERE score &gt; (
+  SELECT AVG(score)
+  FROM student
+);
+
+-- 多行子查询：内层返回一组 department_id，外层用 IN 匹配
+SELECT student_name, department_id
+FROM student
+WHERE department_id IN (
+  SELECT department_id
+  FROM department
+  WHERE budget &gt; 70000
+);
+
+-- 相关子查询：内层引用外层 e1.department_id
+SELECT e1.student_name, e1.score, e1.department_id
+FROM student AS e1
+WHERE e1.score &gt; (
+  SELECT AVG(e2.score)
+  FROM student AS e2
+  WHERE e2.department_id = e1.department_id
+);</code></pre><p class="note">单行结果适合 =、&gt;、&lt; 等比较；多行结果必须配合 IN、ANY、ALL、EXISTS 等多行语义；相关子查询执行次数与外层行数有关。</p></section><section class="example"><h3>EXISTS、SELECT 列中的子查询和 CTE（补充示例）</h3><pre><code>-- EXISTS 只判断内层是否存在返回行；SELECT 1 不关心具体列
+SELECT department_name
+FROM department AS d
+WHERE EXISTS (
+  SELECT 1
+  FROM student AS s
+  WHERE s.department_id = d.department_id
+    AND s.score &gt; 80
+);
+
+-- SELECT 列中的子查询：带出对照值
+SELECT e1.student_name, e1.score,
+       (SELECT AVG(e2.score)
+        FROM student AS e2
+        WHERE e2.department_id = e1.department_id) AS dept_avg
+FROM student AS e1;
+
+-- WITH 定义 CTE，把临时结果集命名后供主查询引用
+WITH high_score AS (
+  SELECT student_id, student_name, score
+  FROM student
+  WHERE score &gt; 80
+)
+SELECT student_name, score
+FROM high_score
+ORDER BY score DESC;</code></pre><p class="note">EXISTS 关注是否存在满足条件的行；ANY 表示与列表中任一值比较成立即可，ALL 表示与所有值比较都成立，SOME 是 ANY 的同义词。</p></section></div>
+
+<div class="card animation-card">
+  <h2>动画图解：子查询概念与写法</h2>
+  <div id="scene" class="scene"><svg class="flow-svg" viewBox="0 0 900 250" role="img" aria-label="子查询概念与写法 流程图"><rect class="flow-box" x="20" y="24" width="230" height="34" rx="14"/><text class="flow-text" x="36" y="46">内层子查询</text><path class="flow-arrow" d="M258 41 L334 41 M326 35 L334 41 L326 47"/><rect class="flow-box" x="350" y="24" width="230" height="34" rx="14"/><text class="flow-text" x="366" y="46">先得到值或集合</text><path class="flow-arrow" d="M588 41 L654 41 M646 35 L654 41 L646 47"/><rect class="flow-box" x="670" y="24" width="210" height="34" rx="14"/><text class="flow-text" x="686" y="46">AVG(score) / department_</text><rect class="flow-box-2" x="20" y="72" width="230" height="34" rx="14"/><text class="flow-text" x="36" y="94">外层查询</text><path class="flow-arrow" d="M258 89 L334 89 M326 83 L334 89 L326 95"/><rect class="flow-box-2" x="350" y="72" width="230" height="34" rx="14"/><text class="flow-text" x="366" y="94">消费内层结果</text><path class="flow-arrow" d="M588 89 L654 89 M646 83 L654 89 L646 95"/><rect class="flow-box-2" x="670" y="72" width="210" height="34" rx="14"/><text class="flow-text" x="686" y="94">WHERE score &gt; (...)</text><rect class="flow-box" x="20" y="120" width="230" height="34" rx="14"/><text class="flow-text" x="36" y="142">相关子查询</text><path class="flow-arrow" d="M258 137 L334 137 M326 131 L334 137 L326 143"/><rect class="flow-box" x="350" y="120" width="230" height="34" rx="14"/><text class="flow-text" x="366" y="142">引用外层列</text><path class="flow-arrow" d="M588 137 L654 137 M646 131 L654 137 L646 143"/><rect class="flow-box" x="670" y="120" width="210" height="34" rx="14"/><text class="flow-text" x="686" y="142">e2.dept = e1.dept</text><rect class="flow-box-2" x="20" y="168" width="230" height="34" rx="14"/><text class="flow-text" x="36" y="190">EXISTS / ANY / ALL / CTE</text><path class="flow-arrow" d="M258 185 L334 185 M326 179 L334 185 L326 191"/><rect class="flow-box-2" x="350" y="168" width="230" height="34" rx="14"/><text class="flow-text" x="366" y="190">存在性、多行比较、临时结果集</text><path class="flow-arrow" d="M588 185 L654 185 M646 179 L654 185 L646 191"/><rect class="flow-box-2" x="670" y="168" width="210" height="34" rx="14"/><text class="flow-text" x="686" y="190">SELECT 1 / WITH</text></svg><div class="table-wrap"><table><thead><tr><th>内层子查询</th><th>先得到值或集合</th><th>AVG(score) / department_id 列表</th></tr></thead><tbody><tr><td><code>外层查询</code></td><td>消费内层结果</td><td>WHERE score &gt; (...)</td></tr><tr><td><code>相关子查询</code></td><td>引用外层列</td><td>e2.dept = e1.dept</td></tr><tr><td><code>EXISTS / ANY / ALL / CTE</code></td><td>存在性、多行比较、临时结果集</td><td>SELECT 1 / WITH</td></tr></tbody></table></div></div>
+  <div class="step-bar">
+    <button id="prevBtn" type="button">上一步</button>
+    <button id="playBtn" type="button">播放</button>
+    <button id="nextBtn" type="button">下一步</button>
+    <span id="stepBadge" class="badge"></span>
+  </div>
+  <p id="stepCaption" class="step-caption"></p>
+</div>
+<script>
+const ANIM_STEPS = ["第 1 步：消费内层结果。WHERE score > (...)", "第 2 步：引用外层列。e2.dept = e1.dept", "第 3 步：存在性、多行比较、临时结果集。SELECT 1 / WITH"];
+let animStep = 0;
+function renderAnim() {
+  document.getElementById('stepBadge').textContent = `步骤 ${animStep + 1} / ${ANIM_STEPS.length}`;
+  document.getElementById('stepCaption').textContent = ANIM_STEPS[animStep];
+  document.getElementById('prevBtn').disabled = animStep === 0;
+  document.getElementById('nextBtn').disabled = animStep === ANIM_STEPS.length - 1;
+}
+document.getElementById('prevBtn').onclick = () => { animStep = Math.max(0, animStep - 1); renderAnim(); };
+document.getElementById('nextBtn').onclick = () => { animStep = Math.min(ANIM_STEPS.length - 1, animStep + 1); renderAnim(); };
+let animTimer = null;
+document.getElementById('playBtn').onclick = () => {
+  if (animTimer) { clearInterval(animTimer); animTimer = null; document.getElementById('playBtn').textContent = '播放'; return; }
+  document.getElementById('playBtn').textContent = '暂停';
+  animTimer = setInterval(() => { animStep = (animStep + 1) % ANIM_STEPS.length; renderAnim(); }, 1600);
+};
+renderAnim();
+</script>
+
+
+<div class="card quiz-card">
+  <h2>章节测验（按前置条件激活）</h2>
+  <p class="muted">当前页面已掌握概念：<code>c1 c2 c3 c4 c5 c6 c7 c8 c9</code>。题目只有在 <code>requires</code> 全部满足时才会进入正式测验；综合题会自动推迟到满足条件的章节或综合复习页。</p>
+  <div id="quizList"></div>
+</div>
+<script>
+const LEARNED = new Set(["c1", "c2", "c3", "c4", "c5", "c6", "c7", "c8", "c9"]);
+const QUESTIONS = [{"q": "内层查询不引用外层查询列，可以独立先执行一次，称为？", "options": ["相关子查询", "非相关子查询", "自连接", "交叉连接"], "answer": 1, "explain": "非相关子查询独立于外层；相关子查询引用外层列，通常对外层每行执行一次。", "requires": ["c9"]}, {"q": "子查询返回多行时，外层比较更适合使用？", "options": ["= 单独比较", "IN / EXISTS / ANY / ALL", "DEFAULT", "TRUNCATE"], "answer": 1, "explain": "多行结果不能直接用普通单行比较符；需要多行运算符或 EXISTS。", "requires": ["c9"]}, {"q": "EXISTS (SELECT 1 ...) 中的 1 表示？", "options": ["必须返回数值 1 才有意义", "只判断是否存在返回行，不关心具体返回列", "把外层结果限制为一行", "表示子查询优先级最高"], "answer": 1, "explain": "EXISTS 只关心内层是否能返回行；SELECT 1 是常见存在性写法。", "requires": ["c9"]}, {"q": "WITH high_score AS (...) 的作用是？", "options": ["创建数据库索引", "定义 CTE 命名临时结果集，供后续主查询引用", "授权访问 high_score 表", "把子查询结果永久写入磁盘表"], "answer": 1, "explain": "CTE 通过 WITH 定义临时命名结果集，提高复杂查询可读性。", "requires": ["c9"]}, {"q": "综合：找出平均成绩高于本专业平均成绩、且至少选过一门课程的学生姓名。这个题目同时依赖分组聚合、左连接/内连接和子查询。", "options": ["只适合放在第 5 章 DQL 基础", "只适合放在第 7 章聚合", "应在聚合、连接、子查询等前置条件全部满足后，放到综合复习", "只要出现 SELECT 就可以放在第 1 章"], "answer": 2, "explain": "综合题需要按 requires 条件激活；前置概念未全部满足时，不应作为早章正式测验。", "requires": ["c5", "c7", "c8", "c9"]}];
+function isActivated(q) { return q.requires.every(id => LEARNED.has(id)); }
+function renderQuiz() {
+  const list = document.getElementById('quizList');
+  list.innerHTML = '';
+  QUESTIONS.filter(isActivated).forEach((q, idx) => {
+    const card = document.createElement('section');
+    card.className = 'quiz-question';
+    const options = q.options.map((opt, i) => `<button type="button" data-i="${i}">${String.fromCharCode(65+i)}. ${opt}</button>`).join('');
+    card.innerHTML = `<h3>${idx+1}. ${q.q}</h3><div class="options">${options}</div><div class="explanation hidden"></div>`;
+    card.querySelectorAll('button').forEach(btn => btn.onclick = () => {
+      const chosen = Number(btn.dataset.i);
+      card.querySelectorAll('button').forEach((b, bi) => { b.disabled = true; if (bi === q.answer) b.classList.add('correct'); });
+      if (chosen !== q.answer) btn.classList.add('wrong');
+      const ex = card.querySelector('.explanation');
+      ex.className = 'explanation';
+      ex.innerHTML = `<strong>解析：</strong>${q.explain}<br><span class="muted">激活条件：${q.requires.join(', ')}</span>`;
+    });
+    list.appendChild(card);
+  });
+}
+renderQuiz();
+</script>
+<div class="footer-links">
+  <a class="nav" href="08-joins.html">上一章 / 返回目录</a>
+  <a class="nav" href="10-numeric-functions.html">下一章 / 综合复习</a>
+</div>
+</div></body></html>
