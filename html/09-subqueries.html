@@ -103,7 +103,7 @@ WHERE e1.score &gt; (
   SELECT AVG(e2.score)
   FROM student AS e2
   WHERE e2.department_id = e1.department_id
-);</code></pre><p class="sql-translation"><strong>SQL 逐段直译：</strong>单行子查询：内层先算出全体平均分，外层保留分数高于平均分的学生。多行子查询：内层返回预算大于 70000 的专业编号集合，外层用 IN 匹配本专业编号。相关子查询：内层引用外层当前学生的专业编号，按同专业平均分比较。</p><p class="intent"><strong>老师口播（这个例子在干什么）：</strong>这一小段 SQL 解决的是“单行子查询、多行子查询和相关子查询（补充示例）”。老师先带学生看它操作哪张表、哪一列或哪一行；看懂对象，再看命令，不用一开始就背完整语法。</p><p class="effect"><strong>学生看完要记住：</strong>看完这个例子，学生应该能在 SQL 里认出本章关键字的位置，并说出这条语句最后影响的是表结构、数据行还是查询结果。</p><p class="note">单行结果适合 =、&gt;、&lt; 等比较；多行结果必须配合 IN、ANY、ALL、EXISTS 等多行语义；相关子查询执行次数与外层行数有关。</p><p class="gap"><strong>边界提醒：这里没有覆盖到什么：</strong>这里只演示子查询常见写法。相关子查询为什么慢、子查询返回多行时报什么错、EXISTS 和 JOIN 谁更快、递归 CTE 怎么写，这次没有展开。</p></section><section class="example"><h3>EXISTS、SELECT 列中的子查询和 CTE（补充示例）</h3><pre><code>-- EXISTS 只判断内层是否存在返回行；SELECT 1 不关心具体列
+);</code></pre><p class="sql-translation"><strong>SQL 逐段直译：</strong>单行子查询：内层先算出全体平均分，外层保留分数高于平均分的学生。多行子查询：内层返回预算大于 70000 的专业编号集合，外层用 IN 匹配本专业编号。相关子查询：内层引用外层当前学生的专业编号，按同专业平均分比较。</p><p class="intent"><strong>这个例子在干什么：</strong>第一段内层先算出全体平均分，外层只保留分数高于这个平均分的学生，内层结果是单个值。第二段内层返回预算大于 70000 的专业编号集合，外层用 IN 匹配当前学生的专业编号。第三段是相关子查询：内层引用外层当前学生的 department_id，按同专业平均分比较。</p><p class="effect"><strong>看完要抓住的重点：</strong>看完要记住：内层只返回一行时，可以用 &gt;、=、&lt; 这类比较符；内层返回多行时，要配合 IN、ANY、ALL、EXISTS 等多行语义；相关子查询会引用外层行，对外层每一行都可能执行一次。</p><p class="note">单行结果适合 =、&gt;、&lt; 等比较；多行结果必须配合 IN、ANY、ALL、EXISTS 等多行语义；相关子查询执行次数与外层行数有关。</p><p class="gap"><strong>边界提醒：这里没有覆盖到什么：</strong>这里只演示子查询常见写法。相关子查询为什么慢、子查询返回多行时报什么错、EXISTS 和 JOIN 谁更快、递归 CTE 怎么写，这次没有展开。</p></section><section class="example"><h3>EXISTS、SELECT 列中的子查询和 CTE（补充示例）</h3><pre><code>-- EXISTS 只判断内层是否存在返回行；SELECT 1 不关心具体列
 SELECT department_name
 FROM department AS d
 WHERE EXISTS (
@@ -128,7 +128,7 @@ WITH high_score AS (
 )
 SELECT student_name, score
 FROM high_score
-ORDER BY score DESC;</code></pre><p class="sql-translation"><strong>SQL 逐段直译：</strong>EXISTS：只要内层存在某个专业下分数大于 80 的学生，这个专业就进入外层结果。SELECT 列子查询：为每个学生带出他所在专业的平均分。CTE：先用 WITH 把分数大于 80 的学生命名为 high_score，主查询再从这个临时结果里按分数排序取数。</p><p class="intent"><strong>老师口播（这个例子在干什么）：</strong>这一小段 SQL 解决的是“EXISTS、SELECT 列中的子查询和 CTE（补充示例）”。老师先带学生看它操作哪张表、哪一列或哪一行；看懂对象，再看命令，不用一开始就背完整语法。</p><p class="effect"><strong>学生看完要记住：</strong>看完这个例子，学生应该能在 SQL 里认出本章关键字的位置，并说出这条语句最后影响的是表结构、数据行还是查询结果。</p><p class="note">EXISTS 关注是否存在满足条件的行；ANY 表示与列表中任一值比较成立即可，ALL 表示与所有值比较都成立，SOME 是 ANY 的同义词。</p><p class="gap"><strong>边界提醒：这里没有覆盖到什么：</strong>这里只演示子查询常见写法。相关子查询为什么慢、子查询返回多行时报什么错、EXISTS 和 JOIN 谁更快、递归 CTE 怎么写，这次没有展开。</p></section></div>
+ORDER BY score DESC;</code></pre><p class="sql-translation"><strong>SQL 逐段直译：</strong>EXISTS：只要内层存在某个专业下分数大于 80 的学生，这个专业就进入外层结果。SELECT 列子查询：为每个学生带出他所在专业的平均分。CTE：先用 WITH 把分数大于 80 的学生命名为 high_score，主查询再从这个临时结果里按分数排序取数。</p><p class="intent"><strong>这个例子在干什么：</strong>第一段 EXISTS 只判断内层是否存在“本专业分数大于 80”的学生，不关心具体取哪一列，所以内层写 SELECT 1。第二段在 SELECT 列里放子查询，为每个学生带出他所在专业的平均分。第三段用 WITH 先把分数大于 80 的学生命名为 high_score 临时结果集，主查询再从这个结果里按分数排序取数。</p><p class="effect"><strong>看完要抓住的重点：</strong>看完要区分三种写法：EXISTS 是存在性判断，列子查询是把内层结果带出成结果列，CTE 是先命名临时结果集再复用。ANY 表示和集合中任一值成立即可，ALL 表示和所有值都成立，SOME 等同 ANY。</p><p class="note">EXISTS 关注是否存在满足条件的行；ANY 表示与列表中任一值比较成立即可，ALL 表示与所有值比较都成立，SOME 是 ANY 的同义词。</p><p class="gap"><strong>边界提醒：这里没有覆盖到什么：</strong>这里只演示子查询常见写法。相关子查询为什么慢、子查询返回多行时报什么错、EXISTS 和 JOIN 谁更快、递归 CTE 怎么写，这次没有展开。</p></section></div>
 
 <div class="card animation-card">
   <h2>动画图解：子查询概念与写法</h2>
