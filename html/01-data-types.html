@@ -26,6 +26,7 @@ pre { background: var(--code); color: var(--code-ink); border-radius: 16px; padd
 code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
 pre code { background: transparent; padding: 0; }
 .table-wrap { overflow-x: auto; } table { border-collapse: collapse; width: 100%; font-size: 14px; } th, td { border-bottom: 1px solid var(--line); padding: 10px 12px; vertical-align: top; } th { color: #334155; background: #f8fafc; }
+.mini-code { margin: 0; padding: 8px 10px; background: #f8fafc; border: 1px solid var(--line); border-radius: 10px; font-size: 12px; white-space: nowrap; }
 .badge { display: inline-flex; align-items: center; border-radius: 999px; background: var(--soft); color: var(--primary); padding: 6px 12px; font-size: 13px; }
 .step-bar { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin: 14px 0; }
 button { border: 1px solid var(--line); background: white; border-radius: 12px; padding: 9px 14px; cursor: pointer; color: var(--ink); }
@@ -101,7 +102,7 @@ sensor_value  DOUBLE   -- 双精度近似浮点
 profile       TEXT     -- 较长文本，例如简介、备注</code></pre><p class="note">TEXT 和 VARCHAR 不同：VARCHAR(M) 指定最大字符数；TEXT 适合较长、长度不确定的文本，具体最大长度由 TEXT 子类型决定。</p></section><section class="example type-card"><h3><code>一个字符等于一个字节吗？</code></h3><p>不一定。字符是逻辑上的一个文字符号，字节是计算机存储单位。英文字母在 utf8mb4 中通常 1 字节；常见汉字约 3 字节；emoji 或部分特殊字符可能 4 字节。判断能存多少“字”看字符长度，判断磁盘或网络字节数要看字符集编码。</p><pre><code>-- VARCHAR(60)：最多 60 个字符
 -- 60 个英文字母 ≈ 60 字节
 -- 60 个汉字在 utf8mb4 中可能接近 180 字节
--- BLOB、VARBINARY 等二进制类型才按字节管理内容</code></pre><p class="note">易错点：不要把 VARCHAR(60) 理解成“固定占 60 字节”，也不要把一个字符和一个字节画等号。</p><details class="source source-inline"><summary>仓库出处</summary><p>`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）</p></details></section><section class="example comprehensive-code"><h3>本章综合识别代码：一次识别所有数据类型</h3><pre><code>CREATE TABLE student_profile (
+-- BLOB、VARBINARY 等二进制类型才按字节管理内容</code></pre><p class="note">易错点：不要把 VARCHAR(60) 理解成“固定占 60 字节”，也不要把一个字符和一个字节画等号。</p></section><section class="example comprehensive-code"><h3>本章综合识别代码：一次识别所有数据类型</h3><pre><code>CREATE TABLE student_profile (
   student_id      INT,                        -- 整数编号
   lab_score       FLOAT,                      -- 单精度近似浮点
   sensor_value    DOUBLE,                     -- 双精度近似浮点
