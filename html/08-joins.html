@@ -104,7 +104,7 @@ LEFT JOIN enrollment AS e
 SELECT s.student_name, e.course_code
 FROM student AS s
 RIGHT JOIN enrollment AS e
-  ON s.student_id = e.student_id;</code></pre><p class="intent"><strong>老师口播（这个例子在干什么）：</strong>这一小段 SQL 解决的是“内连接、左连接和右连接（补充示例）”。老师先带学生看它操作哪张表、哪一列或哪一行；看懂对象，再看命令，不用一开始就背完整语法。</p><p class="effect"><strong>学生看完要记住：</strong>看完这个例子，学生应该能在 SQL 里认出本章关键字的位置，并说出这条语句最后影响的是表结构、数据行还是查询结果。</p><p class="note">ON 指定连接条件；AS 给表起别名；左连接重点是“左表不丢失，右表找不到时填 NULL”。</p><p class="gap"><strong>边界提醒：这里没有覆盖到什么：</strong>示例用简化学生/选课表，没有演示连接条件索引、重复连接列、NULL 对外连接结果的影响、多表连接顺序和 EXPLAIN；真实多表查询还要防止笛卡尔积和重复行膨胀。</p></section><section class="example"><h3>交叉连接、自连接和纵向合并（补充示例）</h3><pre><code>-- CROSS JOIN：左表每行与右表每行组合，不设连接条件
+  ON s.student_id = e.student_id;</code></pre><p class="intent"><strong>老师口播（这个例子在干什么）：</strong>这一小段 SQL 解决的是“内连接、左连接和右连接（补充示例）”。老师先带学生看它操作哪张表、哪一列或哪一行；看懂对象，再看命令，不用一开始就背完整语法。</p><p class="effect"><strong>学生看完要记住：</strong>看完这个例子，学生应该能在 SQL 里认出本章关键字的位置，并说出这条语句最后影响的是表结构、数据行还是查询结果。</p><p class="note">ON 指定连接条件；AS 给表起别名；左连接重点是“左表不丢失，右表找不到时填 NULL”。</p><p class="gap"><strong>边界提醒：这里没有覆盖到什么：</strong>这里用学生和选课这种小例子讲连接。连接字段有没有索引、重复列、NULL 对外连接的影响、多张表连接顺序和 EXPLAIN，真实查询里还要再检查。</p></section><section class="example"><h3>交叉连接、自连接和纵向合并（补充示例）</h3><pre><code>-- CROSS JOIN：左表每行与右表每行组合，不设连接条件
 SELECT s.student_name, c.course_name
 FROM student AS s
 CROSS JOIN course AS c;
@@ -119,7 +119,7 @@ LEFT JOIN student AS m
 -- UNION 纵向合并并去重；UNION ALL 保留重复行，通常性能更好
 SELECT student_name FROM student
 UNION ALL
-SELECT course_code FROM enrollment;</code></pre><p class="intent"><strong>老师口播（这个例子在干什么）：</strong>这一小段 SQL 解决的是“交叉连接、自连接和纵向合并（补充示例）”。老师先带学生看它操作哪张表、哪一列或哪一行；看懂对象，再看命令，不用一开始就背完整语法。</p><p class="effect"><strong>学生看完要记住：</strong>看完这个例子，学生应该能在 SQL 里认出本章关键字的位置，并说出这条语句最后影响的是表结构、数据行还是查询结果。</p><p class="note">NATURAL JOIN 按同名列自动连接，但不保证参照完整性；USING 可在同名列上简化连接条件。MySQL 不直接支持 FULL OUTER JOIN，可用 LEFT JOIN + UNION + RIGHT JOIN 模拟。</p><p class="gap"><strong>边界提醒：这里没有覆盖到什么：</strong>示例用简化学生/选课表，没有演示连接条件索引、重复连接列、NULL 对外连接结果的影响、多表连接顺序和 EXPLAIN；真实多表查询还要防止笛卡尔积和重复行膨胀。</p></section></div>
+SELECT course_code FROM enrollment;</code></pre><p class="intent"><strong>老师口播（这个例子在干什么）：</strong>这一小段 SQL 解决的是“交叉连接、自连接和纵向合并（补充示例）”。老师先带学生看它操作哪张表、哪一列或哪一行；看懂对象，再看命令，不用一开始就背完整语法。</p><p class="effect"><strong>学生看完要记住：</strong>看完这个例子，学生应该能在 SQL 里认出本章关键字的位置，并说出这条语句最后影响的是表结构、数据行还是查询结果。</p><p class="note">NATURAL JOIN 按同名列自动连接，但不保证参照完整性；USING 可在同名列上简化连接条件。MySQL 不直接支持 FULL OUTER JOIN，可用 LEFT JOIN + UNION + RIGHT JOIN 模拟。</p><p class="gap"><strong>边界提醒：这里没有覆盖到什么：</strong>这里用学生和选课这种小例子讲连接。连接字段有没有索引、重复列、NULL 对外连接的影响、多张表连接顺序和 EXPLAIN，真实查询里还要再检查。</p></section></div>
 
 
 <style>

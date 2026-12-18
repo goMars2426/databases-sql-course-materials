@@ -101,9 +101,9 @@ COMMIT;
 -- 如果中间出现错误，可以撤销未提交改动：
 -- ROLLBACK;
 -- 也可以回滚到保存点：
--- ROLLBACK TO SAVEPOINT after_debit;</code></pre><p class="intent"><strong>老师口播（这个例子在干什么）：</strong>这一小段 SQL 解决的是“提交、回滚、保存点（补充示例）”。老师先带学生看它操作哪张表、哪一列或哪一行；看懂对象，再看命令，不用一开始就背完整语法。</p><p class="effect"><strong>学生看完要记住：</strong>看完这个例子，学生应该能在 SQL 里认出本章关键字的位置，并说出这条语句最后影响的是表结构、数据行还是查询结果。</p><p class="note">COMMIT 提交事务，ROLLBACK 撤销未提交改动，SAVEPOINT 设置回滚点；TRANSACTION / SET TRANSACTION 用于事务边界和隔离设置。</p><p class="gap"><strong>边界提醒：这里没有覆盖到什么：</strong>示例没有演示隔离级别、锁等待、死锁、权限回收 REVOKE、角色继承和审计；真实事务还要考虑长事务、回滚日志和最小权限原则。</p></section><section class="example"><h3>权限授予（补充示例）</h3><pre><code>GRANT SELECT, INSERT, UPDATE
+-- ROLLBACK TO SAVEPOINT after_debit;</code></pre><p class="intent"><strong>老师口播（这个例子在干什么）：</strong>这一小段 SQL 解决的是“提交、回滚、保存点（补充示例）”。老师先带学生看它操作哪张表、哪一列或哪一行；看懂对象，再看命令，不用一开始就背完整语法。</p><p class="effect"><strong>学生看完要记住：</strong>看完这个例子，学生应该能在 SQL 里认出本章关键字的位置，并说出这条语句最后影响的是表结构、数据行还是查询结果。</p><p class="note">COMMIT 提交事务，ROLLBACK 撤销未提交改动，SAVEPOINT 设置回滚点；TRANSACTION / SET TRANSACTION 用于事务边界和隔离设置。</p><p class="gap"><strong>边界提醒：这里没有覆盖到什么：</strong>这里只讲提交、回滚、保存点和授权。隔离级别、锁等待、死锁、回收权限 REVOKE、角色继承和操作审计，真实事务和权限管理里还要再看。</p></section><section class="example"><h3>权限授予（补充示例）</h3><pre><code>GRANT SELECT, INSERT, UPDATE
 ON school.student
-TO &#x27;course_reviewer&#x27;@&#x27;localhost&#x27;;</code></pre><p class="intent"><strong>老师口播（这个例子在干什么）：</strong>这一小段 SQL 解决的是“权限授予（补充示例）”。老师先带学生看它操作哪张表、哪一列或哪一行；看懂对象，再看命令，不用一开始就背完整语法。</p><p class="effect"><strong>学生看完要记住：</strong>看完这个例子，学生应该能在 SQL 里认出本章关键字的位置，并说出这条语句最后影响的是表结构、数据行还是查询结果。</p><p class="note">GRANT 授予用户在指定对象上的操作权限；DCL 关注“谁可以做什么”，与 TCL 关注“改动如何提交或撤销”不同。</p><p class="gap"><strong>边界提醒：这里没有覆盖到什么：</strong>示例没有演示隔离级别、锁等待、死锁、权限回收 REVOKE、角色继承和审计；真实事务还要考虑长事务、回滚日志和最小权限原则。</p></section></div>
+TO &#x27;course_reviewer&#x27;@&#x27;localhost&#x27;;</code></pre><p class="intent"><strong>老师口播（这个例子在干什么）：</strong>这一小段 SQL 解决的是“权限授予（补充示例）”。老师先带学生看它操作哪张表、哪一列或哪一行；看懂对象，再看命令，不用一开始就背完整语法。</p><p class="effect"><strong>学生看完要记住：</strong>看完这个例子，学生应该能在 SQL 里认出本章关键字的位置，并说出这条语句最后影响的是表结构、数据行还是查询结果。</p><p class="note">GRANT 授予用户在指定对象上的操作权限；DCL 关注“谁可以做什么”，与 TCL 关注“改动如何提交或撤销”不同。</p><p class="gap"><strong>边界提醒：这里没有覆盖到什么：</strong>这里只讲提交、回滚、保存点和授权。隔离级别、锁等待、死锁、回收权限 REVOKE、角色继承和操作审计，真实事务和权限管理里还要再看。</p></section></div>
 
 <div class="card animation-card">
   <h2>动画图解：TCL / DCL — 事务与权限</h2>

@@ -95,12 +95,12 @@ button:hover:not(:disabled) { border-color: var(--primary); color: var(--primary
   SIGN(5)         AS sign_positive,
   SQRT(16)        AS square_root,
   GREATEST(3, 9, 5) AS greatest_value,
-  LEAST(3, 9, 5)    AS least_value;</code></pre><p class="intent"><strong>老师口播（这个例子在干什么）：</strong>这一小段 SQL 解决的是“常见数值函数（补充示例）”。老师先带学生看它操作哪张表、哪一列或哪一行；看懂对象，再看命令，不用一开始就背完整语法。</p><p class="effect"><strong>学生看完要记住：</strong>看完这个例子，学生应该能在 SQL 里认出本章关键字的位置，并说出这条语句最后影响的是表结构、数据行还是查询结果。</p><p class="note">ABS 返回绝对值；SIGN 返回 1、-1、0；SQRT 返回平方根；GREATEST 取列表最大，LEAST 取列表最小。</p><p class="gap"><strong>边界提醒：这里没有覆盖到什么：</strong>示例只处理标准数值输入，没有演示 NULL 参与数值函数、除零、浮点精度、负数开平方报错和大数溢出；真实业务还要规定非法输入的返回规则。</p></section><section class="example"><h3>在查询结果中使用数值函数（补充示例）</h3><pre><code>SELECT student_id,
+  LEAST(3, 9, 5)    AS least_value;</code></pre><p class="intent"><strong>老师口播（这个例子在干什么）：</strong>这一小段 SQL 解决的是“常见数值函数（补充示例）”。老师先带学生看它操作哪张表、哪一列或哪一行；看懂对象，再看命令，不用一开始就背完整语法。</p><p class="effect"><strong>学生看完要记住：</strong>看完这个例子，学生应该能在 SQL 里认出本章关键字的位置，并说出这条语句最后影响的是表结构、数据行还是查询结果。</p><p class="note">ABS 返回绝对值；SIGN 返回 1、-1、0；SQRT 返回平方根；GREATEST 取列表最大，LEAST 取列表最小。</p><p class="gap"><strong>边界提醒：这里没有覆盖到什么：</strong>这里只演示标准数字输入。NULL 参与计算、除零、浮点精度、负数开平方报错和大数溢出，真实业务里还要单独规定处理规则。</p></section><section class="example"><h3>在查询结果中使用数值函数（补充示例）</h3><pre><code>SELECT student_id,
        score,
        ABS(score - 60) AS distance_from_pass,
        GREATEST(score, 0) AS non_negative_score
 FROM student
-ORDER BY distance_from_pass;</code></pre><p class="intent"><strong>老师口播（这个例子在干什么）：</strong>这一小段 SQL 解决的是“在查询结果中使用数值函数（补充示例）”。老师先带学生看它操作哪张表、哪一列或哪一行；看懂对象，再看命令，不用一开始就背完整语法。</p><p class="effect"><strong>学生看完要记住：</strong>看完这个例子，学生应该能在 SQL 里认出本章关键字的位置，并说出这条语句最后影响的是表结构、数据行还是查询结果。</p><p class="note">数值函数常放在 SELECT 列或 WHERE/ORDER BY 的表达式中；函数输入来自已有列或字面量。</p><p class="gap"><strong>边界提醒：这里没有覆盖到什么：</strong>示例只处理标准数值输入，没有演示 NULL 参与数值函数、除零、浮点精度、负数开平方报错和大数溢出；真实业务还要规定非法输入的返回规则。</p></section></div>
+ORDER BY distance_from_pass;</code></pre><p class="intent"><strong>老师口播（这个例子在干什么）：</strong>这一小段 SQL 解决的是“在查询结果中使用数值函数（补充示例）”。老师先带学生看它操作哪张表、哪一列或哪一行；看懂对象，再看命令，不用一开始就背完整语法。</p><p class="effect"><strong>学生看完要记住：</strong>看完这个例子，学生应该能在 SQL 里认出本章关键字的位置，并说出这条语句最后影响的是表结构、数据行还是查询结果。</p><p class="note">数值函数常放在 SELECT 列或 WHERE/ORDER BY 的表达式中；函数输入来自已有列或字面量。</p><p class="gap"><strong>边界提醒：这里没有覆盖到什么：</strong>这里只演示标准数字输入。NULL 参与计算、除零、浮点精度、负数开平方报错和大数溢出，真实业务里还要单独规定处理规则。</p></section></div>
 
 <div class="card animation-card">
   <h2>动画图解：数值函数</h2>

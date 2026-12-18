@@ -97,11 +97,11 @@ LIMIT 10;
 SELECT DISTINCT birth_year
 FROM student
 ORDER BY birth_year DESC
-LIMIT 5;</code></pre><p class="intent"><strong>老师口播（这个例子在干什么）：</strong>这一小段 SQL 解决的是“基础查询骨架（补充示例）”。老师先带学生看它操作哪张表、哪一列或哪一行；看懂对象，再看命令，不用一开始就背完整语法。</p><p class="effect"><strong>学生看完要记住：</strong>看完这个例子，学生应该能在 SQL 里认出本章关键字的位置，并说出这条语句最后影响的是表结构、数据行还是查询结果。</p><p class="note">SELECT 指定结果列；FROM 指定来源表；ORDER BY 排序；LIMIT 限制返回行数；AS 简化结果列名或表名；DISTINCT 去除重复结果行。</p><p class="gap"><strong>边界提醒：这里没有覆盖到什么：</strong>示例没有展开多表连接、分组聚合、子查询和窗口函数；真实查询还需考虑索引、执行计划、NULL 排序稳定性、列名歧义以及大结果集分页。</p></section><section class="example"><h3>查询执行顺序直觉（补充示例，不引入后续语法）</h3><pre><code>SELECT student_name, email
+LIMIT 5;</code></pre><p class="intent"><strong>老师口播（这个例子在干什么）：</strong>这一小段 SQL 解决的是“基础查询骨架（补充示例）”。老师先带学生看它操作哪张表、哪一列或哪一行；看懂对象，再看命令，不用一开始就背完整语法。</p><p class="effect"><strong>学生看完要记住：</strong>看完这个例子，学生应该能在 SQL 里认出本章关键字的位置，并说出这条语句最后影响的是表结构、数据行还是查询结果。</p><p class="note">SELECT 指定结果列；FROM 指定来源表；ORDER BY 排序；LIMIT 限制返回行数；AS 简化结果列名或表名；DISTINCT 去除重复结果行。</p><p class="gap"><strong>边界提醒：这里没有覆盖到什么：</strong>这里只演示最基础的查询骨架。多表连接、分组统计、子查询、索引、执行计划、NULL 排序和大结果分页，这次没有展开。</p></section><section class="example"><h3>查询执行顺序直觉（补充示例，不引入后续语法）</h3><pre><code>SELECT student_name, email
 FROM student
 WHERE birth_year = 2004
 ORDER BY student_name
-LIMIT 3;</code></pre><p class="intent"><strong>老师口播（这个例子在干什么）：</strong>这一小段 SQL 解决的是“查询执行顺序直觉（补充示例，不引入后续语法）”。老师先带学生看它操作哪张表、哪一列或哪一行；看懂对象，再看命令，不用一开始就背完整语法。</p><p class="effect"><strong>学生看完要记住：</strong>看完这个例子，学生应该能在 SQL 里认出本章关键字的位置，并说出这条语句最后影响的是表结构、数据行还是查询结果。</p><p class="note">书写顺序常从 SELECT 开始，但数据库先找来源表、再按行筛选、再选择输出列、最后排序和限制行数；完整运算符在第 6 章展开。</p><p class="gap"><strong>边界提醒：这里没有覆盖到什么：</strong>示例没有展开多表连接、分组聚合、子查询和窗口函数；真实查询还需考虑索引、执行计划、NULL 排序稳定性、列名歧义以及大结果集分页。</p></section></div>
+LIMIT 3;</code></pre><p class="intent"><strong>老师口播（这个例子在干什么）：</strong>这一小段 SQL 解决的是“查询执行顺序直觉（补充示例，不引入后续语法）”。老师先带学生看它操作哪张表、哪一列或哪一行；看懂对象，再看命令，不用一开始就背完整语法。</p><p class="effect"><strong>学生看完要记住：</strong>看完这个例子，学生应该能在 SQL 里认出本章关键字的位置，并说出这条语句最后影响的是表结构、数据行还是查询结果。</p><p class="note">书写顺序常从 SELECT 开始，但数据库先找来源表、再按行筛选、再选择输出列、最后排序和限制行数；完整运算符在第 6 章展开。</p><p class="gap"><strong>边界提醒：这里没有覆盖到什么：</strong>这里只演示最基础的查询骨架。多表连接、分组统计、子查询、索引、执行计划、NULL 排序和大结果分页，这次没有展开。</p></section></div>
 
 <div class="card animation-card">
   <h2>动画图解：DQL — 查询基础子句</h2>
