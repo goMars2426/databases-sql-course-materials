@@ -7,7 +7,1018 @@
 > - 英文课件/题目下方附中文翻译；SQL 语句、关键字、表名和字段名保持原样。
 > 排除在外的 141 MB 大 SQL 未参与扫描。
 
-## 1. DDL — 数据库对象定义
+## 数据类型
+
+### INT
+
+- 出处：`S7_practice_db.sql`（练习脚本，无页码）
+
+```sql
+CREATE TABLE customers_raw (
+ customer_id INT PRIMARY KEY,
+ full_name VARCHAR(60),
+ email VARCHAR(80),
+ city VARCHAR(40),
+ phone VARCHAR(25),
+ signup_date VARCHAR(20), -- text! mostly DD/MM/YYYY
+ last_login_unix INT -- Unix timestamp (seconds since 1970-01-01 UTC)
+)
+```
+
+- 出处：`Advanced-Data Manipulation 1.pdf`，第 1 页（完整知识点块）
+
+**课件原文**
+
+> Introduction to
+> Advanced-
+> Data
+> Manipulation 1
+> Professors (Visiting):
+> Dr. Hareesh (何玄)
+> Zhong WeiBing (仲伟冰)
+
+**中文翻译**
+
+> 高级入门-Data手法1 教授（客座）：何玄博士 仲伟冰
+
+- 出处：`1. Class excercise nested queries (Q&A).docx`（练习题文档，题目 + 参考答案）
+
+**题目（英文原文）**
+
+> Business Problem 5: Attendance Issues
+> Scenario: Student services needs to identify students with below-average attendance for intervention.
+> Decomposition Steps:
+> What's the average attendance rate across all course assignments?
+> Which students have attendance below this average?
+> Write the SQL:
+
+**题目（中文翻译）**
+
+> Business Problem 5: Attendance Issues Scenario: Student services needs to identify students with below-average attendance for intervention. Decomposition Steps: What's the average attendance rate across all course assignments? Which students have attendance below this average? Write the SQL:
+
+
+- 该题未在题目块内嵌 SQL，完整参考解答见文档文末 Part 参考答案汇总。
+
+- 出处：`Question_with_Answers-2025mid_term_SET_A(updated).docx`，第 2 题（题干选项 + 正确答案）
+
+**题目（英文原文）**
+
+> 2. The process of transforming raw facts into meaningful information is called:
+> A) Data processing
+> B) Information cycle
+> C) Knowledge conversion
+> D) Data mining
+
+**题目（中文翻译）**
+
+> 2. 将原始事实转化为有意义的信息的过程称为： A）数据处理 B）信息循环 C）知识转换 D）数据挖掘
+
+**正确答案**：A) Data processing
+
+### FLOAT
+
+- 出处：`DDL.pdf`，第 16 页（完整知识点块）
+
+**课件原文**
+
+> Common Numeric Data Types
+> 16
+> INT − A normal-sized integer that can be signed or unsigned. If
+> signed, the allowable range is from -2147483648 to 2147483647.
+> FLOAT − A floating-point number that cannot be unsigned.
+> Decimal precision can go to 24 places for a FLOAT.
+> DOUBLE − A double precision ﬂoaƟng-point number that cannot
+> be unsigned. Decimal precision can go to 53 places for a DOUBLE.
+> REAL is a synonym for DOUBLE.
+> DECIMAL(M,D) − An unpacked floating-point number that cannot
+> be unsigned. In the unpacked decimals, each decimal
+> corresponds to one byte. Defining the display length (M) and the
+> number of decimals (D) is required. NUMERIC is a synonym for
+> DECIMAL.
+> Common Numeric
+> Data Types
+> DOUBLE
+> FLOAT
+> INT
+> DECIMAL
+
+**中文翻译**
+
+> Common Numeric Data Types 16 INT − A normal-sized integer that can be signed or unsigned. If signed, the allowable range is from -2147483648 to 2147483647. FLOAT − A floating-point number that cannot be unsigned. Decimal precision can go to 24 places for a FLOAT. DOUBLE − A double precision ﬂoaƟng-point number that cannot be unsigned. Decimal precision can go to 53 places for a DOUBLE. REAL is a synonym for DOUBLE. DECIMAL(M,D) − An unpacked floating-point number that cannot be unsigned. In the unpacked decimals, each decimal corresponds to one byte. Defining the display length (M) and the number of decimals (D) is required. NUMERIC is a synonym for DECIMAL. Common Numeric Data Types DOUBLE FLOAT INT DECIMAL
+
+### DOUBLE
+
+- 出处：`DDL.pdf`，第 16 页（完整知识点块）
+
+**课件原文**
+
+> Common Numeric Data Types
+> 16
+> INT − A normal-sized integer that can be signed or unsigned. If
+> signed, the allowable range is from -2147483648 to 2147483647.
+> FLOAT − A floating-point number that cannot be unsigned.
+> Decimal precision can go to 24 places for a FLOAT.
+> DOUBLE − A double precision ﬂoaƟng-point number that cannot
+> be unsigned. Decimal precision can go to 53 places for a DOUBLE.
+> REAL is a synonym for DOUBLE.
+> DECIMAL(M,D) − An unpacked floating-point number that cannot
+> be unsigned. In the unpacked decimals, each decimal
+> corresponds to one byte. Defining the display length (M) and the
+> number of decimals (D) is required. NUMERIC is a synonym for
+> DECIMAL.
+> Common Numeric
+> Data Types
+> DOUBLE
+> FLOAT
+> INT
+> DECIMAL
+
+**中文翻译**
+
+> Common Numeric Data Types 16 INT − A normal-sized integer that can be signed or unsigned. If signed, the allowable range is from -2147483648 to 2147483647. FLOAT − A floating-point number that cannot be unsigned. Decimal precision can go to 24 places for a FLOAT. DOUBLE − A double precision ﬂoaƟng-point number that cannot be unsigned. Decimal precision can go to 53 places for a DOUBLE. REAL is a synonym for DOUBLE. DECIMAL(M,D) − An unpacked floating-point number that cannot be unsigned. In the unpacked decimals, each decimal corresponds to one byte. Defining the display length (M) and the number of decimals (D) is required. NUMERIC is a synonym for DECIMAL. Common Numeric Data Types DOUBLE FLOAT INT DECIMAL
+
+- 出处：`1. Class excercise nested queries (Q&A).docx`（练习题文档，题目 + 参考答案）
+
+**题目（英文原文）**
+
+> Question 7: Double Nested Subquery
+> Task: Find the course with the highest fee amount in the institute.
+> Expected Output: Course code, name, and fee amount of the most expensive course.
+
+**题目（中文翻译）**
+
+> Question 7: Double Nested Subquery Task: Find the course with the highest fee amount in the institute. Expected Output: Course code, name, and fee amount of the most expensive course.
+
+
+- 该题未在题目块内嵌 SQL，完整参考解答见文档文末 Part 参考答案汇总。
+
+### DECIMAL(M,D)
+
+- 出处：`S7_practice_db.sql`（练习脚本，无页码）
+
+```sql
+CREATE TABLE orders (
+ order_id INT PRIMARY KEY,
+ customer_id INT,
+ order_date DATE,
+ amount DECIMAL(10,2),
+ status VARCHAR(12)
+)
+```
+
+- 出处：`Advanced-Data Manipulation 1.pdf`，第 11 页（完整知识点块）
+
+**课件原文**
+
+> sub-queries in SQL
+> Organization 组
+> 织
+> Step 1: Create Two Tables
+> -- Create Employees table
+> CREATE TABLE Employees (
+> employee_id INT PRIMARY KEY,
+> name VARCHAR(50),
+> department_id INT,
+> salary DECIMAL(10,2)
+> );
+> -- Create Departments table
+> CREATE TABLE Departments (
+> department_id INT PRIMARY KEY,
+> department_name VARCHAR(50),
+> budget DECIMAL(12,2)
+> );
+> Step 2: Insert Sample Data
+> -- Insert into Departments
+> INSERT INTO Departments VALUES
+> (1, 'IT', 100000),
+> (2, 'Sales', 80000),
+> (3, 'HR', 60000);
+> -- Insert into Employees
+> INSERT INTO Employees VALUES
+> (1, 'Alice Johnson', 1, 75000),
+> (2, 'Bob Smith', 1, 82000),
+> (3, 'Carol Davis', 2, 65000),
+> (4, 'David Wilson', 2, 58000),
+> (5, 'Eva Brown', 3, 55000),
+> (6, 'Frank Miller', 1, 90000);
+> Step 3: Subquery Examples
+> Example 1: Subquery in WHERE
+> clause (Single Value)
+> Find employees who earn more than
+> the average salary
+> SELECT name, salary
+> FROM Employees
+> WHERE salary > (SELECT AVG(salary)
+> FROM Employees);
+> Example 2: Subquery with IN operator (Multiple
+> Values)
+> Find employees in departments with budget over
+> $70,000
+> SELECT name, department_id
+> FROM Employees
+> WHERE department_id IN (
+> SELECT department_id
+> FROM Departments
+> WHERE budget > 70000 );
+
+**中文翻译**
+
+> SQL 组织组织中的子查询第 1 步：创建两个表 -- Create Employees table CREATE TABLE Employees ( employee_id INT PRIMARY KEY, name VARCHAR(50), department_id INT, salary DECIMAL(10,2) ); -- Create Departments table CREATE TABLE Departments ( department_id INT PRIMARY KEY, department_name VARCHAR(50), budget DECIMAL(12,2) );步骤 2：插入样本数据 -- Insert into Departments INSERT INTO Departments VALUES (1, 'IT', 100000), (2, 'Sales', 80000), (3, 'HR', 60000); -- Insert into Employees 插入员工值 (1, 'Alice Johnson', 1, 75000), (2, 'Bob Smith', 1, 82000), (3, 'Carol Davis', 2, 65000), (4, 'David Wilson', 2, 58000), (5, 'Eva Brown', 3, 55000), (6, '弗兰克·米勒', 1, 90000);步骤 3：子查询示例 示例 1：WHERE 子句中的子查询（单值） 查找收入高于平均工资的员工 SELECT name, salary FROM 员工 WHERE salary > (SELECT AVG(salary) FROM Employees); Example 2: Subquery with IN operator (Multiple Values) 查找预算超过 70,000 美元的部门中的员工 SELECT name, department_id FROM 员工 WHERE department_id IN ( SELECT department_id FROM 部门WHERE budget > 70000 );
+
+- 出处：`1. Class excercise nested queries (Q&A).docx`（练习题文档：参考答案汇总 / 建表脚本）
+
+
+**参考答案 / 脚本**
+
+```sql
+SQL Script copy:
+-- Create Database
+CREATE DATABASE FCI_Institute;
+USE FCI_Institute;
+-- Table 1: Students information
+CREATE TABLE Students (
+student_id INT PRIMARY KEY AUTO_INCREMENT,
+student_code VARCHAR(20) UNIQUE NOT NULL,
+full_name VARCHAR(100) NOT NULL,
+gender ENUM('Male', 'Female'),
+date_of_birth DATE,
+nationality VARCHAR(50),
+id_number VARCHAR(18) UNIQUE,
+wechat_id VARCHAR(50),
+phone_number VARCHAR(20),
+enrollment_date DATE,
+current_level ENUM('A1', 'A2', 'B1', 'B2', 'C1')
+);
+-- Table 2: Courses information
+CREATE TABLE Courses (
+course_id INT PRIMARY KEY AUTO_INCREMENT,
+course_code VARCHAR(20) UNIQUE NOT NULL,
+course_name VARCHAR(100) NOT NULL,
+language_level ENUM('A1', 'A2', 'B1', 'B2', 'C1'),
+course_hours INT,
+fee_amount DECIMAL(10,2),
+start_date DATE,
+end_date DATE,
+schedule_info VARCHAR(100),
+max_capacity INT,
+is_active BOOLEAN DEFAULT TRUE
+);
+-- Table 3: Instructors information
+CREATE TABLE Instructors (
+instructor_id INT PRIMARY KEY AUTO_INCREMENT,
+employee_code VARCHAR(20) UNIQUE NOT NULL,
+full_name VARCHAR(100) NOT NULL,
+nationality VARCHAR(50),
+specialization VARCHAR(100),
+hire_date DATE,
+phone_number VARCHAR(20),
+email VARCHAR(100),
+monthly_salary DECIMAL(10,2), …
+```
+
+- 出处：`Question_with_Answers-2025mid_term_SET_B(updated).docx`，第 22 题（题干选项 + 正确答案）
+
+**题目（英文原文）**
+
+> 22. Which data type is suitable for storing monetary values?
+
+**题目（中文翻译）**
+
+> 22. Which data type is suitable for storing monetary values?
+
+**正确答案**：C) DECIMAL
+
+### CHAR(M)
+
+- 出处：`S7_practice_db.sql`（练习脚本，无页码）
+
+```sql
+CREATE DATABASE s7_practice
+ CHARACTER SET utf8mb4
+ COLLATE utf8mb4_0900_ai_ci
+```
+
+- 出处：`Advanced-Data Manipulation 1.pdf`，第 11 页（完整知识点块）
+
+**课件原文**
+
+> sub-queries in SQL
+> Organization 组
+> 织
+> Step 1: Create Two Tables
+> -- Create Employees table
+> CREATE TABLE Employees (
+> employee_id INT PRIMARY KEY,
+> name VARCHAR(50),
+> department_id INT,
+> salary DECIMAL(10,2)
+> );
+> -- Create Departments table
+> CREATE TABLE Departments (
+> department_id INT PRIMARY KEY,
+> department_name VARCHAR(50),
+> budget DECIMAL(12,2)
+> );
+> Step 2: Insert Sample Data
+> -- Insert into Departments
+> INSERT INTO Departments VALUES
+> (1, 'IT', 100000),
+> (2, 'Sales', 80000),
+> (3, 'HR', 60000);
+> -- Insert into Employees
+> INSERT INTO Employees VALUES
+> (1, 'Alice Johnson', 1, 75000),
+> (2, 'Bob Smith', 1, 82000),
+> (3, 'Carol Davis', 2, 65000),
+> (4, 'David Wilson', 2, 58000),
+> (5, 'Eva Brown', 3, 55000),
+> (6, 'Frank Miller', 1, 90000);
+> Step 3: Subquery Examples
+> Example 1: Subquery in WHERE
+> clause (Single Value)
+> Find employees who earn more than
+> the average salary
+> SELECT name, salary
+> FROM Employees
+> WHERE salary > (SELECT AVG(salary)
+> FROM Employees);
+> Example 2: Subquery with IN operator (Multiple
+> Values)
+> Find employees in departments with budget over
+> $70,000
+> SELECT name, department_id
+> FROM Employees
+> WHERE department_id IN (
+> SELECT department_id
+> FROM Departments
+> WHERE budget > 70000 );
+
+**中文翻译**
+
+> SQL 组织组织中的子查询第 1 步：创建两个表 -- Create Employees table CREATE TABLE Employees ( employee_id INT PRIMARY KEY, name VARCHAR(50), department_id INT, salary DECIMAL(10,2) ); -- Create Departments table CREATE TABLE Departments ( department_id INT PRIMARY KEY, department_name VARCHAR(50), budget DECIMAL(12,2) );步骤 2：插入样本数据 -- Insert into Departments INSERT INTO Departments VALUES (1, 'IT', 100000), (2, 'Sales', 80000), (3, 'HR', 60000); -- Insert into Employees 插入员工值 (1, 'Alice Johnson', 1, 75000), (2, 'Bob Smith', 1, 82000), (3, 'Carol Davis', 2, 65000), (4, 'David Wilson', 2, 58000), (5, 'Eva Brown', 3, 55000), (6, '弗兰克·米勒', 1, 90000);步骤 3：子查询示例 示例 1：WHERE 子句中的子查询（单值） 查找收入高于平均工资的员工 SELECT name, salary FROM 员工 WHERE salary > (SELECT AVG(salary) FROM Employees); Example 2: Subquery with IN operator (Multiple Values) 查找预算超过 70,000 美元的部门中的员工 SELECT name, department_id FROM 员工 WHERE department_id IN ( SELECT department_id FROM 部门WHERE budget > 70000 );
+
+- 出处：`1. Class excercise question SELECT with WHERE.docx`（练习题文档，题目 + 参考答案）
+
+**题目（英文原文）**
+
+> 5. Find students enrolled in March 2024
+> 16. Find students who are NOT Chinese nationals
+> 17. Show courses with exactly 60 course hours
+> 18. List instructors whose names contain 'Wang'
+> 19. Find students born in the 1990s
+> 20. Show courses that cost between 2500 and 4000 RMB
+> 21. Find students with missing WeChat ID (NULL values)
+> 22. List instructors with salary not equal to 25000
+> 23. Show students enrolled on weekends (Saturday or Sunday)
+> 24. Find courses with 'Intermediate' in the name AND B1 level
+> 25. List students who are either French OR at C1 level
+> Advanced Questions (26-35)
+> 26. Find students with Chinese nationality born in May
+> 27. Show courses starting in March with capacity over 15 students
+> 28. List instructors hired in the last quarter of 2023
+> 29. Find students whose phone numbers start with '+86-138'
+> 30. Show courses that are A1 level AND active AND cost less than 3000
+> 31. Find students born on weekdays (Monday to Friday)
+> 32. Show courses with odd-numbered capacity
+> 33. List instructors with salary ending in '000'
+> 34. Find students with ID numbers exactly 18 characters long
+> 35. Show courses that don't have 'Beginner' in the name
+
+**题目（中文翻译）**
+
+> 5. 查找 2024 年 3 月入学的学生 16. 查找非中国公民的学生 17. 显示正好 60 学时的课程 18. 列出姓名中包含“Wang”的讲师 19. 查找 1990 年代出生的学生 20. 显示费用在 2500 到 4000 人民币之间的课程 21. Find students with missing WeChat ID (NULL values) 22. 列出工资不等于 25000 的讲师 23.显示周末（周六或周日）注册的学生 24. 查找名称中带有“Intermediate”且 B1 级别的课程 25. 列出法语或 C1 级别的学生 高级问题 (26-35) 26. 查找 5 月出生的中国籍学生 27. 显示 3 月份开始且容量超过 15 名学生的课程 28. 列出 2023 年最后一个季度聘用的讲师 29. 查找电话号码以'+86-138' 30. 显示 A1 级别且有效且费用低于 3000 的课程 31. 查找工作日（周一至周五）出生的学生 32. 显示奇数容量的课程 33. 列出薪资以 '000' 结尾的教师 34. 查找 ID 号恰好为 18 个字符长的学生 35. 显示名称中不包含“初学者”的课程
+
+**参考答案**（SQL 原样）
+
+```sql
+SELECT full_name, enrollment_date
+FROM Students
+WHERE enrollment_date BETWEEN '2024-03-01' AND '2024-03-31';
+DIY Questions
+SQL SELECT & WHERE Practice Questions
+Basic Questions (1-15)
+Find all Chinese students
+Show names and contact info of female students
+Find courses with fees more than 3000 RMB
+List French instructors with salary above 20000
+Find students enrolled in March 2024
+Find all active courses starting in March 2024
+Show students at B1 level or higher
+List instructors hired in 2023
+Find courses with capacity between 10 and 20 students
+Show Chinese students born after 2000
+Find students whose names start with 'Li'
+List courses that are either A1 level or have fees less than 3000
+Show inactive instructors or those with salary below 20000
+Find students with WeChat ID containing '88'
+List courses ending before July 2024
+Intermediate Questions (16-25)
+```
+
+- 出处：`Question_with_Answers-2025mid_term_SET_A(updated).docx`，第 22 题（题干选项 + 正确答案）
+
+**题目（英文原文）**
+
+> 22. What data type would be most appropriate for storing student names?
+> A) INT
+> B) VARCHAR
+> C) DATE
+> D) BOOLEAN
+
+**题目（中文翻译）**
+
+> 22. What data type would be most appropriate for storing student names? A) INT B) VARCHAR C) DATE D) BOOLEAN
+
+**正确答案**：B) VARCHAR
+
+### VARCHAR(M)
+
+- 出处：`S7_practice_db.sql`（练习脚本，无页码）
+
+```sql
+CREATE TABLE customers_raw (
+ customer_id INT PRIMARY KEY,
+ full_name VARCHAR(60),
+ email VARCHAR(80),
+ city VARCHAR(40),
+ phone VARCHAR(25),
+ signup_date VARCHAR(20), -- text! mostly DD/MM/YYYY
+ last_login_unix INT -- Unix timestamp (seconds since 1970-01-01 UTC)
+)
+```
+
+- 出处：`Advanced-Data Manipulation 1.pdf`，第 11 页（完整知识点块）
+
+**课件原文**
+
+> sub-queries in SQL
+> Organization 组
+> 织
+> Step 1: Create Two Tables
+> -- Create Employees table
+> CREATE TABLE Employees (
+> employee_id INT PRIMARY KEY,
+> name VARCHAR(50),
+> department_id INT,
+> salary DECIMAL(10,2)
+> );
+> -- Create Departments table
+> CREATE TABLE Departments (
+> department_id INT PRIMARY KEY,
+> department_name VARCHAR(50),
+> budget DECIMAL(12,2)
+> );
+> Step 2: Insert Sample Data
+> -- Insert into Departments
+> INSERT INTO Departments VALUES
+> (1, 'IT', 100000),
+> (2, 'Sales', 80000),
+> (3, 'HR', 60000);
+> -- Insert into Employees
+> INSERT INTO Employees VALUES
+> (1, 'Alice Johnson', 1, 75000),
+> (2, 'Bob Smith', 1, 82000),
+> (3, 'Carol Davis', 2, 65000),
+> (4, 'David Wilson', 2, 58000),
+> (5, 'Eva Brown', 3, 55000),
+> (6, 'Frank Miller', 1, 90000);
+> Step 3: Subquery Examples
+> Example 1: Subquery in WHERE
+> clause (Single Value)
+> Find employees who earn more than
+> the average salary
+> SELECT name, salary
+> FROM Employees
+> WHERE salary > (SELECT AVG(salary)
+> FROM Employees);
+> Example 2: Subquery with IN operator (Multiple
+> Values)
+> Find employees in departments with budget over
+> $70,000
+> SELECT name, department_id
+> FROM Employees
+> WHERE department_id IN (
+> SELECT department_id
+> FROM Departments
+> WHERE budget > 70000 );
+
+**中文翻译**
+
+> SQL 组织组织中的子查询第 1 步：创建两个表 -- Create Employees table CREATE TABLE Employees ( employee_id INT PRIMARY KEY, name VARCHAR(50), department_id INT, salary DECIMAL(10,2) ); -- Create Departments table CREATE TABLE Departments ( department_id INT PRIMARY KEY, department_name VARCHAR(50), budget DECIMAL(12,2) );步骤 2：插入样本数据 -- Insert into Departments INSERT INTO Departments VALUES (1, 'IT', 100000), (2, 'Sales', 80000), (3, 'HR', 60000); -- Insert into Employees 插入员工值 (1, 'Alice Johnson', 1, 75000), (2, 'Bob Smith', 1, 82000), (3, 'Carol Davis', 2, 65000), (4, 'David Wilson', 2, 58000), (5, 'Eva Brown', 3, 55000), (6, '弗兰克·米勒', 1, 90000);步骤 3：子查询示例 示例 1：WHERE 子句中的子查询（单值） 查找收入高于平均工资的员工 SELECT name, salary FROM 员工 WHERE salary > (SELECT AVG(salary) FROM Employees); Example 2: Subquery with IN operator (Multiple Values) 查找预算超过 70,000 美元的部门中的员工 SELECT name, department_id FROM 员工 WHERE department_id IN ( SELECT department_id FROM 部门WHERE budget > 70000 );
+
+- 出处：`Group Activity 2 – Design to SQL Workshop(1).docx`（练习题文档：场景说明）
+
+**原文**
+
+> Group Activity 2 – Build the FCI Database (Simple SQL)
+> Case: Sino-French International Education Center (FCI), Shanghai
+> Chapter: Building Tables with SQL
+> Format: Team activity (5 students)
+> Time: 45 minutes
+> SQL you will use: CREATE DATABASE, USE, CREATE TABLE, ALTER TABLE (only to fix mistakes), INSERT INTO ... VALUES
+> Not yet: SELECT, JOIN, UPDATE, DELETE
+> Input: Your team's design sheet from the Group Activity 1 exercise (entities, columns, keys)
+> Output: teamname_activity2.sql + this sheet filled in
+> Rule: You do not see the template file until Part H. Build first, compare later.
+> Part A – Review Your Design Sheet
+> Open your Group Activity 1 design sheet. As a team, look at it and answer:
+> A1. How many tables does your design have? ______
+> A2. Read each table aloud. Does every table have:
+> A3. Which table is your most important one? (usually Students, Courses, or the enrollment table)
+> Part B – Create the Database
+> B1. Type and run this:
+> sql
+> CREATE DATABASE FCI_Institute;
+> USE FCI_Institute;
+> B2. Did it run without error? ☐ Yes ☐ No — write the error: ______________
+> Part C – List Your Tables in Order
+> If a table uses an ID from another table, the other table must be created first.
+> Write your t …
+
+**中文翻译**
+
+> Group Activity 2 – Build the FCI Database (Simple SQL) 案例：上海中法国际教育中心 (FCI) 章节：用 SQL 建表 格式：团队活动（5 名学生） 时间：45 分钟 SQL you will use: CREATE DATABASE, USE, CREATE TABLE, ALTER TABLE (only to fix mistakes), INSERT INTO ... VALUES Not yet: SELECT, JOIN, UPDATE, DELETE Input: Your team's design sheet from the Group Activity 1 exercise (entities, columns, keys) 输出：teamname_activity2.sql + 此表填写 规则：直到 H 部分才能看到模板文件。先构建，稍后比较。 A 部分 - 检查您的设计表 Open your Group Activity 1 design sheet. As a team, look at it and answer: A1。您的设计有多少张桌子？ ______ A2。大声朗读每张表格。每个表是否都有：A3. Which table is your most important one? (usually Students, Courses, or the enrollment table) B 部分 – 创建数据库 B1。输入并运行：sql CREATE DATABASE FCI_Institute; USE FCI_Institute; B2。运行没有错误吗？是 否 — 写出错误：______________ C 部分 – 按顺序列出表 If a table uses an ID from another table, the other table must be created first. 按照创建表的顺序编写表： D 部分 – 选择类型和键 仅使用这些简单类型： 每个表都需要： □ 主键 □ One UNIQUE column (like student_code) □ 列名中没有空格 Example shape (use your own table names and columns): CREATE TABLE Students ( student_id int, student_code varchar(20), full_name varchar(100), nationality varchar(50), phone_number varchar(20), current_level varchar(5), PRIMARY KEY (student_id) …
+
+- 出处：`Question_with_Answers-2025mid_term_SET_A(updated).docx`，第 22 题（题干选项 + 正确答案）
+
+**题目（英文原文）**
+
+> 22. What data type would be most appropriate for storing student names?
+> A) INT
+> B) VARCHAR
+> C) DATE
+> D) BOOLEAN
+
+**题目（中文翻译）**
+
+> 22. What data type would be most appropriate for storing student names? A) INT B) VARCHAR C) DATE D) BOOLEAN
+
+**正确答案**：B) VARCHAR
+
+### BLOB
+
+- 出处：`DDL.pdf`，第 17 页（完整知识点块）
+
+**课件原文**
+
+> Common String Types
+> 17
+> CHAR(M) − A ﬁxed-length string between 1 and 255 characters in
+> length (for example CHAR(5)), right-padded with spaces to the specified
+> length when stored. Defining a length is not required, but the default is
+> 1.
+> VARCHAR(M) − A variable-length string between 1 and 255 characters
+> in length. For example, VARCHAR(25). You must define a length when
+> creating a VARCHAR field.
+> BLOB or TEXT − A ﬁeld with a maximum length of 65535 characters.
+> BLOBs are "Binary Large Objects" and are used to store large amounts
+> of binary data, such as images or other types of files. Fields defined as
+> TEXT also hold large amounts of data. The difference between the two
+> is that the sorts and comparisons on the stored data are case sensitive
+> on BLOBs and are not case sensitive in TEXT fields. You do not specify a
+> length with BLOB or TEXT.
+> Common String
+> Types
+> BLOB or TEXT
+> VARCHAR(M)
+> CHAR(M)
+> ENUM
+
+**中文翻译**
+
+> Common String Types 17 CHAR(M) − A ﬁxed-length string between 1 and 255 characters in length (for example CHAR(5)), right-padded with spaces to the specified length when stored. Defining a length is not required, but the default is 1. VARCHAR(M) − A variable-length string between 1 and 255 characters in length. For example, VARCHAR(25). You must define a length when creating a VARCHAR field. BLOB or TEXT − A ﬁeld with a maximum length of 65535 characters. BLOBs are "Binary Large Objects" and are used to store large amounts of binary data, such as images or other types of files. Fields defined as TEXT also hold large amounts of data. The difference between the two is that the sorts and comparisons on the stored data are case sensitive on BLOBs and are not case sensitive in TEXT fields. You do not specify a length with BLOB or TEXT. Common String Types BLOB or TEXT VARCHAR(M) CHAR(M) ENUM
+
+### TEXT
+
+- 出处：`S7_practice_db.sql`（练习脚本，无页码）
+
+```sql
+CREATE TABLE customers_raw (
+ customer_id INT PRIMARY KEY,
+ full_name VARCHAR(60),
+ email VARCHAR(80),
+ city VARCHAR(40),
+ phone VARCHAR(25),
+ signup_date VARCHAR(20), -- text! mostly DD/MM/YYYY
+ last_login_unix INT -- Unix timestamp (seconds since 1970-01-01 UTC)
+)
+```
+
+- 出处：`DDL.pdf`，第 17 页（完整知识点块）
+
+**课件原文**
+
+> Common String Types
+> 17
+> CHAR(M) − A ﬁxed-length string between 1 and 255 characters in
+> length (for example CHAR(5)), right-padded with spaces to the specified
+> length when stored. Defining a length is not required, but the default is
+> 1.
+> VARCHAR(M) − A variable-length string between 1 and 255 characters
+> in length. For example, VARCHAR(25). You must define a length when
+> creating a VARCHAR field.
+> BLOB or TEXT − A ﬁeld with a maximum length of 65535 characters.
+> BLOBs are "Binary Large Objects" and are used to store large amounts
+> of binary data, such as images or other types of files. Fields defined as
+> TEXT also hold large amounts of data. The difference between the two
+> is that the sorts and comparisons on the stored data are case sensitive
+> on BLOBs and are not case sensitive in TEXT fields. You do not specify a
+> length with BLOB or TEXT.
+> Common String
+> Types
+> BLOB or TEXT
+> VARCHAR(M)
+> CHAR(M)
+> ENUM
+
+**中文翻译**
+
+> Common String Types 17 CHAR(M) − A ﬁxed-length string between 1 and 255 characters in length (for example CHAR(5)), right-padded with spaces to the specified length when stored. Defining a length is not required, but the default is 1. VARCHAR(M) − A variable-length string between 1 and 255 characters in length. For example, VARCHAR(25). You must define a length when creating a VARCHAR field. BLOB or TEXT − A ﬁeld with a maximum length of 65535 characters. BLOBs are "Binary Large Objects" and are used to store large amounts of binary data, such as images or other types of files. Fields defined as TEXT also hold large amounts of data. The difference between the two is that the sorts and comparisons on the stored data are case sensitive on BLOBs and are not case sensitive in TEXT fields. You do not specify a length with BLOB or TEXT. Common String Types BLOB or TEXT VARCHAR(M) CHAR(M) ENUM
+
+### ENUM('a','b',...)
+
+- 出处：`DDL.pdf`，第 17 页（完整知识点块）
+
+**课件原文**
+
+> Common String Types
+> 17
+> CHAR(M) − A ﬁxed-length string between 1 and 255 characters in
+> length (for example CHAR(5)), right-padded with spaces to the specified
+> length when stored. Defining a length is not required, but the default is
+> 1.
+> VARCHAR(M) − A variable-length string between 1 and 255 characters
+> in length. For example, VARCHAR(25). You must define a length when
+> creating a VARCHAR field.
+> BLOB or TEXT − A ﬁeld with a maximum length of 65535 characters.
+> BLOBs are "Binary Large Objects" and are used to store large amounts
+> of binary data, such as images or other types of files. Fields defined as
+> TEXT also hold large amounts of data. The difference between the two
+> is that the sorts and comparisons on the stored data are case sensitive
+> on BLOBs and are not case sensitive in TEXT fields. You do not specify a
+> length with BLOB or TEXT.
+> Common String
+> Types
+> BLOB or TEXT
+> VARCHAR(M)
+> CHAR(M)
+> ENUM
+
+**中文翻译**
+
+> Common String Types 17 CHAR(M) − A ﬁxed-length string between 1 and 255 characters in length (for example CHAR(5)), right-padded with spaces to the specified length when stored. Defining a length is not required, but the default is 1. VARCHAR(M) − A variable-length string between 1 and 255 characters in length. For example, VARCHAR(25). You must define a length when creating a VARCHAR field. BLOB or TEXT − A ﬁeld with a maximum length of 65535 characters. BLOBs are "Binary Large Objects" and are used to store large amounts of binary data, such as images or other types of files. Fields defined as TEXT also hold large amounts of data. The difference between the two is that the sorts and comparisons on the stored data are case sensitive on BLOBs and are not case sensitive in TEXT fields. You do not specify a length with BLOB or TEXT. Common String Types BLOB or TEXT VARCHAR(M) CHAR(M) ENUM
+
+- 出处：`1. Class excercise nested queries (Q&A).docx`（练习题文档：参考答案汇总 / 建表脚本）
+
+
+**参考答案 / 脚本**
+
+```sql
+SQL Script copy:
+-- Create Database
+CREATE DATABASE FCI_Institute;
+USE FCI_Institute;
+-- Table 1: Students information
+CREATE TABLE Students (
+student_id INT PRIMARY KEY AUTO_INCREMENT,
+student_code VARCHAR(20) UNIQUE NOT NULL,
+full_name VARCHAR(100) NOT NULL,
+gender ENUM('Male', 'Female'),
+date_of_birth DATE,
+nationality VARCHAR(50),
+id_number VARCHAR(18) UNIQUE,
+wechat_id VARCHAR(50),
+phone_number VARCHAR(20),
+enrollment_date DATE,
+current_level ENUM('A1', 'A2', 'B1', 'B2', 'C1')
+);
+-- Table 2: Courses information
+CREATE TABLE Courses (
+course_id INT PRIMARY KEY AUTO_INCREMENT,
+course_code VARCHAR(20) UNIQUE NOT NULL,
+course_name VARCHAR(100) NOT NULL,
+language_level ENUM('A1', 'A2', 'B1', 'B2', 'C1'),
+course_hours INT,
+fee_amount DECIMAL(10,2),
+start_date DATE,
+end_date DATE,
+schedule_info VARCHAR(100),
+max_capacity INT,
+is_active BOOLEAN DEFAULT TRUE
+);
+-- Table 3: Instructors information
+CREATE TABLE Instructors (
+instructor_id INT PRIMARY KEY AUTO_INCREMENT,
+employee_code VARCHAR(20) UNIQUE NOT NULL,
+full_name VARCHAR(100) NOT NULL,
+nationality VARCHAR(50),
+specialization VARCHAR(100),
+hire_date DATE,
+phone_number VARCHAR(20),
+email VARCHAR(100),
+monthly_salary DECIMAL(10,2), …
+```
+
+### DATE
+
+- 出处：`S7_practice_db.sql`（练习脚本，无页码）
+
+```sql
+CREATE TABLE customers_raw (
+ customer_id INT PRIMARY KEY,
+ full_name VARCHAR(60),
+ email VARCHAR(80),
+ city VARCHAR(40),
+ phone VARCHAR(25),
+ signup_date VARCHAR(20), -- text! mostly DD/MM/YYYY
+ last_login_unix INT -- Unix timestamp (seconds since 1970-01-01 UTC)
+)
+```
+
+- 出处：`Advanced-Data Manipulation 1.pdf`，第 6 页（完整知识点块）
+
+**课件原文**
+
+> Breakdown of SQL Branches
+> Organization 组织
+> Common CommandsPurposeBranch
+> INSERT, UPDATE, DELETEModify, insert, or delete data
+> within a table.DML (Data Manipulation Language)
+> SELECTRetrieve data from the
+> database.
+> DQL (Data Query Language)
+> CREATE, ALTER, DROPDefine or modify database
+> structures (e.g., tables,
+> indexes).
+> DDL (Data Definition
+> Language)
+
+**中文翻译**
+
+> SQL 分支细分 组织 组织 常用命令 目的 分支 INSERT, UPDATE, DELETEModify, insert, or delete data within a table.DML (Data Manipulation Language) SELECT 从数据库中检索数据。 DQL（数据查询语言）CREATE, ALTER, DROPDefine or modify database 结构（例如表、索引）。 DDL（数据定义语言）
+
+- 出处：`1. Class excercise nested queries (Q&A).docx`（练习题文档，题目 + 参考答案）
+
+**题目（英文原文）**
+
+> Question 1: Single-Value Subquery
+> Task: Find students who enrolled after the earliest enrollment date in the system.
+> Expected Output: Student codes, names, and enrollment dates of students who enrolled after the very first student.
+
+**题目（中文翻译）**
+
+> 问题 1：单值子查询 Task: Find students who enrolled after the earliest enrollment date in the system. 预期输出：在第一个学生之后注册的学生的学生代码、姓名和注册日期。
+
+**参考答案**（SQL 原样）
+
+```sql
+SELECT student_code, full_name, enrollment_date
+FROM Students
+WHERE enrollment_date > (SELECT MIN(enrollment_date) FROM Students);
+```
+
+- 出处：`Question_with_Answers-2025mid_term_SET_A(updated).docx`，第 17 题（题干选项 + 正确答案）
+
+**题目（英文原文）**
+
+> 17. Which key uniquely identifies each record in a table?
+> A) Foreign key
+> B) Primary key
+> C) Candidate key
+> D) Alternate key
+
+**题目（中文翻译）**
+
+> 17. 哪个键唯一标识表中的每条记录？ A) Foreign key B) Primary key C) Candidate key D) Alternate key
+
+**正确答案**：B) Primary key
+
+### DATETIME
+
+- 出处：`DDL.pdf`，第 19 页（完整知识点块）
+
+**课件原文**
+
+> Common Date and Time Types
+> 19
+> DATE − A date in YYYY-MM-DD format, between 1000-01-01 and 9999-
+> 12-31. For example, December 30th, 1973 would be stored as 1973-12-
+> 30.
+> DATETIME − A date and Ɵme combinaƟon in YYYY-MM-DD HH:MM:SS
+> format, between 1000-01-01 00:00:00 and 9999-12-31 23:59:59. For
+> example, 3:30 in the afternoon on December 30th, 1973 would be
+> stored as 1973-12-30 15:30:00.
+> TIMESTAMP − A Ɵmestamp between midnight, January 1st, 1970 and
+> sometime in 2037. This looks like the previous DATETIME format, only
+> without the hyphens between numbers; 3:30 in the afternoon on
+> December 30th, 1973, would be stored as 19731230153000 (
+> YYYYMMDDHHMMSS ).
+> Common Date
+> and Time Types TIMESTAMP
+> DATETIME
+> DATE
+> TIME
+> YEAR(M)
+
+**中文翻译**
+
+> Common Date and Time Types 19 DATE − A date in YYYY-MM-DD format, between 1000-01-01 and 9999- 12-31. For example, December 30th, 1973 would be stored as 1973-12- 30. DATETIME − A date and Ɵme combinaƟon in YYYY-MM-DD HH:MM:SS format, between 1000-01-01 00:00:00 and 9999-12-31 23:59:59. For example, 3:30 in the afternoon on December 30th, 1973 would be stored as 1973-12-30 15:30:00. TIMESTAMP − A Ɵmestamp between midnight, January 1st, 1970 and sometime in 2037. This looks like the previous DATETIME format, only without the hyphens between numbers; 3:30 in the afternoon on December 30th, 1973, would be stored as 19731230153000 ( YYYYMMDDHHMMSS ). Common Date and Time Types TIMESTAMP DATETIME DATE TIME YEAR(M)
+
+### TIMESTAMP
+
+- 出处：`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）
+
+```sql
+SELECT most_rated.movieId, Nb_ratings, tag, userId, timestamp
+ FROM tags
+ RIGHT JOIN (SELECT movieId, COUNT(rating) AS Nb_ratings FROM ratings
+ GROUP BY movieId ORDER BY Nb_ratings DESC LIMIT 5) AS most_rated
+ ON tags.movieId = most_rated.movieId
+```
+
+- 出处：`DDL.pdf`，第 19 页（完整知识点块）
+
+**课件原文**
+
+> Common Date and Time Types
+> 19
+> DATE − A date in YYYY-MM-DD format, between 1000-01-01 and 9999-
+> 12-31. For example, December 30th, 1973 would be stored as 1973-12-
+> 30.
+> DATETIME − A date and Ɵme combinaƟon in YYYY-MM-DD HH:MM:SS
+> format, between 1000-01-01 00:00:00 and 9999-12-31 23:59:59. For
+> example, 3:30 in the afternoon on December 30th, 1973 would be
+> stored as 1973-12-30 15:30:00.
+> TIMESTAMP − A Ɵmestamp between midnight, January 1st, 1970 and
+> sometime in 2037. This looks like the previous DATETIME format, only
+> without the hyphens between numbers; 3:30 in the afternoon on
+> December 30th, 1973, would be stored as 19731230153000 (
+> YYYYMMDDHHMMSS ).
+> Common Date
+> and Time Types TIMESTAMP
+> DATETIME
+> DATE
+> TIME
+> YEAR(M)
+
+**中文翻译**
+
+> Common Date and Time Types 19 DATE − A date in YYYY-MM-DD format, between 1000-01-01 and 9999- 12-31. For example, December 30th, 1973 would be stored as 1973-12- 30. DATETIME − A date and Ɵme combinaƟon in YYYY-MM-DD HH:MM:SS format, between 1000-01-01 00:00:00 and 9999-12-31 23:59:59. For example, 3:30 in the afternoon on December 30th, 1973 would be stored as 1973-12-30 15:30:00. TIMESTAMP − A Ɵmestamp between midnight, January 1st, 1970 and sometime in 2037. This looks like the previous DATETIME format, only without the hyphens between numbers; 3:30 in the afternoon on December 30th, 1973, would be stored as 19731230153000 ( YYYYMMDDHHMMSS ). Common Date and Time Types TIMESTAMP DATETIME DATE TIME YEAR(M)
+
+- 出处：`Question_with_Answers-2025mid_term_SET_A(updated).docx`，第 36 题（题干选项 + 正确答案）
+
+**题目（英文原文）**
+
+> 36. What will: SELECT CURDATE() return?
+> A) Current time
+> B) Current date
+> C) Current timestamp
+> D) Current year
+
+**题目（中文翻译）**
+
+> 36. What will: SELECT CURDATE() return? A) Current time B) Current date C) Current timestamp D) Current year
+
+**正确答案**：B) Current date
+
+### TIME
+
+- 出处：`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）
+
+```sql
+SELECT most_rated.movieId, Nb_ratings, tag, userId, timestamp
+ FROM tags
+ RIGHT JOIN (SELECT movieId, COUNT(rating) AS Nb_ratings FROM ratings
+ GROUP BY movieId ORDER BY Nb_ratings DESC LIMIT 5) AS most_rated
+ ON tags.movieId = most_rated.movieId
+```
+
+- 出处：`Advanced-Data Manipulation 1.pdf`，第 17 页（完整知识点块）
+
+**课件原文**
+
+> DML - Data Manipulation Language
+> 17
+> MySQL JOINS are used with SELECT
+> statement. It is used to retrieve data from
+> multiple tables. It is performed whenever
+> you need to fetch records from two or more
+> tables.
+> There are three types of MySQL
+> joins:
+> 1. MySQL INNER JOIN (or sometimes called
+> simple join)
+> 2. MySQL LEFT OUTER JOIN (or sometimes
+> called LEFT JOIN)
+> 3. MySQL RIGHT OUTER JOIN (or
+> sometimes called RIGHT JOIN)
+> MySQL
+> joins
+> MySQL RIGHT OUTER JOIN
+> MySQL LEFT OUTER JOIN
+> MySQL INNER JOIN
+
+**中文翻译**
+
+> DML - 数据操作语言 17 MySQL JOINS 与 SELECT 语句一起使用。它用于从多个表中检索数据。每当您需要从两个或多个表中获取记录时就会执行它。 MySQL 连接共有三种类型： 1. MySQL INNER JOIN (or sometimes called simple join) 2. MySQL LEFT OUTER JOIN (or sometimes called LEFT JOIN) 3. MySQL RIGHT OUTER JOIN (or sometimes called RIGHT JOIN) MySQL joins MySQL RIGHT OUTER JOIN MySQL LEFT OUTER JOIN MySQL INNER JOIN
+
+- 出处：`Group Activity 2 – Design to SQL Workshop(1).docx`（练习题文档：场景说明）
+
+**原文**
+
+> Group Activity 2 – Build the FCI Database (Simple SQL)
+> Case: Sino-French International Education Center (FCI), Shanghai
+> Chapter: Building Tables with SQL
+> Format: Team activity (5 students)
+> Time: 45 minutes
+> SQL you will use: CREATE DATABASE, USE, CREATE TABLE, ALTER TABLE (only to fix mistakes), INSERT INTO ... VALUES
+> Not yet: SELECT, JOIN, UPDATE, DELETE
+> Input: Your team's design sheet from the Group Activity 1 exercise (entities, columns, keys)
+> Output: teamname_activity2.sql + this sheet filled in
+> Rule: You do not see the template file until Part H. Build first, compare later.
+> Part A – Review Your Design Sheet
+> Open your Group Activity 1 design sheet. As a team, look at it and answer:
+> A1. How many tables does your design have? ______
+> A2. Read each table aloud. Does every table have:
+> A3. Which table is your most important one? (usually Students, Courses, or the enrollment table)
+> Part B – Create the Database
+> B1. Type and run this:
+> sql
+> CREATE DATABASE FCI_Institute;
+> USE FCI_Institute;
+> B2. Did it run without error? ☐ Yes ☐ No — write the error: ______________
+> Part C – List Your Tables in Order
+> If a table uses an ID from another table, the other table must be created first.
+> Write your t …
+
+**中文翻译**
+
+> Group Activity 2 – Build the FCI Database (Simple SQL) 案例：上海中法国际教育中心 (FCI) 章节：用 SQL 建表 格式：团队活动（5 名学生） 时间：45 分钟 SQL you will use: CREATE DATABASE, USE, CREATE TABLE, ALTER TABLE (only to fix mistakes), INSERT INTO ... VALUES Not yet: SELECT, JOIN, UPDATE, DELETE Input: Your team's design sheet from the Group Activity 1 exercise (entities, columns, keys) 输出：teamname_activity2.sql + 此表填写 规则：直到 H 部分才能看到模板文件。先构建，稍后比较。 A 部分 - 检查您的设计表 Open your Group Activity 1 design sheet. As a team, look at it and answer: A1。您的设计有多少张桌子？ ______ A2。大声朗读每张表格。每个表是否都有：A3. Which table is your most important one? (usually Students, Courses, or the enrollment table) B 部分 – 创建数据库 B1。输入并运行：sql CREATE DATABASE FCI_Institute; USE FCI_Institute; B2。运行没有错误吗？是 否 — 写出错误：______________ C 部分 – 按顺序列出表 If a table uses an ID from another table, the other table must be created first. 按照创建表的顺序编写表： D 部分 – 选择类型和键 仅使用这些简单类型： 每个表都需要： □ 主键 □ One UNIQUE column (like student_code) □ 列名中没有空格 Example shape (use your own table names and columns): CREATE TABLE Students ( student_id int, student_code varchar(20), full_name varchar(100), nationality varchar(50), phone_number varchar(20), current_level varchar(5), PRIMARY KEY (student_id) …
+
+- 出处：`Question_with_Answers-2025mid_term_SET_A(updated).docx`，第 36 题（题干选项 + 正确答案）
+
+**题目（英文原文）**
+
+> 36. What will: SELECT CURDATE() return?
+> A) Current time
+> B) Current date
+> C) Current timestamp
+> D) Current year
+
+**题目（中文翻译）**
+
+> 36. What will: SELECT CURDATE() return? A) Current time B) Current date C) Current timestamp D) Current year
+
+**正确答案**：B) Current date
+
+### YEAR
+
+- 出处：`DDL.pdf`，第 19 页（完整知识点块）
+
+**课件原文**
+
+> Common Date and Time Types
+> 19
+> DATE − A date in YYYY-MM-DD format, between 1000-01-01 and 9999-
+> 12-31. For example, December 30th, 1973 would be stored as 1973-12-
+> 30.
+> DATETIME − A date and Ɵme combinaƟon in YYYY-MM-DD HH:MM:SS
+> format, between 1000-01-01 00:00:00 and 9999-12-31 23:59:59. For
+> example, 3:30 in the afternoon on December 30th, 1973 would be
+> stored as 1973-12-30 15:30:00.
+> TIMESTAMP − A Ɵmestamp between midnight, January 1st, 1970 and
+> sometime in 2037. This looks like the previous DATETIME format, only
+> without the hyphens between numbers; 3:30 in the afternoon on
+> December 30th, 1973, would be stored as 19731230153000 (
+> YYYYMMDDHHMMSS ).
+> Common Date
+> and Time Types TIMESTAMP
+> DATETIME
+> DATE
+> TIME
+> YEAR(M)
+
+**中文翻译**
+
+> Common Date and Time Types 19 DATE − A date in YYYY-MM-DD format, between 1000-01-01 and 9999- 12-31. For example, December 30th, 1973 would be stored as 1973-12- 30. DATETIME − A date and Ɵme combinaƟon in YYYY-MM-DD HH:MM:SS format, between 1000-01-01 00:00:00 and 9999-12-31 23:59:59. For example, 3:30 in the afternoon on December 30th, 1973 would be stored as 1973-12-30 15:30:00. TIMESTAMP − A Ɵmestamp between midnight, January 1st, 1970 and sometime in 2037. This looks like the previous DATETIME format, only without the hyphens between numbers; 3:30 in the afternoon on December 30th, 1973, would be stored as 19731230153000 ( YYYYMMDDHHMMSS ). Common Date and Time Types TIMESTAMP DATETIME DATE TIME YEAR(M)
+
+- 出处：`Question_with_Answers-2025mid_term_SET_A(updated).docx`，第 36 题（题干选项 + 正确答案）
+
+**题目（英文原文）**
+
+> 36. What will: SELECT CURDATE() return?
+> A) Current time
+> B) Current date
+> C) Current timestamp
+> D) Current year
+
+**题目（中文翻译）**
+
+> 36. What will: SELECT CURDATE() return? A) Current time B) Current date C) Current timestamp D) Current year
+
+**正确答案**：B) Current date
+
+## DDL — 数据库对象定义
 
 ### CREATE DATABASE
 
@@ -685,7 +1696,7 @@ CREATE DATABASE s7_practice
  COLLATE utf8mb4_0900_ai_ci
 ```
 
-## 2. 表约束（Constraints）
+## 表约束（Constraints）
 
 ### PRIMARY KEY
 
@@ -1479,7 +2490,7 @@ monthly_salary DECIMAL(10,2), …
 
 **正确答案**：B) Automatically generates unique numbers
 
-## 3. DML — 数据操纵
+## DML — 数据操纵语言
 
 ### INSERT INTO
 
@@ -2103,7 +3114,7 @@ Delete …
 
 > DML - 数据操作语言 8 DML 是数据操作语言的简称，它处理数据操作，包括 most common SQL statements such INSERT, UPDATE, DELETE, etc., and it is used to store, modify, retrieve, delete and update data in a 数据库。 • INSERT - 将数据插入表中 • UPDATE - 更新表中的现有数据 • DELETE - 删除数据库表中的所有记录 • MERGE - UPSERT operation (insert or update) • CALL - 调用 PL/SQL 或 Java 子程序 • EXPLAIN PLAN - 解释数据访问 path • LOCK TABLE - 并发控制 DML 命令 UPDATE INSERT DELETE MERGE CALL EXPLAIN计划锁定表
 
-## 4. DQL — 查询子句结构
+## DQL — 查询基础子句
 
 ### SELECT
 
@@ -2940,416 +3951,7 @@ WHERE enrollment_date > (SELECT MIN(enrollment_date) FROM Students);
 
 **正确答案**：A) Data processing
 
-## 5. 表连接与结果合并
-
-### INNER JOIN
-
-- 出处：`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）
-
-```sql
-SELECT *
-FROM PlaylistTrack
- INNER JOIN Playlist ON PlaylistTrack.PlaylistId = Playlist.PlaylistId
-```
-
-- 出处：`Advanced-Data Manipulation 1.pdf`，第 17 页（完整知识点块）
-
-**课件原文**
-
-> DML - Data Manipulation Language
-> 17
-> MySQL JOINS are used with SELECT
-> statement. It is used to retrieve data from
-> multiple tables. It is performed whenever
-> you need to fetch records from two or more
-> tables.
-> There are three types of MySQL
-> joins:
-> 1. MySQL INNER JOIN (or sometimes called
-> simple join)
-> 2. MySQL LEFT OUTER JOIN (or sometimes
-> called LEFT JOIN)
-> 3. MySQL RIGHT OUTER JOIN (or
-> sometimes called RIGHT JOIN)
-> MySQL
-> joins
-> MySQL RIGHT OUTER JOIN
-> MySQL LEFT OUTER JOIN
-> MySQL INNER JOIN
-
-**中文翻译**
-
-> DML - 数据操作语言 17 MySQL JOINS 与 SELECT 语句一起使用。它用于从多个表中检索数据。每当您需要从两个或多个表中获取记录时就会执行它。 MySQL 连接共有三种类型： 1. MySQL INNER JOIN (or sometimes called simple join) 2. MySQL LEFT OUTER JOIN (or sometimes called LEFT JOIN) 3. MySQL RIGHT OUTER JOIN (or sometimes called RIGHT JOIN) MySQL joins MySQL RIGHT OUTER JOIN MySQL LEFT OUTER JOIN MySQL INNER JOIN
-
-### LEFT JOIN
-
-- 出处：`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）
-
-```sql
-SELECT PT.TrackId, PT.PlaylistId, TR.Name, TR.Composer
-FROM PlaylistTrack PT LEFT JOIN Track TR ON PT.TrackId = TR.TrackId
-```
-
-- 出处：`Advanced-Data Manipulation 1.pdf`，第 17 页（完整知识点块）
-
-**课件原文**
-
-> DML - Data Manipulation Language
-> 17
-> MySQL JOINS are used with SELECT
-> statement. It is used to retrieve data from
-> multiple tables. It is performed whenever
-> you need to fetch records from two or more
-> tables.
-> There are three types of MySQL
-> joins:
-> 1. MySQL INNER JOIN (or sometimes called
-> simple join)
-> 2. MySQL LEFT OUTER JOIN (or sometimes
-> called LEFT JOIN)
-> 3. MySQL RIGHT OUTER JOIN (or
-> sometimes called RIGHT JOIN)
-> MySQL
-> joins
-> MySQL RIGHT OUTER JOIN
-> MySQL LEFT OUTER JOIN
-> MySQL INNER JOIN
-
-**中文翻译**
-
-> DML - 数据操作语言 17 MySQL JOINS 与 SELECT 语句一起使用。它用于从多个表中检索数据。每当您需要从两个或多个表中获取记录时就会执行它。 MySQL 连接共有三种类型： 1. MySQL INNER JOIN (or sometimes called simple join) 2. MySQL LEFT OUTER JOIN (or sometimes called LEFT JOIN) 3. MySQL RIGHT OUTER JOIN (or sometimes called RIGHT JOIN) MySQL joins MySQL RIGHT OUTER JOIN MySQL LEFT OUTER JOIN MySQL INNER JOIN
-
-### RIGHT JOIN
-
-- 出处：`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）
-
-```sql
-SELECT rt.movieId, rating, userId, genres
- FROM movies AS mv RIGHT JOIN ratings AS rt
- ON mv.movieId = rt.movieId
-```
-
-- 出处：`Advanced-Data Manipulation 1.pdf`，第 17 页（完整知识点块）
-
-**课件原文**
-
-> DML - Data Manipulation Language
-> 17
-> MySQL JOINS are used with SELECT
-> statement. It is used to retrieve data from
-> multiple tables. It is performed whenever
-> you need to fetch records from two or more
-> tables.
-> There are three types of MySQL
-> joins:
-> 1. MySQL INNER JOIN (or sometimes called
-> simple join)
-> 2. MySQL LEFT OUTER JOIN (or sometimes
-> called LEFT JOIN)
-> 3. MySQL RIGHT OUTER JOIN (or
-> sometimes called RIGHT JOIN)
-> MySQL
-> joins
-> MySQL RIGHT OUTER JOIN
-> MySQL LEFT OUTER JOIN
-> MySQL INNER JOIN
-
-**中文翻译**
-
-> DML - 数据操作语言 17 MySQL JOINS 与 SELECT 语句一起使用。它用于从多个表中检索数据。每当您需要从两个或多个表中获取记录时就会执行它。 MySQL 连接共有三种类型： 1. MySQL INNER JOIN (or sometimes called simple join) 2. MySQL LEFT OUTER JOIN (or sometimes called LEFT JOIN) 3. MySQL RIGHT OUTER JOIN (or sometimes called RIGHT JOIN) MySQL joins MySQL RIGHT OUTER JOIN MySQL LEFT OUTER JOIN MySQL INNER JOIN
-
-### FULL OUTER JOIN
-
-- 出处：`Session 8.pdf`，第 7 页（完整知识点块）
-
-**课件原文**
-
-> SQL JOINs using
-> mySQL
-> ▪ Inner Joins (the most common)
-> ▪ Outer Joins (Left/Right) and their variations
-> ▪ Full Joins / Full Outer Joins (simulated in mySQL)
-> ▪ Cross Joins (No referential integrity)
-> ▪ Self Joins
-> ▪ Natural Joins (no guaranteed referential integrity)
-> …
-
-**中文翻译**
-
-> 使用 mySQL 的 SQL JOIN ▪ 内联接（最常见） ▪ 外联接（左/右）及其变体 ▪ Full Joins / Full Outer Joins (simulated in mySQL) ▪ 交叉联接（无参照完整性） ▪ 自联接 ▪ 自然联接（不保证参照完整性） …
-
-### CROSS JOIN
-
-- 出处：`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）
-
-```sql
-SELECT c.CustomerId, c.FirstName, c.LastName, g.name
-FROM Customer c
-CROSS JOIN Genre g
-```
-
-- 出处：`Session 8.pdf`，第 7 页（完整知识点块）
-
-**课件原文**
-
-> SQL JOINs using
-> mySQL
-> ▪ Inner Joins (the most common)
-> ▪ Outer Joins (Left/Right) and their variations
-> ▪ Full Joins / Full Outer Joins (simulated in mySQL)
-> ▪ Cross Joins (No referential integrity)
-> ▪ Self Joins
-> ▪ Natural Joins (no guaranteed referential integrity)
-> …
-
-**中文翻译**
-
-> 使用 mySQL 的 SQL JOIN ▪ 内联接（最常见） ▪ 外联接（左/右）及其变体 ▪ Full Joins / Full Outer Joins (simulated in mySQL) ▪ 交叉联接（无参照完整性） ▪ 自联接 ▪ 自然联接（不保证参照完整性） …
-
-### NATURAL JOIN
-
-- 出处：`Fundamentals of Information Systems.pdf`，第 29 页（完整知识点块）
-
-**课件原文**
-
-> Data: dispelling myths
-> Data can help to fight
-> against misconceptions /
-> preconceived ideas,
-> human errors and biases
-> (Humans / people are
-> naturally driven by
-> intuition, personal
-> experiences,…!)
-
-**中文翻译**
-
-> 数据：消除神话数据可以帮助对抗误解/先入为主的想法、人为错误和偏见（人类/人们自然会受到直觉、个人经历的驱动，……！）
-
-### SELF JOIN
-
-- 出处：`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）
-
-```sql
-/*The last question: Show the country of origin for each Director and their Gross earnings rounded to 0
-used to answer this question, even without needing to use a SELF JOIN - for example by grouping the data */
-USE movies
-```
-
-- 出处：`Session 8.pdf`，第 7 页（完整知识点块）
-
-**课件原文**
-
-> SQL JOINs using
-> mySQL
-> ▪ Inner Joins (the most common)
-> ▪ Outer Joins (Left/Right) and their variations
-> ▪ Full Joins / Full Outer Joins (simulated in mySQL)
-> ▪ Cross Joins (No referential integrity)
-> ▪ Self Joins
-> ▪ Natural Joins (no guaranteed referential integrity)
-> …
-
-**中文翻译**
-
-> 使用 mySQL 的 SQL JOIN ▪ 内联接（最常见） ▪ 外联接（左/右）及其变体 ▪ Full Joins / Full Outer Joins (simulated in mySQL) ▪ 交叉联接（无参照完整性） ▪ 自联接 ▪ 自然联接（不保证参照完整性） …
-
-### JOIN
-
-- 出处：`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）
-
-```sql
-SELECT PT.TrackId, PT.PlaylistId, TR.Name, TR.Composer
-FROM PlaylistTrack PT LEFT JOIN Track TR ON PT.TrackId = TR.TrackId
-```
-
-- 出处：`Advanced-Data Manipulation 1.pdf`，第 2 页（完整知识点块）
-
-**课件原文**
-
-> Contents
-> Organization 组织
-> 1. Combining and casting data
-> 2. Subqueries
-> 3. Introduction to JOINS
-> 4. Step-by-step approach to writing advanced
-> subqueries
-> Lab work 2
-> Reference: Harrington, J.L. 2016. Relational Database Design
-> and Implementation. 4th Edition.
-> Purchase 购买：https://shop.elsevier.com/books/relational-
-> database-design-and-implementation/harrington/978-0-12-
-> 804399-8
-
-**中文翻译**
-
-> Contents 组织 组织 1. 组合和转换数据 2. 子查询 3. JOINS 简介 4. 编写高级 subqueries 实验室工作的分步方法 2 参考资料：Harrington, J.L. 2016。关系数据库设计和实现。第四版。购买购买：https://shop.elsevier.com/books/relational-database-design-and-implementation/harrington/978-0-12-804399-8
-
-- 出处：`1. Class excercise nested queries (Q&A).docx`（练习题文档：场景说明）
-
-**原文**
-
-> Problem Statement: Sino-French International Education Center
-> Scenario:
-> The Franco-Chinese Institute for Academic Exchange (FCI) in Shanghai manages student enrollments, French language courses, and instructor assignments. They need a relational database to replace their Excel files. The system must track students, courses, and which instructor teaches which course.
-> Table creation and sample data insert SQL script is here:
-> Subquery practice questions (to be solved without using JOINs):
-
-**中文翻译**
-
-> 问题陈述：中法国际教育中心场景：The Franco-Chinese Institute for Academic Exchange (FCI) in Shanghai manages student enrollments, French language courses, and instructor assignments. They need a relational database to replace their Excel files. The system must track students, courses, and which instructor teaches which course. 表创建和示例数据插入 SQL 脚本在这里：子查询练习题（不使用 JOIN 解决）：
-
-### USING
-
-- 出处：`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）
-
-```sql
-/*Again here, your query first performs a JOIN to form a table
-then retrieves the data you have asked for in the SELECT clause
-Did you notice that you can shortern the query by using aliases?*/
-SELECT * FROM Playlist
-```
-
-- 出处：`Practice 2 - Session 8 Solutions.sql`（脚本注释，无页码）
-
-**课件原文**
-
-> Using the ratings table, select the users that gave the maximum rating to the movie with movieId 160
-
-**中文翻译**
-
-> 使用评分表，选择对 movieId 160 的电影给予最高评分的用户
-
-- 出处：`Advanced-Data Manipulation 1.pdf`，第 28 页（完整知识点块）
-
-**课件原文**
-
-> 28
-> Queries:
-> Create Database License_project;
-> use License_project;
-> CREATE TABLE applicant_details (
-> citizen_id int(10),
-> applicant_name varchar(50),
-> phone_number int(10),
-> age int(3),
-> PRIMARY KEY (citizen_id) );
-> CREATE TABLE license_list (
-> citizen_id int(10),
-> applicant_name varchar(50),
-> license_number int(10),
-> PRIMARY KEY (license_number),
-> FOREIGN KEY (citizen_id)
-> REFERENCES applicant_details
-> (citizen_id));
-> Step 3: Create table using SQL
-> applicant_details
-> citizen_id
-> applicant_name
-> phone_number
-> age
-> license_list
-> citizen_id
-> applicant_name
-> license_numberForeign key
-
-**中文翻译**
-
-> 28 查询：Create Database License_project; 使用 License_project； CREATE TABLE applicant_details ( citizen_id int(10), applicant_name varchar(50), phone_number int(10), age int(3), PRIMARY KEY (citizen_id) ); CREATE TABLE license_list ( citizen_id int(10), applicant_name varchar(50), license_number int(10), PRIMARY KEY (license_number), FOREIGN KEY (citizen_id) REFERENCES applicant_details (citizen_id)); 步骤 3：使用 SQL 创建表 applicant_details citizen_id applicant_name phone_number age license_list citizen_id applicant_name 许可证_编号外键
-
-- 出处：`1. Class excercise nested queries (Q&A).docx`（练习题文档：场景说明）
-
-**原文**
-
-> Problem Statement: Sino-French International Education Center
-> Scenario:
-> The Franco-Chinese Institute for Academic Exchange (FCI) in Shanghai manages student enrollments, French language courses, and instructor assignments. They need a relational database to replace their Excel files. The system must track students, courses, and which instructor teaches which course.
-> Table creation and sample data insert SQL script is here:
-> Subquery practice questions (to be solved without using JOINs):
-
-**中文翻译**
-
-> 问题陈述：中法国际教育中心场景：The Franco-Chinese Institute for Academic Exchange (FCI) in Shanghai manages student enrollments, French language courses, and instructor assignments. They need a relational database to replace their Excel files. The system must track students, courses, and which instructor teaches which course. 表创建和示例数据插入 SQL 脚本在这里：子查询练习题（不使用 JOIN 解决）：
-
-- 出处：`Question_with_Answers-2025mid_term_SET_B(updated).docx`，第 6 题（题干选项 + 正确答案）
-
-**题目（英文原文）**
-
-> 6. The ETL process is primarily used for:
-
-**题目（中文翻译）**
-
-> 6. ETL流程主要用于：
-
-**正确答案**：B) Data warehousing
-
-### UNION
-
-- 出处：`S7_practice_db.sql`（练习脚本，无页码）
-
-```sql
-SELECT 'customers_raw' AS table_name, COUNT(*) AS nb_rows FROM customers_raw
-UNION ALL SELECT 'orders', COUNT(*) FROM orders
-UNION ALL SELECT 'employees', COUNT(*) FROM employees
-UNION ALL SELECT 'products_raw', COUNT(*) FROM products_raw
-```
-
-- 出处：`Advanced-Data Manipulation 1.pdf`，第 16 页（完整知识点块）
-
-**课件原文**
-
-> Introduction to Combining Data in SQL
-> Organization 组
-> 织
-> What is Combining Data?
-> Definition: Combining data refers to the process of
-> retrieving and merging data from multiple tables or
-> sources within a relational database.
-> Key Operations:
-> Joins: Connect rows from two or more tables based on
-> a related column. Common types include:
-> UNION and UNION ALL: Combine results from two or
-> more SELECT statements, where UNION removes
-> duplicates and UNION ALL retains them.
-
-**中文翻译**
-
-> SQL 组织中组合数据简介 什么是组合数据？定义：组合数据是指从关系数据库中的多个表或源检索和合并数据的过程。关键操作： 连接：根据相关列连接两个或多个表中的行。常见类型包括： UNION 和 UNION ALL：合并两个或 more SELECT statements, where UNION removes 重复项的结果，UNION ALL 保留它们。
-
-### UNION ALL
-
-- 出处：`S7_practice_db.sql`（练习脚本，无页码）
-
-```sql
-SELECT 'customers_raw' AS table_name, COUNT(*) AS nb_rows FROM customers_raw
-UNION ALL SELECT 'orders', COUNT(*) FROM orders
-UNION ALL SELECT 'employees', COUNT(*) FROM employees
-UNION ALL SELECT 'products_raw', COUNT(*) FROM products_raw
-```
-
-- 出处：`Advanced-Data Manipulation 1.pdf`，第 16 页（完整知识点块）
-
-**课件原文**
-
-> Introduction to Combining Data in SQL
-> Organization 组
-> 织
-> What is Combining Data?
-> Definition: Combining data refers to the process of
-> retrieving and merging data from multiple tables or
-> sources within a relational database.
-> Key Operations:
-> Joins: Connect rows from two or more tables based on
-> a related column. Common types include:
-> UNION and UNION ALL: Combine results from two or
-> more SELECT statements, where UNION removes
-> duplicates and UNION ALL retains them.
-
-**中文翻译**
-
-> SQL 组织中组合数据简介 什么是组合数据？定义：组合数据是指从关系数据库中的多个表或源检索和合并数据的过程。关键操作： 连接：根据相关列连接两个或多个表中的行。常见类型包括： UNION 和 UNION ALL：合并两个或 more SELECT statements, where UNION removes 重复项的结果，UNION ALL 保留它们。
-
-## 6. 条件、比较与逻辑运算符
+## 条件、比较与逻辑运算符
 
 ### = 等于
 
@@ -4415,590 +5017,7 @@ Delete …
 
 **正确答案**：C) ALTER TABLE
 
-## 7. 子查询概念与写法
-
-### 单行子查询
-
-- 出处：`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）
-
-```sql
-SELECT MAX(rating) AS Max_Rating
- FROM ratings
- WHERE movieId = 160
-```
-
-- 出处：`Advanced-Data Manipulation 1.pdf`，第 9 页（完整知识点块）
-
-**课件原文**
-
-> Introduction to sub-queries in SQL
-> Organization 组
-> 织
-> Introduction to SQL Subqueries
-> A subquery (also called an inner query or nested query) is a SQL query nested inside another SQL
-> query. Subqueries allow you to perform complex operations by breaking them down into smaller, more
-> manageable parts.
-> Basic Types of Subqueries
-> 1. Single-Row Subqueries
-> SELECT * FROM Students
-> WHERE age = (SELECT MAX(age) FROM Students);
-> Return only one row of results
-> 2. Multiple-Row Subqueries
-> SELECT * FROM Courses
-> WHERE course_id IN (SELECT course_id FROM Course_Assignments WHERE final_grade > 90);
-> Return multiple rows of results
-
-**中文翻译**
-
-> SQL 组织中的子查询简介 SQL 子查询简介 子查询（也称为内部查询或嵌套查询）是嵌套在另一个 SQL 查询中的 SQL 查询。子查询允许您将复杂的操作分解为更小、更易于管理的部分，从而执行这些操作。子查询的基本类型 1. 单行子查询 SELECT * FROM Students WHERE age = (SELECT MAX(age) FROM Students); 仅返回一行结果 2. 多行子查询 SELECT * FROM Courses WHERE course_id IN (SELECT course_id FROM Course_Assignments WHERE final_grade > 90); 返回多行结果
-
-- 出处：`1. Class excercise nested queries (Q&A).docx`（练习题文档，题目 + 参考答案）
-
-**题目（英文原文）**
-
-> Question 10: Triple Nested Subquery
-> Task: Find the student who achieved the highest final grade across all courses.
-> Expected Output: Student name and their highest grade.
-
-**题目（中文翻译）**
-
-> 问题 10：三重嵌套子查询 任务：查找所有课程中最终成绩最高的学生。预期输出：学生姓名及其最高成绩。
-
-**参考答案**（SQL 原样）
-
-```sql
-SELECT full_name
-FROM Students
-WHERE student_id = (
-SELECT student_id
-FROM Course_Assignments
-WHERE final_grade = (SELECT MAX(final_grade) FROM Course_Assignments)
-);
-10 business problems that require problem decomposition first and then nested subqueries
-```
-
-- 出处：`Question_with_Answers-2025mid_term_SET_A(updated).docx`，第 37 题（题干选项 + 正确答案）
-
-**题目（英文原文）**
-
-> 37. Which query calculates the average fee from Courses table?
-> A) SELECT SUM(fee) FROM Courses
-> B) SELECT AVG(fee) FROM Courses
-> C) SELECT MEAN(fee) FROM Courses
-> D) SELECT AVERAGE(fee) FROM Courses
-
-**题目（中文翻译）**
-
-> 37. 哪个查询计算 Courses 表中的平均费用？ A) SELECT SUM(fee) FROM Courses B) SELECT AVG(fee) FROM Courses C) SELECT MEAN(fee) FROM Courses D) SELECT AVERAGE(fee) FROM Courses
-
-**正确答案**：B) SELECT AVG(fee) FROM Courses
-
-### 多行子查询
-
-- 出处：`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）
-
-```sql
-SELECT *
-FROM Chinook.PlaylistTrack
-```
-
-- 出处：`Practice 2 - Session 8 Solutions.sql`（脚本注释，无页码）
-
-**课件原文**
-
-> Using the ratings table, select the users that gave the maximum rating to the movie with movieId 160
-
-**中文翻译**
-
-> 使用评分表，选择对 movieId 160 的电影给予最高评分的用户
-
-- 出处：`Advanced-Data Manipulation 1.pdf`，第 1 页（完整知识点块）
-
-**课件原文**
-
-> Introduction to
-> Advanced-
-> Data
-> Manipulation 1
-> Professors (Visiting):
-> Dr. Hareesh (何玄)
-> Zhong WeiBing (仲伟冰)
-
-**中文翻译**
-
-> 高级入门-Data手法1 教授（客座）：何玄博士 仲伟冰
-
-- 出处：`1. Class excercise nested queries (Q&A).docx`（练习题文档，题目 + 参考答案）
-
-**题目（英文原文）**
-
-> Question 1: Single-Value Subquery
-> Task: Find students who enrolled after the earliest enrollment date in the system.
-> Expected Output: Student codes, names, and enrollment dates of students who enrolled after the very first student.
-
-**题目（中文翻译）**
-
-> 问题 1：单值子查询 Task: Find students who enrolled after the earliest enrollment date in the system. 预期输出：在第一个学生之后注册的学生的学生代码、姓名和注册日期。
-
-**参考答案**（SQL 原样）
-
-```sql
-SELECT student_code, full_name, enrollment_date
-FROM Students
-WHERE enrollment_date > (SELECT MIN(enrollment_date) FROM Students);
-```
-
-- 出处：`Question_with_Answers-2025mid_term_SET_A(updated).docx`，第 1 题（题干选项 + 正确答案）
-
-**题目（英文原文）**
-
-> 1. What does DBMS stand for?
-> A) Data Basic Management System
-> B) Database Management Systems
-> C) Digital Business Management System
-> D) Data Batch Management Service
-
-**题目（中文翻译）**
-
-> 1. DBMS 代表什么？ A) 数据基础管理系统 B) 数据库管理系统 C) 数字业务管理系统 D) 数据批量管理服务
-
-**正确答案**：B) Database Management Systems
-
-### 相关子查询
-
-- 出处：`subquery_practise.sql`（练习脚本，无页码）
-
-```sql
-SELECT e1.name, e1.salary, e1.department_id
-FROM Employees e1
-WHERE e1.salary > (
- SELECT AVG(e2.salary)
- FROM Employees e2
- WHERE e2.department_id = e1.department_id
-)
-```
-
-- 出处：`Advanced-Data Manipulation 1.pdf`，第 12 页（完整知识点块）
-
-**课件原文**
-
-> sub-queries in SQL
-> Organization 组
-> 织
-> Example 3: Correlated Subquery
-> Find employees who earn more than the average in their
-> department
-> SELECT e1.name, e1.salary, e1.department_id
-> FROM Employees e1
-> WHERE e1.salary > (
-> SELECT AVG(e2.salary)
-> FROM Employees e2
-> WHERE e2.department_id = e1.department_id);
-> Example 4: Subquery in SELECT clause
-> Show each employee's salary and how it compares to department
-> average
-> SELECT
-> name,
-> salary,
-> (SELECT AVG(salary) FROM Employees e2 WHERE e2.department_id =
-> e1.department_id) as dept_avg_salary
-> FROM Employees e1;
-> Example 5: Subquery with EXISTS
-> Find departments that have at least one employee earning over $80,000
-> SELECT department_name
-> FROM Departments d
-> WHERE EXISTS (
-> SELECT 1
-> FROM Employees e
-> WHERE e.department_id = d.department_id
-> AND e.salary > 80000 );
-
-**中文翻译**
-
-> SQL 组织组织中的子查询 示例 3：相关子查询 查找收入高于 department SELECT e1.name, e1.salary, e1.department_id 平均水平的员工 FROMEmployees e1 WHERE e1.salary > ( SELECT AVG(e2.salary) FROMEmployees e2 WHERE e2.department_id = e1.department_id); 示例 4：SELECT 子句中的子查询 显示每个员工的工资以及与部门 average SELECT 姓名、工资、(SELECT AVG(salary) FROM Employees e2 WHERE e2.department_id = 的比较情况e1.department_id) as dept_avg_salary FROM Employees e1; 示例 5：带有 EXISTS 的子查询 查找至少有一名员工收入超过 80,000 美元的部门 SELECT department_name FROM Departments d WHERE EXISTS ( SELECT 1 FROMEmployees e WHERE e.department_id = d.department_id AND e.salary > 80000 );
-
-- 出处：`Group Activity 2 – Design to SQL Workshop(1).docx`（练习题文档：场景说明）
-
-**原文**
-
-> Group Activity 2 – Build the FCI Database (Simple SQL)
-> Case: Sino-French International Education Center (FCI), Shanghai
-> Chapter: Building Tables with SQL
-> Format: Team activity (5 students)
-> Time: 45 minutes
-> SQL you will use: CREATE DATABASE, USE, CREATE TABLE, ALTER TABLE (only to fix mistakes), INSERT INTO ... VALUES
-> Not yet: SELECT, JOIN, UPDATE, DELETE
-> Input: Your team's design sheet from the Group Activity 1 exercise (entities, columns, keys)
-> Output: teamname_activity2.sql + this sheet filled in
-> Rule: You do not see the template file until Part H. Build first, compare later.
-> Part A – Review Your Design Sheet
-> Open your Group Activity 1 design sheet. As a team, look at it and answer:
-> A1. How many tables does your design have? ______
-> A2. Read each table aloud. Does every table have:
-> A3. Which table is your most important one? (usually Students, Courses, or the enrollment table)
-> Part B – Create the Database
-> B1. Type and run this:
-> sql
-> CREATE DATABASE FCI_Institute;
-> USE FCI_Institute;
-> B2. Did it run without error? ☐ Yes ☐ No — write the error: ______________
-> Part C – List Your Tables in Order
-> If a table uses an ID from another table, the other table must be created first.
-> Write your t …
-
-**中文翻译**
-
-> Group Activity 2 – Build the FCI Database (Simple SQL) 案例：上海中法国际教育中心 (FCI) 章节：用 SQL 建表 格式：团队活动（5 名学生） 时间：45 分钟 SQL you will use: CREATE DATABASE, USE, CREATE TABLE, ALTER TABLE (only to fix mistakes), INSERT INTO ... VALUES Not yet: SELECT, JOIN, UPDATE, DELETE Input: Your team's design sheet from the Group Activity 1 exercise (entities, columns, keys) 输出：teamname_activity2.sql + 此表填写 规则：直到 H 部分才能看到模板文件。先构建，稍后比较。 A 部分 - 检查您的设计表 Open your Group Activity 1 design sheet. As a team, look at it and answer: A1。您的设计有多少张桌子？ ______ A2。大声朗读每张表格。每个表是否都有：A3. Which table is your most important one? (usually Students, Courses, or the enrollment table) B 部分 – 创建数据库 B1。输入并运行：sql CREATE DATABASE FCI_Institute; USE FCI_Institute; B2。运行没有错误吗？是 否 — 写出错误：______________ C 部分 – 按顺序列出表 If a table uses an ID from another table, the other table must be created first. 按照创建表的顺序编写表： D 部分 – 选择类型和键 仅使用这些简单类型： 每个表都需要： □ 主键 □ One UNIQUE column (like student_code) □ 列名中没有空格 Example shape (use your own table names and columns): CREATE TABLE Students ( student_id int, student_code varchar(20), full_name varchar(100), nationality varchar(50), phone_number varchar(20), current_level varchar(5), PRIMARY KEY (student_id) …
-
-### 非相关子查询
-
-- 出处：`subquery_practise.sql`（练习脚本，无页码）
-
-```sql
-SELECT name, salary
-FROM Employees
-WHERE salary > (SELECT AVG(salary) FROM Employees)
-```
-
-- 出处：`Advanced-Data Manipulation 1.pdf`，第 12 页（完整知识点块）
-
-**课件原文**
-
-> sub-queries in SQL
-> Organization 组
-> 织
-> Example 3: Correlated Subquery
-> Find employees who earn more than the average in their
-> department
-> SELECT e1.name, e1.salary, e1.department_id
-> FROM Employees e1
-> WHERE e1.salary > (
-> SELECT AVG(e2.salary)
-> FROM Employees e2
-> WHERE e2.department_id = e1.department_id);
-> Example 4: Subquery in SELECT clause
-> Show each employee's salary and how it compares to department
-> average
-> SELECT
-> name,
-> salary,
-> (SELECT AVG(salary) FROM Employees e2 WHERE e2.department_id =
-> e1.department_id) as dept_avg_salary
-> FROM Employees e1;
-> Example 5: Subquery with EXISTS
-> Find departments that have at least one employee earning over $80,000
-> SELECT department_name
-> FROM Departments d
-> WHERE EXISTS (
-> SELECT 1
-> FROM Employees e
-> WHERE e.department_id = d.department_id
-> AND e.salary > 80000 );
-
-**中文翻译**
-
-> SQL 组织组织中的子查询 示例 3：相关子查询 查找收入高于 department SELECT e1.name, e1.salary, e1.department_id 平均水平的员工 FROMEmployees e1 WHERE e1.salary > ( SELECT AVG(e2.salary) FROMEmployees e2 WHERE e2.department_id = e1.department_id); 示例 4：SELECT 子句中的子查询 显示每个员工的工资以及与部门 average SELECT 姓名、工资、(SELECT AVG(salary) FROM Employees e2 WHERE e2.department_id = 的比较情况e1.department_id) as dept_avg_salary FROM Employees e1; 示例 5：带有 EXISTS 的子查询 查找至少有一名员工收入超过 80,000 美元的部门 SELECT department_name FROM Departments d WHERE EXISTS ( SELECT 1 FROMEmployees e WHERE e.department_id = d.department_id AND e.salary > 80000 );
-
-### WHERE 中的子查询
-
-- 出处：`subquery_practise.sql`（练习脚本，无页码）
-
-```sql
-SELECT name, salary
-FROM Employees
-WHERE salary > (SELECT AVG(salary) FROM Employees)
-```
-
-- 出处：`Advanced-Data Manipulation 1.pdf`，第 11 页（完整知识点块）
-
-**课件原文**
-
-> sub-queries in SQL
-> Organization 组
-> 织
-> Step 1: Create Two Tables
-> -- Create Employees table
-> CREATE TABLE Employees (
-> employee_id INT PRIMARY KEY,
-> name VARCHAR(50),
-> department_id INT,
-> salary DECIMAL(10,2)
-> );
-> -- Create Departments table
-> CREATE TABLE Departments (
-> department_id INT PRIMARY KEY,
-> department_name VARCHAR(50),
-> budget DECIMAL(12,2)
-> );
-> Step 2: Insert Sample Data
-> -- Insert into Departments
-> INSERT INTO Departments VALUES
-> (1, 'IT', 100000),
-> (2, 'Sales', 80000),
-> (3, 'HR', 60000);
-> -- Insert into Employees
-> INSERT INTO Employees VALUES
-> (1, 'Alice Johnson', 1, 75000),
-> (2, 'Bob Smith', 1, 82000),
-> (3, 'Carol Davis', 2, 65000),
-> (4, 'David Wilson', 2, 58000),
-> (5, 'Eva Brown', 3, 55000),
-> (6, 'Frank Miller', 1, 90000);
-> Step 3: Subquery Examples
-> Example 1: Subquery in WHERE
-> clause (Single Value)
-> Find employees who earn more than
-> the average salary
-> SELECT name, salary
-> FROM Employees
-> WHERE salary > (SELECT AVG(salary)
-> FROM Employees);
-> Example 2: Subquery with IN operator (Multiple
-> Values)
-> Find employees in departments with budget over
-> $70,000
-> SELECT name, department_id
-> FROM Employees
-> WHERE department_id IN (
-> SELECT department_id
-> FROM Departments
-> WHERE budget > 70000 );
-
-**中文翻译**
-
-> SQL 组织组织中的子查询第 1 步：创建两个表 -- Create Employees table CREATE TABLE Employees ( employee_id INT PRIMARY KEY, name VARCHAR(50), department_id INT, salary DECIMAL(10,2) ); -- Create Departments table CREATE TABLE Departments ( department_id INT PRIMARY KEY, department_name VARCHAR(50), budget DECIMAL(12,2) );步骤 2：插入样本数据 -- Insert into Departments INSERT INTO Departments VALUES (1, 'IT', 100000), (2, 'Sales', 80000), (3, 'HR', 60000); -- Insert into Employees 插入员工值 (1, 'Alice Johnson', 1, 75000), (2, 'Bob Smith', 1, 82000), (3, 'Carol Davis', 2, 65000), (4, 'David Wilson', 2, 58000), (5, 'Eva Brown', 3, 55000), (6, '弗兰克·米勒', 1, 90000);步骤 3：子查询示例 示例 1：WHERE 子句中的子查询（单值） 查找收入高于平均工资的员工 SELECT name, salary FROM 员工 WHERE salary > (SELECT AVG(salary) FROM Employees); Example 2: Subquery with IN operator (Multiple Values) 查找预算超过 70,000 美元的部门中的员工 SELECT name, department_id FROM 员工 WHERE department_id IN ( SELECT department_id FROM 部门WHERE budget > 70000 );
-
-### SELECT 列中的子查询
-
-- 出处：`subquery_practise.sql`（练习脚本，无页码）
-
-```sql
-SELECT
- name,
- salary,
- department_id,
- (SELECT AVG(salary) FROM Employees e2 WHERE e2.department_id = e1.department_id) as dept_avg_salary
-FROM Employees e1
-```
-
-- 出处：`Advanced-Data Manipulation 1.pdf`，第 12 页（完整知识点块）
-
-**课件原文**
-
-> sub-queries in SQL
-> Organization 组
-> 织
-> Example 3: Correlated Subquery
-> Find employees who earn more than the average in their
-> department
-> SELECT e1.name, e1.salary, e1.department_id
-> FROM Employees e1
-> WHERE e1.salary > (
-> SELECT AVG(e2.salary)
-> FROM Employees e2
-> WHERE e2.department_id = e1.department_id);
-> Example 4: Subquery in SELECT clause
-> Show each employee's salary and how it compares to department
-> average
-> SELECT
-> name,
-> salary,
-> (SELECT AVG(salary) FROM Employees e2 WHERE e2.department_id =
-> e1.department_id) as dept_avg_salary
-> FROM Employees e1;
-> Example 5: Subquery with EXISTS
-> Find departments that have at least one employee earning over $80,000
-> SELECT department_name
-> FROM Departments d
-> WHERE EXISTS (
-> SELECT 1
-> FROM Employees e
-> WHERE e.department_id = d.department_id
-> AND e.salary > 80000 );
-
-**中文翻译**
-
-> SQL 组织组织中的子查询 示例 3：相关子查询 查找收入高于 department SELECT e1.name, e1.salary, e1.department_id 平均水平的员工 FROMEmployees e1 WHERE e1.salary > ( SELECT AVG(e2.salary) FROMEmployees e2 WHERE e2.department_id = e1.department_id); 示例 4：SELECT 子句中的子查询 显示每个员工的工资以及与部门 average SELECT 姓名、工资、(SELECT AVG(salary) FROM Employees e2 WHERE e2.department_id = 的比较情况e1.department_id) as dept_avg_salary FROM Employees e1; 示例 5：带有 EXISTS 的子查询 查找至少有一名员工收入超过 80,000 美元的部门 SELECT department_name FROM Departments d WHERE EXISTS ( SELECT 1 FROMEmployees e WHERE e.department_id = d.department_id AND e.salary > 80000 );
-
-### EXISTS + SELECT 1
-
-- 出处：`subquery_practise.sql`（练习脚本，无页码）
-
-```sql
-SELECT department_name
-FROM Departments d
-WHERE EXISTS (
- SELECT 1
- FROM Employees e
- WHERE e.department_id = d.department_id
- AND e.salary > 80000
-)
-```
-
-- 出处：`Advanced-Data Manipulation 1.pdf`，第 12 页（完整知识点块）
-
-**课件原文**
-
-> sub-queries in SQL
-> Organization 组
-> 织
-> Example 3: Correlated Subquery
-> Find employees who earn more than the average in their
-> department
-> SELECT e1.name, e1.salary, e1.department_id
-> FROM Employees e1
-> WHERE e1.salary > (
-> SELECT AVG(e2.salary)
-> FROM Employees e2
-> WHERE e2.department_id = e1.department_id);
-> Example 4: Subquery in SELECT clause
-> Show each employee's salary and how it compares to department
-> average
-> SELECT
-> name,
-> salary,
-> (SELECT AVG(salary) FROM Employees e2 WHERE e2.department_id =
-> e1.department_id) as dept_avg_salary
-> FROM Employees e1;
-> Example 5: Subquery with EXISTS
-> Find departments that have at least one employee earning over $80,000
-> SELECT department_name
-> FROM Departments d
-> WHERE EXISTS (
-> SELECT 1
-> FROM Employees e
-> WHERE e.department_id = d.department_id
-> AND e.salary > 80000 );
-
-**中文翻译**
-
-> SQL 组织组织中的子查询 示例 3：相关子查询 查找收入高于 department SELECT e1.name, e1.salary, e1.department_id 平均水平的员工 FROMEmployees e1 WHERE e1.salary > ( SELECT AVG(e2.salary) FROMEmployees e2 WHERE e2.department_id = e1.department_id); 示例 4：SELECT 子句中的子查询 显示每个员工的工资以及与部门 average SELECT 姓名、工资、(SELECT AVG(salary) FROM Employees e2 WHERE e2.department_id = 的比较情况e1.department_id) as dept_avg_salary FROM Employees e1; 示例 5：带有 EXISTS 的子查询 查找至少有一名员工收入超过 80,000 美元的部门 SELECT department_name FROM Departments d WHERE EXISTS ( SELECT 1 FROMEmployees e WHERE e.department_id = d.department_id AND e.salary > 80000 );
-
-- 出处：`1. Class excercise nested queries (Q&A).docx`（练习题文档：参考答案汇总 / 建表脚本）
-
-
-**参考答案 / 脚本**
-
-```sql
-Part 1:
--- Q1 Solution
-SELECT student_code, full_name, enrollment_date
-FROM Students
-WHERE enrollment_date > (SELECT MIN(enrollment_date) FROM Students);
--- Q2 Solution
-SELECT course_code, course_name
-FROM Courses
-WHERE course_id IN (SELECT DISTINCT course_id FROM Course_Assignments);
--- Q3 Solution
-SELECT
-full_name,
-enrollment_date,
-(SELECT AVG(enrollment_date) FROM Students) as avg_enrollment_date
-FROM Students;
--- Q4 Solution
-SELECT DISTINCT s.full_name, ca.attendance_rate
-FROM Students s, Course_Assignments ca
-WHERE s.student_id = ca.student_id
-AND ca.attendance_rate > (SELECT AVG(attendance_rate) FROM Course_Assignments);
--- Q5 Solution
-SELECT employee_code, full_name
-FROM Instructors
-WHERE instructor_id NOT IN (SELECT DISTINCT instructor_id FROM Course_Assignments WHERE instructor_id IS NOT NULL);
--- Q6 Solution
-SELECT student_code, full_name
-FROM Students s
-WHERE EXISTS (
-SELECT 1
-FROM Course_Assignments ca
-WHERE ca.student_id = s.student_id
-AND ca.final_grade > 85
-);
--- Q7 Solution
-SELECT course_code, course_name, fee_amount
-FROM Courses
-WHERE fee_amount = (SELECT MAX(fee_amount) FROM Courses);
--- Q8 Solution
-SELECT full_name
-FROM Students
-WHERE student_id IN (
-SELECT stude …
-```
-
-### CTE（WITH 子句）
-
-- 出处：`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）
-
-```sql
-/*The last question: Show the country of origin for each Director and their Gross earnings rounded to 0
-used to answer this question, even without needing to use a SELF JOIN - for example by grouping the data */
-USE movies
-```
-
-- 出处：`Practice 2 - Session 8 Solutions.sql`（脚本注释，无页码）
-
-**课件原文**
-
-> Using the ratings table, select the users that gave the maximum rating to the movie with movieId 160
-
-**中文翻译**
-
-> 使用评分表，选择对 movieId 160 的电影给予最高评分的用户
-
-- 出处：`Advanced-Data Manipulation 1.pdf`，第 5 页（完整知识点块）
-
-**课件原文**
-
-> Overview of SQL Branches
-> Organization 组织
-> What is SQL?
-> SQL (Structured Query Language) is used to interact with
-> relational databases.
-> Why SQL?
-> SQL is divided into various branches, each with specific
-> types of commands:
-> • DML (Data Manipulation Language): Used for data
-> handling within tables.
-> • DQL (Data Query Language): Focuses on querying and
-> retrieving data.
-> • DDL (Data Definition Language): Deals with defining
-> and modifying the structure of database objects.
-
-**中文翻译**
-
-> SQL 分支概述 组织 组织 什么是 SQL？ SQL（结构化查询语言）用于与关系数据库交互。为什么是 SQL？ SQL 分为不同的分支，每个分支都有特定类型的命令： • DML（数据操作语言）：用于表内的数据处理。 • DQL（数据查询语言）：专注于查询和检索数据。 • DDL（数据定义语言）：处理定义和修改数据库对象的结构。
-
-- 出处：`1. Class excercise nested queries (Q&A).docx`（练习题文档，题目 + 参考答案）
-
-**题目（英文原文）**
-
-> Question 6: EXISTS Subquery
-> Task: Find students who have at least one course assignment with a final grade above 85.
-> Expected Output: Student codes and names of students who have high grades.
-
-**题目（中文翻译）**
-
-> 问题 6：EXISTS 子查询任务：查找至少有一项课程作业且最终成绩高于 85 分的学生。预期输出：学生代码和成绩较高的学生姓名。
-
-
-- 该题未在题目块内嵌 SQL，完整参考解答见文档文末 Part 参考答案汇总。
-
-- 出处：`Question_with_Answers-2025mid_term_SET_A(updated).docx`，第 35 题（题干选项 + 正确答案）
-
-**题目（英文原文）**
-
-> 35. Which query finds names starting with 'A'?
-> A) SELECT * FROM Students WHERE name = 'A%'
-> B) SELECT * FROM Students WHERE name LIKE 'A%'
-> C) SELECT * FROM Students WHERE name START WITH 'A'
-> D) SELECT * FROM Students WHERE name CONTAINS 'A'
-
-**题目（中文翻译）**
-
-> 35.哪个查询找到以“A”开头的名字？ A) SELECT * FROM Students WHERE name = 'A%' B) SELECT * FROM Students WHERE name LIKE 'A%' C) SELECT * FROM Students WHERE name START WITH 'A' D) SELECT * FROM Students WHERE name CONTAINS 'A'
-
-**正确答案**：B) SELECT * FROM Students WHERE name LIKE 'A%'
-
-## 8. 聚合函数
+## 聚合函数
 
 ### COUNT(*)
 
@@ -5629,7 +5648,999 @@ USE movies
 
 **正确答案**：C) ALTER TABLE
 
-## 9. 数值函数
+## 表连接与结果合并
+
+### INNER JOIN
+
+- 出处：`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）
+
+```sql
+SELECT *
+FROM PlaylistTrack
+ INNER JOIN Playlist ON PlaylistTrack.PlaylistId = Playlist.PlaylistId
+```
+
+- 出处：`Advanced-Data Manipulation 1.pdf`，第 17 页（完整知识点块）
+
+**课件原文**
+
+> DML - Data Manipulation Language
+> 17
+> MySQL JOINS are used with SELECT
+> statement. It is used to retrieve data from
+> multiple tables. It is performed whenever
+> you need to fetch records from two or more
+> tables.
+> There are three types of MySQL
+> joins:
+> 1. MySQL INNER JOIN (or sometimes called
+> simple join)
+> 2. MySQL LEFT OUTER JOIN (or sometimes
+> called LEFT JOIN)
+> 3. MySQL RIGHT OUTER JOIN (or
+> sometimes called RIGHT JOIN)
+> MySQL
+> joins
+> MySQL RIGHT OUTER JOIN
+> MySQL LEFT OUTER JOIN
+> MySQL INNER JOIN
+
+**中文翻译**
+
+> DML - 数据操作语言 17 MySQL JOINS 与 SELECT 语句一起使用。它用于从多个表中检索数据。每当您需要从两个或多个表中获取记录时就会执行它。 MySQL 连接共有三种类型： 1. MySQL INNER JOIN (or sometimes called simple join) 2. MySQL LEFT OUTER JOIN (or sometimes called LEFT JOIN) 3. MySQL RIGHT OUTER JOIN (or sometimes called RIGHT JOIN) MySQL joins MySQL RIGHT OUTER JOIN MySQL LEFT OUTER JOIN MySQL INNER JOIN
+
+### LEFT JOIN
+
+- 出处：`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）
+
+```sql
+SELECT PT.TrackId, PT.PlaylistId, TR.Name, TR.Composer
+FROM PlaylistTrack PT LEFT JOIN Track TR ON PT.TrackId = TR.TrackId
+```
+
+- 出处：`Advanced-Data Manipulation 1.pdf`，第 17 页（完整知识点块）
+
+**课件原文**
+
+> DML - Data Manipulation Language
+> 17
+> MySQL JOINS are used with SELECT
+> statement. It is used to retrieve data from
+> multiple tables. It is performed whenever
+> you need to fetch records from two or more
+> tables.
+> There are three types of MySQL
+> joins:
+> 1. MySQL INNER JOIN (or sometimes called
+> simple join)
+> 2. MySQL LEFT OUTER JOIN (or sometimes
+> called LEFT JOIN)
+> 3. MySQL RIGHT OUTER JOIN (or
+> sometimes called RIGHT JOIN)
+> MySQL
+> joins
+> MySQL RIGHT OUTER JOIN
+> MySQL LEFT OUTER JOIN
+> MySQL INNER JOIN
+
+**中文翻译**
+
+> DML - 数据操作语言 17 MySQL JOINS 与 SELECT 语句一起使用。它用于从多个表中检索数据。每当您需要从两个或多个表中获取记录时就会执行它。 MySQL 连接共有三种类型： 1. MySQL INNER JOIN (or sometimes called simple join) 2. MySQL LEFT OUTER JOIN (or sometimes called LEFT JOIN) 3. MySQL RIGHT OUTER JOIN (or sometimes called RIGHT JOIN) MySQL joins MySQL RIGHT OUTER JOIN MySQL LEFT OUTER JOIN MySQL INNER JOIN
+
+### RIGHT JOIN
+
+- 出处：`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）
+
+```sql
+SELECT rt.movieId, rating, userId, genres
+ FROM movies AS mv RIGHT JOIN ratings AS rt
+ ON mv.movieId = rt.movieId
+```
+
+- 出处：`Advanced-Data Manipulation 1.pdf`，第 17 页（完整知识点块）
+
+**课件原文**
+
+> DML - Data Manipulation Language
+> 17
+> MySQL JOINS are used with SELECT
+> statement. It is used to retrieve data from
+> multiple tables. It is performed whenever
+> you need to fetch records from two or more
+> tables.
+> There are three types of MySQL
+> joins:
+> 1. MySQL INNER JOIN (or sometimes called
+> simple join)
+> 2. MySQL LEFT OUTER JOIN (or sometimes
+> called LEFT JOIN)
+> 3. MySQL RIGHT OUTER JOIN (or
+> sometimes called RIGHT JOIN)
+> MySQL
+> joins
+> MySQL RIGHT OUTER JOIN
+> MySQL LEFT OUTER JOIN
+> MySQL INNER JOIN
+
+**中文翻译**
+
+> DML - 数据操作语言 17 MySQL JOINS 与 SELECT 语句一起使用。它用于从多个表中检索数据。每当您需要从两个或多个表中获取记录时就会执行它。 MySQL 连接共有三种类型： 1. MySQL INNER JOIN (or sometimes called simple join) 2. MySQL LEFT OUTER JOIN (or sometimes called LEFT JOIN) 3. MySQL RIGHT OUTER JOIN (or sometimes called RIGHT JOIN) MySQL joins MySQL RIGHT OUTER JOIN MySQL LEFT OUTER JOIN MySQL INNER JOIN
+
+### FULL OUTER JOIN
+
+- 出处：`Session 8.pdf`，第 7 页（完整知识点块）
+
+**课件原文**
+
+> SQL JOINs using
+> mySQL
+> ▪ Inner Joins (the most common)
+> ▪ Outer Joins (Left/Right) and their variations
+> ▪ Full Joins / Full Outer Joins (simulated in mySQL)
+> ▪ Cross Joins (No referential integrity)
+> ▪ Self Joins
+> ▪ Natural Joins (no guaranteed referential integrity)
+> …
+
+**中文翻译**
+
+> 使用 mySQL 的 SQL JOIN ▪ 内联接（最常见） ▪ 外联接（左/右）及其变体 ▪ Full Joins / Full Outer Joins (simulated in mySQL) ▪ 交叉联接（无参照完整性） ▪ 自联接 ▪ 自然联接（不保证参照完整性） …
+
+### CROSS JOIN
+
+- 出处：`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）
+
+```sql
+SELECT c.CustomerId, c.FirstName, c.LastName, g.name
+FROM Customer c
+CROSS JOIN Genre g
+```
+
+- 出处：`Session 8.pdf`，第 7 页（完整知识点块）
+
+**课件原文**
+
+> SQL JOINs using
+> mySQL
+> ▪ Inner Joins (the most common)
+> ▪ Outer Joins (Left/Right) and their variations
+> ▪ Full Joins / Full Outer Joins (simulated in mySQL)
+> ▪ Cross Joins (No referential integrity)
+> ▪ Self Joins
+> ▪ Natural Joins (no guaranteed referential integrity)
+> …
+
+**中文翻译**
+
+> 使用 mySQL 的 SQL JOIN ▪ 内联接（最常见） ▪ 外联接（左/右）及其变体 ▪ Full Joins / Full Outer Joins (simulated in mySQL) ▪ 交叉联接（无参照完整性） ▪ 自联接 ▪ 自然联接（不保证参照完整性） …
+
+### NATURAL JOIN
+
+- 出处：`Fundamentals of Information Systems.pdf`，第 29 页（完整知识点块）
+
+**课件原文**
+
+> Data: dispelling myths
+> Data can help to fight
+> against misconceptions /
+> preconceived ideas,
+> human errors and biases
+> (Humans / people are
+> naturally driven by
+> intuition, personal
+> experiences,…!)
+
+**中文翻译**
+
+> 数据：消除神话数据可以帮助对抗误解/先入为主的想法、人为错误和偏见（人类/人们自然会受到直觉、个人经历的驱动，……！）
+
+### SELF JOIN
+
+- 出处：`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）
+
+```sql
+/*The last question: Show the country of origin for each Director and their Gross earnings rounded to 0
+used to answer this question, even without needing to use a SELF JOIN - for example by grouping the data */
+USE movies
+```
+
+- 出处：`Session 8.pdf`，第 7 页（完整知识点块）
+
+**课件原文**
+
+> SQL JOINs using
+> mySQL
+> ▪ Inner Joins (the most common)
+> ▪ Outer Joins (Left/Right) and their variations
+> ▪ Full Joins / Full Outer Joins (simulated in mySQL)
+> ▪ Cross Joins (No referential integrity)
+> ▪ Self Joins
+> ▪ Natural Joins (no guaranteed referential integrity)
+> …
+
+**中文翻译**
+
+> 使用 mySQL 的 SQL JOIN ▪ 内联接（最常见） ▪ 外联接（左/右）及其变体 ▪ Full Joins / Full Outer Joins (simulated in mySQL) ▪ 交叉联接（无参照完整性） ▪ 自联接 ▪ 自然联接（不保证参照完整性） …
+
+### JOIN
+
+- 出处：`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）
+
+```sql
+SELECT PT.TrackId, PT.PlaylistId, TR.Name, TR.Composer
+FROM PlaylistTrack PT LEFT JOIN Track TR ON PT.TrackId = TR.TrackId
+```
+
+- 出处：`Advanced-Data Manipulation 1.pdf`，第 2 页（完整知识点块）
+
+**课件原文**
+
+> Contents
+> Organization 组织
+> 1. Combining and casting data
+> 2. Subqueries
+> 3. Introduction to JOINS
+> 4. Step-by-step approach to writing advanced
+> subqueries
+> Lab work 2
+> Reference: Harrington, J.L. 2016. Relational Database Design
+> and Implementation. 4th Edition.
+> Purchase 购买：https://shop.elsevier.com/books/relational-
+> database-design-and-implementation/harrington/978-0-12-
+> 804399-8
+
+**中文翻译**
+
+> Contents 组织 组织 1. 组合和转换数据 2. 子查询 3. JOINS 简介 4. 编写高级 subqueries 实验室工作的分步方法 2 参考资料：Harrington, J.L. 2016。关系数据库设计和实现。第四版。购买购买：https://shop.elsevier.com/books/relational-database-design-and-implementation/harrington/978-0-12-804399-8
+
+- 出处：`1. Class excercise nested queries (Q&A).docx`（练习题文档：场景说明）
+
+**原文**
+
+> Problem Statement: Sino-French International Education Center
+> Scenario:
+> The Franco-Chinese Institute for Academic Exchange (FCI) in Shanghai manages student enrollments, French language courses, and instructor assignments. They need a relational database to replace their Excel files. The system must track students, courses, and which instructor teaches which course.
+> Table creation and sample data insert SQL script is here:
+> Subquery practice questions (to be solved without using JOINs):
+
+**中文翻译**
+
+> 问题陈述：中法国际教育中心场景：The Franco-Chinese Institute for Academic Exchange (FCI) in Shanghai manages student enrollments, French language courses, and instructor assignments. They need a relational database to replace their Excel files. The system must track students, courses, and which instructor teaches which course. 表创建和示例数据插入 SQL 脚本在这里：子查询练习题（不使用 JOIN 解决）：
+
+### USING
+
+- 出处：`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）
+
+```sql
+/*Again here, your query first performs a JOIN to form a table
+then retrieves the data you have asked for in the SELECT clause
+Did you notice that you can shortern the query by using aliases?*/
+SELECT * FROM Playlist
+```
+
+- 出处：`Practice 2 - Session 8 Solutions.sql`（脚本注释，无页码）
+
+**课件原文**
+
+> Using the ratings table, select the users that gave the maximum rating to the movie with movieId 160
+
+**中文翻译**
+
+> 使用评分表，选择对 movieId 160 的电影给予最高评分的用户
+
+- 出处：`Advanced-Data Manipulation 1.pdf`，第 28 页（完整知识点块）
+
+**课件原文**
+
+> 28
+> Queries:
+> Create Database License_project;
+> use License_project;
+> CREATE TABLE applicant_details (
+> citizen_id int(10),
+> applicant_name varchar(50),
+> phone_number int(10),
+> age int(3),
+> PRIMARY KEY (citizen_id) );
+> CREATE TABLE license_list (
+> citizen_id int(10),
+> applicant_name varchar(50),
+> license_number int(10),
+> PRIMARY KEY (license_number),
+> FOREIGN KEY (citizen_id)
+> REFERENCES applicant_details
+> (citizen_id));
+> Step 3: Create table using SQL
+> applicant_details
+> citizen_id
+> applicant_name
+> phone_number
+> age
+> license_list
+> citizen_id
+> applicant_name
+> license_numberForeign key
+
+**中文翻译**
+
+> 28 查询：Create Database License_project; 使用 License_project； CREATE TABLE applicant_details ( citizen_id int(10), applicant_name varchar(50), phone_number int(10), age int(3), PRIMARY KEY (citizen_id) ); CREATE TABLE license_list ( citizen_id int(10), applicant_name varchar(50), license_number int(10), PRIMARY KEY (license_number), FOREIGN KEY (citizen_id) REFERENCES applicant_details (citizen_id)); 步骤 3：使用 SQL 创建表 applicant_details citizen_id applicant_name phone_number age license_list citizen_id applicant_name 许可证_编号外键
+
+- 出处：`1. Class excercise nested queries (Q&A).docx`（练习题文档：场景说明）
+
+**原文**
+
+> Problem Statement: Sino-French International Education Center
+> Scenario:
+> The Franco-Chinese Institute for Academic Exchange (FCI) in Shanghai manages student enrollments, French language courses, and instructor assignments. They need a relational database to replace their Excel files. The system must track students, courses, and which instructor teaches which course.
+> Table creation and sample data insert SQL script is here:
+> Subquery practice questions (to be solved without using JOINs):
+
+**中文翻译**
+
+> 问题陈述：中法国际教育中心场景：The Franco-Chinese Institute for Academic Exchange (FCI) in Shanghai manages student enrollments, French language courses, and instructor assignments. They need a relational database to replace their Excel files. The system must track students, courses, and which instructor teaches which course. 表创建和示例数据插入 SQL 脚本在这里：子查询练习题（不使用 JOIN 解决）：
+
+- 出处：`Question_with_Answers-2025mid_term_SET_B(updated).docx`，第 6 题（题干选项 + 正确答案）
+
+**题目（英文原文）**
+
+> 6. The ETL process is primarily used for:
+
+**题目（中文翻译）**
+
+> 6. ETL流程主要用于：
+
+**正确答案**：B) Data warehousing
+
+### UNION
+
+- 出处：`S7_practice_db.sql`（练习脚本，无页码）
+
+```sql
+SELECT 'customers_raw' AS table_name, COUNT(*) AS nb_rows FROM customers_raw
+UNION ALL SELECT 'orders', COUNT(*) FROM orders
+UNION ALL SELECT 'employees', COUNT(*) FROM employees
+UNION ALL SELECT 'products_raw', COUNT(*) FROM products_raw
+```
+
+- 出处：`Advanced-Data Manipulation 1.pdf`，第 16 页（完整知识点块）
+
+**课件原文**
+
+> Introduction to Combining Data in SQL
+> Organization 组
+> 织
+> What is Combining Data?
+> Definition: Combining data refers to the process of
+> retrieving and merging data from multiple tables or
+> sources within a relational database.
+> Key Operations:
+> Joins: Connect rows from two or more tables based on
+> a related column. Common types include:
+> UNION and UNION ALL: Combine results from two or
+> more SELECT statements, where UNION removes
+> duplicates and UNION ALL retains them.
+
+**中文翻译**
+
+> SQL 组织中组合数据简介 什么是组合数据？定义：组合数据是指从关系数据库中的多个表或源检索和合并数据的过程。关键操作： 连接：根据相关列连接两个或多个表中的行。常见类型包括： UNION 和 UNION ALL：合并两个或 more SELECT statements, where UNION removes 重复项的结果，UNION ALL 保留它们。
+
+### UNION ALL
+
+- 出处：`S7_practice_db.sql`（练习脚本，无页码）
+
+```sql
+SELECT 'customers_raw' AS table_name, COUNT(*) AS nb_rows FROM customers_raw
+UNION ALL SELECT 'orders', COUNT(*) FROM orders
+UNION ALL SELECT 'employees', COUNT(*) FROM employees
+UNION ALL SELECT 'products_raw', COUNT(*) FROM products_raw
+```
+
+- 出处：`Advanced-Data Manipulation 1.pdf`，第 16 页（完整知识点块）
+
+**课件原文**
+
+> Introduction to Combining Data in SQL
+> Organization 组
+> 织
+> What is Combining Data?
+> Definition: Combining data refers to the process of
+> retrieving and merging data from multiple tables or
+> sources within a relational database.
+> Key Operations:
+> Joins: Connect rows from two or more tables based on
+> a related column. Common types include:
+> UNION and UNION ALL: Combine results from two or
+> more SELECT statements, where UNION removes
+> duplicates and UNION ALL retains them.
+
+**中文翻译**
+
+> SQL 组织中组合数据简介 什么是组合数据？定义：组合数据是指从关系数据库中的多个表或源检索和合并数据的过程。关键操作： 连接：根据相关列连接两个或多个表中的行。常见类型包括： UNION 和 UNION ALL：合并两个或 more SELECT statements, where UNION removes 重复项的结果，UNION ALL 保留它们。
+
+## 子查询概念与写法
+
+### 单行子查询
+
+- 出处：`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）
+
+```sql
+SELECT MAX(rating) AS Max_Rating
+ FROM ratings
+ WHERE movieId = 160
+```
+
+- 出处：`Advanced-Data Manipulation 1.pdf`，第 9 页（完整知识点块）
+
+**课件原文**
+
+> Introduction to sub-queries in SQL
+> Organization 组
+> 织
+> Introduction to SQL Subqueries
+> A subquery (also called an inner query or nested query) is a SQL query nested inside another SQL
+> query. Subqueries allow you to perform complex operations by breaking them down into smaller, more
+> manageable parts.
+> Basic Types of Subqueries
+> 1. Single-Row Subqueries
+> SELECT * FROM Students
+> WHERE age = (SELECT MAX(age) FROM Students);
+> Return only one row of results
+> 2. Multiple-Row Subqueries
+> SELECT * FROM Courses
+> WHERE course_id IN (SELECT course_id FROM Course_Assignments WHERE final_grade > 90);
+> Return multiple rows of results
+
+**中文翻译**
+
+> SQL 组织中的子查询简介 SQL 子查询简介 子查询（也称为内部查询或嵌套查询）是嵌套在另一个 SQL 查询中的 SQL 查询。子查询允许您将复杂的操作分解为更小、更易于管理的部分，从而执行这些操作。子查询的基本类型 1. 单行子查询 SELECT * FROM Students WHERE age = (SELECT MAX(age) FROM Students); 仅返回一行结果 2. 多行子查询 SELECT * FROM Courses WHERE course_id IN (SELECT course_id FROM Course_Assignments WHERE final_grade > 90); 返回多行结果
+
+- 出处：`1. Class excercise nested queries (Q&A).docx`（练习题文档，题目 + 参考答案）
+
+**题目（英文原文）**
+
+> Question 10: Triple Nested Subquery
+> Task: Find the student who achieved the highest final grade across all courses.
+> Expected Output: Student name and their highest grade.
+
+**题目（中文翻译）**
+
+> 问题 10：三重嵌套子查询 任务：查找所有课程中最终成绩最高的学生。预期输出：学生姓名及其最高成绩。
+
+**参考答案**（SQL 原样）
+
+```sql
+SELECT full_name
+FROM Students
+WHERE student_id = (
+SELECT student_id
+FROM Course_Assignments
+WHERE final_grade = (SELECT MAX(final_grade) FROM Course_Assignments)
+);
+10 business problems that require problem decomposition first and then nested subqueries
+```
+
+- 出处：`Question_with_Answers-2025mid_term_SET_A(updated).docx`，第 37 题（题干选项 + 正确答案）
+
+**题目（英文原文）**
+
+> 37. Which query calculates the average fee from Courses table?
+> A) SELECT SUM(fee) FROM Courses
+> B) SELECT AVG(fee) FROM Courses
+> C) SELECT MEAN(fee) FROM Courses
+> D) SELECT AVERAGE(fee) FROM Courses
+
+**题目（中文翻译）**
+
+> 37. 哪个查询计算 Courses 表中的平均费用？ A) SELECT SUM(fee) FROM Courses B) SELECT AVG(fee) FROM Courses C) SELECT MEAN(fee) FROM Courses D) SELECT AVERAGE(fee) FROM Courses
+
+**正确答案**：B) SELECT AVG(fee) FROM Courses
+
+### 多行子查询
+
+- 出处：`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）
+
+```sql
+SELECT *
+FROM Chinook.PlaylistTrack
+```
+
+- 出处：`Practice 2 - Session 8 Solutions.sql`（脚本注释，无页码）
+
+**课件原文**
+
+> Using the ratings table, select the users that gave the maximum rating to the movie with movieId 160
+
+**中文翻译**
+
+> 使用评分表，选择对 movieId 160 的电影给予最高评分的用户
+
+- 出处：`Advanced-Data Manipulation 1.pdf`，第 1 页（完整知识点块）
+
+**课件原文**
+
+> Introduction to
+> Advanced-
+> Data
+> Manipulation 1
+> Professors (Visiting):
+> Dr. Hareesh (何玄)
+> Zhong WeiBing (仲伟冰)
+
+**中文翻译**
+
+> 高级入门-Data手法1 教授（客座）：何玄博士 仲伟冰
+
+- 出处：`1. Class excercise nested queries (Q&A).docx`（练习题文档，题目 + 参考答案）
+
+**题目（英文原文）**
+
+> Question 1: Single-Value Subquery
+> Task: Find students who enrolled after the earliest enrollment date in the system.
+> Expected Output: Student codes, names, and enrollment dates of students who enrolled after the very first student.
+
+**题目（中文翻译）**
+
+> 问题 1：单值子查询 Task: Find students who enrolled after the earliest enrollment date in the system. 预期输出：在第一个学生之后注册的学生的学生代码、姓名和注册日期。
+
+**参考答案**（SQL 原样）
+
+```sql
+SELECT student_code, full_name, enrollment_date
+FROM Students
+WHERE enrollment_date > (SELECT MIN(enrollment_date) FROM Students);
+```
+
+- 出处：`Question_with_Answers-2025mid_term_SET_A(updated).docx`，第 1 题（题干选项 + 正确答案）
+
+**题目（英文原文）**
+
+> 1. What does DBMS stand for?
+> A) Data Basic Management System
+> B) Database Management Systems
+> C) Digital Business Management System
+> D) Data Batch Management Service
+
+**题目（中文翻译）**
+
+> 1. DBMS 代表什么？ A) 数据基础管理系统 B) 数据库管理系统 C) 数字业务管理系统 D) 数据批量管理服务
+
+**正确答案**：B) Database Management Systems
+
+### 相关子查询
+
+- 出处：`subquery_practise.sql`（练习脚本，无页码）
+
+```sql
+SELECT e1.name, e1.salary, e1.department_id
+FROM Employees e1
+WHERE e1.salary > (
+ SELECT AVG(e2.salary)
+ FROM Employees e2
+ WHERE e2.department_id = e1.department_id
+)
+```
+
+- 出处：`Advanced-Data Manipulation 1.pdf`，第 12 页（完整知识点块）
+
+**课件原文**
+
+> sub-queries in SQL
+> Organization 组
+> 织
+> Example 3: Correlated Subquery
+> Find employees who earn more than the average in their
+> department
+> SELECT e1.name, e1.salary, e1.department_id
+> FROM Employees e1
+> WHERE e1.salary > (
+> SELECT AVG(e2.salary)
+> FROM Employees e2
+> WHERE e2.department_id = e1.department_id);
+> Example 4: Subquery in SELECT clause
+> Show each employee's salary and how it compares to department
+> average
+> SELECT
+> name,
+> salary,
+> (SELECT AVG(salary) FROM Employees e2 WHERE e2.department_id =
+> e1.department_id) as dept_avg_salary
+> FROM Employees e1;
+> Example 5: Subquery with EXISTS
+> Find departments that have at least one employee earning over $80,000
+> SELECT department_name
+> FROM Departments d
+> WHERE EXISTS (
+> SELECT 1
+> FROM Employees e
+> WHERE e.department_id = d.department_id
+> AND e.salary > 80000 );
+
+**中文翻译**
+
+> SQL 组织组织中的子查询 示例 3：相关子查询 查找收入高于 department SELECT e1.name, e1.salary, e1.department_id 平均水平的员工 FROMEmployees e1 WHERE e1.salary > ( SELECT AVG(e2.salary) FROMEmployees e2 WHERE e2.department_id = e1.department_id); 示例 4：SELECT 子句中的子查询 显示每个员工的工资以及与部门 average SELECT 姓名、工资、(SELECT AVG(salary) FROM Employees e2 WHERE e2.department_id = 的比较情况e1.department_id) as dept_avg_salary FROM Employees e1; 示例 5：带有 EXISTS 的子查询 查找至少有一名员工收入超过 80,000 美元的部门 SELECT department_name FROM Departments d WHERE EXISTS ( SELECT 1 FROMEmployees e WHERE e.department_id = d.department_id AND e.salary > 80000 );
+
+- 出处：`Group Activity 2 – Design to SQL Workshop(1).docx`（练习题文档：场景说明）
+
+**原文**
+
+> Group Activity 2 – Build the FCI Database (Simple SQL)
+> Case: Sino-French International Education Center (FCI), Shanghai
+> Chapter: Building Tables with SQL
+> Format: Team activity (5 students)
+> Time: 45 minutes
+> SQL you will use: CREATE DATABASE, USE, CREATE TABLE, ALTER TABLE (only to fix mistakes), INSERT INTO ... VALUES
+> Not yet: SELECT, JOIN, UPDATE, DELETE
+> Input: Your team's design sheet from the Group Activity 1 exercise (entities, columns, keys)
+> Output: teamname_activity2.sql + this sheet filled in
+> Rule: You do not see the template file until Part H. Build first, compare later.
+> Part A – Review Your Design Sheet
+> Open your Group Activity 1 design sheet. As a team, look at it and answer:
+> A1. How many tables does your design have? ______
+> A2. Read each table aloud. Does every table have:
+> A3. Which table is your most important one? (usually Students, Courses, or the enrollment table)
+> Part B – Create the Database
+> B1. Type and run this:
+> sql
+> CREATE DATABASE FCI_Institute;
+> USE FCI_Institute;
+> B2. Did it run without error? ☐ Yes ☐ No — write the error: ______________
+> Part C – List Your Tables in Order
+> If a table uses an ID from another table, the other table must be created first.
+> Write your t …
+
+**中文翻译**
+
+> Group Activity 2 – Build the FCI Database (Simple SQL) 案例：上海中法国际教育中心 (FCI) 章节：用 SQL 建表 格式：团队活动（5 名学生） 时间：45 分钟 SQL you will use: CREATE DATABASE, USE, CREATE TABLE, ALTER TABLE (only to fix mistakes), INSERT INTO ... VALUES Not yet: SELECT, JOIN, UPDATE, DELETE Input: Your team's design sheet from the Group Activity 1 exercise (entities, columns, keys) 输出：teamname_activity2.sql + 此表填写 规则：直到 H 部分才能看到模板文件。先构建，稍后比较。 A 部分 - 检查您的设计表 Open your Group Activity 1 design sheet. As a team, look at it and answer: A1。您的设计有多少张桌子？ ______ A2。大声朗读每张表格。每个表是否都有：A3. Which table is your most important one? (usually Students, Courses, or the enrollment table) B 部分 – 创建数据库 B1。输入并运行：sql CREATE DATABASE FCI_Institute; USE FCI_Institute; B2。运行没有错误吗？是 否 — 写出错误：______________ C 部分 – 按顺序列出表 If a table uses an ID from another table, the other table must be created first. 按照创建表的顺序编写表： D 部分 – 选择类型和键 仅使用这些简单类型： 每个表都需要： □ 主键 □ One UNIQUE column (like student_code) □ 列名中没有空格 Example shape (use your own table names and columns): CREATE TABLE Students ( student_id int, student_code varchar(20), full_name varchar(100), nationality varchar(50), phone_number varchar(20), current_level varchar(5), PRIMARY KEY (student_id) …
+
+### 非相关子查询
+
+- 出处：`subquery_practise.sql`（练习脚本，无页码）
+
+```sql
+SELECT name, salary
+FROM Employees
+WHERE salary > (SELECT AVG(salary) FROM Employees)
+```
+
+- 出处：`Advanced-Data Manipulation 1.pdf`，第 12 页（完整知识点块）
+
+**课件原文**
+
+> sub-queries in SQL
+> Organization 组
+> 织
+> Example 3: Correlated Subquery
+> Find employees who earn more than the average in their
+> department
+> SELECT e1.name, e1.salary, e1.department_id
+> FROM Employees e1
+> WHERE e1.salary > (
+> SELECT AVG(e2.salary)
+> FROM Employees e2
+> WHERE e2.department_id = e1.department_id);
+> Example 4: Subquery in SELECT clause
+> Show each employee's salary and how it compares to department
+> average
+> SELECT
+> name,
+> salary,
+> (SELECT AVG(salary) FROM Employees e2 WHERE e2.department_id =
+> e1.department_id) as dept_avg_salary
+> FROM Employees e1;
+> Example 5: Subquery with EXISTS
+> Find departments that have at least one employee earning over $80,000
+> SELECT department_name
+> FROM Departments d
+> WHERE EXISTS (
+> SELECT 1
+> FROM Employees e
+> WHERE e.department_id = d.department_id
+> AND e.salary > 80000 );
+
+**中文翻译**
+
+> SQL 组织组织中的子查询 示例 3：相关子查询 查找收入高于 department SELECT e1.name, e1.salary, e1.department_id 平均水平的员工 FROMEmployees e1 WHERE e1.salary > ( SELECT AVG(e2.salary) FROMEmployees e2 WHERE e2.department_id = e1.department_id); 示例 4：SELECT 子句中的子查询 显示每个员工的工资以及与部门 average SELECT 姓名、工资、(SELECT AVG(salary) FROM Employees e2 WHERE e2.department_id = 的比较情况e1.department_id) as dept_avg_salary FROM Employees e1; 示例 5：带有 EXISTS 的子查询 查找至少有一名员工收入超过 80,000 美元的部门 SELECT department_name FROM Departments d WHERE EXISTS ( SELECT 1 FROMEmployees e WHERE e.department_id = d.department_id AND e.salary > 80000 );
+
+### WHERE 中的子查询
+
+- 出处：`subquery_practise.sql`（练习脚本，无页码）
+
+```sql
+SELECT name, salary
+FROM Employees
+WHERE salary > (SELECT AVG(salary) FROM Employees)
+```
+
+- 出处：`Advanced-Data Manipulation 1.pdf`，第 11 页（完整知识点块）
+
+**课件原文**
+
+> sub-queries in SQL
+> Organization 组
+> 织
+> Step 1: Create Two Tables
+> -- Create Employees table
+> CREATE TABLE Employees (
+> employee_id INT PRIMARY KEY,
+> name VARCHAR(50),
+> department_id INT,
+> salary DECIMAL(10,2)
+> );
+> -- Create Departments table
+> CREATE TABLE Departments (
+> department_id INT PRIMARY KEY,
+> department_name VARCHAR(50),
+> budget DECIMAL(12,2)
+> );
+> Step 2: Insert Sample Data
+> -- Insert into Departments
+> INSERT INTO Departments VALUES
+> (1, 'IT', 100000),
+> (2, 'Sales', 80000),
+> (3, 'HR', 60000);
+> -- Insert into Employees
+> INSERT INTO Employees VALUES
+> (1, 'Alice Johnson', 1, 75000),
+> (2, 'Bob Smith', 1, 82000),
+> (3, 'Carol Davis', 2, 65000),
+> (4, 'David Wilson', 2, 58000),
+> (5, 'Eva Brown', 3, 55000),
+> (6, 'Frank Miller', 1, 90000);
+> Step 3: Subquery Examples
+> Example 1: Subquery in WHERE
+> clause (Single Value)
+> Find employees who earn more than
+> the average salary
+> SELECT name, salary
+> FROM Employees
+> WHERE salary > (SELECT AVG(salary)
+> FROM Employees);
+> Example 2: Subquery with IN operator (Multiple
+> Values)
+> Find employees in departments with budget over
+> $70,000
+> SELECT name, department_id
+> FROM Employees
+> WHERE department_id IN (
+> SELECT department_id
+> FROM Departments
+> WHERE budget > 70000 );
+
+**中文翻译**
+
+> SQL 组织组织中的子查询第 1 步：创建两个表 -- Create Employees table CREATE TABLE Employees ( employee_id INT PRIMARY KEY, name VARCHAR(50), department_id INT, salary DECIMAL(10,2) ); -- Create Departments table CREATE TABLE Departments ( department_id INT PRIMARY KEY, department_name VARCHAR(50), budget DECIMAL(12,2) );步骤 2：插入样本数据 -- Insert into Departments INSERT INTO Departments VALUES (1, 'IT', 100000), (2, 'Sales', 80000), (3, 'HR', 60000); -- Insert into Employees 插入员工值 (1, 'Alice Johnson', 1, 75000), (2, 'Bob Smith', 1, 82000), (3, 'Carol Davis', 2, 65000), (4, 'David Wilson', 2, 58000), (5, 'Eva Brown', 3, 55000), (6, '弗兰克·米勒', 1, 90000);步骤 3：子查询示例 示例 1：WHERE 子句中的子查询（单值） 查找收入高于平均工资的员工 SELECT name, salary FROM 员工 WHERE salary > (SELECT AVG(salary) FROM Employees); Example 2: Subquery with IN operator (Multiple Values) 查找预算超过 70,000 美元的部门中的员工 SELECT name, department_id FROM 员工 WHERE department_id IN ( SELECT department_id FROM 部门WHERE budget > 70000 );
+
+### SELECT 列中的子查询
+
+- 出处：`subquery_practise.sql`（练习脚本，无页码）
+
+```sql
+SELECT
+ name,
+ salary,
+ department_id,
+ (SELECT AVG(salary) FROM Employees e2 WHERE e2.department_id = e1.department_id) as dept_avg_salary
+FROM Employees e1
+```
+
+- 出处：`Advanced-Data Manipulation 1.pdf`，第 12 页（完整知识点块）
+
+**课件原文**
+
+> sub-queries in SQL
+> Organization 组
+> 织
+> Example 3: Correlated Subquery
+> Find employees who earn more than the average in their
+> department
+> SELECT e1.name, e1.salary, e1.department_id
+> FROM Employees e1
+> WHERE e1.salary > (
+> SELECT AVG(e2.salary)
+> FROM Employees e2
+> WHERE e2.department_id = e1.department_id);
+> Example 4: Subquery in SELECT clause
+> Show each employee's salary and how it compares to department
+> average
+> SELECT
+> name,
+> salary,
+> (SELECT AVG(salary) FROM Employees e2 WHERE e2.department_id =
+> e1.department_id) as dept_avg_salary
+> FROM Employees e1;
+> Example 5: Subquery with EXISTS
+> Find departments that have at least one employee earning over $80,000
+> SELECT department_name
+> FROM Departments d
+> WHERE EXISTS (
+> SELECT 1
+> FROM Employees e
+> WHERE e.department_id = d.department_id
+> AND e.salary > 80000 );
+
+**中文翻译**
+
+> SQL 组织组织中的子查询 示例 3：相关子查询 查找收入高于 department SELECT e1.name, e1.salary, e1.department_id 平均水平的员工 FROMEmployees e1 WHERE e1.salary > ( SELECT AVG(e2.salary) FROMEmployees e2 WHERE e2.department_id = e1.department_id); 示例 4：SELECT 子句中的子查询 显示每个员工的工资以及与部门 average SELECT 姓名、工资、(SELECT AVG(salary) FROM Employees e2 WHERE e2.department_id = 的比较情况e1.department_id) as dept_avg_salary FROM Employees e1; 示例 5：带有 EXISTS 的子查询 查找至少有一名员工收入超过 80,000 美元的部门 SELECT department_name FROM Departments d WHERE EXISTS ( SELECT 1 FROMEmployees e WHERE e.department_id = d.department_id AND e.salary > 80000 );
+
+### EXISTS + SELECT 1
+
+- 出处：`subquery_practise.sql`（练习脚本，无页码）
+
+```sql
+SELECT department_name
+FROM Departments d
+WHERE EXISTS (
+ SELECT 1
+ FROM Employees e
+ WHERE e.department_id = d.department_id
+ AND e.salary > 80000
+)
+```
+
+- 出处：`Advanced-Data Manipulation 1.pdf`，第 12 页（完整知识点块）
+
+**课件原文**
+
+> sub-queries in SQL
+> Organization 组
+> 织
+> Example 3: Correlated Subquery
+> Find employees who earn more than the average in their
+> department
+> SELECT e1.name, e1.salary, e1.department_id
+> FROM Employees e1
+> WHERE e1.salary > (
+> SELECT AVG(e2.salary)
+> FROM Employees e2
+> WHERE e2.department_id = e1.department_id);
+> Example 4: Subquery in SELECT clause
+> Show each employee's salary and how it compares to department
+> average
+> SELECT
+> name,
+> salary,
+> (SELECT AVG(salary) FROM Employees e2 WHERE e2.department_id =
+> e1.department_id) as dept_avg_salary
+> FROM Employees e1;
+> Example 5: Subquery with EXISTS
+> Find departments that have at least one employee earning over $80,000
+> SELECT department_name
+> FROM Departments d
+> WHERE EXISTS (
+> SELECT 1
+> FROM Employees e
+> WHERE e.department_id = d.department_id
+> AND e.salary > 80000 );
+
+**中文翻译**
+
+> SQL 组织组织中的子查询 示例 3：相关子查询 查找收入高于 department SELECT e1.name, e1.salary, e1.department_id 平均水平的员工 FROMEmployees e1 WHERE e1.salary > ( SELECT AVG(e2.salary) FROMEmployees e2 WHERE e2.department_id = e1.department_id); 示例 4：SELECT 子句中的子查询 显示每个员工的工资以及与部门 average SELECT 姓名、工资、(SELECT AVG(salary) FROM Employees e2 WHERE e2.department_id = 的比较情况e1.department_id) as dept_avg_salary FROM Employees e1; 示例 5：带有 EXISTS 的子查询 查找至少有一名员工收入超过 80,000 美元的部门 SELECT department_name FROM Departments d WHERE EXISTS ( SELECT 1 FROMEmployees e WHERE e.department_id = d.department_id AND e.salary > 80000 );
+
+- 出处：`1. Class excercise nested queries (Q&A).docx`（练习题文档：参考答案汇总 / 建表脚本）
+
+
+**参考答案 / 脚本**
+
+```sql
+Part 1:
+-- Q1 Solution
+SELECT student_code, full_name, enrollment_date
+FROM Students
+WHERE enrollment_date > (SELECT MIN(enrollment_date) FROM Students);
+-- Q2 Solution
+SELECT course_code, course_name
+FROM Courses
+WHERE course_id IN (SELECT DISTINCT course_id FROM Course_Assignments);
+-- Q3 Solution
+SELECT
+full_name,
+enrollment_date,
+(SELECT AVG(enrollment_date) FROM Students) as avg_enrollment_date
+FROM Students;
+-- Q4 Solution
+SELECT DISTINCT s.full_name, ca.attendance_rate
+FROM Students s, Course_Assignments ca
+WHERE s.student_id = ca.student_id
+AND ca.attendance_rate > (SELECT AVG(attendance_rate) FROM Course_Assignments);
+-- Q5 Solution
+SELECT employee_code, full_name
+FROM Instructors
+WHERE instructor_id NOT IN (SELECT DISTINCT instructor_id FROM Course_Assignments WHERE instructor_id IS NOT NULL);
+-- Q6 Solution
+SELECT student_code, full_name
+FROM Students s
+WHERE EXISTS (
+SELECT 1
+FROM Course_Assignments ca
+WHERE ca.student_id = s.student_id
+AND ca.final_grade > 85
+);
+-- Q7 Solution
+SELECT course_code, course_name, fee_amount
+FROM Courses
+WHERE fee_amount = (SELECT MAX(fee_amount) FROM Courses);
+-- Q8 Solution
+SELECT full_name
+FROM Students
+WHERE student_id IN (
+SELECT stude …
+```
+
+### CTE（WITH 子句）
+
+- 出处：`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）
+
+```sql
+/*The last question: Show the country of origin for each Director and their Gross earnings rounded to 0
+used to answer this question, even without needing to use a SELF JOIN - for example by grouping the data */
+USE movies
+```
+
+- 出处：`Practice 2 - Session 8 Solutions.sql`（脚本注释，无页码）
+
+**课件原文**
+
+> Using the ratings table, select the users that gave the maximum rating to the movie with movieId 160
+
+**中文翻译**
+
+> 使用评分表，选择对 movieId 160 的电影给予最高评分的用户
+
+- 出处：`Advanced-Data Manipulation 1.pdf`，第 5 页（完整知识点块）
+
+**课件原文**
+
+> Overview of SQL Branches
+> Organization 组织
+> What is SQL?
+> SQL (Structured Query Language) is used to interact with
+> relational databases.
+> Why SQL?
+> SQL is divided into various branches, each with specific
+> types of commands:
+> • DML (Data Manipulation Language): Used for data
+> handling within tables.
+> • DQL (Data Query Language): Focuses on querying and
+> retrieving data.
+> • DDL (Data Definition Language): Deals with defining
+> and modifying the structure of database objects.
+
+**中文翻译**
+
+> SQL 分支概述 组织 组织 什么是 SQL？ SQL（结构化查询语言）用于与关系数据库交互。为什么是 SQL？ SQL 分为不同的分支，每个分支都有特定类型的命令： • DML（数据操作语言）：用于表内的数据处理。 • DQL（数据查询语言）：专注于查询和检索数据。 • DDL（数据定义语言）：处理定义和修改数据库对象的结构。
+
+- 出处：`1. Class excercise nested queries (Q&A).docx`（练习题文档，题目 + 参考答案）
+
+**题目（英文原文）**
+
+> Question 6: EXISTS Subquery
+> Task: Find students who have at least one course assignment with a final grade above 85.
+> Expected Output: Student codes and names of students who have high grades.
+
+**题目（中文翻译）**
+
+> 问题 6：EXISTS 子查询任务：查找至少有一项课程作业且最终成绩高于 85 分的学生。预期输出：学生代码和成绩较高的学生姓名。
+
+
+- 该题未在题目块内嵌 SQL，完整参考解答见文档文末 Part 参考答案汇总。
+
+- 出处：`Question_with_Answers-2025mid_term_SET_A(updated).docx`，第 35 题（题干选项 + 正确答案）
+
+**题目（英文原文）**
+
+> 35. Which query finds names starting with 'A'?
+> A) SELECT * FROM Students WHERE name = 'A%'
+> B) SELECT * FROM Students WHERE name LIKE 'A%'
+> C) SELECT * FROM Students WHERE name START WITH 'A'
+> D) SELECT * FROM Students WHERE name CONTAINS 'A'
+
+**题目（中文翻译）**
+
+> 35.哪个查询找到以“A”开头的名字？ A) SELECT * FROM Students WHERE name = 'A%' B) SELECT * FROM Students WHERE name LIKE 'A%' C) SELECT * FROM Students WHERE name START WITH 'A' D) SELECT * FROM Students WHERE name CONTAINS 'A'
+
+**正确答案**：B) SELECT * FROM Students WHERE name LIKE 'A%'
+
+## 数值函数
 
 ### ABS(x)
 
@@ -5930,7 +6941,7 @@ CREATE TABLE customers_raw (
 
 > 数值函数 18 DescriptionFunction 返回数字的绝对值ABS 返回数字的反余弦ACOS 返回数字的反正弦ASIN 返回一个或两个数字的反正切ATAN 返回两个数字的反正切ATAN2 返回表达式的平均值AVG 返回选择查询返回的记录数COUNT 返回参数列表的最大值GREATEST 返回参数列表的最小值argumentLEAST 返回一组值中的最大值MAX 返回一组值中的最小值MIN 返回一个数字除以另一个数字的余数MOD 返回数字的符号SIGN 返回数字的平方根SQRT 计算一组值的总和SUM
 
-## 10. 字符串函数
+## 字符串函数
 
 ### UPPER / UCASE
 
@@ -6664,7 +7675,7 @@ INSERT INTO Students (student_code, full_name, gender, date_of_birth, nationalit
 VALUES ('STU2024004', 'Chen Wei', 'Male', '2001-07-15', 'Chinese', 'A2');
 ```
 
-## 11. 日期与时间函数
+## 日期与时间函数
 
 ### ADDDATE
 
@@ -7081,7 +8092,7 @@ WHERE enrollment_date > (SELECT MIN(enrollment_date) FROM Students);
 
 **正确答案**：B) Primary key
 
-## 12. 高级函数、类型转换与 NULL
+## 高级函数、类型转换与 NULL 处理
 
 ### CASE
 
@@ -7769,7 +8780,7 @@ INSERT INTO customers_raw VALUES
 
 > 高级函数 24 DescriptionFunction 返回数字的二进制表示形式 BIN 将值转换为二进制字符串 BINARY 遍历条件并在满足第一个条件时返回值 CASE 将值（任何类型）转换为指定的数据类型 CAST 返回当前连接的唯一连接 ID CONNECTION_ID 将数字从一个数字基系统转换为另一个 CONV 将值转换为指定的数据类型或字符集 CONVERT 返回用户名和服务器用于验证当前客户端的 MySQL 帐户的主机名 CURRENT_USER 返回当前数据库的名称DATABASE 如果条件为 TRUE，则返回一个值；如果条件为 FALSEIF，则返回另一个值 Return a specified value if the expression is NULL, otherwise return the expressionIFNULL 根据表达式是否为 NULLISNULL，返回 1 或 0 Compares two expressions and returns NULL if they are equal. Otherwise, the first expression is returned NULLIF
 
-## 13. 事务控制（TCL）与权限控制（DCL）
+## TCL / DCL（事务与权限）
 
 ### COMMIT
 
@@ -7995,1018 +9006,7 @@ INSERT INTO customers_raw VALUES
 
 > Different Branches of SQL DDL Data definition language for creating and modifying the database structure DROP CREATE TRUNCATE ALTER DML Data manipulation language for adding, updating, or deleting data in the database UPDATE INSERT CALL DELETE LOCK EXPLAIN TCL Transaction Control Language: for grouping a set of tasks into a single execution unit. SAVEPOINT COMMIT SET Transaction ROLLBACK SET Constrain DQL Data query language (DQL) for reading and querying data from the database SELECT DCL Data Control Language for granting, revoking, and controlling access to the data GRANT SQL Commands
 
-## 14. 数据类型
-
-### INT
-
-- 出处：`S7_practice_db.sql`（练习脚本，无页码）
-
-```sql
-CREATE TABLE customers_raw (
- customer_id INT PRIMARY KEY,
- full_name VARCHAR(60),
- email VARCHAR(80),
- city VARCHAR(40),
- phone VARCHAR(25),
- signup_date VARCHAR(20), -- text! mostly DD/MM/YYYY
- last_login_unix INT -- Unix timestamp (seconds since 1970-01-01 UTC)
-)
-```
-
-- 出处：`Advanced-Data Manipulation 1.pdf`，第 1 页（完整知识点块）
-
-**课件原文**
-
-> Introduction to
-> Advanced-
-> Data
-> Manipulation 1
-> Professors (Visiting):
-> Dr. Hareesh (何玄)
-> Zhong WeiBing (仲伟冰)
-
-**中文翻译**
-
-> 高级入门-Data手法1 教授（客座）：何玄博士 仲伟冰
-
-- 出处：`1. Class excercise nested queries (Q&A).docx`（练习题文档，题目 + 参考答案）
-
-**题目（英文原文）**
-
-> Business Problem 5: Attendance Issues
-> Scenario: Student services needs to identify students with below-average attendance for intervention.
-> Decomposition Steps:
-> What's the average attendance rate across all course assignments?
-> Which students have attendance below this average?
-> Write the SQL:
-
-**题目（中文翻译）**
-
-> Business Problem 5: Attendance Issues Scenario: Student services needs to identify students with below-average attendance for intervention. Decomposition Steps: What's the average attendance rate across all course assignments? Which students have attendance below this average? Write the SQL:
-
-
-- 该题未在题目块内嵌 SQL，完整参考解答见文档文末 Part 参考答案汇总。
-
-- 出处：`Question_with_Answers-2025mid_term_SET_A(updated).docx`，第 2 题（题干选项 + 正确答案）
-
-**题目（英文原文）**
-
-> 2. The process of transforming raw facts into meaningful information is called:
-> A) Data processing
-> B) Information cycle
-> C) Knowledge conversion
-> D) Data mining
-
-**题目（中文翻译）**
-
-> 2. 将原始事实转化为有意义的信息的过程称为： A）数据处理 B）信息循环 C）知识转换 D）数据挖掘
-
-**正确答案**：A) Data processing
-
-### FLOAT
-
-- 出处：`DDL.pdf`，第 16 页（完整知识点块）
-
-**课件原文**
-
-> Common Numeric Data Types
-> 16
-> INT − A normal-sized integer that can be signed or unsigned. If
-> signed, the allowable range is from -2147483648 to 2147483647.
-> FLOAT − A floating-point number that cannot be unsigned.
-> Decimal precision can go to 24 places for a FLOAT.
-> DOUBLE − A double precision ﬂoaƟng-point number that cannot
-> be unsigned. Decimal precision can go to 53 places for a DOUBLE.
-> REAL is a synonym for DOUBLE.
-> DECIMAL(M,D) − An unpacked floating-point number that cannot
-> be unsigned. In the unpacked decimals, each decimal
-> corresponds to one byte. Defining the display length (M) and the
-> number of decimals (D) is required. NUMERIC is a synonym for
-> DECIMAL.
-> Common Numeric
-> Data Types
-> DOUBLE
-> FLOAT
-> INT
-> DECIMAL
-
-**中文翻译**
-
-> Common Numeric Data Types 16 INT − A normal-sized integer that can be signed or unsigned. If signed, the allowable range is from -2147483648 to 2147483647. FLOAT − A floating-point number that cannot be unsigned. Decimal precision can go to 24 places for a FLOAT. DOUBLE − A double precision ﬂoaƟng-point number that cannot be unsigned. Decimal precision can go to 53 places for a DOUBLE. REAL is a synonym for DOUBLE. DECIMAL(M,D) − An unpacked floating-point number that cannot be unsigned. In the unpacked decimals, each decimal corresponds to one byte. Defining the display length (M) and the number of decimals (D) is required. NUMERIC is a synonym for DECIMAL. Common Numeric Data Types DOUBLE FLOAT INT DECIMAL
-
-### DOUBLE
-
-- 出处：`DDL.pdf`，第 16 页（完整知识点块）
-
-**课件原文**
-
-> Common Numeric Data Types
-> 16
-> INT − A normal-sized integer that can be signed or unsigned. If
-> signed, the allowable range is from -2147483648 to 2147483647.
-> FLOAT − A floating-point number that cannot be unsigned.
-> Decimal precision can go to 24 places for a FLOAT.
-> DOUBLE − A double precision ﬂoaƟng-point number that cannot
-> be unsigned. Decimal precision can go to 53 places for a DOUBLE.
-> REAL is a synonym for DOUBLE.
-> DECIMAL(M,D) − An unpacked floating-point number that cannot
-> be unsigned. In the unpacked decimals, each decimal
-> corresponds to one byte. Defining the display length (M) and the
-> number of decimals (D) is required. NUMERIC is a synonym for
-> DECIMAL.
-> Common Numeric
-> Data Types
-> DOUBLE
-> FLOAT
-> INT
-> DECIMAL
-
-**中文翻译**
-
-> Common Numeric Data Types 16 INT − A normal-sized integer that can be signed or unsigned. If signed, the allowable range is from -2147483648 to 2147483647. FLOAT − A floating-point number that cannot be unsigned. Decimal precision can go to 24 places for a FLOAT. DOUBLE − A double precision ﬂoaƟng-point number that cannot be unsigned. Decimal precision can go to 53 places for a DOUBLE. REAL is a synonym for DOUBLE. DECIMAL(M,D) − An unpacked floating-point number that cannot be unsigned. In the unpacked decimals, each decimal corresponds to one byte. Defining the display length (M) and the number of decimals (D) is required. NUMERIC is a synonym for DECIMAL. Common Numeric Data Types DOUBLE FLOAT INT DECIMAL
-
-- 出处：`1. Class excercise nested queries (Q&A).docx`（练习题文档，题目 + 参考答案）
-
-**题目（英文原文）**
-
-> Question 7: Double Nested Subquery
-> Task: Find the course with the highest fee amount in the institute.
-> Expected Output: Course code, name, and fee amount of the most expensive course.
-
-**题目（中文翻译）**
-
-> Question 7: Double Nested Subquery Task: Find the course with the highest fee amount in the institute. Expected Output: Course code, name, and fee amount of the most expensive course.
-
-
-- 该题未在题目块内嵌 SQL，完整参考解答见文档文末 Part 参考答案汇总。
-
-### DECIMAL(M,D)
-
-- 出处：`S7_practice_db.sql`（练习脚本，无页码）
-
-```sql
-CREATE TABLE orders (
- order_id INT PRIMARY KEY,
- customer_id INT,
- order_date DATE,
- amount DECIMAL(10,2),
- status VARCHAR(12)
-)
-```
-
-- 出处：`Advanced-Data Manipulation 1.pdf`，第 11 页（完整知识点块）
-
-**课件原文**
-
-> sub-queries in SQL
-> Organization 组
-> 织
-> Step 1: Create Two Tables
-> -- Create Employees table
-> CREATE TABLE Employees (
-> employee_id INT PRIMARY KEY,
-> name VARCHAR(50),
-> department_id INT,
-> salary DECIMAL(10,2)
-> );
-> -- Create Departments table
-> CREATE TABLE Departments (
-> department_id INT PRIMARY KEY,
-> department_name VARCHAR(50),
-> budget DECIMAL(12,2)
-> );
-> Step 2: Insert Sample Data
-> -- Insert into Departments
-> INSERT INTO Departments VALUES
-> (1, 'IT', 100000),
-> (2, 'Sales', 80000),
-> (3, 'HR', 60000);
-> -- Insert into Employees
-> INSERT INTO Employees VALUES
-> (1, 'Alice Johnson', 1, 75000),
-> (2, 'Bob Smith', 1, 82000),
-> (3, 'Carol Davis', 2, 65000),
-> (4, 'David Wilson', 2, 58000),
-> (5, 'Eva Brown', 3, 55000),
-> (6, 'Frank Miller', 1, 90000);
-> Step 3: Subquery Examples
-> Example 1: Subquery in WHERE
-> clause (Single Value)
-> Find employees who earn more than
-> the average salary
-> SELECT name, salary
-> FROM Employees
-> WHERE salary > (SELECT AVG(salary)
-> FROM Employees);
-> Example 2: Subquery with IN operator (Multiple
-> Values)
-> Find employees in departments with budget over
-> $70,000
-> SELECT name, department_id
-> FROM Employees
-> WHERE department_id IN (
-> SELECT department_id
-> FROM Departments
-> WHERE budget > 70000 );
-
-**中文翻译**
-
-> SQL 组织组织中的子查询第 1 步：创建两个表 -- Create Employees table CREATE TABLE Employees ( employee_id INT PRIMARY KEY, name VARCHAR(50), department_id INT, salary DECIMAL(10,2) ); -- Create Departments table CREATE TABLE Departments ( department_id INT PRIMARY KEY, department_name VARCHAR(50), budget DECIMAL(12,2) );步骤 2：插入样本数据 -- Insert into Departments INSERT INTO Departments VALUES (1, 'IT', 100000), (2, 'Sales', 80000), (3, 'HR', 60000); -- Insert into Employees 插入员工值 (1, 'Alice Johnson', 1, 75000), (2, 'Bob Smith', 1, 82000), (3, 'Carol Davis', 2, 65000), (4, 'David Wilson', 2, 58000), (5, 'Eva Brown', 3, 55000), (6, '弗兰克·米勒', 1, 90000);步骤 3：子查询示例 示例 1：WHERE 子句中的子查询（单值） 查找收入高于平均工资的员工 SELECT name, salary FROM 员工 WHERE salary > (SELECT AVG(salary) FROM Employees); Example 2: Subquery with IN operator (Multiple Values) 查找预算超过 70,000 美元的部门中的员工 SELECT name, department_id FROM 员工 WHERE department_id IN ( SELECT department_id FROM 部门WHERE budget > 70000 );
-
-- 出处：`1. Class excercise nested queries (Q&A).docx`（练习题文档：参考答案汇总 / 建表脚本）
-
-
-**参考答案 / 脚本**
-
-```sql
-SQL Script copy:
--- Create Database
-CREATE DATABASE FCI_Institute;
-USE FCI_Institute;
--- Table 1: Students information
-CREATE TABLE Students (
-student_id INT PRIMARY KEY AUTO_INCREMENT,
-student_code VARCHAR(20) UNIQUE NOT NULL,
-full_name VARCHAR(100) NOT NULL,
-gender ENUM('Male', 'Female'),
-date_of_birth DATE,
-nationality VARCHAR(50),
-id_number VARCHAR(18) UNIQUE,
-wechat_id VARCHAR(50),
-phone_number VARCHAR(20),
-enrollment_date DATE,
-current_level ENUM('A1', 'A2', 'B1', 'B2', 'C1')
-);
--- Table 2: Courses information
-CREATE TABLE Courses (
-course_id INT PRIMARY KEY AUTO_INCREMENT,
-course_code VARCHAR(20) UNIQUE NOT NULL,
-course_name VARCHAR(100) NOT NULL,
-language_level ENUM('A1', 'A2', 'B1', 'B2', 'C1'),
-course_hours INT,
-fee_amount DECIMAL(10,2),
-start_date DATE,
-end_date DATE,
-schedule_info VARCHAR(100),
-max_capacity INT,
-is_active BOOLEAN DEFAULT TRUE
-);
--- Table 3: Instructors information
-CREATE TABLE Instructors (
-instructor_id INT PRIMARY KEY AUTO_INCREMENT,
-employee_code VARCHAR(20) UNIQUE NOT NULL,
-full_name VARCHAR(100) NOT NULL,
-nationality VARCHAR(50),
-specialization VARCHAR(100),
-hire_date DATE,
-phone_number VARCHAR(20),
-email VARCHAR(100),
-monthly_salary DECIMAL(10,2), …
-```
-
-- 出处：`Question_with_Answers-2025mid_term_SET_B(updated).docx`，第 22 题（题干选项 + 正确答案）
-
-**题目（英文原文）**
-
-> 22. Which data type is suitable for storing monetary values?
-
-**题目（中文翻译）**
-
-> 22. Which data type is suitable for storing monetary values?
-
-**正确答案**：C) DECIMAL
-
-### CHAR(M)
-
-- 出处：`S7_practice_db.sql`（练习脚本，无页码）
-
-```sql
-CREATE DATABASE s7_practice
- CHARACTER SET utf8mb4
- COLLATE utf8mb4_0900_ai_ci
-```
-
-- 出处：`Advanced-Data Manipulation 1.pdf`，第 11 页（完整知识点块）
-
-**课件原文**
-
-> sub-queries in SQL
-> Organization 组
-> 织
-> Step 1: Create Two Tables
-> -- Create Employees table
-> CREATE TABLE Employees (
-> employee_id INT PRIMARY KEY,
-> name VARCHAR(50),
-> department_id INT,
-> salary DECIMAL(10,2)
-> );
-> -- Create Departments table
-> CREATE TABLE Departments (
-> department_id INT PRIMARY KEY,
-> department_name VARCHAR(50),
-> budget DECIMAL(12,2)
-> );
-> Step 2: Insert Sample Data
-> -- Insert into Departments
-> INSERT INTO Departments VALUES
-> (1, 'IT', 100000),
-> (2, 'Sales', 80000),
-> (3, 'HR', 60000);
-> -- Insert into Employees
-> INSERT INTO Employees VALUES
-> (1, 'Alice Johnson', 1, 75000),
-> (2, 'Bob Smith', 1, 82000),
-> (3, 'Carol Davis', 2, 65000),
-> (4, 'David Wilson', 2, 58000),
-> (5, 'Eva Brown', 3, 55000),
-> (6, 'Frank Miller', 1, 90000);
-> Step 3: Subquery Examples
-> Example 1: Subquery in WHERE
-> clause (Single Value)
-> Find employees who earn more than
-> the average salary
-> SELECT name, salary
-> FROM Employees
-> WHERE salary > (SELECT AVG(salary)
-> FROM Employees);
-> Example 2: Subquery with IN operator (Multiple
-> Values)
-> Find employees in departments with budget over
-> $70,000
-> SELECT name, department_id
-> FROM Employees
-> WHERE department_id IN (
-> SELECT department_id
-> FROM Departments
-> WHERE budget > 70000 );
-
-**中文翻译**
-
-> SQL 组织组织中的子查询第 1 步：创建两个表 -- Create Employees table CREATE TABLE Employees ( employee_id INT PRIMARY KEY, name VARCHAR(50), department_id INT, salary DECIMAL(10,2) ); -- Create Departments table CREATE TABLE Departments ( department_id INT PRIMARY KEY, department_name VARCHAR(50), budget DECIMAL(12,2) );步骤 2：插入样本数据 -- Insert into Departments INSERT INTO Departments VALUES (1, 'IT', 100000), (2, 'Sales', 80000), (3, 'HR', 60000); -- Insert into Employees 插入员工值 (1, 'Alice Johnson', 1, 75000), (2, 'Bob Smith', 1, 82000), (3, 'Carol Davis', 2, 65000), (4, 'David Wilson', 2, 58000), (5, 'Eva Brown', 3, 55000), (6, '弗兰克·米勒', 1, 90000);步骤 3：子查询示例 示例 1：WHERE 子句中的子查询（单值） 查找收入高于平均工资的员工 SELECT name, salary FROM 员工 WHERE salary > (SELECT AVG(salary) FROM Employees); Example 2: Subquery with IN operator (Multiple Values) 查找预算超过 70,000 美元的部门中的员工 SELECT name, department_id FROM 员工 WHERE department_id IN ( SELECT department_id FROM 部门WHERE budget > 70000 );
-
-- 出处：`1. Class excercise question SELECT with WHERE.docx`（练习题文档，题目 + 参考答案）
-
-**题目（英文原文）**
-
-> 5. Find students enrolled in March 2024
-> 16. Find students who are NOT Chinese nationals
-> 17. Show courses with exactly 60 course hours
-> 18. List instructors whose names contain 'Wang'
-> 19. Find students born in the 1990s
-> 20. Show courses that cost between 2500 and 4000 RMB
-> 21. Find students with missing WeChat ID (NULL values)
-> 22. List instructors with salary not equal to 25000
-> 23. Show students enrolled on weekends (Saturday or Sunday)
-> 24. Find courses with 'Intermediate' in the name AND B1 level
-> 25. List students who are either French OR at C1 level
-> Advanced Questions (26-35)
-> 26. Find students with Chinese nationality born in May
-> 27. Show courses starting in March with capacity over 15 students
-> 28. List instructors hired in the last quarter of 2023
-> 29. Find students whose phone numbers start with '+86-138'
-> 30. Show courses that are A1 level AND active AND cost less than 3000
-> 31. Find students born on weekdays (Monday to Friday)
-> 32. Show courses with odd-numbered capacity
-> 33. List instructors with salary ending in '000'
-> 34. Find students with ID numbers exactly 18 characters long
-> 35. Show courses that don't have 'Beginner' in the name
-
-**题目（中文翻译）**
-
-> 5. 查找 2024 年 3 月入学的学生 16. 查找非中国公民的学生 17. 显示正好 60 学时的课程 18. 列出姓名中包含“Wang”的讲师 19. 查找 1990 年代出生的学生 20. 显示费用在 2500 到 4000 人民币之间的课程 21. Find students with missing WeChat ID (NULL values) 22. 列出工资不等于 25000 的讲师 23.显示周末（周六或周日）注册的学生 24. 查找名称中带有“Intermediate”且 B1 级别的课程 25. 列出法语或 C1 级别的学生 高级问题 (26-35) 26. 查找 5 月出生的中国籍学生 27. 显示 3 月份开始且容量超过 15 名学生的课程 28. 列出 2023 年最后一个季度聘用的讲师 29. 查找电话号码以'+86-138' 30. 显示 A1 级别且有效且费用低于 3000 的课程 31. 查找工作日（周一至周五）出生的学生 32. 显示奇数容量的课程 33. 列出薪资以 '000' 结尾的教师 34. 查找 ID 号恰好为 18 个字符长的学生 35. 显示名称中不包含“初学者”的课程
-
-**参考答案**（SQL 原样）
-
-```sql
-SELECT full_name, enrollment_date
-FROM Students
-WHERE enrollment_date BETWEEN '2024-03-01' AND '2024-03-31';
-DIY Questions
-SQL SELECT & WHERE Practice Questions
-Basic Questions (1-15)
-Find all Chinese students
-Show names and contact info of female students
-Find courses with fees more than 3000 RMB
-List French instructors with salary above 20000
-Find students enrolled in March 2024
-Find all active courses starting in March 2024
-Show students at B1 level or higher
-List instructors hired in 2023
-Find courses with capacity between 10 and 20 students
-Show Chinese students born after 2000
-Find students whose names start with 'Li'
-List courses that are either A1 level or have fees less than 3000
-Show inactive instructors or those with salary below 20000
-Find students with WeChat ID containing '88'
-List courses ending before July 2024
-Intermediate Questions (16-25)
-```
-
-- 出处：`Question_with_Answers-2025mid_term_SET_A(updated).docx`，第 22 题（题干选项 + 正确答案）
-
-**题目（英文原文）**
-
-> 22. What data type would be most appropriate for storing student names?
-> A) INT
-> B) VARCHAR
-> C) DATE
-> D) BOOLEAN
-
-**题目（中文翻译）**
-
-> 22. What data type would be most appropriate for storing student names? A) INT B) VARCHAR C) DATE D) BOOLEAN
-
-**正确答案**：B) VARCHAR
-
-### VARCHAR(M)
-
-- 出处：`S7_practice_db.sql`（练习脚本，无页码）
-
-```sql
-CREATE TABLE customers_raw (
- customer_id INT PRIMARY KEY,
- full_name VARCHAR(60),
- email VARCHAR(80),
- city VARCHAR(40),
- phone VARCHAR(25),
- signup_date VARCHAR(20), -- text! mostly DD/MM/YYYY
- last_login_unix INT -- Unix timestamp (seconds since 1970-01-01 UTC)
-)
-```
-
-- 出处：`Advanced-Data Manipulation 1.pdf`，第 11 页（完整知识点块）
-
-**课件原文**
-
-> sub-queries in SQL
-> Organization 组
-> 织
-> Step 1: Create Two Tables
-> -- Create Employees table
-> CREATE TABLE Employees (
-> employee_id INT PRIMARY KEY,
-> name VARCHAR(50),
-> department_id INT,
-> salary DECIMAL(10,2)
-> );
-> -- Create Departments table
-> CREATE TABLE Departments (
-> department_id INT PRIMARY KEY,
-> department_name VARCHAR(50),
-> budget DECIMAL(12,2)
-> );
-> Step 2: Insert Sample Data
-> -- Insert into Departments
-> INSERT INTO Departments VALUES
-> (1, 'IT', 100000),
-> (2, 'Sales', 80000),
-> (3, 'HR', 60000);
-> -- Insert into Employees
-> INSERT INTO Employees VALUES
-> (1, 'Alice Johnson', 1, 75000),
-> (2, 'Bob Smith', 1, 82000),
-> (3, 'Carol Davis', 2, 65000),
-> (4, 'David Wilson', 2, 58000),
-> (5, 'Eva Brown', 3, 55000),
-> (6, 'Frank Miller', 1, 90000);
-> Step 3: Subquery Examples
-> Example 1: Subquery in WHERE
-> clause (Single Value)
-> Find employees who earn more than
-> the average salary
-> SELECT name, salary
-> FROM Employees
-> WHERE salary > (SELECT AVG(salary)
-> FROM Employees);
-> Example 2: Subquery with IN operator (Multiple
-> Values)
-> Find employees in departments with budget over
-> $70,000
-> SELECT name, department_id
-> FROM Employees
-> WHERE department_id IN (
-> SELECT department_id
-> FROM Departments
-> WHERE budget > 70000 );
-
-**中文翻译**
-
-> SQL 组织组织中的子查询第 1 步：创建两个表 -- Create Employees table CREATE TABLE Employees ( employee_id INT PRIMARY KEY, name VARCHAR(50), department_id INT, salary DECIMAL(10,2) ); -- Create Departments table CREATE TABLE Departments ( department_id INT PRIMARY KEY, department_name VARCHAR(50), budget DECIMAL(12,2) );步骤 2：插入样本数据 -- Insert into Departments INSERT INTO Departments VALUES (1, 'IT', 100000), (2, 'Sales', 80000), (3, 'HR', 60000); -- Insert into Employees 插入员工值 (1, 'Alice Johnson', 1, 75000), (2, 'Bob Smith', 1, 82000), (3, 'Carol Davis', 2, 65000), (4, 'David Wilson', 2, 58000), (5, 'Eva Brown', 3, 55000), (6, '弗兰克·米勒', 1, 90000);步骤 3：子查询示例 示例 1：WHERE 子句中的子查询（单值） 查找收入高于平均工资的员工 SELECT name, salary FROM 员工 WHERE salary > (SELECT AVG(salary) FROM Employees); Example 2: Subquery with IN operator (Multiple Values) 查找预算超过 70,000 美元的部门中的员工 SELECT name, department_id FROM 员工 WHERE department_id IN ( SELECT department_id FROM 部门WHERE budget > 70000 );
-
-- 出处：`Group Activity 2 – Design to SQL Workshop(1).docx`（练习题文档：场景说明）
-
-**原文**
-
-> Group Activity 2 – Build the FCI Database (Simple SQL)
-> Case: Sino-French International Education Center (FCI), Shanghai
-> Chapter: Building Tables with SQL
-> Format: Team activity (5 students)
-> Time: 45 minutes
-> SQL you will use: CREATE DATABASE, USE, CREATE TABLE, ALTER TABLE (only to fix mistakes), INSERT INTO ... VALUES
-> Not yet: SELECT, JOIN, UPDATE, DELETE
-> Input: Your team's design sheet from the Group Activity 1 exercise (entities, columns, keys)
-> Output: teamname_activity2.sql + this sheet filled in
-> Rule: You do not see the template file until Part H. Build first, compare later.
-> Part A – Review Your Design Sheet
-> Open your Group Activity 1 design sheet. As a team, look at it and answer:
-> A1. How many tables does your design have? ______
-> A2. Read each table aloud. Does every table have:
-> A3. Which table is your most important one? (usually Students, Courses, or the enrollment table)
-> Part B – Create the Database
-> B1. Type and run this:
-> sql
-> CREATE DATABASE FCI_Institute;
-> USE FCI_Institute;
-> B2. Did it run without error? ☐ Yes ☐ No — write the error: ______________
-> Part C – List Your Tables in Order
-> If a table uses an ID from another table, the other table must be created first.
-> Write your t …
-
-**中文翻译**
-
-> Group Activity 2 – Build the FCI Database (Simple SQL) 案例：上海中法国际教育中心 (FCI) 章节：用 SQL 建表 格式：团队活动（5 名学生） 时间：45 分钟 SQL you will use: CREATE DATABASE, USE, CREATE TABLE, ALTER TABLE (only to fix mistakes), INSERT INTO ... VALUES Not yet: SELECT, JOIN, UPDATE, DELETE Input: Your team's design sheet from the Group Activity 1 exercise (entities, columns, keys) 输出：teamname_activity2.sql + 此表填写 规则：直到 H 部分才能看到模板文件。先构建，稍后比较。 A 部分 - 检查您的设计表 Open your Group Activity 1 design sheet. As a team, look at it and answer: A1。您的设计有多少张桌子？ ______ A2。大声朗读每张表格。每个表是否都有：A3. Which table is your most important one? (usually Students, Courses, or the enrollment table) B 部分 – 创建数据库 B1。输入并运行：sql CREATE DATABASE FCI_Institute; USE FCI_Institute; B2。运行没有错误吗？是 否 — 写出错误：______________ C 部分 – 按顺序列出表 If a table uses an ID from another table, the other table must be created first. 按照创建表的顺序编写表： D 部分 – 选择类型和键 仅使用这些简单类型： 每个表都需要： □ 主键 □ One UNIQUE column (like student_code) □ 列名中没有空格 Example shape (use your own table names and columns): CREATE TABLE Students ( student_id int, student_code varchar(20), full_name varchar(100), nationality varchar(50), phone_number varchar(20), current_level varchar(5), PRIMARY KEY (student_id) …
-
-- 出处：`Question_with_Answers-2025mid_term_SET_A(updated).docx`，第 22 题（题干选项 + 正确答案）
-
-**题目（英文原文）**
-
-> 22. What data type would be most appropriate for storing student names?
-> A) INT
-> B) VARCHAR
-> C) DATE
-> D) BOOLEAN
-
-**题目（中文翻译）**
-
-> 22. What data type would be most appropriate for storing student names? A) INT B) VARCHAR C) DATE D) BOOLEAN
-
-**正确答案**：B) VARCHAR
-
-### BLOB
-
-- 出处：`DDL.pdf`，第 17 页（完整知识点块）
-
-**课件原文**
-
-> Common String Types
-> 17
-> CHAR(M) − A ﬁxed-length string between 1 and 255 characters in
-> length (for example CHAR(5)), right-padded with spaces to the specified
-> length when stored. Defining a length is not required, but the default is
-> 1.
-> VARCHAR(M) − A variable-length string between 1 and 255 characters
-> in length. For example, VARCHAR(25). You must define a length when
-> creating a VARCHAR field.
-> BLOB or TEXT − A ﬁeld with a maximum length of 65535 characters.
-> BLOBs are "Binary Large Objects" and are used to store large amounts
-> of binary data, such as images or other types of files. Fields defined as
-> TEXT also hold large amounts of data. The difference between the two
-> is that the sorts and comparisons on the stored data are case sensitive
-> on BLOBs and are not case sensitive in TEXT fields. You do not specify a
-> length with BLOB or TEXT.
-> Common String
-> Types
-> BLOB or TEXT
-> VARCHAR(M)
-> CHAR(M)
-> ENUM
-
-**中文翻译**
-
-> Common String Types 17 CHAR(M) − A ﬁxed-length string between 1 and 255 characters in length (for example CHAR(5)), right-padded with spaces to the specified length when stored. Defining a length is not required, but the default is 1. VARCHAR(M) − A variable-length string between 1 and 255 characters in length. For example, VARCHAR(25). You must define a length when creating a VARCHAR field. BLOB or TEXT − A ﬁeld with a maximum length of 65535 characters. BLOBs are "Binary Large Objects" and are used to store large amounts of binary data, such as images or other types of files. Fields defined as TEXT also hold large amounts of data. The difference between the two is that the sorts and comparisons on the stored data are case sensitive on BLOBs and are not case sensitive in TEXT fields. You do not specify a length with BLOB or TEXT. Common String Types BLOB or TEXT VARCHAR(M) CHAR(M) ENUM
-
-### TEXT
-
-- 出处：`S7_practice_db.sql`（练习脚本，无页码）
-
-```sql
-CREATE TABLE customers_raw (
- customer_id INT PRIMARY KEY,
- full_name VARCHAR(60),
- email VARCHAR(80),
- city VARCHAR(40),
- phone VARCHAR(25),
- signup_date VARCHAR(20), -- text! mostly DD/MM/YYYY
- last_login_unix INT -- Unix timestamp (seconds since 1970-01-01 UTC)
-)
-```
-
-- 出处：`DDL.pdf`，第 17 页（完整知识点块）
-
-**课件原文**
-
-> Common String Types
-> 17
-> CHAR(M) − A ﬁxed-length string between 1 and 255 characters in
-> length (for example CHAR(5)), right-padded with spaces to the specified
-> length when stored. Defining a length is not required, but the default is
-> 1.
-> VARCHAR(M) − A variable-length string between 1 and 255 characters
-> in length. For example, VARCHAR(25). You must define a length when
-> creating a VARCHAR field.
-> BLOB or TEXT − A ﬁeld with a maximum length of 65535 characters.
-> BLOBs are "Binary Large Objects" and are used to store large amounts
-> of binary data, such as images or other types of files. Fields defined as
-> TEXT also hold large amounts of data. The difference between the two
-> is that the sorts and comparisons on the stored data are case sensitive
-> on BLOBs and are not case sensitive in TEXT fields. You do not specify a
-> length with BLOB or TEXT.
-> Common String
-> Types
-> BLOB or TEXT
-> VARCHAR(M)
-> CHAR(M)
-> ENUM
-
-**中文翻译**
-
-> Common String Types 17 CHAR(M) − A ﬁxed-length string between 1 and 255 characters in length (for example CHAR(5)), right-padded with spaces to the specified length when stored. Defining a length is not required, but the default is 1. VARCHAR(M) − A variable-length string between 1 and 255 characters in length. For example, VARCHAR(25). You must define a length when creating a VARCHAR field. BLOB or TEXT − A ﬁeld with a maximum length of 65535 characters. BLOBs are "Binary Large Objects" and are used to store large amounts of binary data, such as images or other types of files. Fields defined as TEXT also hold large amounts of data. The difference between the two is that the sorts and comparisons on the stored data are case sensitive on BLOBs and are not case sensitive in TEXT fields. You do not specify a length with BLOB or TEXT. Common String Types BLOB or TEXT VARCHAR(M) CHAR(M) ENUM
-
-### ENUM('a','b',...)
-
-- 出处：`DDL.pdf`，第 17 页（完整知识点块）
-
-**课件原文**
-
-> Common String Types
-> 17
-> CHAR(M) − A ﬁxed-length string between 1 and 255 characters in
-> length (for example CHAR(5)), right-padded with spaces to the specified
-> length when stored. Defining a length is not required, but the default is
-> 1.
-> VARCHAR(M) − A variable-length string between 1 and 255 characters
-> in length. For example, VARCHAR(25). You must define a length when
-> creating a VARCHAR field.
-> BLOB or TEXT − A ﬁeld with a maximum length of 65535 characters.
-> BLOBs are "Binary Large Objects" and are used to store large amounts
-> of binary data, such as images or other types of files. Fields defined as
-> TEXT also hold large amounts of data. The difference between the two
-> is that the sorts and comparisons on the stored data are case sensitive
-> on BLOBs and are not case sensitive in TEXT fields. You do not specify a
-> length with BLOB or TEXT.
-> Common String
-> Types
-> BLOB or TEXT
-> VARCHAR(M)
-> CHAR(M)
-> ENUM
-
-**中文翻译**
-
-> Common String Types 17 CHAR(M) − A ﬁxed-length string between 1 and 255 characters in length (for example CHAR(5)), right-padded with spaces to the specified length when stored. Defining a length is not required, but the default is 1. VARCHAR(M) − A variable-length string between 1 and 255 characters in length. For example, VARCHAR(25). You must define a length when creating a VARCHAR field. BLOB or TEXT − A ﬁeld with a maximum length of 65535 characters. BLOBs are "Binary Large Objects" and are used to store large amounts of binary data, such as images or other types of files. Fields defined as TEXT also hold large amounts of data. The difference between the two is that the sorts and comparisons on the stored data are case sensitive on BLOBs and are not case sensitive in TEXT fields. You do not specify a length with BLOB or TEXT. Common String Types BLOB or TEXT VARCHAR(M) CHAR(M) ENUM
-
-- 出处：`1. Class excercise nested queries (Q&A).docx`（练习题文档：参考答案汇总 / 建表脚本）
-
-
-**参考答案 / 脚本**
-
-```sql
-SQL Script copy:
--- Create Database
-CREATE DATABASE FCI_Institute;
-USE FCI_Institute;
--- Table 1: Students information
-CREATE TABLE Students (
-student_id INT PRIMARY KEY AUTO_INCREMENT,
-student_code VARCHAR(20) UNIQUE NOT NULL,
-full_name VARCHAR(100) NOT NULL,
-gender ENUM('Male', 'Female'),
-date_of_birth DATE,
-nationality VARCHAR(50),
-id_number VARCHAR(18) UNIQUE,
-wechat_id VARCHAR(50),
-phone_number VARCHAR(20),
-enrollment_date DATE,
-current_level ENUM('A1', 'A2', 'B1', 'B2', 'C1')
-);
--- Table 2: Courses information
-CREATE TABLE Courses (
-course_id INT PRIMARY KEY AUTO_INCREMENT,
-course_code VARCHAR(20) UNIQUE NOT NULL,
-course_name VARCHAR(100) NOT NULL,
-language_level ENUM('A1', 'A2', 'B1', 'B2', 'C1'),
-course_hours INT,
-fee_amount DECIMAL(10,2),
-start_date DATE,
-end_date DATE,
-schedule_info VARCHAR(100),
-max_capacity INT,
-is_active BOOLEAN DEFAULT TRUE
-);
--- Table 3: Instructors information
-CREATE TABLE Instructors (
-instructor_id INT PRIMARY KEY AUTO_INCREMENT,
-employee_code VARCHAR(20) UNIQUE NOT NULL,
-full_name VARCHAR(100) NOT NULL,
-nationality VARCHAR(50),
-specialization VARCHAR(100),
-hire_date DATE,
-phone_number VARCHAR(20),
-email VARCHAR(100),
-monthly_salary DECIMAL(10,2), …
-```
-
-### DATE
-
-- 出处：`S7_practice_db.sql`（练习脚本，无页码）
-
-```sql
-CREATE TABLE customers_raw (
- customer_id INT PRIMARY KEY,
- full_name VARCHAR(60),
- email VARCHAR(80),
- city VARCHAR(40),
- phone VARCHAR(25),
- signup_date VARCHAR(20), -- text! mostly DD/MM/YYYY
- last_login_unix INT -- Unix timestamp (seconds since 1970-01-01 UTC)
-)
-```
-
-- 出处：`Advanced-Data Manipulation 1.pdf`，第 6 页（完整知识点块）
-
-**课件原文**
-
-> Breakdown of SQL Branches
-> Organization 组织
-> Common CommandsPurposeBranch
-> INSERT, UPDATE, DELETEModify, insert, or delete data
-> within a table.DML (Data Manipulation Language)
-> SELECTRetrieve data from the
-> database.
-> DQL (Data Query Language)
-> CREATE, ALTER, DROPDefine or modify database
-> structures (e.g., tables,
-> indexes).
-> DDL (Data Definition
-> Language)
-
-**中文翻译**
-
-> SQL 分支细分 组织 组织 常用命令 目的 分支 INSERT, UPDATE, DELETEModify, insert, or delete data within a table.DML (Data Manipulation Language) SELECT 从数据库中检索数据。 DQL（数据查询语言）CREATE, ALTER, DROPDefine or modify database 结构（例如表、索引）。 DDL（数据定义语言）
-
-- 出处：`1. Class excercise nested queries (Q&A).docx`（练习题文档，题目 + 参考答案）
-
-**题目（英文原文）**
-
-> Question 1: Single-Value Subquery
-> Task: Find students who enrolled after the earliest enrollment date in the system.
-> Expected Output: Student codes, names, and enrollment dates of students who enrolled after the very first student.
-
-**题目（中文翻译）**
-
-> 问题 1：单值子查询 Task: Find students who enrolled after the earliest enrollment date in the system. 预期输出：在第一个学生之后注册的学生的学生代码、姓名和注册日期。
-
-**参考答案**（SQL 原样）
-
-```sql
-SELECT student_code, full_name, enrollment_date
-FROM Students
-WHERE enrollment_date > (SELECT MIN(enrollment_date) FROM Students);
-```
-
-- 出处：`Question_with_Answers-2025mid_term_SET_A(updated).docx`，第 17 题（题干选项 + 正确答案）
-
-**题目（英文原文）**
-
-> 17. Which key uniquely identifies each record in a table?
-> A) Foreign key
-> B) Primary key
-> C) Candidate key
-> D) Alternate key
-
-**题目（中文翻译）**
-
-> 17. 哪个键唯一标识表中的每条记录？ A) Foreign key B) Primary key C) Candidate key D) Alternate key
-
-**正确答案**：B) Primary key
-
-### DATETIME
-
-- 出处：`DDL.pdf`，第 19 页（完整知识点块）
-
-**课件原文**
-
-> Common Date and Time Types
-> 19
-> DATE − A date in YYYY-MM-DD format, between 1000-01-01 and 9999-
-> 12-31. For example, December 30th, 1973 would be stored as 1973-12-
-> 30.
-> DATETIME − A date and Ɵme combinaƟon in YYYY-MM-DD HH:MM:SS
-> format, between 1000-01-01 00:00:00 and 9999-12-31 23:59:59. For
-> example, 3:30 in the afternoon on December 30th, 1973 would be
-> stored as 1973-12-30 15:30:00.
-> TIMESTAMP − A Ɵmestamp between midnight, January 1st, 1970 and
-> sometime in 2037. This looks like the previous DATETIME format, only
-> without the hyphens between numbers; 3:30 in the afternoon on
-> December 30th, 1973, would be stored as 19731230153000 (
-> YYYYMMDDHHMMSS ).
-> Common Date
-> and Time Types TIMESTAMP
-> DATETIME
-> DATE
-> TIME
-> YEAR(M)
-
-**中文翻译**
-
-> Common Date and Time Types 19 DATE − A date in YYYY-MM-DD format, between 1000-01-01 and 9999- 12-31. For example, December 30th, 1973 would be stored as 1973-12- 30. DATETIME − A date and Ɵme combinaƟon in YYYY-MM-DD HH:MM:SS format, between 1000-01-01 00:00:00 and 9999-12-31 23:59:59. For example, 3:30 in the afternoon on December 30th, 1973 would be stored as 1973-12-30 15:30:00. TIMESTAMP − A Ɵmestamp between midnight, January 1st, 1970 and sometime in 2037. This looks like the previous DATETIME format, only without the hyphens between numbers; 3:30 in the afternoon on December 30th, 1973, would be stored as 19731230153000 ( YYYYMMDDHHMMSS ). Common Date and Time Types TIMESTAMP DATETIME DATE TIME YEAR(M)
-
-### TIMESTAMP
-
-- 出处：`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）
-
-```sql
-SELECT most_rated.movieId, Nb_ratings, tag, userId, timestamp
- FROM tags
- RIGHT JOIN (SELECT movieId, COUNT(rating) AS Nb_ratings FROM ratings
- GROUP BY movieId ORDER BY Nb_ratings DESC LIMIT 5) AS most_rated
- ON tags.movieId = most_rated.movieId
-```
-
-- 出处：`DDL.pdf`，第 19 页（完整知识点块）
-
-**课件原文**
-
-> Common Date and Time Types
-> 19
-> DATE − A date in YYYY-MM-DD format, between 1000-01-01 and 9999-
-> 12-31. For example, December 30th, 1973 would be stored as 1973-12-
-> 30.
-> DATETIME − A date and Ɵme combinaƟon in YYYY-MM-DD HH:MM:SS
-> format, between 1000-01-01 00:00:00 and 9999-12-31 23:59:59. For
-> example, 3:30 in the afternoon on December 30th, 1973 would be
-> stored as 1973-12-30 15:30:00.
-> TIMESTAMP − A Ɵmestamp between midnight, January 1st, 1970 and
-> sometime in 2037. This looks like the previous DATETIME format, only
-> without the hyphens between numbers; 3:30 in the afternoon on
-> December 30th, 1973, would be stored as 19731230153000 (
-> YYYYMMDDHHMMSS ).
-> Common Date
-> and Time Types TIMESTAMP
-> DATETIME
-> DATE
-> TIME
-> YEAR(M)
-
-**中文翻译**
-
-> Common Date and Time Types 19 DATE − A date in YYYY-MM-DD format, between 1000-01-01 and 9999- 12-31. For example, December 30th, 1973 would be stored as 1973-12- 30. DATETIME − A date and Ɵme combinaƟon in YYYY-MM-DD HH:MM:SS format, between 1000-01-01 00:00:00 and 9999-12-31 23:59:59. For example, 3:30 in the afternoon on December 30th, 1973 would be stored as 1973-12-30 15:30:00. TIMESTAMP − A Ɵmestamp between midnight, January 1st, 1970 and sometime in 2037. This looks like the previous DATETIME format, only without the hyphens between numbers; 3:30 in the afternoon on December 30th, 1973, would be stored as 19731230153000 ( YYYYMMDDHHMMSS ). Common Date and Time Types TIMESTAMP DATETIME DATE TIME YEAR(M)
-
-- 出处：`Question_with_Answers-2025mid_term_SET_A(updated).docx`，第 36 题（题干选项 + 正确答案）
-
-**题目（英文原文）**
-
-> 36. What will: SELECT CURDATE() return?
-> A) Current time
-> B) Current date
-> C) Current timestamp
-> D) Current year
-
-**题目（中文翻译）**
-
-> 36. What will: SELECT CURDATE() return? A) Current time B) Current date C) Current timestamp D) Current year
-
-**正确答案**：B) Current date
-
-### TIME
-
-- 出处：`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）
-
-```sql
-SELECT most_rated.movieId, Nb_ratings, tag, userId, timestamp
- FROM tags
- RIGHT JOIN (SELECT movieId, COUNT(rating) AS Nb_ratings FROM ratings
- GROUP BY movieId ORDER BY Nb_ratings DESC LIMIT 5) AS most_rated
- ON tags.movieId = most_rated.movieId
-```
-
-- 出处：`Advanced-Data Manipulation 1.pdf`，第 17 页（完整知识点块）
-
-**课件原文**
-
-> DML - Data Manipulation Language
-> 17
-> MySQL JOINS are used with SELECT
-> statement. It is used to retrieve data from
-> multiple tables. It is performed whenever
-> you need to fetch records from two or more
-> tables.
-> There are three types of MySQL
-> joins:
-> 1. MySQL INNER JOIN (or sometimes called
-> simple join)
-> 2. MySQL LEFT OUTER JOIN (or sometimes
-> called LEFT JOIN)
-> 3. MySQL RIGHT OUTER JOIN (or
-> sometimes called RIGHT JOIN)
-> MySQL
-> joins
-> MySQL RIGHT OUTER JOIN
-> MySQL LEFT OUTER JOIN
-> MySQL INNER JOIN
-
-**中文翻译**
-
-> DML - 数据操作语言 17 MySQL JOINS 与 SELECT 语句一起使用。它用于从多个表中检索数据。每当您需要从两个或多个表中获取记录时就会执行它。 MySQL 连接共有三种类型： 1. MySQL INNER JOIN (or sometimes called simple join) 2. MySQL LEFT OUTER JOIN (or sometimes called LEFT JOIN) 3. MySQL RIGHT OUTER JOIN (or sometimes called RIGHT JOIN) MySQL joins MySQL RIGHT OUTER JOIN MySQL LEFT OUTER JOIN MySQL INNER JOIN
-
-- 出处：`Group Activity 2 – Design to SQL Workshop(1).docx`（练习题文档：场景说明）
-
-**原文**
-
-> Group Activity 2 – Build the FCI Database (Simple SQL)
-> Case: Sino-French International Education Center (FCI), Shanghai
-> Chapter: Building Tables with SQL
-> Format: Team activity (5 students)
-> Time: 45 minutes
-> SQL you will use: CREATE DATABASE, USE, CREATE TABLE, ALTER TABLE (only to fix mistakes), INSERT INTO ... VALUES
-> Not yet: SELECT, JOIN, UPDATE, DELETE
-> Input: Your team's design sheet from the Group Activity 1 exercise (entities, columns, keys)
-> Output: teamname_activity2.sql + this sheet filled in
-> Rule: You do not see the template file until Part H. Build first, compare later.
-> Part A – Review Your Design Sheet
-> Open your Group Activity 1 design sheet. As a team, look at it and answer:
-> A1. How many tables does your design have? ______
-> A2. Read each table aloud. Does every table have:
-> A3. Which table is your most important one? (usually Students, Courses, or the enrollment table)
-> Part B – Create the Database
-> B1. Type and run this:
-> sql
-> CREATE DATABASE FCI_Institute;
-> USE FCI_Institute;
-> B2. Did it run without error? ☐ Yes ☐ No — write the error: ______________
-> Part C – List Your Tables in Order
-> If a table uses an ID from another table, the other table must be created first.
-> Write your t …
-
-**中文翻译**
-
-> Group Activity 2 – Build the FCI Database (Simple SQL) 案例：上海中法国际教育中心 (FCI) 章节：用 SQL 建表 格式：团队活动（5 名学生） 时间：45 分钟 SQL you will use: CREATE DATABASE, USE, CREATE TABLE, ALTER TABLE (only to fix mistakes), INSERT INTO ... VALUES Not yet: SELECT, JOIN, UPDATE, DELETE Input: Your team's design sheet from the Group Activity 1 exercise (entities, columns, keys) 输出：teamname_activity2.sql + 此表填写 规则：直到 H 部分才能看到模板文件。先构建，稍后比较。 A 部分 - 检查您的设计表 Open your Group Activity 1 design sheet. As a team, look at it and answer: A1。您的设计有多少张桌子？ ______ A2。大声朗读每张表格。每个表是否都有：A3. Which table is your most important one? (usually Students, Courses, or the enrollment table) B 部分 – 创建数据库 B1。输入并运行：sql CREATE DATABASE FCI_Institute; USE FCI_Institute; B2。运行没有错误吗？是 否 — 写出错误：______________ C 部分 – 按顺序列出表 If a table uses an ID from another table, the other table must be created first. 按照创建表的顺序编写表： D 部分 – 选择类型和键 仅使用这些简单类型： 每个表都需要： □ 主键 □ One UNIQUE column (like student_code) □ 列名中没有空格 Example shape (use your own table names and columns): CREATE TABLE Students ( student_id int, student_code varchar(20), full_name varchar(100), nationality varchar(50), phone_number varchar(20), current_level varchar(5), PRIMARY KEY (student_id) …
-
-- 出处：`Question_with_Answers-2025mid_term_SET_A(updated).docx`，第 36 题（题干选项 + 正确答案）
-
-**题目（英文原文）**
-
-> 36. What will: SELECT CURDATE() return?
-> A) Current time
-> B) Current date
-> C) Current timestamp
-> D) Current year
-
-**题目（中文翻译）**
-
-> 36. What will: SELECT CURDATE() return? A) Current time B) Current date C) Current timestamp D) Current year
-
-**正确答案**：B) Current date
-
-### YEAR
-
-- 出处：`DDL.pdf`，第 19 页（完整知识点块）
-
-**课件原文**
-
-> Common Date and Time Types
-> 19
-> DATE − A date in YYYY-MM-DD format, between 1000-01-01 and 9999-
-> 12-31. For example, December 30th, 1973 would be stored as 1973-12-
-> 30.
-> DATETIME − A date and Ɵme combinaƟon in YYYY-MM-DD HH:MM:SS
-> format, between 1000-01-01 00:00:00 and 9999-12-31 23:59:59. For
-> example, 3:30 in the afternoon on December 30th, 1973 would be
-> stored as 1973-12-30 15:30:00.
-> TIMESTAMP − A Ɵmestamp between midnight, January 1st, 1970 and
-> sometime in 2037. This looks like the previous DATETIME format, only
-> without the hyphens between numbers; 3:30 in the afternoon on
-> December 30th, 1973, would be stored as 19731230153000 (
-> YYYYMMDDHHMMSS ).
-> Common Date
-> and Time Types TIMESTAMP
-> DATETIME
-> DATE
-> TIME
-> YEAR(M)
-
-**中文翻译**
-
-> Common Date and Time Types 19 DATE − A date in YYYY-MM-DD format, between 1000-01-01 and 9999- 12-31. For example, December 30th, 1973 would be stored as 1973-12- 30. DATETIME − A date and Ɵme combinaƟon in YYYY-MM-DD HH:MM:SS format, between 1000-01-01 00:00:00 and 9999-12-31 23:59:59. For example, 3:30 in the afternoon on December 30th, 1973 would be stored as 1973-12-30 15:30:00. TIMESTAMP − A Ɵmestamp between midnight, January 1st, 1970 and sometime in 2037. This looks like the previous DATETIME format, only without the hyphens between numbers; 3:30 in the afternoon on December 30th, 1973, would be stored as 19731230153000 ( YYYYMMDDHHMMSS ). Common Date and Time Types TIMESTAMP DATETIME DATE TIME YEAR(M)
-
-- 出处：`Question_with_Answers-2025mid_term_SET_A(updated).docx`，第 36 题（题干选项 + 正确答案）
-
-**题目（英文原文）**
-
-> 36. What will: SELECT CURDATE() return?
-> A) Current time
-> B) Current date
-> C) Current timestamp
-> D) Current year
-
-**题目（中文翻译）**
-
-> 36. What will: SELECT CURDATE() return? A) Current time B) Current date C) Current timestamp D) Current year
-
-**正确答案**：B) Current date
-
-## 15. 其他语法元素
+## 其他语法元素
 
 ### NULL 字面量
 

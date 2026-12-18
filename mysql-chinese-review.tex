@@ -17,7 +17,384 @@
 \maketitle
 \tableofcontents
 \newpage
-\section{1. DDL — 数据库对象定义}
+\section{数据类型}
+\subsection{\texttt{INT}}
+\begin{itemize}
+\item 用途：整数
+\item 出处：`S7\_practice\_db.sql`（练习脚本，无页码）
+\item SQL 示例：
+\begin{lstlisting}
+CREATE TABLE customers_raw (
+ customer_id INT PRIMARY KEY,
+ full_name VARCHAR(60),
+ email VARCHAR(80),
+ city VARCHAR(40),
+ phone VARCHAR(25),
+ signup_date VARCHAR(20), -- text! mostly DD/MM/YYYY
+ last_login_unix INT -- Unix timestamp (seconds since 1970-01-01 UTC)
+)
+\end{lstlisting}
+\item 出处：`Advanced-Data Manipulation 1.pdf`，第 1 页（完整知识点块）
+\item 知识点：高级入门-Data手法1 教授（客座）：何玄博士 仲伟冰
+\item 出处：`1. Class excercise nested queries (Q\&A).docx`（练习题文档，题目 + 参考答案）
+\item 知识点：Business Problem 5: Attendance Issues Scenario: Student services needs to identify students with below-average attendance for intervention. Decomposition Steps: What's the average attendance rate across all course assignments? Which students have attendance below this average? Write the SQL:
+\item 出处：`Question\_with\_Answers-2025mid\_term\_SET\_A(updated).docx`，第 2 题（题干选项 + 正确答案）
+\item 知识点：2. 将原始事实转化为有意义的信息的过程称为： A）数据处理 B）信息循环 C）知识转换 D）数据挖掘
+\item 正确答案：A) Data processing
+\end{itemize}
+\subsection{\texttt{FLOAT}}
+\begin{itemize}
+\item 用途：单精度浮点（精度可达 24 位）
+\item 出处：`DDL.pdf`，第 16 页（完整知识点块）
+\item 知识点：Common Numeric Data Types 16 INT − A normal-sized integer that can be signed or unsigned. If signed, the allowable range is from -2147483648 to 2147483647. FLOAT − A floating-point number that cannot be unsigned. Decimal precision can go to 24 places for a FLOAT. DOUBLE − A double precision ﬂoaƟng-point number that cannot be unsigned. Decimal precision can go to 53 places for a DOUBLE. REAL is a synonym for DOUBLE. DECIMAL(M,D) − An unpacked floating-point number that cannot be unsigned. In the unpacked decimals, each decimal corresponds to one byte. Defining the display length (M) and the number of decimals (D) is required. NUMERIC is a synonym for DECIMAL. Common Numeric Data Types DOUBLE FLOAT INT DECIMAL
+\end{itemize}
+\subsection{\texttt{DOUBLE}}
+\begin{itemize}
+\item 用途：双精度浮点（精度可达 53 位）
+\item 出处：`DDL.pdf`，第 16 页（完整知识点块）
+\item 知识点：Common Numeric Data Types 16 INT − A normal-sized integer that can be signed or unsigned. If signed, the allowable range is from -2147483648 to 2147483647. FLOAT − A floating-point number that cannot be unsigned. Decimal precision can go to 24 places for a FLOAT. DOUBLE − A double precision ﬂoaƟng-point number that cannot be unsigned. Decimal precision can go to 53 places for a DOUBLE. REAL is a synonym for DOUBLE. DECIMAL(M,D) − An unpacked floating-point number that cannot be unsigned. In the unpacked decimals, each decimal corresponds to one byte. Defining the display length (M) and the number of decimals (D) is required. NUMERIC is a synonym for DECIMAL. Common Numeric Data Types DOUBLE FLOAT INT DECIMAL
+\item 出处：`1. Class excercise nested queries (Q\&A).docx`（练习题文档，题目 + 参考答案）
+\item 知识点：Question 7: Double Nested Subquery Task: Find the course with the highest fee amount in the institute. Expected Output: Course code, name, and fee amount of the most expensive course.
+\end{itemize}
+\subsection{\texttt{DECIMAL(M,D)}}
+\begin{itemize}
+\item 用途：解压十进制，适合金额等定点数
+\item 出处：`S7\_practice\_db.sql`（练习脚本，无页码）
+\item SQL 示例：
+\begin{lstlisting}
+CREATE TABLE orders (
+ order_id INT PRIMARY KEY,
+ customer_id INT,
+ order_date DATE,
+ amount DECIMAL(10,2),
+ status VARCHAR(12)
+)
+\end{lstlisting}
+\item 出处：`Advanced-Data Manipulation 1.pdf`，第 11 页（完整知识点块）
+\item 知识点：SQL 组织组织中的子查询第 1 步：创建两个表 -- Create Employees table CREATE TABLE Employees ( employee\_id INT PRIMARY KEY, name VARCHAR(50), department\_id INT, salary DECIMAL(10,2) )
+\item 知识点：-- Create Departments table CREATE TABLE Departments ( department\_id INT PRIMARY KEY, department\_name VARCHAR(50), budget DECIMAL(12,2) )
+\item 知识点：步骤 2：插入样本数据 -- Insert into Departments INSERT INTO Departments VALUES (1, 'IT', 100000), (2, 'Sales', 80000), (3, 'HR', 60000)
+\item 知识点：-- Insert into Employees 插入员工值 (1, 'Alice Johnson', 1, 75000), (2, 'Bob Smith', 1, 82000), (3, 'Carol Davis', 2, 65000), (4, 'David Wilson', 2, 58000), (5, 'Eva Brown', 3, 55000), (6, '弗兰克·米勒', 1, 90000)
+\item 知识点：步骤 3：子查询示例 示例 1：WHERE 子句中的子查询（单值） 查找收入高于平均工资的员工 SELECT name, salary FROM 员工 WHERE salary \textgreater{} (SELECT AVG(salary) FROM Employees)
+\item 知识点：Example 2: Subquery with IN operator (Multiple Values) 查找预算超过 70,000 美元的部门中的员工 SELECT name, department\_id FROM 员工 WHERE department\_id IN ( SELECT department\_id FROM 部门WHERE budget \textgreater{} 70000 )
+\item 出处：`1. Class excercise nested queries (Q\&A).docx`（练习题文档：参考答案汇总 / 建表脚本）
+\item SQL 示例：
+\begin{lstlisting}
+SQL Script copy:
+-- Create Database
+CREATE DATABASE FCI_Institute;
+USE FCI_Institute;
+-- Table 1: Students information
+CREATE TABLE Students (
+student_id INT PRIMARY KEY AUTO_INCREMENT,
+student_code VARCHAR(20) UNIQUE NOT NULL,
+full_name VARCHAR(100) NOT NULL,
+gender ENUM('Male', 'Female'),
+date_of_birth DATE,
+nationality VARCHAR(50),
+id_number VARCHAR(18) UNIQUE,
+wechat_id VARCHAR(50),
+phone_number VARCHAR(20),
+enrollment_date DATE,
+current_level ENUM('A1', 'A2', 'B1', 'B2', 'C1')
+);
+-- Table 2: Courses information
+CREATE TABLE Courses (
+course_id INT PRIMARY KEY AUTO_INCREMENT,
+course_code VARCHAR(20) UNIQUE NOT NULL,
+course_name VARCHAR(100) NOT NULL,
+language_level ENUM('A1', 'A2', 'B1', 'B2', 'C1'),
+course_hours INT,
+fee_amount DECIMAL(10,2),
+start_date DATE,
+end_date DATE,
+schedule_info VARCHAR(100),
+max_capacity INT,
+is_active BOOLEAN DEFAULT TRUE
+);
+-- Table 3: Instructors information
+CREATE TABLE Instructors (
+instructor_id INT PRIMARY KEY AUTO_INCREMENT,
+employee_code VARCHAR(20) UNIQUE NOT NULL,
+full_name VARCHAR(100) NOT NULL,
+nationality VARCHAR(50),
+specialization VARCHAR(100),
+hire_date DATE,
+phone_number VARCHAR(20),
+email VARCHAR(100),
+monthly_salary DECIMAL(10,2), …
+\end{lstlisting}
+\item 出处：`Question\_with\_Answers-2025mid\_term\_SET\_B(updated).docx`，第 22 题（题干选项 + 正确答案）
+\item 知识点：22. Which data type is suitable for storing monetary values?
+\item 正确答案：C) DECIMAL
+\end{itemize}
+\subsection{\texttt{CHAR(M)}}
+\begin{itemize}
+\item 用途：定长字符串，右侧空格补齐
+\item 出处：`S7\_practice\_db.sql`（练习脚本，无页码）
+\item SQL 示例：
+\begin{lstlisting}
+CREATE DATABASE s7_practice
+ CHARACTER SET utf8mb4
+ COLLATE utf8mb4_0900_ai_ci
+\end{lstlisting}
+\item 出处：`Advanced-Data Manipulation 1.pdf`，第 11 页（完整知识点块）
+\item 知识点：SQL 组织组织中的子查询第 1 步：创建两个表 -- Create Employees table CREATE TABLE Employees ( employee\_id INT PRIMARY KEY, name VARCHAR(50), department\_id INT, salary DECIMAL(10,2) )
+\item 知识点：-- Create Departments table CREATE TABLE Departments ( department\_id INT PRIMARY KEY, department\_name VARCHAR(50), budget DECIMAL(12,2) )
+\item 知识点：步骤 2：插入样本数据 -- Insert into Departments INSERT INTO Departments VALUES (1, 'IT', 100000), (2, 'Sales', 80000), (3, 'HR', 60000)
+\item 知识点：-- Insert into Employees 插入员工值 (1, 'Alice Johnson', 1, 75000), (2, 'Bob Smith', 1, 82000), (3, 'Carol Davis', 2, 65000), (4, 'David Wilson', 2, 58000), (5, 'Eva Brown', 3, 55000), (6, '弗兰克·米勒', 1, 90000)
+\item 知识点：步骤 3：子查询示例 示例 1：WHERE 子句中的子查询（单值） 查找收入高于平均工资的员工 SELECT name, salary FROM 员工 WHERE salary \textgreater{} (SELECT AVG(salary) FROM Employees)
+\item 知识点：Example 2: Subquery with IN operator (Multiple Values) 查找预算超过 70,000 美元的部门中的员工 SELECT name, department\_id FROM 员工 WHERE department\_id IN ( SELECT department\_id FROM 部门WHERE budget \textgreater{} 70000 )
+\item 出处：`1. Class excercise question SELECT with WHERE.docx`（练习题文档，题目 + 参考答案）
+\item 知识点：5. 查找 2024 年 3 月入学的学生 16. 查找非中国公民的学生 17. 显示正好 60 学时的课程 18. 列出姓名中包含“Wang”的讲师 19. 查找 1990 年代出生的学生 20. 显示费用在 2500 到 4000 人民币之间的课程 21. Find students with missing WeChat ID (NULL values) 22. 列出工资不等于 25000 的讲师 23.显示周末（周六或周日）注册的学生 24. 查找名称中带有“Intermediate”且 B1 级别的课程 25. 列出法语或 C1 级别的学生 高级问题 (26-35) 26. 查找 5 月出生的中国籍学生 27. 显示 3 月份开始且容量超过 15 名学生的课程 28. 列出 2023 年最后一个季度聘用的讲师 29. 查找电话号码以'+86-138' 30. 显示 A1 级别且有效且费用低于 3000 的课程 31. 查找工作日（周一至周五）出生的学生 32. 显示奇数容量的课程 33. 列出薪资以 '000' 结尾的教师 34. 查找 ID 号恰好为 18 个字符长的学生 35. 显示名称中不包含“初学者”的课程
+\item 出处：`1. Class excercise question SELECT with WHERE.docx`（练习题文档，题目 + 参考答案）
+\item SQL 示例：
+\begin{lstlisting}
+SELECT full_name, enrollment_date
+FROM Students
+WHERE enrollment_date BETWEEN '2024-03-01' AND '2024-03-31';
+DIY Questions
+SQL SELECT & WHERE Practice Questions
+Basic Questions (1-15)
+Find all Chinese students
+Show names and contact info of female students
+Find courses with fees more than 3000 RMB
+List French instructors with salary above 20000
+Find students enrolled in March 2024
+Find all active courses starting in March 2024
+Show students at B1 level or higher
+List instructors hired in 2023
+Find courses with capacity between 10 and 20 students
+Show Chinese students born after 2000
+Find students whose names start with 'Li'
+List courses that are either A1 level or have fees less than 3000
+Show inactive instructors or those with salary below 20000
+Find students with WeChat ID containing '88'
+List courses ending before July 2024
+Intermediate Questions (16-25)
+\end{lstlisting}
+\item 出处：`Question\_with\_Answers-2025mid\_term\_SET\_A(updated).docx`，第 22 题（题干选项 + 正确答案）
+\item 知识点：22. What data type would be most appropriate for storing student names? A) INT B) VARCHAR C) DATE D) BOOLEAN
+\item 正确答案：B) VARCHAR
+\end{itemize}
+\subsection{\texttt{VARCHAR(M)}}
+\begin{itemize}
+\item 用途：变长字符串，必须指定长度
+\item 出处：`S7\_practice\_db.sql`（练习脚本，无页码）
+\item SQL 示例：
+\begin{lstlisting}
+CREATE TABLE customers_raw (
+ customer_id INT PRIMARY KEY,
+ full_name VARCHAR(60),
+ email VARCHAR(80),
+ city VARCHAR(40),
+ phone VARCHAR(25),
+ signup_date VARCHAR(20), -- text! mostly DD/MM/YYYY
+ last_login_unix INT -- Unix timestamp (seconds since 1970-01-01 UTC)
+)
+\end{lstlisting}
+\item 出处：`Advanced-Data Manipulation 1.pdf`，第 11 页（完整知识点块）
+\item 知识点：SQL 组织组织中的子查询第 1 步：创建两个表 -- Create Employees table CREATE TABLE Employees ( employee\_id INT PRIMARY KEY, name VARCHAR(50), department\_id INT, salary DECIMAL(10,2) )
+\item 知识点：-- Create Departments table CREATE TABLE Departments ( department\_id INT PRIMARY KEY, department\_name VARCHAR(50), budget DECIMAL(12,2) )
+\item 知识点：步骤 2：插入样本数据 -- Insert into Departments INSERT INTO Departments VALUES (1, 'IT', 100000), (2, 'Sales', 80000), (3, 'HR', 60000)
+\item 知识点：-- Insert into Employees 插入员工值 (1, 'Alice Johnson', 1, 75000), (2, 'Bob Smith', 1, 82000), (3, 'Carol Davis', 2, 65000), (4, 'David Wilson', 2, 58000), (5, 'Eva Brown', 3, 55000), (6, '弗兰克·米勒', 1, 90000)
+\item 知识点：步骤 3：子查询示例 示例 1：WHERE 子句中的子查询（单值） 查找收入高于平均工资的员工 SELECT name, salary FROM 员工 WHERE salary \textgreater{} (SELECT AVG(salary) FROM Employees)
+\item 知识点：Example 2: Subquery with IN operator (Multiple Values) 查找预算超过 70,000 美元的部门中的员工 SELECT name, department\_id FROM 员工 WHERE department\_id IN ( SELECT department\_id FROM 部门WHERE budget \textgreater{} 70000 )
+\item 出处：`Group Activity 2 – Design to SQL Workshop(1).docx`（练习题文档：场景说明）
+\item 知识点：Group Activity 2 – Build the FCI Database (Simple SQL) 案例：上海中法国际教育中心 (FCI) 章节：用 SQL 建表 格式：团队活动（5 名学生） 时间：45 分钟 SQL you will use: CREATE DATABASE, USE, CREATE TABLE, ALTER TABLE (only to fix mistakes), INSERT INTO ... VALUES Not yet: SELECT, JOIN, UPDATE, DELETE Input: Your team's design sheet from the Group Activity 1 exercise (entities, columns, keys) 输出：teamname\_activity2.sql + 此表填写 规则：直到 H 部分才能看到模板文件
+\item 知识点：先构建，稍后比较
+\item 知识点：A 部分 - 检查您的设计表 Open your Group Activity 1 design sheet. As a team, look at it and answer: A1
+\item 知识点：您的设计有多少张桌子？ \_\_\_\_\_\_ A2
+\item 知识点：大声朗读每张表格
+\item 知识点：每个表是否都有：A3. Which table is your most important one? (usually Students, Courses, or the enrollment table) B 部分 – 创建数据库 B1
+\item 知识点：输入并运行：sql CREATE DATABASE FCI\_Institute
+\item 知识点：USE FCI\_Institute
+\item 知识点：B2
+\item 知识点：运行没有错误吗？是 否 — 写出错误：\_\_\_\_\_\_\_\_\_\_\_\_\_\_ C 部分 – 按顺序列出表 If a table uses an ID from another table, the other table must be created first. 按照创建表的顺序编写表： D 部分 – 选择类型和键 仅使用这些简单类型： 每个表都需要： □ 主键 □ One UNIQUE column (like student\_code) □ 列名中没有空格 Example shape (use your own table names and columns): CREATE TABLE Students ( student\_id int, student\_code varchar(20), full\_name varchar(100), nationality varchar(50), phone\_number varchar(20), current\_level varchar(5), PRIMARY KEY (student\_id) …
+\item 出处：`Question\_with\_Answers-2025mid\_term\_SET\_A(updated).docx`，第 22 题（题干选项 + 正确答案）
+\item 知识点：22. What data type would be most appropriate for storing student names? A) INT B) VARCHAR C) DATE D) BOOLEAN
+\item 正确答案：B) VARCHAR
+\end{itemize}
+\subsection{\texttt{BLOB}}
+\begin{itemize}
+\item 用途：二进制大对象（图片、文件），区分大小写
+\item 出处：`DDL.pdf`，第 17 页（完整知识点块）
+\item 知识点：Common String Types 17 CHAR(M) − A ﬁxed-length string between 1 and 255 characters in length (for example CHAR(5)), right-padded with spaces to the specified length when stored. Defining a length is not required, but the default is 1. VARCHAR(M) − A variable-length string between 1 and 255 characters in length. For example, VARCHAR(25). You must define a length when creating a VARCHAR field. BLOB or TEXT − A ﬁeld with a maximum length of 65535 characters. BLOBs are "Binary Large Objects" and are used to store large amounts of binary data, such as images or other types of files. Fields defined as TEXT also hold large amounts of data. The difference between the two is that the sorts and comparisons on the stored data are case sensitive on BLOBs and are not case sensitive in TEXT fields. You do not specify a length with BLOB or TEXT. Common String Types BLOB or TEXT VARCHAR(M) CHAR(M) ENUM
+\end{itemize}
+\subsection{\texttt{TEXT}}
+\begin{itemize}
+\item 用途：长文本，不区分大小写
+\item 出处：`S7\_practice\_db.sql`（练习脚本，无页码）
+\item SQL 示例：
+\begin{lstlisting}
+CREATE TABLE customers_raw (
+ customer_id INT PRIMARY KEY,
+ full_name VARCHAR(60),
+ email VARCHAR(80),
+ city VARCHAR(40),
+ phone VARCHAR(25),
+ signup_date VARCHAR(20), -- text! mostly DD/MM/YYYY
+ last_login_unix INT -- Unix timestamp (seconds since 1970-01-01 UTC)
+)
+\end{lstlisting}
+\item 出处：`DDL.pdf`，第 17 页（完整知识点块）
+\item 知识点：Common String Types 17 CHAR(M) − A ﬁxed-length string between 1 and 255 characters in length (for example CHAR(5)), right-padded with spaces to the specified length when stored. Defining a length is not required, but the default is 1. VARCHAR(M) − A variable-length string between 1 and 255 characters in length. For example, VARCHAR(25). You must define a length when creating a VARCHAR field. BLOB or TEXT − A ﬁeld with a maximum length of 65535 characters. BLOBs are "Binary Large Objects" and are used to store large amounts of binary data, such as images or other types of files. Fields defined as TEXT also hold large amounts of data. The difference between the two is that the sorts and comparisons on the stored data are case sensitive on BLOBs and are not case sensitive in TEXT fields. You do not specify a length with BLOB or TEXT. Common String Types BLOB or TEXT VARCHAR(M) CHAR(M) ENUM
+\end{itemize}
+\subsection{\texttt{ENUM('a','b',...)}}
+\begin{itemize}
+\item 用途：枚举，取值只能是列表项或 NULL
+\item 出处：`DDL.pdf`，第 17 页（完整知识点块）
+\item 知识点：Common String Types 17 CHAR(M) − A ﬁxed-length string between 1 and 255 characters in length (for example CHAR(5)), right-padded with spaces to the specified length when stored. Defining a length is not required, but the default is 1. VARCHAR(M) − A variable-length string between 1 and 255 characters in length. For example, VARCHAR(25). You must define a length when creating a VARCHAR field. BLOB or TEXT − A ﬁeld with a maximum length of 65535 characters. BLOBs are "Binary Large Objects" and are used to store large amounts of binary data, such as images or other types of files. Fields defined as TEXT also hold large amounts of data. The difference between the two is that the sorts and comparisons on the stored data are case sensitive on BLOBs and are not case sensitive in TEXT fields. You do not specify a length with BLOB or TEXT. Common String Types BLOB or TEXT VARCHAR(M) CHAR(M) ENUM
+\item 出处：`1. Class excercise nested queries (Q\&A).docx`（练习题文档：参考答案汇总 / 建表脚本）
+\item SQL 示例：
+\begin{lstlisting}
+SQL Script copy:
+-- Create Database
+CREATE DATABASE FCI_Institute;
+USE FCI_Institute;
+-- Table 1: Students information
+CREATE TABLE Students (
+student_id INT PRIMARY KEY AUTO_INCREMENT,
+student_code VARCHAR(20) UNIQUE NOT NULL,
+full_name VARCHAR(100) NOT NULL,
+gender ENUM('Male', 'Female'),
+date_of_birth DATE,
+nationality VARCHAR(50),
+id_number VARCHAR(18) UNIQUE,
+wechat_id VARCHAR(50),
+phone_number VARCHAR(20),
+enrollment_date DATE,
+current_level ENUM('A1', 'A2', 'B1', 'B2', 'C1')
+);
+-- Table 2: Courses information
+CREATE TABLE Courses (
+course_id INT PRIMARY KEY AUTO_INCREMENT,
+course_code VARCHAR(20) UNIQUE NOT NULL,
+course_name VARCHAR(100) NOT NULL,
+language_level ENUM('A1', 'A2', 'B1', 'B2', 'C1'),
+course_hours INT,
+fee_amount DECIMAL(10,2),
+start_date DATE,
+end_date DATE,
+schedule_info VARCHAR(100),
+max_capacity INT,
+is_active BOOLEAN DEFAULT TRUE
+);
+-- Table 3: Instructors information
+CREATE TABLE Instructors (
+instructor_id INT PRIMARY KEY AUTO_INCREMENT,
+employee_code VARCHAR(20) UNIQUE NOT NULL,
+full_name VARCHAR(100) NOT NULL,
+nationality VARCHAR(50),
+specialization VARCHAR(100),
+hire_date DATE,
+phone_number VARCHAR(20),
+email VARCHAR(100),
+monthly_salary DECIMAL(10,2), …
+\end{lstlisting}
+\end{itemize}
+\subsection{\texttt{DATE}}
+\begin{itemize}
+\item 用途：日期类型与日期提取
+\item 出处：`S7\_practice\_db.sql`（练习脚本，无页码）
+\item SQL 示例：
+\begin{lstlisting}
+CREATE TABLE customers_raw (
+ customer_id INT PRIMARY KEY,
+ full_name VARCHAR(60),
+ email VARCHAR(80),
+ city VARCHAR(40),
+ phone VARCHAR(25),
+ signup_date VARCHAR(20), -- text! mostly DD/MM/YYYY
+ last_login_unix INT -- Unix timestamp (seconds since 1970-01-01 UTC)
+)
+\end{lstlisting}
+\item 出处：`Advanced-Data Manipulation 1.pdf`，第 6 页（完整知识点块）
+\item 知识点：SQL 分支细分 组织 组织 常用命令 目的 分支 INSERT, UPDATE, DELETEModify, insert, or delete data within a table.DML (Data Manipulation Language) SELECT 从数据库中检索数据
+\item 知识点：DQL（数据查询语言）CREATE, ALTER, DROPDefine or modify database 结构（例如表、索引）
+\item 知识点：DDL（数据定义语言）
+\item 出处：`1. Class excercise nested queries (Q\&A).docx`（练习题文档，题目 + 参考答案）
+\item 知识点：问题 1：单值子查询 Task: Find students who enrolled after the earliest enrollment date in the system. 预期输出：在第一个学生之后注册的学生的学生代码、姓名和注册日期
+\item 出处：`1. Class excercise nested queries (Q\&A).docx`（练习题文档，题目 + 参考答案）
+\item SQL 示例：
+\begin{lstlisting}
+SELECT student_code, full_name, enrollment_date
+FROM Students
+WHERE enrollment_date > (SELECT MIN(enrollment_date) FROM Students);
+\end{lstlisting}
+\item 出处：`Question\_with\_Answers-2025mid\_term\_SET\_A(updated).docx`，第 17 题（题干选项 + 正确答案）
+\item 知识点：17. 哪个键唯一标识表中的每条记录？ A) Foreign key B) Primary key C) Candidate key D) Alternate key
+\item 正确答案：B) Primary key
+\end{itemize}
+\subsection{\texttt{DATETIME}}
+\begin{itemize}
+\item 用途：日期时间 `YYYY-MM-DD HH:MM:SS`
+\item 出处：`DDL.pdf`，第 19 页（完整知识点块）
+\item 知识点：Common Date and Time Types 19 DATE − A date in YYYY-MM-DD format, between 1000-01-01 and 9999- 12-31. For example, December 30th, 1973 would be stored as 1973-12- 30. DATETIME − A date and Ɵme combinaƟon in YYYY-MM-DD HH:MM:SS format, between 1000-01-01 00:00:00 and 9999-12-31 23:59:59. For example, 3:30 in the afternoon on December 30th, 1973 would be stored as 1973-12-30 15:30:00. TIMESTAMP − A Ɵmestamp between midnight, January 1st, 1970 and sometime in 2037. This looks like the previous DATETIME format, only without the hyphens between numbers
+\item 知识点：3:30 in the afternoon on December 30th, 1973, would be stored as 19731230153000 ( YYYYMMDDHHMMSS ). Common Date and Time Types TIMESTAMP DATETIME DATE TIME YEAR(M)
+\end{itemize}
+\subsection{\texttt{TIMESTAMP}}
+\begin{itemize}
+\item 用途：时间戳（1970-01-01 UTC 起）
+\item 出处：`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）
+\item SQL 示例：
+\begin{lstlisting}
+SELECT most_rated.movieId, Nb_ratings, tag, userId, timestamp
+ FROM tags
+ RIGHT JOIN (SELECT movieId, COUNT(rating) AS Nb_ratings FROM ratings
+ GROUP BY movieId ORDER BY Nb_ratings DESC LIMIT 5) AS most_rated
+ ON tags.movieId = most_rated.movieId
+\end{lstlisting}
+\item 出处：`DDL.pdf`，第 19 页（完整知识点块）
+\item 知识点：Common Date and Time Types 19 DATE − A date in YYYY-MM-DD format, between 1000-01-01 and 9999- 12-31. For example, December 30th, 1973 would be stored as 1973-12- 30. DATETIME − A date and Ɵme combinaƟon in YYYY-MM-DD HH:MM:SS format, between 1000-01-01 00:00:00 and 9999-12-31 23:59:59. For example, 3:30 in the afternoon on December 30th, 1973 would be stored as 1973-12-30 15:30:00. TIMESTAMP − A Ɵmestamp between midnight, January 1st, 1970 and sometime in 2037. This looks like the previous DATETIME format, only without the hyphens between numbers
+\item 知识点：3:30 in the afternoon on December 30th, 1973, would be stored as 19731230153000 ( YYYYMMDDHHMMSS ). Common Date and Time Types TIMESTAMP DATETIME DATE TIME YEAR(M)
+\item 出处：`Question\_with\_Answers-2025mid\_term\_SET\_A(updated).docx`，第 36 题（题干选项 + 正确答案）
+\item 知识点：36. What will: SELECT CURDATE() return? A) Current time B) Current date C) Current timestamp D) Current year
+\item 正确答案：B) Current date
+\end{itemize}
+\subsection{\texttt{TIME}}
+\begin{itemize}
+\item 用途：时间 `HH:MM:SS`
+\item 出处：`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）
+\item SQL 示例：
+\begin{lstlisting}
+SELECT most_rated.movieId, Nb_ratings, tag, userId, timestamp
+ FROM tags
+ RIGHT JOIN (SELECT movieId, COUNT(rating) AS Nb_ratings FROM ratings
+ GROUP BY movieId ORDER BY Nb_ratings DESC LIMIT 5) AS most_rated
+ ON tags.movieId = most_rated.movieId
+\end{lstlisting}
+\item 出处：`Advanced-Data Manipulation 1.pdf`，第 17 页（完整知识点块）
+\item 知识点：DML - 数据操作语言 17 MySQL JOINS 与 SELECT 语句一起使用
+\item 知识点：它用于从多个表中检索数据
+\item 知识点：每当您需要从两个或多个表中获取记录时就会执行它
+\item 知识点：MySQL 连接共有三种类型： 1. MySQL INNER JOIN (or sometimes called simple join) 2. MySQL LEFT OUTER JOIN (or sometimes called LEFT JOIN) 3. MySQL RIGHT OUTER JOIN (or sometimes called RIGHT JOIN) MySQL joins MySQL RIGHT OUTER JOIN MySQL LEFT OUTER JOIN MySQL INNER JOIN
+\item 出处：`Group Activity 2 – Design to SQL Workshop(1).docx`（练习题文档：场景说明）
+\item 知识点：Group Activity 2 – Build the FCI Database (Simple SQL) 案例：上海中法国际教育中心 (FCI) 章节：用 SQL 建表 格式：团队活动（5 名学生） 时间：45 分钟 SQL you will use: CREATE DATABASE, USE, CREATE TABLE, ALTER TABLE (only to fix mistakes), INSERT INTO ... VALUES Not yet: SELECT, JOIN, UPDATE, DELETE Input: Your team's design sheet from the Group Activity 1 exercise (entities, columns, keys) 输出：teamname\_activity2.sql + 此表填写 规则：直到 H 部分才能看到模板文件
+\item 知识点：先构建，稍后比较
+\item 知识点：A 部分 - 检查您的设计表 Open your Group Activity 1 design sheet. As a team, look at it and answer: A1
+\item 知识点：您的设计有多少张桌子？ \_\_\_\_\_\_ A2
+\item 知识点：大声朗读每张表格
+\item 知识点：每个表是否都有：A3. Which table is your most important one? (usually Students, Courses, or the enrollment table) B 部分 – 创建数据库 B1
+\item 知识点：输入并运行：sql CREATE DATABASE FCI\_Institute
+\item 知识点：USE FCI\_Institute
+\item 知识点：B2
+\item 知识点：运行没有错误吗？是 否 — 写出错误：\_\_\_\_\_\_\_\_\_\_\_\_\_\_ C 部分 – 按顺序列出表 If a table uses an ID from another table, the other table must be created first. 按照创建表的顺序编写表： D 部分 – 选择类型和键 仅使用这些简单类型： 每个表都需要： □ 主键 □ One UNIQUE column (like student\_code) □ 列名中没有空格 Example shape (use your own table names and columns): CREATE TABLE Students ( student\_id int, student\_code varchar(20), full\_name varchar(100), nationality varchar(50), phone\_number varchar(20), current\_level varchar(5), PRIMARY KEY (student\_id) …
+\item 出处：`Question\_with\_Answers-2025mid\_term\_SET\_A(updated).docx`，第 36 题（题干选项 + 正确答案）
+\item 知识点：36. What will: SELECT CURDATE() return? A) Current time B) Current date C) Current timestamp D) Current year
+\item 正确答案：B) Current date
+\end{itemize}
+\subsection{\texttt{YEAR}}
+\begin{itemize}
+\item 用途：年份（两位或四位）
+\item 出处：`DDL.pdf`，第 19 页（完整知识点块）
+\item 知识点：Common Date and Time Types 19 DATE − A date in YYYY-MM-DD format, between 1000-01-01 and 9999- 12-31. For example, December 30th, 1973 would be stored as 1973-12- 30. DATETIME − A date and Ɵme combinaƟon in YYYY-MM-DD HH:MM:SS format, between 1000-01-01 00:00:00 and 9999-12-31 23:59:59. For example, 3:30 in the afternoon on December 30th, 1973 would be stored as 1973-12-30 15:30:00. TIMESTAMP − A Ɵmestamp between midnight, January 1st, 1970 and sometime in 2037. This looks like the previous DATETIME format, only without the hyphens between numbers
+\item 知识点：3:30 in the afternoon on December 30th, 1973, would be stored as 19731230153000 ( YYYYMMDDHHMMSS ). Common Date and Time Types TIMESTAMP DATETIME DATE TIME YEAR(M)
+\item 出处：`Question\_with\_Answers-2025mid\_term\_SET\_A(updated).docx`，第 36 题（题干选项 + 正确答案）
+\item 知识点：36. What will: SELECT CURDATE() return? A) Current time B) Current date C) Current timestamp D) Current year
+\item 正确答案：B) Current date
+\end{itemize}
+\section{DDL — 数据库对象定义}
 \subsection{\texttt{CREATE DATABASE}}
 \begin{itemize}
 \item 用途：创建数据库
@@ -226,7 +603,7 @@ CREATE DATABASE s7_practice
  COLLATE utf8mb4_0900_ai_ci
 \end{lstlisting}
 \end{itemize}
-\section{2. 表约束（Constraints）}
+\section{表约束（Constraints）}
 \subsection{\texttt{PRIMARY KEY}}
 \begin{itemize}
 \item 用途：主键：唯一标识表中每行，非空且唯一
@@ -687,7 +1064,7 @@ monthly_salary DECIMAL(10,2), …
 \item 知识点：26. AUTO\_INCREMENT在MySQL中起什么作用？ A) 自动删除旧记录 B) Automatically generates unique numbers C) 自动备份数据 D) 自动创建索引
 \item 正确答案：B) Automatically generates unique numbers
 \end{itemize}
-\section{3. DML — 数据操纵}
+\section{DML — 数据操纵语言}
 \subsection{\texttt{INSERT INTO}}
 \begin{itemize}
 \item 用途：向表插入新行
@@ -958,7 +1335,7 @@ Delete …
 \item 知识点：DML - 数据操作语言 8 DML 是数据操作语言的简称，它处理数据操作，包括 most common SQL statements such INSERT, UPDATE, DELETE, etc., and it is used to store, modify, retrieve, delete and update data in a 数据库
 \item 知识点：• INSERT - 将数据插入表中 • UPDATE - 更新表中的现有数据 • DELETE - 删除数据库表中的所有记录 • MERGE - UPSERT operation (insert or update) • CALL - 调用 PL/SQL 或 Java 子程序 • EXPLAIN PLAN - 解释数据访问 path • LOCK TABLE - 并发控制 DML 命令 UPDATE INSERT DELETE MERGE CALL EXPLAIN计划锁定表
 \end{itemize}
-\section{4. DQL — 查询子句结构}
+\section{DQL — 查询基础子句}
 \subsection{\texttt{SELECT}}
 \begin{itemize}
 \item 用途：指定查询结果要返回的列或表达式；`*` 取全部列
@@ -1363,167 +1740,7 @@ WHERE enrollment_date > (SELECT MIN(enrollment_date) FROM Students);
 \item 知识点：2. 将原始事实转化为有意义的信息的过程称为： A）数据处理 B）信息循环 C）知识转换 D）数据挖掘
 \item 正确答案：A) Data processing
 \end{itemize}
-\section{5. 表连接与结果合并}
-\subsection{\texttt{INNER JOIN}}
-\begin{itemize}
-\item 用途：内连接：只保留两表满足连接条件的行
-\item 出处：`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）
-\item SQL 示例：
-\begin{lstlisting}
-SELECT *
-FROM PlaylistTrack
- INNER JOIN Playlist ON PlaylistTrack.PlaylistId = Playlist.PlaylistId
-\end{lstlisting}
-\item 出处：`Advanced-Data Manipulation 1.pdf`，第 17 页（完整知识点块）
-\item 知识点：DML - 数据操作语言 17 MySQL JOINS 与 SELECT 语句一起使用
-\item 知识点：它用于从多个表中检索数据
-\item 知识点：每当您需要从两个或多个表中获取记录时就会执行它
-\item 知识点：MySQL 连接共有三种类型： 1. MySQL INNER JOIN (or sometimes called simple join) 2. MySQL LEFT OUTER JOIN (or sometimes called LEFT JOIN) 3. MySQL RIGHT OUTER JOIN (or sometimes called RIGHT JOIN) MySQL joins MySQL RIGHT OUTER JOIN MySQL LEFT OUTER JOIN MySQL INNER JOIN
-\end{itemize}
-\subsection{\texttt{LEFT JOIN}}
-\begin{itemize}
-\item 用途：左外连接：保留左表全部行，右表不匹配处为 NULL
-\item 出处：`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）
-\item SQL 示例：
-\begin{lstlisting}
-SELECT PT.TrackId, PT.PlaylistId, TR.Name, TR.Composer
-FROM PlaylistTrack PT LEFT JOIN Track TR ON PT.TrackId = TR.TrackId
-\end{lstlisting}
-\item 出处：`Advanced-Data Manipulation 1.pdf`，第 17 页（完整知识点块）
-\item 知识点：DML - 数据操作语言 17 MySQL JOINS 与 SELECT 语句一起使用
-\item 知识点：它用于从多个表中检索数据
-\item 知识点：每当您需要从两个或多个表中获取记录时就会执行它
-\item 知识点：MySQL 连接共有三种类型： 1. MySQL INNER JOIN (or sometimes called simple join) 2. MySQL LEFT OUTER JOIN (or sometimes called LEFT JOIN) 3. MySQL RIGHT OUTER JOIN (or sometimes called RIGHT JOIN) MySQL joins MySQL RIGHT OUTER JOIN MySQL LEFT OUTER JOIN MySQL INNER JOIN
-\end{itemize}
-\subsection{\texttt{RIGHT JOIN}}
-\begin{itemize}
-\item 用途：右外连接：保留右表全部行，左表不匹配处为 NULL
-\item 出处：`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）
-\item SQL 示例：
-\begin{lstlisting}
-SELECT rt.movieId, rating, userId, genres
- FROM movies AS mv RIGHT JOIN ratings AS rt
- ON mv.movieId = rt.movieId
-\end{lstlisting}
-\item 出处：`Advanced-Data Manipulation 1.pdf`，第 17 页（完整知识点块）
-\item 知识点：DML - 数据操作语言 17 MySQL JOINS 与 SELECT 语句一起使用
-\item 知识点：它用于从多个表中检索数据
-\item 知识点：每当您需要从两个或多个表中获取记录时就会执行它
-\item 知识点：MySQL 连接共有三种类型： 1. MySQL INNER JOIN (or sometimes called simple join) 2. MySQL LEFT OUTER JOIN (or sometimes called LEFT JOIN) 3. MySQL RIGHT OUTER JOIN (or sometimes called RIGHT JOIN) MySQL joins MySQL RIGHT OUTER JOIN MySQL LEFT OUTER JOIN MySQL INNER JOIN
-\end{itemize}
-\subsection{\texttt{FULL OUTER JOIN}}
-\begin{itemize}
-\item 用途：全外连接：保留两表全部行；MySQL 不直接支持，用 LEFT + UNION + RIGHT 模拟
-\item 出处：`Session 8.pdf`，第 7 页（完整知识点块）
-\item 知识点：使用 mySQL 的 SQL JOIN ▪ 内联接（最常见） ▪ 外联接（左/右）及其变体 ▪ Full Joins / Full Outer Joins (simulated in mySQL) ▪ 交叉联接（无参照完整性） ▪ 自联接 ▪ 自然联接（不保证参照完整性） …
-\end{itemize}
-\subsection{\texttt{CROSS JOIN}}
-\begin{itemize}
-\item 用途：交叉连接：笛卡尔积，无连接条件
-\item 出处：`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）
-\item SQL 示例：
-\begin{lstlisting}
-SELECT c.CustomerId, c.FirstName, c.LastName, g.name
-FROM Customer c
-CROSS JOIN Genre g
-\end{lstlisting}
-\item 出处：`Session 8.pdf`，第 7 页（完整知识点块）
-\item 知识点：使用 mySQL 的 SQL JOIN ▪ 内联接（最常见） ▪ 外联接（左/右）及其变体 ▪ Full Joins / Full Outer Joins (simulated in mySQL) ▪ 交叉联接（无参照完整性） ▪ 自联接 ▪ 自然联接（不保证参照完整性） …
-\end{itemize}
-\subsection{\texttt{NATURAL JOIN}}
-\begin{itemize}
-\item 用途：自然连接：按同名列自动连接，不保证参照完整性
-\item 出处：`Fundamentals of Information Systems.pdf`，第 29 页（完整知识点块）
-\item 知识点：数据：消除神话数据可以帮助对抗误解/先入为主的想法、人为错误和偏见（人类/人们自然会受到直觉、个人经历的驱动，……！）
-\end{itemize}
-\subsection{\texttt{SELF JOIN}}
-\begin{itemize}
-\item 用途：自连接：表与其自身连接（用不同别名区分）
-\item 出处：`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）
-\item SQL 示例：
-\begin{lstlisting}
-/*The last question: Show the country of origin for each Director and their Gross earnings rounded to 0
-used to answer this question, even without needing to use a SELF JOIN - for example by grouping the data */
-USE movies
-\end{lstlisting}
-\item 出处：`Session 8.pdf`，第 7 页（完整知识点块）
-\item 知识点：使用 mySQL 的 SQL JOIN ▪ 内联接（最常见） ▪ 外联接（左/右）及其变体 ▪ Full Joins / Full Outer Joins (simulated in mySQL) ▪ 交叉联接（无参照完整性） ▪ 自联接 ▪ 自然联接（不保证参照完整性） …
-\end{itemize}
-\subsection{\texttt{JOIN}}
-\begin{itemize}
-\item 用途：连接的通用写法（语义取决于具体连接类型）
-\item 出处：`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）
-\item SQL 示例：
-\begin{lstlisting}
-SELECT PT.TrackId, PT.PlaylistId, TR.Name, TR.Composer
-FROM PlaylistTrack PT LEFT JOIN Track TR ON PT.TrackId = TR.TrackId
-\end{lstlisting}
-\item 出处：`Advanced-Data Manipulation 1.pdf`，第 2 页（完整知识点块）
-\item 知识点：Contents 组织 组织 1. 组合和转换数据 2. 子查询 3. JOINS 简介 4. 编写高级 subqueries 实验室工作的分步方法 2 参考资料：Harrington, J.L. 2016
-\item 知识点：关系数据库设计和实现
-\item 知识点：第四版
-\item 知识点：购买购买：https://shop.elsevier.com/books/relational-database-design-and-implementation/harrington/978-0-12-804399-8
-\item 出处：`1. Class excercise nested queries (Q\&A).docx`（练习题文档：场景说明）
-\item 知识点：问题陈述：中法国际教育中心场景：The Franco-Chinese Institute for Academic Exchange (FCI) in Shanghai manages student enrollments, French language courses, and instructor assignments. They need a relational database to replace their Excel files. The system must track students, courses, and which instructor teaches which course. 表创建和示例数据插入 SQL 脚本在这里：子查询练习题（不使用 JOIN 解决）：
-\end{itemize}
-\subsection{\texttt{USING}}
-\begin{itemize}
-\item 用途：按同名同名列简化连接条件
-\item 出处：`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）
-\item SQL 示例：
-\begin{lstlisting}
-/*Again here, your query first performs a JOIN to form a table
-then retrieves the data you have asked for in the SELECT clause
-Did you notice that you can shortern the query by using aliases?*/
-SELECT * FROM Playlist
-\end{lstlisting}
-\item 出处：`Practice 2 - Session 8 Solutions.sql`（脚本注释，无页码）
-\item 知识点：使用评分表，选择对 movieId 160 的电影给予最高评分的用户
-\item 出处：`Advanced-Data Manipulation 1.pdf`，第 28 页（完整知识点块）
-\item 知识点：28 查询：Create Database License\_project
-\item 知识点：使用 License\_project
-\item 知识点：CREATE TABLE applicant\_details ( citizen\_id int(10), applicant\_name varchar(50), phone\_number int(10), age int(3), PRIMARY KEY (citizen\_id) )
-\item 知识点：CREATE TABLE license\_list ( citizen\_id int(10), applicant\_name varchar(50), license\_number int(10), PRIMARY KEY (license\_number), FOREIGN KEY (citizen\_id) REFERENCES applicant\_details (citizen\_id))
-\item 知识点：步骤 3：使用 SQL 创建表 applicant\_details citizen\_id applicant\_name phone\_number age license\_list citizen\_id applicant\_name 许可证\_编号外键
-\item 出处：`1. Class excercise nested queries (Q\&A).docx`（练习题文档：场景说明）
-\item 知识点：问题陈述：中法国际教育中心场景：The Franco-Chinese Institute for Academic Exchange (FCI) in Shanghai manages student enrollments, French language courses, and instructor assignments. They need a relational database to replace their Excel files. The system must track students, courses, and which instructor teaches which course. 表创建和示例数据插入 SQL 脚本在这里：子查询练习题（不使用 JOIN 解决）：
-\item 出处：`Question\_with\_Answers-2025mid\_term\_SET\_B(updated).docx`，第 6 题（题干选项 + 正确答案）
-\item 知识点：6. ETL流程主要用于：
-\item 正确答案：B) Data warehousing
-\end{itemize}
-\subsection{\texttt{UNION}}
-\begin{itemize}
-\item 用途：纵向合并两条 SELECT 结果并去除重复行
-\item 出处：`S7\_practice\_db.sql`（练习脚本，无页码）
-\item SQL 示例：
-\begin{lstlisting}
-SELECT 'customers_raw' AS table_name, COUNT(*) AS nb_rows FROM customers_raw
-UNION ALL SELECT 'orders', COUNT(*) FROM orders
-UNION ALL SELECT 'employees', COUNT(*) FROM employees
-UNION ALL SELECT 'products_raw', COUNT(*) FROM products_raw
-\end{lstlisting}
-\item 出处：`Advanced-Data Manipulation 1.pdf`，第 16 页（完整知识点块）
-\item 知识点：SQL 组织中组合数据简介 什么是组合数据？定义：组合数据是指从关系数据库中的多个表或源检索和合并数据的过程
-\item 知识点：关键操作： 连接：根据相关列连接两个或多个表中的行
-\item 知识点：常见类型包括： UNION 和 UNION ALL：合并两个或 more SELECT statements, where UNION removes 重复项的结果，UNION ALL 保留它们
-\end{itemize}
-\subsection{\texttt{UNION ALL}}
-\begin{itemize}
-\item 用途：纵向合并两条 SELECT 结果，保留重复行（性能更好）
-\item 出处：`S7\_practice\_db.sql`（练习脚本，无页码）
-\item SQL 示例：
-\begin{lstlisting}
-SELECT 'customers_raw' AS table_name, COUNT(*) AS nb_rows FROM customers_raw
-UNION ALL SELECT 'orders', COUNT(*) FROM orders
-UNION ALL SELECT 'employees', COUNT(*) FROM employees
-UNION ALL SELECT 'products_raw', COUNT(*) FROM products_raw
-\end{lstlisting}
-\item 出处：`Advanced-Data Manipulation 1.pdf`，第 16 页（完整知识点块）
-\item 知识点：SQL 组织中组合数据简介 什么是组合数据？定义：组合数据是指从关系数据库中的多个表或源检索和合并数据的过程
-\item 知识点：关键操作： 连接：根据相关列连接两个或多个表中的行
-\item 知识点：常见类型包括： UNION 和 UNION ALL：合并两个或 more SELECT statements, where UNION removes 重复项的结果，UNION ALL 保留它们
-\end{itemize}
-\section{6. 条件、比较与逻辑运算符}
+\section{条件、比较与逻辑运算符}
 \subsection{\texttt{= 等于}}
 \begin{itemize}
 \item 出处：`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）
@@ -1944,232 +2161,7 @@ Delete …
 \item 知识点：24. 向现有表添加新列的 SQL 命令为： A) ADD COLUMN B) MODIFY TABLE C) ALTER TABLE D) UPDATE TABLE
 \item 正确答案：C) ALTER TABLE
 \end{itemize}
-\section{7. 子查询概念与写法}
-\subsection{\texttt{单行子查询}}
-\begin{itemize}
-\item 出处：`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）
-\item SQL 示例：
-\begin{lstlisting}
-SELECT MAX(rating) AS Max_Rating
- FROM ratings
- WHERE movieId = 160
-\end{lstlisting}
-\item 出处：`Advanced-Data Manipulation 1.pdf`，第 9 页（完整知识点块）
-\item 知识点：SQL 组织中的子查询简介 SQL 子查询简介 子查询（也称为内部查询或嵌套查询）是嵌套在另一个 SQL 查询中的 SQL 查询
-\item 知识点：子查询允许您将复杂的操作分解为更小、更易于管理的部分，从而执行这些操作
-\item 知识点：子查询的基本类型 1. 单行子查询 SELECT * FROM Students WHERE age = (SELECT MAX(age) FROM Students)
-\item 知识点：仅返回一行结果 2. 多行子查询 SELECT * FROM Courses WHERE course\_id IN (SELECT course\_id FROM Course\_Assignments WHERE final\_grade \textgreater{} 90)
-\item 知识点：返回多行结果
-\item 出处：`1. Class excercise nested queries (Q\&A).docx`（练习题文档，题目 + 参考答案）
-\item 知识点：问题 10：三重嵌套子查询 任务：查找所有课程中最终成绩最高的学生
-\item 知识点：预期输出：学生姓名及其最高成绩
-\item 出处：`1. Class excercise nested queries (Q\&A).docx`（练习题文档，题目 + 参考答案）
-\item SQL 示例：
-\begin{lstlisting}
-SELECT full_name
-FROM Students
-WHERE student_id = (
-SELECT student_id
-FROM Course_Assignments
-WHERE final_grade = (SELECT MAX(final_grade) FROM Course_Assignments)
-);
-10 business problems that require problem decomposition first and then nested subqueries
-\end{lstlisting}
-\item 出处：`Question\_with\_Answers-2025mid\_term\_SET\_A(updated).docx`，第 37 题（题干选项 + 正确答案）
-\item 知识点：37. 哪个查询计算 Courses 表中的平均费用？ A) SELECT SUM(fee) FROM Courses B) SELECT AVG(fee) FROM Courses C) SELECT MEAN(fee) FROM Courses D) SELECT AVERAGE(fee) FROM Courses
-\item 正确答案：B) SELECT AVG(fee) FROM Courses
-\end{itemize}
-\subsection{\texttt{多行子查询}}
-\begin{itemize}
-\item 出处：`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）
-\item SQL 示例：
-\begin{lstlisting}
-SELECT *
-FROM Chinook.PlaylistTrack
-\end{lstlisting}
-\item 出处：`Practice 2 - Session 8 Solutions.sql`（脚本注释，无页码）
-\item 知识点：使用评分表，选择对 movieId 160 的电影给予最高评分的用户
-\item 出处：`Advanced-Data Manipulation 1.pdf`，第 1 页（完整知识点块）
-\item 知识点：高级入门-Data手法1 教授（客座）：何玄博士 仲伟冰
-\item 出处：`1. Class excercise nested queries (Q\&A).docx`（练习题文档，题目 + 参考答案）
-\item 知识点：问题 1：单值子查询 Task: Find students who enrolled after the earliest enrollment date in the system. 预期输出：在第一个学生之后注册的学生的学生代码、姓名和注册日期
-\item 出处：`1. Class excercise nested queries (Q\&A).docx`（练习题文档，题目 + 参考答案）
-\item SQL 示例：
-\begin{lstlisting}
-SELECT student_code, full_name, enrollment_date
-FROM Students
-WHERE enrollment_date > (SELECT MIN(enrollment_date) FROM Students);
-\end{lstlisting}
-\item 出处：`Question\_with\_Answers-2025mid\_term\_SET\_A(updated).docx`，第 1 题（题干选项 + 正确答案）
-\item 知识点：1. DBMS 代表什么？ A) 数据基础管理系统 B) 数据库管理系统 C) 数字业务管理系统 D) 数据批量管理服务
-\item 正确答案：B) Database Management Systems
-\end{itemize}
-\subsection{\texttt{相关子查询}}
-\begin{itemize}
-\item 出处：`subquery\_practise.sql`（练习脚本，无页码）
-\item SQL 示例：
-\begin{lstlisting}
-SELECT e1.name, e1.salary, e1.department_id
-FROM Employees e1
-WHERE e1.salary > (
- SELECT AVG(e2.salary)
- FROM Employees e2
- WHERE e2.department_id = e1.department_id
-)
-\end{lstlisting}
-\item 出处：`Advanced-Data Manipulation 1.pdf`，第 12 页（完整知识点块）
-\item 知识点：SQL 组织组织中的子查询 示例 3：相关子查询 查找收入高于 department SELECT e1.name, e1.salary, e1.department\_id 平均水平的员工 FROMEmployees e1 WHERE e1.salary \textgreater{} ( SELECT AVG(e2.salary) FROMEmployees e2 WHERE e2.department\_id = e1.department\_id)
-\item 知识点：示例 4：SELECT 子句中的子查询 显示每个员工的工资以及与部门 average SELECT 姓名、工资、(SELECT AVG(salary) FROM Employees e2 WHERE e2.department\_id = 的比较情况e1.department\_id) as dept\_avg\_salary FROM Employees e1
-\item 知识点：示例 5：带有 EXISTS 的子查询 查找至少有一名员工收入超过 80,000 美元的部门 SELECT department\_name FROM Departments d WHERE EXISTS ( SELECT 1 FROMEmployees e WHERE e.department\_id = d.department\_id AND e.salary \textgreater{} 80000 )
-\item 出处：`Group Activity 2 – Design to SQL Workshop(1).docx`（练习题文档：场景说明）
-\item 知识点：Group Activity 2 – Build the FCI Database (Simple SQL) 案例：上海中法国际教育中心 (FCI) 章节：用 SQL 建表 格式：团队活动（5 名学生） 时间：45 分钟 SQL you will use: CREATE DATABASE, USE, CREATE TABLE, ALTER TABLE (only to fix mistakes), INSERT INTO ... VALUES Not yet: SELECT, JOIN, UPDATE, DELETE Input: Your team's design sheet from the Group Activity 1 exercise (entities, columns, keys) 输出：teamname\_activity2.sql + 此表填写 规则：直到 H 部分才能看到模板文件
-\item 知识点：先构建，稍后比较
-\item 知识点：A 部分 - 检查您的设计表 Open your Group Activity 1 design sheet. As a team, look at it and answer: A1
-\item 知识点：您的设计有多少张桌子？ \_\_\_\_\_\_ A2
-\item 知识点：大声朗读每张表格
-\item 知识点：每个表是否都有：A3. Which table is your most important one? (usually Students, Courses, or the enrollment table) B 部分 – 创建数据库 B1
-\item 知识点：输入并运行：sql CREATE DATABASE FCI\_Institute
-\item 知识点：USE FCI\_Institute
-\item 知识点：B2
-\item 知识点：运行没有错误吗？是 否 — 写出错误：\_\_\_\_\_\_\_\_\_\_\_\_\_\_ C 部分 – 按顺序列出表 If a table uses an ID from another table, the other table must be created first. 按照创建表的顺序编写表： D 部分 – 选择类型和键 仅使用这些简单类型： 每个表都需要： □ 主键 □ One UNIQUE column (like student\_code) □ 列名中没有空格 Example shape (use your own table names and columns): CREATE TABLE Students ( student\_id int, student\_code varchar(20), full\_name varchar(100), nationality varchar(50), phone\_number varchar(20), current\_level varchar(5), PRIMARY KEY (student\_id) …
-\end{itemize}
-\subsection{\texttt{非相关子查询}}
-\begin{itemize}
-\item 出处：`subquery\_practise.sql`（练习脚本，无页码）
-\item SQL 示例：
-\begin{lstlisting}
-SELECT name, salary
-FROM Employees
-WHERE salary > (SELECT AVG(salary) FROM Employees)
-\end{lstlisting}
-\item 出处：`Advanced-Data Manipulation 1.pdf`，第 12 页（完整知识点块）
-\item 知识点：SQL 组织组织中的子查询 示例 3：相关子查询 查找收入高于 department SELECT e1.name, e1.salary, e1.department\_id 平均水平的员工 FROMEmployees e1 WHERE e1.salary \textgreater{} ( SELECT AVG(e2.salary) FROMEmployees e2 WHERE e2.department\_id = e1.department\_id)
-\item 知识点：示例 4：SELECT 子句中的子查询 显示每个员工的工资以及与部门 average SELECT 姓名、工资、(SELECT AVG(salary) FROM Employees e2 WHERE e2.department\_id = 的比较情况e1.department\_id) as dept\_avg\_salary FROM Employees e1
-\item 知识点：示例 5：带有 EXISTS 的子查询 查找至少有一名员工收入超过 80,000 美元的部门 SELECT department\_name FROM Departments d WHERE EXISTS ( SELECT 1 FROMEmployees e WHERE e.department\_id = d.department\_id AND e.salary \textgreater{} 80000 )
-\end{itemize}
-\subsection{\texttt{WHERE 中的子查询}}
-\begin{itemize}
-\item 出处：`subquery\_practise.sql`（练习脚本，无页码）
-\item SQL 示例：
-\begin{lstlisting}
-SELECT name, salary
-FROM Employees
-WHERE salary > (SELECT AVG(salary) FROM Employees)
-\end{lstlisting}
-\item 出处：`Advanced-Data Manipulation 1.pdf`，第 11 页（完整知识点块）
-\item 知识点：SQL 组织组织中的子查询第 1 步：创建两个表 -- Create Employees table CREATE TABLE Employees ( employee\_id INT PRIMARY KEY, name VARCHAR(50), department\_id INT, salary DECIMAL(10,2) )
-\item 知识点：-- Create Departments table CREATE TABLE Departments ( department\_id INT PRIMARY KEY, department\_name VARCHAR(50), budget DECIMAL(12,2) )
-\item 知识点：步骤 2：插入样本数据 -- Insert into Departments INSERT INTO Departments VALUES (1, 'IT', 100000), (2, 'Sales', 80000), (3, 'HR', 60000)
-\item 知识点：-- Insert into Employees 插入员工值 (1, 'Alice Johnson', 1, 75000), (2, 'Bob Smith', 1, 82000), (3, 'Carol Davis', 2, 65000), (4, 'David Wilson', 2, 58000), (5, 'Eva Brown', 3, 55000), (6, '弗兰克·米勒', 1, 90000)
-\item 知识点：步骤 3：子查询示例 示例 1：WHERE 子句中的子查询（单值） 查找收入高于平均工资的员工 SELECT name, salary FROM 员工 WHERE salary \textgreater{} (SELECT AVG(salary) FROM Employees)
-\item 知识点：Example 2: Subquery with IN operator (Multiple Values) 查找预算超过 70,000 美元的部门中的员工 SELECT name, department\_id FROM 员工 WHERE department\_id IN ( SELECT department\_id FROM 部门WHERE budget \textgreater{} 70000 )
-\end{itemize}
-\subsection{\texttt{SELECT 列中的子查询}}
-\begin{itemize}
-\item 出处：`subquery\_practise.sql`（练习脚本，无页码）
-\item SQL 示例：
-\begin{lstlisting}
-SELECT
- name,
- salary,
- department_id,
- (SELECT AVG(salary) FROM Employees e2 WHERE e2.department_id = e1.department_id) as dept_avg_salary
-FROM Employees e1
-\end{lstlisting}
-\item 出处：`Advanced-Data Manipulation 1.pdf`，第 12 页（完整知识点块）
-\item 知识点：SQL 组织组织中的子查询 示例 3：相关子查询 查找收入高于 department SELECT e1.name, e1.salary, e1.department\_id 平均水平的员工 FROMEmployees e1 WHERE e1.salary \textgreater{} ( SELECT AVG(e2.salary) FROMEmployees e2 WHERE e2.department\_id = e1.department\_id)
-\item 知识点：示例 4：SELECT 子句中的子查询 显示每个员工的工资以及与部门 average SELECT 姓名、工资、(SELECT AVG(salary) FROM Employees e2 WHERE e2.department\_id = 的比较情况e1.department\_id) as dept\_avg\_salary FROM Employees e1
-\item 知识点：示例 5：带有 EXISTS 的子查询 查找至少有一名员工收入超过 80,000 美元的部门 SELECT department\_name FROM Departments d WHERE EXISTS ( SELECT 1 FROMEmployees e WHERE e.department\_id = d.department\_id AND e.salary \textgreater{} 80000 )
-\end{itemize}
-\subsection{\texttt{EXISTS + SELECT 1}}
-\begin{itemize}
-\item 出处：`subquery\_practise.sql`（练习脚本，无页码）
-\item SQL 示例：
-\begin{lstlisting}
-SELECT department_name
-FROM Departments d
-WHERE EXISTS (
- SELECT 1
- FROM Employees e
- WHERE e.department_id = d.department_id
- AND e.salary > 80000
-)
-\end{lstlisting}
-\item 出处：`Advanced-Data Manipulation 1.pdf`，第 12 页（完整知识点块）
-\item 知识点：SQL 组织组织中的子查询 示例 3：相关子查询 查找收入高于 department SELECT e1.name, e1.salary, e1.department\_id 平均水平的员工 FROMEmployees e1 WHERE e1.salary \textgreater{} ( SELECT AVG(e2.salary) FROMEmployees e2 WHERE e2.department\_id = e1.department\_id)
-\item 知识点：示例 4：SELECT 子句中的子查询 显示每个员工的工资以及与部门 average SELECT 姓名、工资、(SELECT AVG(salary) FROM Employees e2 WHERE e2.department\_id = 的比较情况e1.department\_id) as dept\_avg\_salary FROM Employees e1
-\item 知识点：示例 5：带有 EXISTS 的子查询 查找至少有一名员工收入超过 80,000 美元的部门 SELECT department\_name FROM Departments d WHERE EXISTS ( SELECT 1 FROMEmployees e WHERE e.department\_id = d.department\_id AND e.salary \textgreater{} 80000 )
-\item 出处：`1. Class excercise nested queries (Q\&A).docx`（练习题文档：参考答案汇总 / 建表脚本）
-\item SQL 示例：
-\begin{lstlisting}
-Part 1:
--- Q1 Solution
-SELECT student_code, full_name, enrollment_date
-FROM Students
-WHERE enrollment_date > (SELECT MIN(enrollment_date) FROM Students);
--- Q2 Solution
-SELECT course_code, course_name
-FROM Courses
-WHERE course_id IN (SELECT DISTINCT course_id FROM Course_Assignments);
--- Q3 Solution
-SELECT
-full_name,
-enrollment_date,
-(SELECT AVG(enrollment_date) FROM Students) as avg_enrollment_date
-FROM Students;
--- Q4 Solution
-SELECT DISTINCT s.full_name, ca.attendance_rate
-FROM Students s, Course_Assignments ca
-WHERE s.student_id = ca.student_id
-AND ca.attendance_rate > (SELECT AVG(attendance_rate) FROM Course_Assignments);
--- Q5 Solution
-SELECT employee_code, full_name
-FROM Instructors
-WHERE instructor_id NOT IN (SELECT DISTINCT instructor_id FROM Course_Assignments WHERE instructor_id IS NOT NULL);
--- Q6 Solution
-SELECT student_code, full_name
-FROM Students s
-WHERE EXISTS (
-SELECT 1
-FROM Course_Assignments ca
-WHERE ca.student_id = s.student_id
-AND ca.final_grade > 85
-);
--- Q7 Solution
-SELECT course_code, course_name, fee_amount
-FROM Courses
-WHERE fee_amount = (SELECT MAX(fee_amount) FROM Courses);
--- Q8 Solution
-SELECT full_name
-FROM Students
-WHERE student_id IN (
-SELECT stude …
-\end{lstlisting}
-\end{itemize}
-\subsection{\texttt{CTE（WITH 子句）}}
-\begin{itemize}
-\item 出处：`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）
-\item SQL 示例：
-\begin{lstlisting}
-/*The last question: Show the country of origin for each Director and their Gross earnings rounded to 0
-used to answer this question, even without needing to use a SELF JOIN - for example by grouping the data */
-USE movies
-\end{lstlisting}
-\item 出处：`Practice 2 - Session 8 Solutions.sql`（脚本注释，无页码）
-\item 知识点：使用评分表，选择对 movieId 160 的电影给予最高评分的用户
-\item 出处：`Advanced-Data Manipulation 1.pdf`，第 5 页（完整知识点块）
-\item 知识点：SQL 分支概述 组织 组织 什么是 SQL？ SQL（结构化查询语言）用于与关系数据库交互
-\item 知识点：为什么是 SQL？ SQL 分为不同的分支，每个分支都有特定类型的命令： • DML（数据操作语言）：用于表内的数据处理
-\item 知识点：• DQL（数据查询语言）：专注于查询和检索数据
-\item 知识点：• DDL（数据定义语言）：处理定义和修改数据库对象的结构
-\item 出处：`1. Class excercise nested queries (Q\&A).docx`（练习题文档，题目 + 参考答案）
-\item 知识点：问题 6：EXISTS 子查询任务：查找至少有一项课程作业且最终成绩高于 85 分的学生
-\item 知识点：预期输出：学生代码和成绩较高的学生姓名
-\item 出处：`Question\_with\_Answers-2025mid\_term\_SET\_A(updated).docx`，第 35 题（题干选项 + 正确答案）
-\item 知识点：35.哪个查询找到以“A”开头的名字？ A) SELECT * FROM Students WHERE name = 'A\%' B) SELECT * FROM Students WHERE name LIKE 'A\%' C) SELECT * FROM Students WHERE name START WITH 'A' D) SELECT * FROM Students WHERE name CONTAINS 'A'
-\item 正确答案：B) SELECT * FROM Students WHERE name LIKE 'A\%'
-\end{itemize}
-\section{8. 聚合函数}
+\section{聚合函数}
 \subsection{\texttt{COUNT(*)}}
 \begin{itemize}
 \item 用途：统计行数，不忽略 NULL
@@ -2440,7 +2432,392 @@ USE movies
 \item 知识点：24. 向现有表添加新列的 SQL 命令为： A) ADD COLUMN B) MODIFY TABLE C) ALTER TABLE D) UPDATE TABLE
 \item 正确答案：C) ALTER TABLE
 \end{itemize}
-\section{9. 数值函数}
+\section{表连接与结果合并}
+\subsection{\texttt{INNER JOIN}}
+\begin{itemize}
+\item 用途：内连接：只保留两表满足连接条件的行
+\item 出处：`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）
+\item SQL 示例：
+\begin{lstlisting}
+SELECT *
+FROM PlaylistTrack
+ INNER JOIN Playlist ON PlaylistTrack.PlaylistId = Playlist.PlaylistId
+\end{lstlisting}
+\item 出处：`Advanced-Data Manipulation 1.pdf`，第 17 页（完整知识点块）
+\item 知识点：DML - 数据操作语言 17 MySQL JOINS 与 SELECT 语句一起使用
+\item 知识点：它用于从多个表中检索数据
+\item 知识点：每当您需要从两个或多个表中获取记录时就会执行它
+\item 知识点：MySQL 连接共有三种类型： 1. MySQL INNER JOIN (or sometimes called simple join) 2. MySQL LEFT OUTER JOIN (or sometimes called LEFT JOIN) 3. MySQL RIGHT OUTER JOIN (or sometimes called RIGHT JOIN) MySQL joins MySQL RIGHT OUTER JOIN MySQL LEFT OUTER JOIN MySQL INNER JOIN
+\end{itemize}
+\subsection{\texttt{LEFT JOIN}}
+\begin{itemize}
+\item 用途：左外连接：保留左表全部行，右表不匹配处为 NULL
+\item 出处：`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）
+\item SQL 示例：
+\begin{lstlisting}
+SELECT PT.TrackId, PT.PlaylistId, TR.Name, TR.Composer
+FROM PlaylistTrack PT LEFT JOIN Track TR ON PT.TrackId = TR.TrackId
+\end{lstlisting}
+\item 出处：`Advanced-Data Manipulation 1.pdf`，第 17 页（完整知识点块）
+\item 知识点：DML - 数据操作语言 17 MySQL JOINS 与 SELECT 语句一起使用
+\item 知识点：它用于从多个表中检索数据
+\item 知识点：每当您需要从两个或多个表中获取记录时就会执行它
+\item 知识点：MySQL 连接共有三种类型： 1. MySQL INNER JOIN (or sometimes called simple join) 2. MySQL LEFT OUTER JOIN (or sometimes called LEFT JOIN) 3. MySQL RIGHT OUTER JOIN (or sometimes called RIGHT JOIN) MySQL joins MySQL RIGHT OUTER JOIN MySQL LEFT OUTER JOIN MySQL INNER JOIN
+\end{itemize}
+\subsection{\texttt{RIGHT JOIN}}
+\begin{itemize}
+\item 用途：右外连接：保留右表全部行，左表不匹配处为 NULL
+\item 出处：`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）
+\item SQL 示例：
+\begin{lstlisting}
+SELECT rt.movieId, rating, userId, genres
+ FROM movies AS mv RIGHT JOIN ratings AS rt
+ ON mv.movieId = rt.movieId
+\end{lstlisting}
+\item 出处：`Advanced-Data Manipulation 1.pdf`，第 17 页（完整知识点块）
+\item 知识点：DML - 数据操作语言 17 MySQL JOINS 与 SELECT 语句一起使用
+\item 知识点：它用于从多个表中检索数据
+\item 知识点：每当您需要从两个或多个表中获取记录时就会执行它
+\item 知识点：MySQL 连接共有三种类型： 1. MySQL INNER JOIN (or sometimes called simple join) 2. MySQL LEFT OUTER JOIN (or sometimes called LEFT JOIN) 3. MySQL RIGHT OUTER JOIN (or sometimes called RIGHT JOIN) MySQL joins MySQL RIGHT OUTER JOIN MySQL LEFT OUTER JOIN MySQL INNER JOIN
+\end{itemize}
+\subsection{\texttt{FULL OUTER JOIN}}
+\begin{itemize}
+\item 用途：全外连接：保留两表全部行；MySQL 不直接支持，用 LEFT + UNION + RIGHT 模拟
+\item 出处：`Session 8.pdf`，第 7 页（完整知识点块）
+\item 知识点：使用 mySQL 的 SQL JOIN ▪ 内联接（最常见） ▪ 外联接（左/右）及其变体 ▪ Full Joins / Full Outer Joins (simulated in mySQL) ▪ 交叉联接（无参照完整性） ▪ 自联接 ▪ 自然联接（不保证参照完整性） …
+\end{itemize}
+\subsection{\texttt{CROSS JOIN}}
+\begin{itemize}
+\item 用途：交叉连接：笛卡尔积，无连接条件
+\item 出处：`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）
+\item SQL 示例：
+\begin{lstlisting}
+SELECT c.CustomerId, c.FirstName, c.LastName, g.name
+FROM Customer c
+CROSS JOIN Genre g
+\end{lstlisting}
+\item 出处：`Session 8.pdf`，第 7 页（完整知识点块）
+\item 知识点：使用 mySQL 的 SQL JOIN ▪ 内联接（最常见） ▪ 外联接（左/右）及其变体 ▪ Full Joins / Full Outer Joins (simulated in mySQL) ▪ 交叉联接（无参照完整性） ▪ 自联接 ▪ 自然联接（不保证参照完整性） …
+\end{itemize}
+\subsection{\texttt{NATURAL JOIN}}
+\begin{itemize}
+\item 用途：自然连接：按同名列自动连接，不保证参照完整性
+\item 出处：`Fundamentals of Information Systems.pdf`，第 29 页（完整知识点块）
+\item 知识点：数据：消除神话数据可以帮助对抗误解/先入为主的想法、人为错误和偏见（人类/人们自然会受到直觉、个人经历的驱动，……！）
+\end{itemize}
+\subsection{\texttt{SELF JOIN}}
+\begin{itemize}
+\item 用途：自连接：表与其自身连接（用不同别名区分）
+\item 出处：`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）
+\item SQL 示例：
+\begin{lstlisting}
+/*The last question: Show the country of origin for each Director and their Gross earnings rounded to 0
+used to answer this question, even without needing to use a SELF JOIN - for example by grouping the data */
+USE movies
+\end{lstlisting}
+\item 出处：`Session 8.pdf`，第 7 页（完整知识点块）
+\item 知识点：使用 mySQL 的 SQL JOIN ▪ 内联接（最常见） ▪ 外联接（左/右）及其变体 ▪ Full Joins / Full Outer Joins (simulated in mySQL) ▪ 交叉联接（无参照完整性） ▪ 自联接 ▪ 自然联接（不保证参照完整性） …
+\end{itemize}
+\subsection{\texttt{JOIN}}
+\begin{itemize}
+\item 用途：连接的通用写法（语义取决于具体连接类型）
+\item 出处：`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）
+\item SQL 示例：
+\begin{lstlisting}
+SELECT PT.TrackId, PT.PlaylistId, TR.Name, TR.Composer
+FROM PlaylistTrack PT LEFT JOIN Track TR ON PT.TrackId = TR.TrackId
+\end{lstlisting}
+\item 出处：`Advanced-Data Manipulation 1.pdf`，第 2 页（完整知识点块）
+\item 知识点：Contents 组织 组织 1. 组合和转换数据 2. 子查询 3. JOINS 简介 4. 编写高级 subqueries 实验室工作的分步方法 2 参考资料：Harrington, J.L. 2016
+\item 知识点：关系数据库设计和实现
+\item 知识点：第四版
+\item 知识点：购买购买：https://shop.elsevier.com/books/relational-database-design-and-implementation/harrington/978-0-12-804399-8
+\item 出处：`1. Class excercise nested queries (Q\&A).docx`（练习题文档：场景说明）
+\item 知识点：问题陈述：中法国际教育中心场景：The Franco-Chinese Institute for Academic Exchange (FCI) in Shanghai manages student enrollments, French language courses, and instructor assignments. They need a relational database to replace their Excel files. The system must track students, courses, and which instructor teaches which course. 表创建和示例数据插入 SQL 脚本在这里：子查询练习题（不使用 JOIN 解决）：
+\end{itemize}
+\subsection{\texttt{USING}}
+\begin{itemize}
+\item 用途：按同名同名列简化连接条件
+\item 出处：`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）
+\item SQL 示例：
+\begin{lstlisting}
+/*Again here, your query first performs a JOIN to form a table
+then retrieves the data you have asked for in the SELECT clause
+Did you notice that you can shortern the query by using aliases?*/
+SELECT * FROM Playlist
+\end{lstlisting}
+\item 出处：`Practice 2 - Session 8 Solutions.sql`（脚本注释，无页码）
+\item 知识点：使用评分表，选择对 movieId 160 的电影给予最高评分的用户
+\item 出处：`Advanced-Data Manipulation 1.pdf`，第 28 页（完整知识点块）
+\item 知识点：28 查询：Create Database License\_project
+\item 知识点：使用 License\_project
+\item 知识点：CREATE TABLE applicant\_details ( citizen\_id int(10), applicant\_name varchar(50), phone\_number int(10), age int(3), PRIMARY KEY (citizen\_id) )
+\item 知识点：CREATE TABLE license\_list ( citizen\_id int(10), applicant\_name varchar(50), license\_number int(10), PRIMARY KEY (license\_number), FOREIGN KEY (citizen\_id) REFERENCES applicant\_details (citizen\_id))
+\item 知识点：步骤 3：使用 SQL 创建表 applicant\_details citizen\_id applicant\_name phone\_number age license\_list citizen\_id applicant\_name 许可证\_编号外键
+\item 出处：`1. Class excercise nested queries (Q\&A).docx`（练习题文档：场景说明）
+\item 知识点：问题陈述：中法国际教育中心场景：The Franco-Chinese Institute for Academic Exchange (FCI) in Shanghai manages student enrollments, French language courses, and instructor assignments. They need a relational database to replace their Excel files. The system must track students, courses, and which instructor teaches which course. 表创建和示例数据插入 SQL 脚本在这里：子查询练习题（不使用 JOIN 解决）：
+\item 出处：`Question\_with\_Answers-2025mid\_term\_SET\_B(updated).docx`，第 6 题（题干选项 + 正确答案）
+\item 知识点：6. ETL流程主要用于：
+\item 正确答案：B) Data warehousing
+\end{itemize}
+\subsection{\texttt{UNION}}
+\begin{itemize}
+\item 用途：纵向合并两条 SELECT 结果并去除重复行
+\item 出处：`S7\_practice\_db.sql`（练习脚本，无页码）
+\item SQL 示例：
+\begin{lstlisting}
+SELECT 'customers_raw' AS table_name, COUNT(*) AS nb_rows FROM customers_raw
+UNION ALL SELECT 'orders', COUNT(*) FROM orders
+UNION ALL SELECT 'employees', COUNT(*) FROM employees
+UNION ALL SELECT 'products_raw', COUNT(*) FROM products_raw
+\end{lstlisting}
+\item 出处：`Advanced-Data Manipulation 1.pdf`，第 16 页（完整知识点块）
+\item 知识点：SQL 组织中组合数据简介 什么是组合数据？定义：组合数据是指从关系数据库中的多个表或源检索和合并数据的过程
+\item 知识点：关键操作： 连接：根据相关列连接两个或多个表中的行
+\item 知识点：常见类型包括： UNION 和 UNION ALL：合并两个或 more SELECT statements, where UNION removes 重复项的结果，UNION ALL 保留它们
+\end{itemize}
+\subsection{\texttt{UNION ALL}}
+\begin{itemize}
+\item 用途：纵向合并两条 SELECT 结果，保留重复行（性能更好）
+\item 出处：`S7\_practice\_db.sql`（练习脚本，无页码）
+\item SQL 示例：
+\begin{lstlisting}
+SELECT 'customers_raw' AS table_name, COUNT(*) AS nb_rows FROM customers_raw
+UNION ALL SELECT 'orders', COUNT(*) FROM orders
+UNION ALL SELECT 'employees', COUNT(*) FROM employees
+UNION ALL SELECT 'products_raw', COUNT(*) FROM products_raw
+\end{lstlisting}
+\item 出处：`Advanced-Data Manipulation 1.pdf`，第 16 页（完整知识点块）
+\item 知识点：SQL 组织中组合数据简介 什么是组合数据？定义：组合数据是指从关系数据库中的多个表或源检索和合并数据的过程
+\item 知识点：关键操作： 连接：根据相关列连接两个或多个表中的行
+\item 知识点：常见类型包括： UNION 和 UNION ALL：合并两个或 more SELECT statements, where UNION removes 重复项的结果，UNION ALL 保留它们
+\end{itemize}
+\section{子查询概念与写法}
+\subsection{\texttt{单行子查询}}
+\begin{itemize}
+\item 出处：`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）
+\item SQL 示例：
+\begin{lstlisting}
+SELECT MAX(rating) AS Max_Rating
+ FROM ratings
+ WHERE movieId = 160
+\end{lstlisting}
+\item 出处：`Advanced-Data Manipulation 1.pdf`，第 9 页（完整知识点块）
+\item 知识点：SQL 组织中的子查询简介 SQL 子查询简介 子查询（也称为内部查询或嵌套查询）是嵌套在另一个 SQL 查询中的 SQL 查询
+\item 知识点：子查询允许您将复杂的操作分解为更小、更易于管理的部分，从而执行这些操作
+\item 知识点：子查询的基本类型 1. 单行子查询 SELECT * FROM Students WHERE age = (SELECT MAX(age) FROM Students)
+\item 知识点：仅返回一行结果 2. 多行子查询 SELECT * FROM Courses WHERE course\_id IN (SELECT course\_id FROM Course\_Assignments WHERE final\_grade \textgreater{} 90)
+\item 知识点：返回多行结果
+\item 出处：`1. Class excercise nested queries (Q\&A).docx`（练习题文档，题目 + 参考答案）
+\item 知识点：问题 10：三重嵌套子查询 任务：查找所有课程中最终成绩最高的学生
+\item 知识点：预期输出：学生姓名及其最高成绩
+\item 出处：`1. Class excercise nested queries (Q\&A).docx`（练习题文档，题目 + 参考答案）
+\item SQL 示例：
+\begin{lstlisting}
+SELECT full_name
+FROM Students
+WHERE student_id = (
+SELECT student_id
+FROM Course_Assignments
+WHERE final_grade = (SELECT MAX(final_grade) FROM Course_Assignments)
+);
+10 business problems that require problem decomposition first and then nested subqueries
+\end{lstlisting}
+\item 出处：`Question\_with\_Answers-2025mid\_term\_SET\_A(updated).docx`，第 37 题（题干选项 + 正确答案）
+\item 知识点：37. 哪个查询计算 Courses 表中的平均费用？ A) SELECT SUM(fee) FROM Courses B) SELECT AVG(fee) FROM Courses C) SELECT MEAN(fee) FROM Courses D) SELECT AVERAGE(fee) FROM Courses
+\item 正确答案：B) SELECT AVG(fee) FROM Courses
+\end{itemize}
+\subsection{\texttt{多行子查询}}
+\begin{itemize}
+\item 出处：`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）
+\item SQL 示例：
+\begin{lstlisting}
+SELECT *
+FROM Chinook.PlaylistTrack
+\end{lstlisting}
+\item 出处：`Practice 2 - Session 8 Solutions.sql`（脚本注释，无页码）
+\item 知识点：使用评分表，选择对 movieId 160 的电影给予最高评分的用户
+\item 出处：`Advanced-Data Manipulation 1.pdf`，第 1 页（完整知识点块）
+\item 知识点：高级入门-Data手法1 教授（客座）：何玄博士 仲伟冰
+\item 出处：`1. Class excercise nested queries (Q\&A).docx`（练习题文档，题目 + 参考答案）
+\item 知识点：问题 1：单值子查询 Task: Find students who enrolled after the earliest enrollment date in the system. 预期输出：在第一个学生之后注册的学生的学生代码、姓名和注册日期
+\item 出处：`1. Class excercise nested queries (Q\&A).docx`（练习题文档，题目 + 参考答案）
+\item SQL 示例：
+\begin{lstlisting}
+SELECT student_code, full_name, enrollment_date
+FROM Students
+WHERE enrollment_date > (SELECT MIN(enrollment_date) FROM Students);
+\end{lstlisting}
+\item 出处：`Question\_with\_Answers-2025mid\_term\_SET\_A(updated).docx`，第 1 题（题干选项 + 正确答案）
+\item 知识点：1. DBMS 代表什么？ A) 数据基础管理系统 B) 数据库管理系统 C) 数字业务管理系统 D) 数据批量管理服务
+\item 正确答案：B) Database Management Systems
+\end{itemize}
+\subsection{\texttt{相关子查询}}
+\begin{itemize}
+\item 出处：`subquery\_practise.sql`（练习脚本，无页码）
+\item SQL 示例：
+\begin{lstlisting}
+SELECT e1.name, e1.salary, e1.department_id
+FROM Employees e1
+WHERE e1.salary > (
+ SELECT AVG(e2.salary)
+ FROM Employees e2
+ WHERE e2.department_id = e1.department_id
+)
+\end{lstlisting}
+\item 出处：`Advanced-Data Manipulation 1.pdf`，第 12 页（完整知识点块）
+\item 知识点：SQL 组织组织中的子查询 示例 3：相关子查询 查找收入高于 department SELECT e1.name, e1.salary, e1.department\_id 平均水平的员工 FROMEmployees e1 WHERE e1.salary \textgreater{} ( SELECT AVG(e2.salary) FROMEmployees e2 WHERE e2.department\_id = e1.department\_id)
+\item 知识点：示例 4：SELECT 子句中的子查询 显示每个员工的工资以及与部门 average SELECT 姓名、工资、(SELECT AVG(salary) FROM Employees e2 WHERE e2.department\_id = 的比较情况e1.department\_id) as dept\_avg\_salary FROM Employees e1
+\item 知识点：示例 5：带有 EXISTS 的子查询 查找至少有一名员工收入超过 80,000 美元的部门 SELECT department\_name FROM Departments d WHERE EXISTS ( SELECT 1 FROMEmployees e WHERE e.department\_id = d.department\_id AND e.salary \textgreater{} 80000 )
+\item 出处：`Group Activity 2 – Design to SQL Workshop(1).docx`（练习题文档：场景说明）
+\item 知识点：Group Activity 2 – Build the FCI Database (Simple SQL) 案例：上海中法国际教育中心 (FCI) 章节：用 SQL 建表 格式：团队活动（5 名学生） 时间：45 分钟 SQL you will use: CREATE DATABASE, USE, CREATE TABLE, ALTER TABLE (only to fix mistakes), INSERT INTO ... VALUES Not yet: SELECT, JOIN, UPDATE, DELETE Input: Your team's design sheet from the Group Activity 1 exercise (entities, columns, keys) 输出：teamname\_activity2.sql + 此表填写 规则：直到 H 部分才能看到模板文件
+\item 知识点：先构建，稍后比较
+\item 知识点：A 部分 - 检查您的设计表 Open your Group Activity 1 design sheet. As a team, look at it and answer: A1
+\item 知识点：您的设计有多少张桌子？ \_\_\_\_\_\_ A2
+\item 知识点：大声朗读每张表格
+\item 知识点：每个表是否都有：A3. Which table is your most important one? (usually Students, Courses, or the enrollment table) B 部分 – 创建数据库 B1
+\item 知识点：输入并运行：sql CREATE DATABASE FCI\_Institute
+\item 知识点：USE FCI\_Institute
+\item 知识点：B2
+\item 知识点：运行没有错误吗？是 否 — 写出错误：\_\_\_\_\_\_\_\_\_\_\_\_\_\_ C 部分 – 按顺序列出表 If a table uses an ID from another table, the other table must be created first. 按照创建表的顺序编写表： D 部分 – 选择类型和键 仅使用这些简单类型： 每个表都需要： □ 主键 □ One UNIQUE column (like student\_code) □ 列名中没有空格 Example shape (use your own table names and columns): CREATE TABLE Students ( student\_id int, student\_code varchar(20), full\_name varchar(100), nationality varchar(50), phone\_number varchar(20), current\_level varchar(5), PRIMARY KEY (student\_id) …
+\end{itemize}
+\subsection{\texttt{非相关子查询}}
+\begin{itemize}
+\item 出处：`subquery\_practise.sql`（练习脚本，无页码）
+\item SQL 示例：
+\begin{lstlisting}
+SELECT name, salary
+FROM Employees
+WHERE salary > (SELECT AVG(salary) FROM Employees)
+\end{lstlisting}
+\item 出处：`Advanced-Data Manipulation 1.pdf`，第 12 页（完整知识点块）
+\item 知识点：SQL 组织组织中的子查询 示例 3：相关子查询 查找收入高于 department SELECT e1.name, e1.salary, e1.department\_id 平均水平的员工 FROMEmployees e1 WHERE e1.salary \textgreater{} ( SELECT AVG(e2.salary) FROMEmployees e2 WHERE e2.department\_id = e1.department\_id)
+\item 知识点：示例 4：SELECT 子句中的子查询 显示每个员工的工资以及与部门 average SELECT 姓名、工资、(SELECT AVG(salary) FROM Employees e2 WHERE e2.department\_id = 的比较情况e1.department\_id) as dept\_avg\_salary FROM Employees e1
+\item 知识点：示例 5：带有 EXISTS 的子查询 查找至少有一名员工收入超过 80,000 美元的部门 SELECT department\_name FROM Departments d WHERE EXISTS ( SELECT 1 FROMEmployees e WHERE e.department\_id = d.department\_id AND e.salary \textgreater{} 80000 )
+\end{itemize}
+\subsection{\texttt{WHERE 中的子查询}}
+\begin{itemize}
+\item 出处：`subquery\_practise.sql`（练习脚本，无页码）
+\item SQL 示例：
+\begin{lstlisting}
+SELECT name, salary
+FROM Employees
+WHERE salary > (SELECT AVG(salary) FROM Employees)
+\end{lstlisting}
+\item 出处：`Advanced-Data Manipulation 1.pdf`，第 11 页（完整知识点块）
+\item 知识点：SQL 组织组织中的子查询第 1 步：创建两个表 -- Create Employees table CREATE TABLE Employees ( employee\_id INT PRIMARY KEY, name VARCHAR(50), department\_id INT, salary DECIMAL(10,2) )
+\item 知识点：-- Create Departments table CREATE TABLE Departments ( department\_id INT PRIMARY KEY, department\_name VARCHAR(50), budget DECIMAL(12,2) )
+\item 知识点：步骤 2：插入样本数据 -- Insert into Departments INSERT INTO Departments VALUES (1, 'IT', 100000), (2, 'Sales', 80000), (3, 'HR', 60000)
+\item 知识点：-- Insert into Employees 插入员工值 (1, 'Alice Johnson', 1, 75000), (2, 'Bob Smith', 1, 82000), (3, 'Carol Davis', 2, 65000), (4, 'David Wilson', 2, 58000), (5, 'Eva Brown', 3, 55000), (6, '弗兰克·米勒', 1, 90000)
+\item 知识点：步骤 3：子查询示例 示例 1：WHERE 子句中的子查询（单值） 查找收入高于平均工资的员工 SELECT name, salary FROM 员工 WHERE salary \textgreater{} (SELECT AVG(salary) FROM Employees)
+\item 知识点：Example 2: Subquery with IN operator (Multiple Values) 查找预算超过 70,000 美元的部门中的员工 SELECT name, department\_id FROM 员工 WHERE department\_id IN ( SELECT department\_id FROM 部门WHERE budget \textgreater{} 70000 )
+\end{itemize}
+\subsection{\texttt{SELECT 列中的子查询}}
+\begin{itemize}
+\item 出处：`subquery\_practise.sql`（练习脚本，无页码）
+\item SQL 示例：
+\begin{lstlisting}
+SELECT
+ name,
+ salary,
+ department_id,
+ (SELECT AVG(salary) FROM Employees e2 WHERE e2.department_id = e1.department_id) as dept_avg_salary
+FROM Employees e1
+\end{lstlisting}
+\item 出处：`Advanced-Data Manipulation 1.pdf`，第 12 页（完整知识点块）
+\item 知识点：SQL 组织组织中的子查询 示例 3：相关子查询 查找收入高于 department SELECT e1.name, e1.salary, e1.department\_id 平均水平的员工 FROMEmployees e1 WHERE e1.salary \textgreater{} ( SELECT AVG(e2.salary) FROMEmployees e2 WHERE e2.department\_id = e1.department\_id)
+\item 知识点：示例 4：SELECT 子句中的子查询 显示每个员工的工资以及与部门 average SELECT 姓名、工资、(SELECT AVG(salary) FROM Employees e2 WHERE e2.department\_id = 的比较情况e1.department\_id) as dept\_avg\_salary FROM Employees e1
+\item 知识点：示例 5：带有 EXISTS 的子查询 查找至少有一名员工收入超过 80,000 美元的部门 SELECT department\_name FROM Departments d WHERE EXISTS ( SELECT 1 FROMEmployees e WHERE e.department\_id = d.department\_id AND e.salary \textgreater{} 80000 )
+\end{itemize}
+\subsection{\texttt{EXISTS + SELECT 1}}
+\begin{itemize}
+\item 出处：`subquery\_practise.sql`（练习脚本，无页码）
+\item SQL 示例：
+\begin{lstlisting}
+SELECT department_name
+FROM Departments d
+WHERE EXISTS (
+ SELECT 1
+ FROM Employees e
+ WHERE e.department_id = d.department_id
+ AND e.salary > 80000
+)
+\end{lstlisting}
+\item 出处：`Advanced-Data Manipulation 1.pdf`，第 12 页（完整知识点块）
+\item 知识点：SQL 组织组织中的子查询 示例 3：相关子查询 查找收入高于 department SELECT e1.name, e1.salary, e1.department\_id 平均水平的员工 FROMEmployees e1 WHERE e1.salary \textgreater{} ( SELECT AVG(e2.salary) FROMEmployees e2 WHERE e2.department\_id = e1.department\_id)
+\item 知识点：示例 4：SELECT 子句中的子查询 显示每个员工的工资以及与部门 average SELECT 姓名、工资、(SELECT AVG(salary) FROM Employees e2 WHERE e2.department\_id = 的比较情况e1.department\_id) as dept\_avg\_salary FROM Employees e1
+\item 知识点：示例 5：带有 EXISTS 的子查询 查找至少有一名员工收入超过 80,000 美元的部门 SELECT department\_name FROM Departments d WHERE EXISTS ( SELECT 1 FROMEmployees e WHERE e.department\_id = d.department\_id AND e.salary \textgreater{} 80000 )
+\item 出处：`1. Class excercise nested queries (Q\&A).docx`（练习题文档：参考答案汇总 / 建表脚本）
+\item SQL 示例：
+\begin{lstlisting}
+Part 1:
+-- Q1 Solution
+SELECT student_code, full_name, enrollment_date
+FROM Students
+WHERE enrollment_date > (SELECT MIN(enrollment_date) FROM Students);
+-- Q2 Solution
+SELECT course_code, course_name
+FROM Courses
+WHERE course_id IN (SELECT DISTINCT course_id FROM Course_Assignments);
+-- Q3 Solution
+SELECT
+full_name,
+enrollment_date,
+(SELECT AVG(enrollment_date) FROM Students) as avg_enrollment_date
+FROM Students;
+-- Q4 Solution
+SELECT DISTINCT s.full_name, ca.attendance_rate
+FROM Students s, Course_Assignments ca
+WHERE s.student_id = ca.student_id
+AND ca.attendance_rate > (SELECT AVG(attendance_rate) FROM Course_Assignments);
+-- Q5 Solution
+SELECT employee_code, full_name
+FROM Instructors
+WHERE instructor_id NOT IN (SELECT DISTINCT instructor_id FROM Course_Assignments WHERE instructor_id IS NOT NULL);
+-- Q6 Solution
+SELECT student_code, full_name
+FROM Students s
+WHERE EXISTS (
+SELECT 1
+FROM Course_Assignments ca
+WHERE ca.student_id = s.student_id
+AND ca.final_grade > 85
+);
+-- Q7 Solution
+SELECT course_code, course_name, fee_amount
+FROM Courses
+WHERE fee_amount = (SELECT MAX(fee_amount) FROM Courses);
+-- Q8 Solution
+SELECT full_name
+FROM Students
+WHERE student_id IN (
+SELECT stude …
+\end{lstlisting}
+\end{itemize}
+\subsection{\texttt{CTE（WITH 子句）}}
+\begin{itemize}
+\item 出处：`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）
+\item SQL 示例：
+\begin{lstlisting}
+/*The last question: Show the country of origin for each Director and their Gross earnings rounded to 0
+used to answer this question, even without needing to use a SELF JOIN - for example by grouping the data */
+USE movies
+\end{lstlisting}
+\item 出处：`Practice 2 - Session 8 Solutions.sql`（脚本注释，无页码）
+\item 知识点：使用评分表，选择对 movieId 160 的电影给予最高评分的用户
+\item 出处：`Advanced-Data Manipulation 1.pdf`，第 5 页（完整知识点块）
+\item 知识点：SQL 分支概述 组织 组织 什么是 SQL？ SQL（结构化查询语言）用于与关系数据库交互
+\item 知识点：为什么是 SQL？ SQL 分为不同的分支，每个分支都有特定类型的命令： • DML（数据操作语言）：用于表内的数据处理
+\item 知识点：• DQL（数据查询语言）：专注于查询和检索数据
+\item 知识点：• DDL（数据定义语言）：处理定义和修改数据库对象的结构
+\item 出处：`1. Class excercise nested queries (Q\&A).docx`（练习题文档，题目 + 参考答案）
+\item 知识点：问题 6：EXISTS 子查询任务：查找至少有一项课程作业且最终成绩高于 85 分的学生
+\item 知识点：预期输出：学生代码和成绩较高的学生姓名
+\item 出处：`Question\_with\_Answers-2025mid\_term\_SET\_A(updated).docx`，第 35 题（题干选项 + 正确答案）
+\item 知识点：35.哪个查询找到以“A”开头的名字？ A) SELECT * FROM Students WHERE name = 'A\%' B) SELECT * FROM Students WHERE name LIKE 'A\%' C) SELECT * FROM Students WHERE name START WITH 'A' D) SELECT * FROM Students WHERE name CONTAINS 'A'
+\item 正确答案：B) SELECT * FROM Students WHERE name LIKE 'A\%'
+\end{itemize}
+\section{数值函数}
 \subsection{\texttt{ABS(x)}}
 \begin{itemize}
 \item 用途：绝对值
@@ -2513,7 +2890,7 @@ CREATE TABLE customers_raw (
 \item 出处：`Data Query Language with SQL.pdf`，第 18 页（完整知识点块）
 \item 知识点：数值函数 18 DescriptionFunction 返回数字的绝对值ABS 返回数字的反余弦ACOS 返回数字的反正弦ASIN 返回一个或两个数字的反正切ATAN 返回两个数字的反正切ATAN2 返回表达式的平均值AVG 返回选择查询返回的记录数COUNT 返回参数列表的最大值GREATEST 返回参数列表的最小值argumentLEAST 返回一组值中的最大值MAX 返回一组值中的最小值MIN 返回一个数字除以另一个数字的余数MOD 返回数字的符号SIGN 返回数字的平方根SQRT 计算一组值的总和SUM
 \end{itemize}
-\section{10. 字符串函数}
+\section{字符串函数}
 \subsection{\texttt{UPPER / UCASE}}
 \begin{itemize}
 \item 出处：`Data Query Language with SQL.pdf`，第 20 页（完整知识点块）
@@ -2718,7 +3095,7 @@ INSERT INTO Students (student_code, full_name, gender, date_of_birth, nationalit
 VALUES ('STU2024004', 'Chen Wei', 'Male', '2001-07-15', 'Chinese', 'A2');
 \end{lstlisting}
 \end{itemize}
-\section{11. 日期与时间函数}
+\section{日期与时间函数}
 \subsection{\texttt{ADDDATE}}
 \begin{itemize}
 \item 用途：给日期加时间 / 日间隔
@@ -2788,7 +3165,7 @@ DIY Questions
 \end{itemize}
 \subsection{\texttt{DATE}}
 \begin{itemize}
-\item 用途：日期 `YYYY-MM-DD`
+\item 用途：日期类型与日期提取
 \item 出处：`S7\_practice\_db.sql`（练习脚本，无页码）
 \item SQL 示例：
 \begin{lstlisting}
@@ -2819,7 +3196,7 @@ WHERE enrollment_date > (SELECT MIN(enrollment_date) FROM Students);
 \item 知识点：17. 哪个键唯一标识表中的每条记录？ A) Foreign key B) Primary key C) Candidate key D) Alternate key
 \item 正确答案：B) Primary key
 \end{itemize}
-\section{12. 高级函数、类型转换与 NULL}
+\section{高级函数、类型转换与 NULL 处理}
 \subsection{\texttt{CASE}}
 \begin{itemize}
 \item 用途：条件分支，返回首个满足条件的值
@@ -3046,7 +3423,7 @@ INSERT INTO customers_raw VALUES
 \item 知识点：高级函数 24 DescriptionFunction 返回数字的二进制表示形式 BIN 将值转换为二进制字符串 BINARY 遍历条件并在满足第一个条件时返回值 CASE 将值（任何类型）转换为指定的数据类型 CAST 返回当前连接的唯一连接 ID CONNECTION\_ID 将数字从一个数字基系统转换为另一个 CONV 将值转换为指定的数据类型或字符集 CONVERT 返回用户名和服务器用于验证当前客户端的 MySQL 帐户的主机名 CURRENT\_USER 返回当前数据库的名称DATABASE 如果条件为 TRUE，则返回一个值
 \item 知识点：如果条件为 FALSEIF，则返回另一个值 Return a specified value if the expression is NULL, otherwise return the expressionIFNULL 根据表达式是否为 NULLISNULL，返回 1 或 0 Compares two expressions and returns NULL if they are equal. Otherwise, the first expression is returned NULLIF
 \end{itemize}
-\section{13. 事务控制（TCL）与权限控制（DCL）}
+\section{TCL / DCL（事务与权限）}
 \subsection{\texttt{COMMIT}}
 \begin{itemize}
 \item 用途：提交当前事务，使改动永久生效
@@ -3079,384 +3456,7 @@ INSERT INTO customers_raw VALUES
 \item 出处：`Session 7 with Solutions.pdf`，第 10 页（完整知识点块）
 \item 知识点：Different Branches of SQL DDL Data definition language for creating and modifying the database structure DROP CREATE TRUNCATE ALTER DML Data manipulation language for adding, updating, or deleting data in the database UPDATE INSERT CALL DELETE LOCK EXPLAIN TCL Transaction Control Language: for grouping a set of tasks into a single execution unit. SAVEPOINT COMMIT SET Transaction ROLLBACK SET Constrain DQL Data query language (DQL) for reading and querying data from the database SELECT DCL Data Control Language for granting, revoking, and controlling access to the data GRANT SQL Commands
 \end{itemize}
-\section{14. 数据类型}
-\subsection{\texttt{INT}}
-\begin{itemize}
-\item 用途：整数
-\item 出处：`S7\_practice\_db.sql`（练习脚本，无页码）
-\item SQL 示例：
-\begin{lstlisting}
-CREATE TABLE customers_raw (
- customer_id INT PRIMARY KEY,
- full_name VARCHAR(60),
- email VARCHAR(80),
- city VARCHAR(40),
- phone VARCHAR(25),
- signup_date VARCHAR(20), -- text! mostly DD/MM/YYYY
- last_login_unix INT -- Unix timestamp (seconds since 1970-01-01 UTC)
-)
-\end{lstlisting}
-\item 出处：`Advanced-Data Manipulation 1.pdf`，第 1 页（完整知识点块）
-\item 知识点：高级入门-Data手法1 教授（客座）：何玄博士 仲伟冰
-\item 出处：`1. Class excercise nested queries (Q\&A).docx`（练习题文档，题目 + 参考答案）
-\item 知识点：Business Problem 5: Attendance Issues Scenario: Student services needs to identify students with below-average attendance for intervention. Decomposition Steps: What's the average attendance rate across all course assignments? Which students have attendance below this average? Write the SQL:
-\item 出处：`Question\_with\_Answers-2025mid\_term\_SET\_A(updated).docx`，第 2 题（题干选项 + 正确答案）
-\item 知识点：2. 将原始事实转化为有意义的信息的过程称为： A）数据处理 B）信息循环 C）知识转换 D）数据挖掘
-\item 正确答案：A) Data processing
-\end{itemize}
-\subsection{\texttt{FLOAT}}
-\begin{itemize}
-\item 用途：单精度浮点（精度可达 24 位）
-\item 出处：`DDL.pdf`，第 16 页（完整知识点块）
-\item 知识点：Common Numeric Data Types 16 INT − A normal-sized integer that can be signed or unsigned. If signed, the allowable range is from -2147483648 to 2147483647. FLOAT − A floating-point number that cannot be unsigned. Decimal precision can go to 24 places for a FLOAT. DOUBLE − A double precision ﬂoaƟng-point number that cannot be unsigned. Decimal precision can go to 53 places for a DOUBLE. REAL is a synonym for DOUBLE. DECIMAL(M,D) − An unpacked floating-point number that cannot be unsigned. In the unpacked decimals, each decimal corresponds to one byte. Defining the display length (M) and the number of decimals (D) is required. NUMERIC is a synonym for DECIMAL. Common Numeric Data Types DOUBLE FLOAT INT DECIMAL
-\end{itemize}
-\subsection{\texttt{DOUBLE}}
-\begin{itemize}
-\item 用途：双精度浮点（精度可达 53 位）
-\item 出处：`DDL.pdf`，第 16 页（完整知识点块）
-\item 知识点：Common Numeric Data Types 16 INT − A normal-sized integer that can be signed or unsigned. If signed, the allowable range is from -2147483648 to 2147483647. FLOAT − A floating-point number that cannot be unsigned. Decimal precision can go to 24 places for a FLOAT. DOUBLE − A double precision ﬂoaƟng-point number that cannot be unsigned. Decimal precision can go to 53 places for a DOUBLE. REAL is a synonym for DOUBLE. DECIMAL(M,D) − An unpacked floating-point number that cannot be unsigned. In the unpacked decimals, each decimal corresponds to one byte. Defining the display length (M) and the number of decimals (D) is required. NUMERIC is a synonym for DECIMAL. Common Numeric Data Types DOUBLE FLOAT INT DECIMAL
-\item 出处：`1. Class excercise nested queries (Q\&A).docx`（练习题文档，题目 + 参考答案）
-\item 知识点：Question 7: Double Nested Subquery Task: Find the course with the highest fee amount in the institute. Expected Output: Course code, name, and fee amount of the most expensive course.
-\end{itemize}
-\subsection{\texttt{DECIMAL(M,D)}}
-\begin{itemize}
-\item 用途：解压十进制，适合金额等定点数
-\item 出处：`S7\_practice\_db.sql`（练习脚本，无页码）
-\item SQL 示例：
-\begin{lstlisting}
-CREATE TABLE orders (
- order_id INT PRIMARY KEY,
- customer_id INT,
- order_date DATE,
- amount DECIMAL(10,2),
- status VARCHAR(12)
-)
-\end{lstlisting}
-\item 出处：`Advanced-Data Manipulation 1.pdf`，第 11 页（完整知识点块）
-\item 知识点：SQL 组织组织中的子查询第 1 步：创建两个表 -- Create Employees table CREATE TABLE Employees ( employee\_id INT PRIMARY KEY, name VARCHAR(50), department\_id INT, salary DECIMAL(10,2) )
-\item 知识点：-- Create Departments table CREATE TABLE Departments ( department\_id INT PRIMARY KEY, department\_name VARCHAR(50), budget DECIMAL(12,2) )
-\item 知识点：步骤 2：插入样本数据 -- Insert into Departments INSERT INTO Departments VALUES (1, 'IT', 100000), (2, 'Sales', 80000), (3, 'HR', 60000)
-\item 知识点：-- Insert into Employees 插入员工值 (1, 'Alice Johnson', 1, 75000), (2, 'Bob Smith', 1, 82000), (3, 'Carol Davis', 2, 65000), (4, 'David Wilson', 2, 58000), (5, 'Eva Brown', 3, 55000), (6, '弗兰克·米勒', 1, 90000)
-\item 知识点：步骤 3：子查询示例 示例 1：WHERE 子句中的子查询（单值） 查找收入高于平均工资的员工 SELECT name, salary FROM 员工 WHERE salary \textgreater{} (SELECT AVG(salary) FROM Employees)
-\item 知识点：Example 2: Subquery with IN operator (Multiple Values) 查找预算超过 70,000 美元的部门中的员工 SELECT name, department\_id FROM 员工 WHERE department\_id IN ( SELECT department\_id FROM 部门WHERE budget \textgreater{} 70000 )
-\item 出处：`1. Class excercise nested queries (Q\&A).docx`（练习题文档：参考答案汇总 / 建表脚本）
-\item SQL 示例：
-\begin{lstlisting}
-SQL Script copy:
--- Create Database
-CREATE DATABASE FCI_Institute;
-USE FCI_Institute;
--- Table 1: Students information
-CREATE TABLE Students (
-student_id INT PRIMARY KEY AUTO_INCREMENT,
-student_code VARCHAR(20) UNIQUE NOT NULL,
-full_name VARCHAR(100) NOT NULL,
-gender ENUM('Male', 'Female'),
-date_of_birth DATE,
-nationality VARCHAR(50),
-id_number VARCHAR(18) UNIQUE,
-wechat_id VARCHAR(50),
-phone_number VARCHAR(20),
-enrollment_date DATE,
-current_level ENUM('A1', 'A2', 'B1', 'B2', 'C1')
-);
--- Table 2: Courses information
-CREATE TABLE Courses (
-course_id INT PRIMARY KEY AUTO_INCREMENT,
-course_code VARCHAR(20) UNIQUE NOT NULL,
-course_name VARCHAR(100) NOT NULL,
-language_level ENUM('A1', 'A2', 'B1', 'B2', 'C1'),
-course_hours INT,
-fee_amount DECIMAL(10,2),
-start_date DATE,
-end_date DATE,
-schedule_info VARCHAR(100),
-max_capacity INT,
-is_active BOOLEAN DEFAULT TRUE
-);
--- Table 3: Instructors information
-CREATE TABLE Instructors (
-instructor_id INT PRIMARY KEY AUTO_INCREMENT,
-employee_code VARCHAR(20) UNIQUE NOT NULL,
-full_name VARCHAR(100) NOT NULL,
-nationality VARCHAR(50),
-specialization VARCHAR(100),
-hire_date DATE,
-phone_number VARCHAR(20),
-email VARCHAR(100),
-monthly_salary DECIMAL(10,2), …
-\end{lstlisting}
-\item 出处：`Question\_with\_Answers-2025mid\_term\_SET\_B(updated).docx`，第 22 题（题干选项 + 正确答案）
-\item 知识点：22. Which data type is suitable for storing monetary values?
-\item 正确答案：C) DECIMAL
-\end{itemize}
-\subsection{\texttt{CHAR(M)}}
-\begin{itemize}
-\item 用途：定长字符串，右侧空格补齐
-\item 出处：`S7\_practice\_db.sql`（练习脚本，无页码）
-\item SQL 示例：
-\begin{lstlisting}
-CREATE DATABASE s7_practice
- CHARACTER SET utf8mb4
- COLLATE utf8mb4_0900_ai_ci
-\end{lstlisting}
-\item 出处：`Advanced-Data Manipulation 1.pdf`，第 11 页（完整知识点块）
-\item 知识点：SQL 组织组织中的子查询第 1 步：创建两个表 -- Create Employees table CREATE TABLE Employees ( employee\_id INT PRIMARY KEY, name VARCHAR(50), department\_id INT, salary DECIMAL(10,2) )
-\item 知识点：-- Create Departments table CREATE TABLE Departments ( department\_id INT PRIMARY KEY, department\_name VARCHAR(50), budget DECIMAL(12,2) )
-\item 知识点：步骤 2：插入样本数据 -- Insert into Departments INSERT INTO Departments VALUES (1, 'IT', 100000), (2, 'Sales', 80000), (3, 'HR', 60000)
-\item 知识点：-- Insert into Employees 插入员工值 (1, 'Alice Johnson', 1, 75000), (2, 'Bob Smith', 1, 82000), (3, 'Carol Davis', 2, 65000), (4, 'David Wilson', 2, 58000), (5, 'Eva Brown', 3, 55000), (6, '弗兰克·米勒', 1, 90000)
-\item 知识点：步骤 3：子查询示例 示例 1：WHERE 子句中的子查询（单值） 查找收入高于平均工资的员工 SELECT name, salary FROM 员工 WHERE salary \textgreater{} (SELECT AVG(salary) FROM Employees)
-\item 知识点：Example 2: Subquery with IN operator (Multiple Values) 查找预算超过 70,000 美元的部门中的员工 SELECT name, department\_id FROM 员工 WHERE department\_id IN ( SELECT department\_id FROM 部门WHERE budget \textgreater{} 70000 )
-\item 出处：`1. Class excercise question SELECT with WHERE.docx`（练习题文档，题目 + 参考答案）
-\item 知识点：5. 查找 2024 年 3 月入学的学生 16. 查找非中国公民的学生 17. 显示正好 60 学时的课程 18. 列出姓名中包含“Wang”的讲师 19. 查找 1990 年代出生的学生 20. 显示费用在 2500 到 4000 人民币之间的课程 21. Find students with missing WeChat ID (NULL values) 22. 列出工资不等于 25000 的讲师 23.显示周末（周六或周日）注册的学生 24. 查找名称中带有“Intermediate”且 B1 级别的课程 25. 列出法语或 C1 级别的学生 高级问题 (26-35) 26. 查找 5 月出生的中国籍学生 27. 显示 3 月份开始且容量超过 15 名学生的课程 28. 列出 2023 年最后一个季度聘用的讲师 29. 查找电话号码以'+86-138' 30. 显示 A1 级别且有效且费用低于 3000 的课程 31. 查找工作日（周一至周五）出生的学生 32. 显示奇数容量的课程 33. 列出薪资以 '000' 结尾的教师 34. 查找 ID 号恰好为 18 个字符长的学生 35. 显示名称中不包含“初学者”的课程
-\item 出处：`1. Class excercise question SELECT with WHERE.docx`（练习题文档，题目 + 参考答案）
-\item SQL 示例：
-\begin{lstlisting}
-SELECT full_name, enrollment_date
-FROM Students
-WHERE enrollment_date BETWEEN '2024-03-01' AND '2024-03-31';
-DIY Questions
-SQL SELECT & WHERE Practice Questions
-Basic Questions (1-15)
-Find all Chinese students
-Show names and contact info of female students
-Find courses with fees more than 3000 RMB
-List French instructors with salary above 20000
-Find students enrolled in March 2024
-Find all active courses starting in March 2024
-Show students at B1 level or higher
-List instructors hired in 2023
-Find courses with capacity between 10 and 20 students
-Show Chinese students born after 2000
-Find students whose names start with 'Li'
-List courses that are either A1 level or have fees less than 3000
-Show inactive instructors or those with salary below 20000
-Find students with WeChat ID containing '88'
-List courses ending before July 2024
-Intermediate Questions (16-25)
-\end{lstlisting}
-\item 出处：`Question\_with\_Answers-2025mid\_term\_SET\_A(updated).docx`，第 22 题（题干选项 + 正确答案）
-\item 知识点：22. What data type would be most appropriate for storing student names? A) INT B) VARCHAR C) DATE D) BOOLEAN
-\item 正确答案：B) VARCHAR
-\end{itemize}
-\subsection{\texttt{VARCHAR(M)}}
-\begin{itemize}
-\item 用途：变长字符串，必须指定长度
-\item 出处：`S7\_practice\_db.sql`（练习脚本，无页码）
-\item SQL 示例：
-\begin{lstlisting}
-CREATE TABLE customers_raw (
- customer_id INT PRIMARY KEY,
- full_name VARCHAR(60),
- email VARCHAR(80),
- city VARCHAR(40),
- phone VARCHAR(25),
- signup_date VARCHAR(20), -- text! mostly DD/MM/YYYY
- last_login_unix INT -- Unix timestamp (seconds since 1970-01-01 UTC)
-)
-\end{lstlisting}
-\item 出处：`Advanced-Data Manipulation 1.pdf`，第 11 页（完整知识点块）
-\item 知识点：SQL 组织组织中的子查询第 1 步：创建两个表 -- Create Employees table CREATE TABLE Employees ( employee\_id INT PRIMARY KEY, name VARCHAR(50), department\_id INT, salary DECIMAL(10,2) )
-\item 知识点：-- Create Departments table CREATE TABLE Departments ( department\_id INT PRIMARY KEY, department\_name VARCHAR(50), budget DECIMAL(12,2) )
-\item 知识点：步骤 2：插入样本数据 -- Insert into Departments INSERT INTO Departments VALUES (1, 'IT', 100000), (2, 'Sales', 80000), (3, 'HR', 60000)
-\item 知识点：-- Insert into Employees 插入员工值 (1, 'Alice Johnson', 1, 75000), (2, 'Bob Smith', 1, 82000), (3, 'Carol Davis', 2, 65000), (4, 'David Wilson', 2, 58000), (5, 'Eva Brown', 3, 55000), (6, '弗兰克·米勒', 1, 90000)
-\item 知识点：步骤 3：子查询示例 示例 1：WHERE 子句中的子查询（单值） 查找收入高于平均工资的员工 SELECT name, salary FROM 员工 WHERE salary \textgreater{} (SELECT AVG(salary) FROM Employees)
-\item 知识点：Example 2: Subquery with IN operator (Multiple Values) 查找预算超过 70,000 美元的部门中的员工 SELECT name, department\_id FROM 员工 WHERE department\_id IN ( SELECT department\_id FROM 部门WHERE budget \textgreater{} 70000 )
-\item 出处：`Group Activity 2 – Design to SQL Workshop(1).docx`（练习题文档：场景说明）
-\item 知识点：Group Activity 2 – Build the FCI Database (Simple SQL) 案例：上海中法国际教育中心 (FCI) 章节：用 SQL 建表 格式：团队活动（5 名学生） 时间：45 分钟 SQL you will use: CREATE DATABASE, USE, CREATE TABLE, ALTER TABLE (only to fix mistakes), INSERT INTO ... VALUES Not yet: SELECT, JOIN, UPDATE, DELETE Input: Your team's design sheet from the Group Activity 1 exercise (entities, columns, keys) 输出：teamname\_activity2.sql + 此表填写 规则：直到 H 部分才能看到模板文件
-\item 知识点：先构建，稍后比较
-\item 知识点：A 部分 - 检查您的设计表 Open your Group Activity 1 design sheet. As a team, look at it and answer: A1
-\item 知识点：您的设计有多少张桌子？ \_\_\_\_\_\_ A2
-\item 知识点：大声朗读每张表格
-\item 知识点：每个表是否都有：A3. Which table is your most important one? (usually Students, Courses, or the enrollment table) B 部分 – 创建数据库 B1
-\item 知识点：输入并运行：sql CREATE DATABASE FCI\_Institute
-\item 知识点：USE FCI\_Institute
-\item 知识点：B2
-\item 知识点：运行没有错误吗？是 否 — 写出错误：\_\_\_\_\_\_\_\_\_\_\_\_\_\_ C 部分 – 按顺序列出表 If a table uses an ID from another table, the other table must be created first. 按照创建表的顺序编写表： D 部分 – 选择类型和键 仅使用这些简单类型： 每个表都需要： □ 主键 □ One UNIQUE column (like student\_code) □ 列名中没有空格 Example shape (use your own table names and columns): CREATE TABLE Students ( student\_id int, student\_code varchar(20), full\_name varchar(100), nationality varchar(50), phone\_number varchar(20), current\_level varchar(5), PRIMARY KEY (student\_id) …
-\item 出处：`Question\_with\_Answers-2025mid\_term\_SET\_A(updated).docx`，第 22 题（题干选项 + 正确答案）
-\item 知识点：22. What data type would be most appropriate for storing student names? A) INT B) VARCHAR C) DATE D) BOOLEAN
-\item 正确答案：B) VARCHAR
-\end{itemize}
-\subsection{\texttt{BLOB}}
-\begin{itemize}
-\item 用途：二进制大对象（图片、文件），区分大小写
-\item 出处：`DDL.pdf`，第 17 页（完整知识点块）
-\item 知识点：Common String Types 17 CHAR(M) − A ﬁxed-length string between 1 and 255 characters in length (for example CHAR(5)), right-padded with spaces to the specified length when stored. Defining a length is not required, but the default is 1. VARCHAR(M) − A variable-length string between 1 and 255 characters in length. For example, VARCHAR(25). You must define a length when creating a VARCHAR field. BLOB or TEXT − A ﬁeld with a maximum length of 65535 characters. BLOBs are "Binary Large Objects" and are used to store large amounts of binary data, such as images or other types of files. Fields defined as TEXT also hold large amounts of data. The difference between the two is that the sorts and comparisons on the stored data are case sensitive on BLOBs and are not case sensitive in TEXT fields. You do not specify a length with BLOB or TEXT. Common String Types BLOB or TEXT VARCHAR(M) CHAR(M) ENUM
-\end{itemize}
-\subsection{\texttt{TEXT}}
-\begin{itemize}
-\item 用途：长文本，不区分大小写
-\item 出处：`S7\_practice\_db.sql`（练习脚本，无页码）
-\item SQL 示例：
-\begin{lstlisting}
-CREATE TABLE customers_raw (
- customer_id INT PRIMARY KEY,
- full_name VARCHAR(60),
- email VARCHAR(80),
- city VARCHAR(40),
- phone VARCHAR(25),
- signup_date VARCHAR(20), -- text! mostly DD/MM/YYYY
- last_login_unix INT -- Unix timestamp (seconds since 1970-01-01 UTC)
-)
-\end{lstlisting}
-\item 出处：`DDL.pdf`，第 17 页（完整知识点块）
-\item 知识点：Common String Types 17 CHAR(M) − A ﬁxed-length string between 1 and 255 characters in length (for example CHAR(5)), right-padded with spaces to the specified length when stored. Defining a length is not required, but the default is 1. VARCHAR(M) − A variable-length string between 1 and 255 characters in length. For example, VARCHAR(25). You must define a length when creating a VARCHAR field. BLOB or TEXT − A ﬁeld with a maximum length of 65535 characters. BLOBs are "Binary Large Objects" and are used to store large amounts of binary data, such as images or other types of files. Fields defined as TEXT also hold large amounts of data. The difference between the two is that the sorts and comparisons on the stored data are case sensitive on BLOBs and are not case sensitive in TEXT fields. You do not specify a length with BLOB or TEXT. Common String Types BLOB or TEXT VARCHAR(M) CHAR(M) ENUM
-\end{itemize}
-\subsection{\texttt{ENUM('a','b',...)}}
-\begin{itemize}
-\item 用途：枚举，取值只能是列表项或 NULL
-\item 出处：`DDL.pdf`，第 17 页（完整知识点块）
-\item 知识点：Common String Types 17 CHAR(M) − A ﬁxed-length string between 1 and 255 characters in length (for example CHAR(5)), right-padded with spaces to the specified length when stored. Defining a length is not required, but the default is 1. VARCHAR(M) − A variable-length string between 1 and 255 characters in length. For example, VARCHAR(25). You must define a length when creating a VARCHAR field. BLOB or TEXT − A ﬁeld with a maximum length of 65535 characters. BLOBs are "Binary Large Objects" and are used to store large amounts of binary data, such as images or other types of files. Fields defined as TEXT also hold large amounts of data. The difference between the two is that the sorts and comparisons on the stored data are case sensitive on BLOBs and are not case sensitive in TEXT fields. You do not specify a length with BLOB or TEXT. Common String Types BLOB or TEXT VARCHAR(M) CHAR(M) ENUM
-\item 出处：`1. Class excercise nested queries (Q\&A).docx`（练习题文档：参考答案汇总 / 建表脚本）
-\item SQL 示例：
-\begin{lstlisting}
-SQL Script copy:
--- Create Database
-CREATE DATABASE FCI_Institute;
-USE FCI_Institute;
--- Table 1: Students information
-CREATE TABLE Students (
-student_id INT PRIMARY KEY AUTO_INCREMENT,
-student_code VARCHAR(20) UNIQUE NOT NULL,
-full_name VARCHAR(100) NOT NULL,
-gender ENUM('Male', 'Female'),
-date_of_birth DATE,
-nationality VARCHAR(50),
-id_number VARCHAR(18) UNIQUE,
-wechat_id VARCHAR(50),
-phone_number VARCHAR(20),
-enrollment_date DATE,
-current_level ENUM('A1', 'A2', 'B1', 'B2', 'C1')
-);
--- Table 2: Courses information
-CREATE TABLE Courses (
-course_id INT PRIMARY KEY AUTO_INCREMENT,
-course_code VARCHAR(20) UNIQUE NOT NULL,
-course_name VARCHAR(100) NOT NULL,
-language_level ENUM('A1', 'A2', 'B1', 'B2', 'C1'),
-course_hours INT,
-fee_amount DECIMAL(10,2),
-start_date DATE,
-end_date DATE,
-schedule_info VARCHAR(100),
-max_capacity INT,
-is_active BOOLEAN DEFAULT TRUE
-);
--- Table 3: Instructors information
-CREATE TABLE Instructors (
-instructor_id INT PRIMARY KEY AUTO_INCREMENT,
-employee_code VARCHAR(20) UNIQUE NOT NULL,
-full_name VARCHAR(100) NOT NULL,
-nationality VARCHAR(50),
-specialization VARCHAR(100),
-hire_date DATE,
-phone_number VARCHAR(20),
-email VARCHAR(100),
-monthly_salary DECIMAL(10,2), …
-\end{lstlisting}
-\end{itemize}
-\subsection{\texttt{DATE}}
-\begin{itemize}
-\item 用途：日期 `YYYY-MM-DD`
-\item 出处：`S7\_practice\_db.sql`（练习脚本，无页码）
-\item SQL 示例：
-\begin{lstlisting}
-CREATE TABLE customers_raw (
- customer_id INT PRIMARY KEY,
- full_name VARCHAR(60),
- email VARCHAR(80),
- city VARCHAR(40),
- phone VARCHAR(25),
- signup_date VARCHAR(20), -- text! mostly DD/MM/YYYY
- last_login_unix INT -- Unix timestamp (seconds since 1970-01-01 UTC)
-)
-\end{lstlisting}
-\item 出处：`Advanced-Data Manipulation 1.pdf`，第 6 页（完整知识点块）
-\item 知识点：SQL 分支细分 组织 组织 常用命令 目的 分支 INSERT, UPDATE, DELETEModify, insert, or delete data within a table.DML (Data Manipulation Language) SELECT 从数据库中检索数据
-\item 知识点：DQL（数据查询语言）CREATE, ALTER, DROPDefine or modify database 结构（例如表、索引）
-\item 知识点：DDL（数据定义语言）
-\item 出处：`1. Class excercise nested queries (Q\&A).docx`（练习题文档，题目 + 参考答案）
-\item 知识点：问题 1：单值子查询 Task: Find students who enrolled after the earliest enrollment date in the system. 预期输出：在第一个学生之后注册的学生的学生代码、姓名和注册日期
-\item 出处：`1. Class excercise nested queries (Q\&A).docx`（练习题文档，题目 + 参考答案）
-\item SQL 示例：
-\begin{lstlisting}
-SELECT student_code, full_name, enrollment_date
-FROM Students
-WHERE enrollment_date > (SELECT MIN(enrollment_date) FROM Students);
-\end{lstlisting}
-\item 出处：`Question\_with\_Answers-2025mid\_term\_SET\_A(updated).docx`，第 17 题（题干选项 + 正确答案）
-\item 知识点：17. 哪个键唯一标识表中的每条记录？ A) Foreign key B) Primary key C) Candidate key D) Alternate key
-\item 正确答案：B) Primary key
-\end{itemize}
-\subsection{\texttt{DATETIME}}
-\begin{itemize}
-\item 用途：日期时间 `YYYY-MM-DD HH:MM:SS`
-\item 出处：`DDL.pdf`，第 19 页（完整知识点块）
-\item 知识点：Common Date and Time Types 19 DATE − A date in YYYY-MM-DD format, between 1000-01-01 and 9999- 12-31. For example, December 30th, 1973 would be stored as 1973-12- 30. DATETIME − A date and Ɵme combinaƟon in YYYY-MM-DD HH:MM:SS format, between 1000-01-01 00:00:00 and 9999-12-31 23:59:59. For example, 3:30 in the afternoon on December 30th, 1973 would be stored as 1973-12-30 15:30:00. TIMESTAMP − A Ɵmestamp between midnight, January 1st, 1970 and sometime in 2037. This looks like the previous DATETIME format, only without the hyphens between numbers
-\item 知识点：3:30 in the afternoon on December 30th, 1973, would be stored as 19731230153000 ( YYYYMMDDHHMMSS ). Common Date and Time Types TIMESTAMP DATETIME DATE TIME YEAR(M)
-\end{itemize}
-\subsection{\texttt{TIMESTAMP}}
-\begin{itemize}
-\item 用途：时间戳（1970-01-01 UTC 起）
-\item 出处：`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）
-\item SQL 示例：
-\begin{lstlisting}
-SELECT most_rated.movieId, Nb_ratings, tag, userId, timestamp
- FROM tags
- RIGHT JOIN (SELECT movieId, COUNT(rating) AS Nb_ratings FROM ratings
- GROUP BY movieId ORDER BY Nb_ratings DESC LIMIT 5) AS most_rated
- ON tags.movieId = most_rated.movieId
-\end{lstlisting}
-\item 出处：`DDL.pdf`，第 19 页（完整知识点块）
-\item 知识点：Common Date and Time Types 19 DATE − A date in YYYY-MM-DD format, between 1000-01-01 and 9999- 12-31. For example, December 30th, 1973 would be stored as 1973-12- 30. DATETIME − A date and Ɵme combinaƟon in YYYY-MM-DD HH:MM:SS format, between 1000-01-01 00:00:00 and 9999-12-31 23:59:59. For example, 3:30 in the afternoon on December 30th, 1973 would be stored as 1973-12-30 15:30:00. TIMESTAMP − A Ɵmestamp between midnight, January 1st, 1970 and sometime in 2037. This looks like the previous DATETIME format, only without the hyphens between numbers
-\item 知识点：3:30 in the afternoon on December 30th, 1973, would be stored as 19731230153000 ( YYYYMMDDHHMMSS ). Common Date and Time Types TIMESTAMP DATETIME DATE TIME YEAR(M)
-\item 出处：`Question\_with\_Answers-2025mid\_term\_SET\_A(updated).docx`，第 36 题（题干选项 + 正确答案）
-\item 知识点：36. What will: SELECT CURDATE() return? A) Current time B) Current date C) Current timestamp D) Current year
-\item 正确答案：B) Current date
-\end{itemize}
-\subsection{\texttt{TIME}}
-\begin{itemize}
-\item 用途：时间 `HH:MM:SS`
-\item 出处：`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）
-\item SQL 示例：
-\begin{lstlisting}
-SELECT most_rated.movieId, Nb_ratings, tag, userId, timestamp
- FROM tags
- RIGHT JOIN (SELECT movieId, COUNT(rating) AS Nb_ratings FROM ratings
- GROUP BY movieId ORDER BY Nb_ratings DESC LIMIT 5) AS most_rated
- ON tags.movieId = most_rated.movieId
-\end{lstlisting}
-\item 出处：`Advanced-Data Manipulation 1.pdf`，第 17 页（完整知识点块）
-\item 知识点：DML - 数据操作语言 17 MySQL JOINS 与 SELECT 语句一起使用
-\item 知识点：它用于从多个表中检索数据
-\item 知识点：每当您需要从两个或多个表中获取记录时就会执行它
-\item 知识点：MySQL 连接共有三种类型： 1. MySQL INNER JOIN (or sometimes called simple join) 2. MySQL LEFT OUTER JOIN (or sometimes called LEFT JOIN) 3. MySQL RIGHT OUTER JOIN (or sometimes called RIGHT JOIN) MySQL joins MySQL RIGHT OUTER JOIN MySQL LEFT OUTER JOIN MySQL INNER JOIN
-\item 出处：`Group Activity 2 – Design to SQL Workshop(1).docx`（练习题文档：场景说明）
-\item 知识点：Group Activity 2 – Build the FCI Database (Simple SQL) 案例：上海中法国际教育中心 (FCI) 章节：用 SQL 建表 格式：团队活动（5 名学生） 时间：45 分钟 SQL you will use: CREATE DATABASE, USE, CREATE TABLE, ALTER TABLE (only to fix mistakes), INSERT INTO ... VALUES Not yet: SELECT, JOIN, UPDATE, DELETE Input: Your team's design sheet from the Group Activity 1 exercise (entities, columns, keys) 输出：teamname\_activity2.sql + 此表填写 规则：直到 H 部分才能看到模板文件
-\item 知识点：先构建，稍后比较
-\item 知识点：A 部分 - 检查您的设计表 Open your Group Activity 1 design sheet. As a team, look at it and answer: A1
-\item 知识点：您的设计有多少张桌子？ \_\_\_\_\_\_ A2
-\item 知识点：大声朗读每张表格
-\item 知识点：每个表是否都有：A3. Which table is your most important one? (usually Students, Courses, or the enrollment table) B 部分 – 创建数据库 B1
-\item 知识点：输入并运行：sql CREATE DATABASE FCI\_Institute
-\item 知识点：USE FCI\_Institute
-\item 知识点：B2
-\item 知识点：运行没有错误吗？是 否 — 写出错误：\_\_\_\_\_\_\_\_\_\_\_\_\_\_ C 部分 – 按顺序列出表 If a table uses an ID from another table, the other table must be created first. 按照创建表的顺序编写表： D 部分 – 选择类型和键 仅使用这些简单类型： 每个表都需要： □ 主键 □ One UNIQUE column (like student\_code) □ 列名中没有空格 Example shape (use your own table names and columns): CREATE TABLE Students ( student\_id int, student\_code varchar(20), full\_name varchar(100), nationality varchar(50), phone\_number varchar(20), current\_level varchar(5), PRIMARY KEY (student\_id) …
-\item 出处：`Question\_with\_Answers-2025mid\_term\_SET\_A(updated).docx`，第 36 题（题干选项 + 正确答案）
-\item 知识点：36. What will: SELECT CURDATE() return? A) Current time B) Current date C) Current timestamp D) Current year
-\item 正确答案：B) Current date
-\end{itemize}
-\subsection{\texttt{YEAR}}
-\begin{itemize}
-\item 用途：年份（两位或四位）
-\item 出处：`DDL.pdf`，第 19 页（完整知识点块）
-\item 知识点：Common Date and Time Types 19 DATE − A date in YYYY-MM-DD format, between 1000-01-01 and 9999- 12-31. For example, December 30th, 1973 would be stored as 1973-12- 30. DATETIME − A date and Ɵme combinaƟon in YYYY-MM-DD HH:MM:SS format, between 1000-01-01 00:00:00 and 9999-12-31 23:59:59. For example, 3:30 in the afternoon on December 30th, 1973 would be stored as 1973-12-30 15:30:00. TIMESTAMP − A Ɵmestamp between midnight, January 1st, 1970 and sometime in 2037. This looks like the previous DATETIME format, only without the hyphens between numbers
-\item 知识点：3:30 in the afternoon on December 30th, 1973, would be stored as 19731230153000 ( YYYYMMDDHHMMSS ). Common Date and Time Types TIMESTAMP DATETIME DATE TIME YEAR(M)
-\item 出处：`Question\_with\_Answers-2025mid\_term\_SET\_A(updated).docx`，第 36 题（题干选项 + 正确答案）
-\item 知识点：36. What will: SELECT CURDATE() return? A) Current time B) Current date C) Current timestamp D) Current year
-\item 正确答案：B) Current date
-\end{itemize}
-\section{15. 其他语法元素}
+\section{其他语法元素}
 \subsection{\texttt{NULL 字面量}}
 \begin{itemize}
 \item 出处：`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）
