@@ -1,0 +1,10 @@
+# 本地提取与临时文件，不入库
+_extract/
+*.pyc
+__pycache__/
+
+# 超大文件：超过 GitHub 100MB 单文件限制，不纳入仓库
+lesson/HIT SQL Db.sql
+
+# macOS 垃圾文件
+.DS_Store
