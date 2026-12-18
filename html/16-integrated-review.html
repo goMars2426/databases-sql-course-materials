@@ -61,26 +61,30 @@ button:hover:not(:disabled) { border-color: var(--primary); color: var(--primary
 #joinResult { margin-top: 16px; }
 .example { border-top: 1px solid var(--line); padding-top: 14px; }
 .example:first-of-type { border-top: 0; padding-top: 0; }
+.keyword-preview { opacity: .72; }
+.keyword-preview td { color: #475569; }
+.gap-details { margin-top: 10px; border: 1px dashed var(--line); border-radius: 14px; padding: 10px 14px; background: #f8fafc; }
+.gap-details summary { cursor: pointer; color: #475569; }
+.source-appendix { margin-top: 18px; }
+.source-appendix summary h2 { display: inline; font-size: 1.15rem; }
+.source-appendix ul { margin: 12px 0 0 18px; padding: 0; }
 .footer-links { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
 @media (max-width: 760px) { .join-tables { grid-template-columns: 1fr; } .wrap { padding: 16px; } }
 </style></head>
-<body><div class='wrap'><header class='hero'><h1>综合复习与后置综合题</h1><p>本页放在 15 章学完后做综合练习；题目会在前面相关概念都学过后出现，避免一上来就碰到没讲过的语法。</p></header>
+<body><div class='wrap'><header class='hero'><h1>综合复习与综合练习</h1><p>本页放在 15 章学完后做综合练习；题目会在前面相关概念都学过后出现，避免一上来就碰到没讲过的语法。</p></header>
 <nav class='nav'><a href="01-data-types.html">1. 数据类型</a><a href="02-ddl.html">2. DDL — 数据库对象定义</a><a href="03-constraints.html">3. 表约束 Constraints</a><a href="04-dml.html">4. DML — 数据操纵语言</a><a href="05-dql-basics.html">5. DQL — 查询基础子句</a><a href="06-operators.html">6. 条件、比较与逻辑运算符</a><a href="07-aggregate.html">7. 聚合函数与分组</a><a href="08-joins.html">8. 表连接与结果合并</a><a href="09-subqueries.html">9. 子查询概念与写法</a><a href="10-numeric-functions.html">10. 数值函数</a><a href="11-string-functions.html">11. 字符串函数</a><a href="12-date-time-functions.html">12. 日期与时间函数</a><a href="13-conversion-null.html">13. 高级函数、类型转换与 NULL 处理</a><a href="14-tcl-dcl.html">14. TCL / DCL — 事务与权限</a><a href="15-other-syntax.html">15. 其他语法元素</a><a href='16-integrated-review.html'>综合复习</a></nav>
-<div class='card'><h2>布尔激活函数</h2><pre><code>const LEARNED = new Set(["c1", "c2", "c3", "c4", "c5", "c6", "c7", "c8", "c9", "c10", "c11", "c12", "c13", "c14", "c15"]);
-const isActivated = (question) => question.requires.every(id => LEARNED.has(id));
-const activeQuestions = ALL_QUESTIONS.filter(isActivated);</code></pre><p class='muted'>未激活题目不会出现在早章正式测验；生成器会把它自动分配到第一个满足全部前置条件的章节，若单章都不满足，则放入本综合复习页。</p></div>
-<div class='card quiz-card'><h2>综合测验</h2><div id='quizList'><section class='quiz-question'><h3>1. 期末综合项目：设计学生选课库表并选择类型与约束，插入和更新数据，完成分组聚合、表连接、子查询、字符串与日期清洗、NULL 处理，最后用事务保证一组写操作一起提交或回滚。该题需要全部主线章节前置条件。</h3><div class='muted'>激活条件：c1, c2, c3, c4, c5, c6, c7, c8, c9, c10, c11, c12, c13, c14, c15</div><div class='options'><button type='button' data-i='0'>A. 可以放在第 1 章作为入门题</button><button type='button' data-i='1'>B. 应在全部 15 章主线内容完成后，在综合复习页激活</button><button type='button' data-i='2'>C. 只属于 DDL 约束题</button><button type='button' data-i='3'>D. 只要学过 SELECT 就可以完成</button></div><div class='explanation hidden'></div></section></div></div>
+<div class='card quiz-card'><h2>综合测验</h2><div id='quizList'><section class='quiz-question'><h3>1. 期末综合项目：设计学生选课库表并选择类型与约束，插入和更新数据，完成分组聚合、表连接、子查询、字符串与日期清洗、NULL 处理，最后用事务保证一组写操作一起提交或回滚。该题需要全部主线章节内容。</h3><div class='options'><button type='button' data-i='0'>A. 可以放在第 1 章作为入门题</button><button type='button' data-i='1'>B. 应在全部 15 章主线内容完成后，在综合复习页练习</button><button type='button' data-i='2'>C. 只属于 DDL 约束题</button><button type='button' data-i='3'>D. 只要学过 SELECT 就可以完成</button></div><div class='explanation hidden'></div></section></div></div>
 <div class='footer-links'><a class='nav' href='15-other-syntax.html'>上一章</a><a class='nav' href='index.html'>返回目录</a></div>
 </div>
 <script>
-const QUESTIONS = [{"q": "期末综合项目：设计学生选课库表并选择类型与约束，插入和更新数据，完成分组聚合、表连接、子查询、字符串与日期清洗、NULL 处理，最后用事务保证一组写操作一起提交或回滚。该题需要全部主线章节前置条件。", "options": ["可以放在第 1 章作为入门题", "应在全部 15 章主线内容完成后，在综合复习页激活", "只属于 DDL 约束题", "只要学过 SELECT 就可以完成"], "answer": 1, "explain": "题目同时依赖类型、DDL、约束、DML、DQL、运算符、聚合、连接、子查询、函数、NULL 处理、TCL/DCL 等概念；requires 全部满足后才解锁。", "requires": ["c1", "c2", "c3", "c4", "c5", "c6", "c7", "c8", "c9", "c10", "c11", "c12", "c13", "c14", "c15"], "review": true}];
+const QUESTIONS = [{"q": "期末综合项目：设计学生选课库表并选择类型与约束，插入和更新数据，完成分组聚合、表连接、子查询、字符串与日期清洗、NULL 处理，最后用事务保证一组写操作一起提交或回滚。该题需要全部主线章节内容。", "options": ["可以放在第 1 章作为入门题", "应在全部 15 章主线内容完成后，在综合复习页练习", "只属于 DDL 约束题", "只要学过 SELECT 就可以完成"], "answer": 1, "explain": "题目同时依赖类型、DDL、约束、DML、DQL、运算符、聚合、连接、子查询、函数、NULL 处理、TCL/DCL 等概念，需要相关章节都学完后再做。"}];
 document.querySelectorAll('.quiz-question').forEach((card, idx) => {
   const q = QUESTIONS[idx];
   card.querySelectorAll('button').forEach(btn => btn.onclick = () => {
     const chosen = Number(btn.dataset.i);
     card.querySelectorAll('button').forEach((b, bi) => { b.disabled = true; if (bi === q.answer) b.classList.add('correct'); });
     if (chosen !== q.answer) btn.classList.add('wrong');
-    const ex = card.querySelector('.explanation'); ex.className='explanation'; ex.innerHTML = `<strong>解析：</strong>${q.explain}<br><span class='muted'>激活条件：${q.requires.join(', ')}</span>`;
+    const ex = card.querySelector('.explanation'); ex.className='explanation'; ex.innerHTML = `<strong>解析：</strong>${q.explain}`;
   });
 });
 </script></body></html>

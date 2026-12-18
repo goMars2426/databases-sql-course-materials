@@ -66,6 +66,13 @@ button:hover:not(:disabled) { border-color: var(--primary); color: var(--primary
 #joinResult { margin-top: 16px; }
 .example { border-top: 1px solid var(--line); padding-top: 14px; }
 .example:first-of-type { border-top: 0; padding-top: 0; }
+.keyword-preview { opacity: .72; }
+.keyword-preview td { color: #475569; }
+.gap-details { margin-top: 10px; border: 1px dashed var(--line); border-radius: 14px; padding: 10px 14px; background: #f8fafc; }
+.gap-details summary { cursor: pointer; color: #475569; }
+.source-appendix { margin-top: 18px; }
+.source-appendix summary h2 { display: inline; font-size: 1.15rem; }
+.source-appendix ul { margin: 12px 0 0 18px; padding: 0; }
 .footer-links { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
 @media (max-width: 760px) { .join-tables { grid-template-columns: 1fr; } .wrap { padding: 16px; } }
 </style>
@@ -77,9 +84,10 @@ button:hover:not(:disabled) { border-color: var(--primary); color: var(--primary
   <p class="boundary">本章复习前 14 章已出现内容；不引入新课程关键字。</p>
 </header>
 <nav class="nav"><a href="01-data-types.html">1. 数据类型</a><a href="02-ddl.html">2. DDL — 数据库对象定义</a><a href="03-constraints.html">3. 表约束 Constraints</a><a href="04-dml.html">4. DML — 数据操纵语言</a><a href="05-dql-basics.html">5. DQL — 查询基础子句</a><a href="06-operators.html">6. 条件、比较与逻辑运算符</a><a href="07-aggregate.html">7. 聚合函数与分组</a><a href="08-joins.html">8. 表连接与结果合并</a><a href="09-subqueries.html">9. 子查询概念与写法</a><a href="10-numeric-functions.html">10. 数值函数</a><a href="11-string-functions.html">11. 字符串函数</a><a href="12-date-time-functions.html">12. 日期与时间函数</a><a href="13-conversion-null.html">13. 高级函数、类型转换与 NULL 处理</a><a href="14-tcl-dcl.html">14. TCL / DCL — 事务与权限</a><a href="15-other-syntax.html">15. 其他语法元素</a><a href="16-integrated-review.html">综合复习</a></nav>
-<div class="card"><h2>本章节关键字与用途（每条配一个可运行小例子和结果）</h2><div class="table-wrap"><table><thead><tr><th>关键字 / 函数</th><th>层级</th><th>用途</th><th>可直接运行的小例子 / 运行结果</th><th>仓库溯源</th></tr></thead><tbody><tr><td><code>NULL 字面量</code></td><td>【实操】</td><td>表示缺失 / 未知值；判断只能用 `IS NULL`，不能用 `= NULL`</td><td><pre class="mini-code sql-code"><code>WHERE email IS NULL; -- 不能写 = NULL</code></pre><pre class="mini-code translate-code"><span class="translate-label">中文翻译</span><code>NULL 表示未知或缺失；判断某列是不是 NULL，必须用 IS NULL，不能用 = NULL。</code></pre><pre class="mini-code result-code"><span class="result-label">运行结果</span><code>这条不是独立完整查询，需要放进下方完整示例后运行；结果取决于已有表和已有数据。</code></pre></td><td><details class="source source-inline"><summary>仓库出处</summary><p>`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）</p></details></td></tr><tr><td><code>-- 单行注释</code></td><td>【实操】</td><td>脚本注释</td><td><pre class="mini-code sql-code"><code>-- 这是单行注释</code></pre><pre class="mini-code translate-code"><span class="translate-label">中文翻译</span><code>-- 后面的内容数据库不执行，只是写给人看的说明。</code></pre><pre class="mini-code result-code"><span class="result-label">运行结果</span><code>这条不是独立完整查询，需要放进下方完整示例后运行；结果取决于已有表和已有数据。</code></pre></td><td><details class="source source-inline"><summary>仓库出处</summary><p>`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）</p></details></td></tr><tr><td><code>/* ... */ 多行注释</code></td><td>【实操】</td><td>脚本块注释</td><td><pre class="mini-code sql-code"><code>/* 多行注释 */</code></pre><pre class="mini-code translate-code"><span class="translate-label">中文翻译</span><code>/* 和 */ 之间的内容数据库不执行；可以跨多行写说明。</code></pre><pre class="mini-code result-code"><span class="result-label">运行结果</span><code>这条不是独立完整查询，需要放进下方完整示例后运行；结果取决于已有表和已有数据。</code></pre></td><td><details class="source source-inline"><summary>仓库出处</summary><p>`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）</p></details></td></tr><tr><td><code>表别名 / 列别名</code></td><td>【实操】</td><td>`AS` 或直接省略，简化多表查询</td><td><pre class="mini-code sql-code"><code>SELECT s.student_id, s.student_name AS name FROM student AS s;</code></pre><pre class="mini-code translate-code"><span class="translate-label">中文翻译</span><code>student AS s 是给表起别名 s；student_name AS name 是给结果列起别名 name。</code></pre><pre class="mini-code result-code"><span class="result-label">运行结果</span><code>这条不是独立完整查询，需要放进下方完整示例后运行；结果取决于已有表和已有数据。</code></pre></td><td><details class="source source-inline"><summary>仓库出处</summary><p>`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）</p></details></td></tr><tr><td><code>SCHEMAS 面板刷新</code></td><td>【课件】</td><td>Workbench 中执行 DDL 后需刷新才能看到新库表</td><td><pre class="mini-code sql-code"><code>-- 执行 CREATE TABLE 后，在 Workbench 刷新 SCHEMAS 面板</code></pre><pre class="mini-code translate-code"><span class="translate-label">中文翻译</span><code>执行 CREATE TABLE 后，如果 Workbench 的 SCHEMAS 面板没显示新表，需要手动刷新面板；这不是 SQL 查询结果。</code></pre><pre class="mini-code result-code"><span class="result-label">运行结果</span><code>这条不是独立完整查询，需要放进下方完整示例后运行；结果取决于已有表和已有数据。</code></pre></td><td><details class="source source-inline"><summary>仓库出处</summary><p>仓库复习资料</p></details></td></tr></tbody></table></div></div>
+<div class="card"><h2>本章节关键字与 SQL 片段</h2><div class="table-wrap"><table><thead><tr><th>关键字 / 函数</th><th>层级</th><th>用途</th><th>SQL 片段 / 说明</th></tr></thead><tbody><tr><td><code>NULL 字面量</code></td><td>【实操】</td><td>表示缺失 / 未知值；判断只能用 `IS NULL`，不能用 `= NULL`</td><td><pre class="mini-code sql-code"><code>WHERE email IS NULL; -- 不能写 = NULL</code></pre><pre class="mini-code translate-code"><span class="translate-label">中文翻译</span><code>NULL 表示未知或缺失；判断某列是不是 NULL，必须用 IS NULL，不能用 = NULL。</code></pre></td></tr><tr><td><code>-- 单行注释</code></td><td>【实操】</td><td>脚本注释</td><td><pre class="mini-code sql-code"><code>-- 这是单行注释</code></pre><pre class="mini-code translate-code"><span class="translate-label">中文翻译</span><code>-- 后面的内容数据库不执行，只是写给人看的说明。</code></pre></td></tr><tr><td><code>/* ... */ 多行注释</code></td><td>【实操】</td><td>脚本块注释</td><td><pre class="mini-code sql-code"><code>/* 多行注释 */</code></pre><pre class="mini-code translate-code"><span class="translate-label">中文翻译</span><code>/* 和 */ 之间的内容数据库不执行；可以跨多行写说明。</code></pre></td></tr><tr><td><code>表别名 / 列别名</code></td><td>【实操】</td><td>`AS` 或直接省略，简化多表查询</td><td><pre class="mini-code sql-code"><code>SELECT s.student_id, s.student_name AS name FROM student AS s;</code></pre><pre class="mini-code translate-code"><span class="translate-label">中文翻译</span><code>student AS s 是给表起别名 s；student_name AS name 是给结果列起别名 name。</code></pre></td></tr><tr><td><code>SCHEMAS 面板刷新</code></td><td>【课件】</td><td>Workbench 中执行 DDL 后需刷新才能看到新库表</td><td><pre class="mini-code sql-code"><code>-- 执行 CREATE TABLE 后，在 Workbench 刷新 SCHEMAS 面板</code></pre><pre class="mini-code translate-code"><span class="translate-label">中文翻译</span><code>执行 CREATE TABLE 后，如果 Workbench 的 SCHEMAS 面板没显示新表，需要手动刷新面板；这不是 SQL 查询结果。</code></pre></td></tr></tbody></table></div></div>
 
-<div class="card"><h2>受控示例：例子在做什么、达成什么效果、边界在哪里</h2><section class="example"><h3>注释、别名和 NULL 判断（补充示例）</h3><pre><code>-- 这是单行注释：数据库不执行注释内容
+
+<div class="card"><h2>完整例子</h2><section class="example"><h3>注释、别名和 NULL 判断（补充示例）</h3><pre><code>-- 这是单行注释：数据库不执行注释内容
 /* 这是多行注释
    可以跨越多行说明 */
 SELECT s.student_id, s.student_name AS name -- 列别名
@@ -87,7 +95,7 @@ FROM student AS s; -- 表别名
 
 SELECT student_name
 FROM student
-WHERE email IS NULL; -- NULL 只能用 IS NULL 判断</code></pre><p class="sql-translation"><strong>中文翻译：</strong>前两条是注释：数据库不执行注释内容。查询里 s 是 student 表的别名，name 是 student_name 列的别名。最后一段查询邮箱为空的学生；NULL 只能用 IS NULL 判断。</p><p class="intent"><strong>这个例子在干什么：</strong>前两行是单行和多行注释，数据库不执行注释内容；第一段查询里 s 是 student 表别名，name 是 student_name 列别名；第二段查询邮箱为空的学生，强调 NULL 只能用 IS NULL 判断。</p><p class="effect"><strong>看完要抓住的重点：</strong>看完要记住：注释不参与 SQL 执行；表别名和列别名可以缩短名称、让结果更清楚；NULL 不是 0，也不是空字符串，判断空值必须写 IS NULL 或 IS NOT NULL。</p><p class="note">注释不参与执行；AS 或省略 AS 都可起别名；表别名在多表查询中缩短列前缀；Workbench 执行 DDL 后可能需要刷新 SCHEMAS 面板才能看到新库表。</p><p class="gap"><strong>边界提醒：这里没有覆盖到什么：</strong>这里只复习注释、别名和 NULL 判断。Workbench 版本差异、标识符引号、SQL_MODE、存储过程和触发器等课程没深入的内容，这次不展开。</p></section></div>
+WHERE email IS NULL; -- NULL 只能用 IS NULL 判断</code></pre><p class="sql-translation"><strong>中文翻译：</strong>前两条是注释：数据库不执行注释内容。查询里 s 是 student 表的别名，name 是 student_name 列的别名。最后一段查询邮箱为空的学生；NULL 只能用 IS NULL 判断。</p><p class="effect"><strong>重点：</strong>前两行是单行和多行注释，数据库不执行注释内容；第一段查询里 s 是 student 表别名，name 是 student_name 列别名；第二段查询邮箱为空的学生，强调 NULL 只能用 IS NULL 判断。 看完要记住：注释不参与 SQL 执行；表别名和列别名可以缩短名称、让结果更清楚；NULL 不是 0，也不是空字符串，判断空值必须写 IS NULL 或 IS NOT NULL。</p><p class="note"><strong>易错点：</strong>注释不参与执行；AS 或省略 AS 都可起别名；表别名在多表查询中缩短列前缀；Workbench 执行 DDL 后可能需要刷新 SCHEMAS 面板才能看到新库表。</p><details class="gap-details"><summary>本章没有展开什么</summary><p class="gap">这里只复习注释、别名和 NULL 判断。Workbench 版本差异、标识符引号、SQL_MODE、存储过程和触发器等课程没深入的内容，这次不展开。</p></details></section></div>
 
 <div class="card animation-card">
   <h2>动画图解：其他语法元素</h2>
@@ -122,18 +130,15 @@ renderAnim();
 
 
 <div class="card quiz-card">
-  <h2>章节测验（按前置条件激活）</h2>
-  <p class="muted">当前页面已掌握概念：<code>c1 c2 c3 c4 c5 c6 c7 c8 c9 c10 c11 c12 c13 c14 c15</code>。题目只有在 <code>requires</code> 全部满足时才会进入正式测验；综合题会自动推迟到满足条件的章节或综合复习页。</p>
+  <h2>章节测验</h2>
   <div id="quizList"></div>
 </div>
 <script>
-const LEARNED = new Set(["c1", "c2", "c3", "c4", "c5", "c6", "c7", "c8", "c9", "c10", "c11", "c12", "c13", "c14", "c15"]);
-const QUESTIONS = [{"q": "SQL 中的单行注释符号是？", "options": ["//", "--", "/*", "#!"], "answer": 1, "explain": "MySQL 单行注释使用 --；/* ... */ 是多行注释。", "requires": ["c15"]}, {"q": "表别名 student AS s 中的 s 主要用于？", "options": ["把表重命名为永久新表", "缩短查询中的表名前缀", "设置表默认值", "约束表只能保存 s 开头的学生"], "answer": 1, "explain": "表别名是查询范围内的临时别名，常用于简化多表列前缀。", "requires": ["c15"]}, {"q": "执行 CREATE TABLE 后 Workbench 中看不到新表，常见处理是？", "options": ["重启 MySQL 服务器", "刷新 SCHEMAS 面板", "把表名改成中文", "重新授予 SELECT 权限"], "answer": 1, "explain": "客户端面板可能缓存对象列表，DDL 后刷新 SCHEMAS 面板即可看到新库表。", "requires": ["c15"]}];
-function isActivated(q) { return q.requires.every(id => LEARNED.has(id)); }
+const QUESTIONS = [{"q": "SQL 中的单行注释符号是？", "options": ["//", "--", "/*", "#!"], "answer": 1, "explain": "MySQL 单行注释使用 --；/* ... */ 是多行注释。"}, {"q": "表别名 student AS s 中的 s 主要用于？", "options": ["把表重命名为永久新表", "缩短查询中的表名前缀", "设置表默认值", "约束表只能保存 s 开头的学生"], "answer": 1, "explain": "表别名是查询范围内的临时别名，常用于简化多表列前缀。"}, {"q": "执行 CREATE TABLE 后 Workbench 中看不到新表，常见处理是？", "options": ["重启 MySQL 服务器", "刷新 SCHEMAS 面板", "把表名改成中文", "重新授予 SELECT 权限"], "answer": 1, "explain": "客户端面板可能缓存对象列表，DDL 后刷新 SCHEMAS 面板即可看到新库表。"}];
 function renderQuiz() {
   const list = document.getElementById('quizList');
   list.innerHTML = '';
-  QUESTIONS.filter(isActivated).forEach((q, idx) => {
+  QUESTIONS.forEach((q, idx) => {
     const card = document.createElement('section');
     card.className = 'quiz-question';
     const options = q.options.map((opt, i) => `<button type="button" data-i="${i}">${String.fromCharCode(65+i)}. ${opt}</button>`).join('');
@@ -144,13 +149,14 @@ function renderQuiz() {
       if (chosen !== q.answer) btn.classList.add('wrong');
       const ex = card.querySelector('.explanation');
       ex.className = 'explanation';
-      ex.innerHTML = `<strong>解析：</strong>${q.explain}<br><span class="muted">激活条件：${q.requires.join(', ')}</span>`;
+      ex.innerHTML = `<strong>解析：</strong>${q.explain}`;
     });
     list.appendChild(card);
   });
 }
 renderQuiz();
 </script>
+<details class="card source-appendix"><summary><h2>资料来源（备课溯源，学习时可忽略）</h2></summary><ul><li><code>NULL 字面量</code><details class="source source-inline"><summary>仓库出处</summary><p>`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）</p></details></li><li><code>-- 单行注释</code><details class="source source-inline"><summary>仓库出处</summary><p>`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）</p></details></li><li><code>/* ... */ 多行注释</code><details class="source source-inline"><summary>仓库出处</summary><p>`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）</p></details></li><li><code>表别名 / 列别名</code><details class="source source-inline"><summary>仓库出处</summary><p>`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）</p></details></li><li><code>SCHEMAS 面板刷新</code><details class="source source-inline"><summary>仓库出处</summary><p>仓库复习资料</p></details></li></ul></details>
 <div class="footer-links">
   <a class="nav" href="14-tcl-dcl.html">上一章 / 返回目录</a>
   <a class="nav" href="16-integrated-review.html">下一章 / 综合复习</a>

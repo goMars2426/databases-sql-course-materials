@@ -853,4 +853,4 @@ lesson-repo/
 ## HTML 讲解版
 
 - 目录页：[`html/index.html`](./html/index.html)
-- 15 个章节 HTML 按学习顺序组织，包含受控示例、SVG/动画图解和按前置条件激活的测验；综合复习页见 [`html/16-integrated-review.html`](./html/16-integrated-review.html)。
+- 15 个章节 HTML 按学习顺序组织，包含完整例子、SVG/动画图解和章节测验；综合复习页见 [`html/16-integrated-review.html`](./html/16-integrated-review.html)。

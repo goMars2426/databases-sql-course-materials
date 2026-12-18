@@ -66,6 +66,13 @@ button:hover:not(:disabled) { border-color: var(--primary); color: var(--primary
 #joinResult { margin-top: 16px; }
 .example { border-top: 1px solid var(--line); padding-top: 14px; }
 .example:first-of-type { border-top: 0; padding-top: 0; }
+.keyword-preview { opacity: .72; }
+.keyword-preview td { color: #475569; }
+.gap-details { margin-top: 10px; border: 1px dashed var(--line); border-radius: 14px; padding: 10px 14px; background: #f8fafc; }
+.gap-details summary { cursor: pointer; color: #475569; }
+.source-appendix { margin-top: 18px; }
+.source-appendix summary h2 { display: inline; font-size: 1.15rem; }
+.source-appendix ul { margin: 12px 0 0 18px; padding: 0; }
 .footer-links { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
 @media (max-width: 760px) { .join-tables { grid-template-columns: 1fr; } .wrap { padding: 16px; } }
 </style>
@@ -77,9 +84,24 @@ button:hover:not(:disabled) { border-color: var(--primary); color: var(--primary
   <p class="boundary">本章使用第 5–6 章查询和条件；不提前写表连接、子查询或 CTE。</p>
 </header>
 <nav class="nav"><a href="01-data-types.html">1. 数据类型</a><a href="02-ddl.html">2. DDL — 数据库对象定义</a><a href="03-constraints.html">3. 表约束 Constraints</a><a href="04-dml.html">4. DML — 数据操纵语言</a><a href="05-dql-basics.html">5. DQL — 查询基础子句</a><a href="06-operators.html">6. 条件、比较与逻辑运算符</a><a href="07-aggregate.html">7. 聚合函数与分组</a><a href="08-joins.html">8. 表连接与结果合并</a><a href="09-subqueries.html">9. 子查询概念与写法</a><a href="10-numeric-functions.html">10. 数值函数</a><a href="11-string-functions.html">11. 字符串函数</a><a href="12-date-time-functions.html">12. 日期与时间函数</a><a href="13-conversion-null.html">13. 高级函数、类型转换与 NULL 处理</a><a href="14-tcl-dcl.html">14. TCL / DCL — 事务与权限</a><a href="15-other-syntax.html">15. 其他语法元素</a><a href="16-integrated-review.html">综合复习</a></nav>
-<div class="card"><h2>本章节关键字与用途（每条配一个可运行小例子和结果）</h2><div class="table-wrap"><table><thead><tr><th>关键字 / 函数</th><th>层级</th><th>用途</th><th>可直接运行的小例子 / 运行结果</th><th>仓库溯源</th></tr></thead><tbody><tr><td><code>COUNT(*)</code></td><td>【实操】</td><td>统计行数，不忽略 NULL</td><td><pre class="mini-code sql-code"><code>SELECT COUNT(*) FROM student;</code></pre><pre class="mini-code translate-code"><span class="translate-label">中文翻译</span><code>COUNT(*) 统计每组或结果里一共有多少行；它不忽略 NULL。</code></pre><pre class="mini-code result-code"><span class="result-label">运行结果</span><code>这条不是独立完整查询，需要放进下方完整示例后运行；结果取决于已有表和已有数据。</code></pre></td><td><details class="source source-inline"><summary>仓库出处</summary><p>`S7_practice_db.sql`（练习脚本，无页码）</p></details></td></tr><tr><td><code>COUNT(列)</code></td><td>【实操】</td><td>统计该列非 NULL 行数</td><td><pre class="mini-code sql-code"><code>SELECT COUNT(email) FROM student; -- 忽略 NULL</code></pre><pre class="mini-code translate-code"><span class="translate-label">中文翻译</span><code>COUNT(email) 统计 email 列非 NULL 的行数；NULL 不计入。</code></pre><pre class="mini-code result-code"><span class="result-label">运行结果</span><code>这条不是独立完整查询，需要放进下方完整示例后运行；结果取决于已有表和已有数据。</code></pre></td><td><details class="source source-inline"><summary>仓库出处</summary><p>`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）</p></details></td></tr><tr><td><code>SUM(列)</code></td><td>【实操】</td><td>数值列求和</td><td><pre class="mini-code sql-code"><code>SELECT SUM(score) FROM student;</code></pre><pre class="mini-code translate-code"><span class="translate-label">中文翻译</span><code>SUM(score) 把一组行里的 score 加总求和。</code></pre><pre class="mini-code result-code"><span class="result-label">运行结果</span><code>这条不是独立完整查询，需要放进下方完整示例后运行；结果取决于已有表和已有数据。</code></pre></td><td><details class="source source-inline"><summary>仓库出处</summary><p>`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）</p></details></td></tr><tr><td><code>AVG(列)</code></td><td>【实操】</td><td>数值列平均值</td><td><pre class="mini-code sql-code"><code>SELECT AVG(score) FROM student;</code></pre><pre class="mini-code translate-code"><span class="translate-label">中文翻译</span><code>AVG(score) 计算一组行里 score 的平均值。</code></pre><pre class="mini-code result-code"><span class="result-label">运行结果</span><code>这条不是独立完整查询，需要放进下方完整示例后运行；结果取决于已有表和已有数据。</code></pre></td><td><details class="source source-inline"><summary>仓库出处</summary><p>`subquery_practise.sql`（练习脚本，无页码）</p></details></td></tr><tr><td><code>MIN(列)</code></td><td>【课件】</td><td>列内最小值</td><td><pre class="mini-code sql-code"><code>SELECT MIN(score) FROM student;</code></pre><pre class="mini-code translate-code"><span class="translate-label">中文翻译</span><code>MIN(score) 找出一组行里 score 的最小值。</code></pre><pre class="mini-code result-code"><span class="result-label">运行结果</span><code>这条不是独立完整查询，需要放进下方完整示例后运行；结果取决于已有表和已有数据。</code></pre></td><td><details class="source source-inline"><summary>仓库出处</summary><p>`S7_practice_db.sql`（练习脚本，无页码）</p></details></td></tr><tr><td><code>MAX(列)</code></td><td>【实操】</td><td>列内最大值</td><td><pre class="mini-code sql-code"><code>SELECT MAX(score) FROM student;</code></pre><pre class="mini-code translate-code"><span class="translate-label">中文翻译</span><code>MAX(score) 找出一组行里 score 的最大值。</code></pre><pre class="mini-code result-code"><span class="result-label">运行结果</span><code>这条不是独立完整查询，需要放进下方完整示例后运行；结果取决于已有表和已有数据。</code></pre></td><td><details class="source source-inline"><summary>仓库出处</summary><p>`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）</p></details></td></tr><tr><td><code>ROUND(数值, 位数)</code></td><td>【实操】</td><td>四舍五入到指定小数位</td><td><pre class="mini-code sql-code"><code>SELECT ROUND(AVG(score), 2);</code></pre><pre class="mini-code translate-code"><span class="translate-label">中文翻译</span><code>ROUND(AVG(score), 2) 表示先求平均分，再把结果保留 2 位小数。</code></pre><pre class="mini-code result-code"><span class="result-label">运行结果</span><code>这条不是独立完整查询，需要放进下方完整示例后运行；结果取决于已有表和已有数据。</code></pre></td><td><details class="source source-inline"><summary>仓库出处</summary><p>`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）</p></details></td></tr><tr><td><code>MOD(a,b)</code></td><td>【课件】</td><td>取模，同 `a % b`</td><td><pre class="mini-code sql-code"><code>SELECT MOD(student_id, 2);</code></pre><pre class="mini-code translate-code"><span class="translate-label">中文翻译</span><code>MOD(student_id, 2) 表示把 student_id 除以 2，取余数；余数可用来判断奇偶。</code></pre><pre class="mini-code result-code"><span class="result-label">运行结果</span><code>这条不是独立完整查询，需要放进下方完整示例后运行；结果取决于已有表和已有数据。</code></pre></td><td><details class="source source-inline"><summary>仓库出处</summary><p>`Advanced-Data Manipulation 1.pdf`，第 5 页（完整知识点块）</p></details></td></tr></tbody></table></div></div>
+<div class="card"><h2>本章节关键字与 SQL 片段</h2><div class="table-wrap"><table><thead><tr><th>关键字 / 函数</th><th>层级</th><th>用途</th><th>SQL 片段 / 说明</th></tr></thead><tbody><tr><td><code>COUNT(*)</code></td><td>【实操】</td><td>统计行数，不忽略 NULL</td><td><pre class="mini-code sql-code"><code>SELECT COUNT(*) FROM student;</code></pre><pre class="mini-code translate-code"><span class="translate-label">中文翻译</span><code>COUNT(*) 统计每组或结果里一共有多少行；它不忽略 NULL。</code></pre></td></tr><tr><td><code>COUNT(列)</code></td><td>【实操】</td><td>统计该列非 NULL 行数</td><td><pre class="mini-code sql-code"><code>SELECT COUNT(email) FROM student; -- 忽略 NULL</code></pre><pre class="mini-code translate-code"><span class="translate-label">中文翻译</span><code>COUNT(email) 统计 email 列非 NULL 的行数；NULL 不计入。</code></pre></td></tr><tr><td><code>SUM(列)</code></td><td>【实操】</td><td>数值列求和</td><td><pre class="mini-code sql-code"><code>SELECT SUM(score) FROM student;</code></pre><pre class="mini-code translate-code"><span class="translate-label">中文翻译</span><code>SUM(score) 把一组行里的 score 加总求和。</code></pre></td></tr><tr><td><code>AVG(列)</code></td><td>【实操】</td><td>数值列平均值</td><td><pre class="mini-code sql-code"><code>SELECT AVG(score) FROM student;</code></pre><pre class="mini-code translate-code"><span class="translate-label">中文翻译</span><code>AVG(score) 计算一组行里 score 的平均值。</code></pre></td></tr><tr><td><code>MIN(列)</code></td><td>【课件】</td><td>列内最小值</td><td><pre class="mini-code sql-code"><code>SELECT MIN(score) FROM student;</code></pre><pre class="mini-code translate-code"><span class="translate-label">中文翻译</span><code>MIN(score) 找出一组行里 score 的最小值。</code></pre></td></tr><tr><td><code>MAX(列)</code></td><td>【实操】</td><td>列内最大值</td><td><pre class="mini-code sql-code"><code>SELECT MAX(score) FROM student;</code></pre><pre class="mini-code translate-code"><span class="translate-label">中文翻译</span><code>MAX(score) 找出一组行里 score 的最大值。</code></pre></td></tr><tr><td><code>ROUND(数值, 位数)</code></td><td>【实操】</td><td>四舍五入到指定小数位</td><td><pre class="mini-code sql-code"><code>SELECT ROUND(AVG(score), 2);</code></pre><pre class="mini-code translate-code"><span class="translate-label">中文翻译</span><code>ROUND(AVG(score), 2) 表示先求平均分，再把结果保留 2 位小数。</code></pre></td></tr><tr><td><code>MOD(a,b)</code></td><td>【课件】</td><td>取模，同 `a % b`</td><td><pre class="mini-code sql-code"><code>SELECT MOD(student_id, 2);</code></pre><pre class="mini-code translate-code"><span class="translate-label">中文翻译</span><code>MOD(student_id, 2) 表示把 student_id 除以 2，取余数；余数可用来判断奇偶。</code></pre></td></tr></tbody></table></div></div>
 
-<div class="card"><h2>受控示例：例子在做什么、达成什么效果、边界在哪里</h2><section class="example"><h3>分组聚合与 HAVING（补充示例）</h3><pre><code>SELECT birth_year,
+
+<div class="card sample-data">
+  <h2>本章示例使用的最小 student 表</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>student_id</th><th>student_name</th><th>mentor_id</th><th>email</th><th>birth_year</th><th>score</th><th>city</th></tr></thead>
+    <tbody><tr><td>1</td><td>Alice</td><td>2</td><td>alice@example.com</td><td>2004</td><td>88</td><td>Beijing</td></tr><tr><td>2</td><td>Bob</td><td><span class="null-cell">NULL</span></td><td><span class="null-cell">NULL</span></td><td>2003</td><td>72</td><td>Tianjin</td></tr><tr><td>3</td><td>Carol</td><td>1</td><td>carol@example.com</td><td>2004</td><td>91</td><td>Beijing</td></tr><tr><td>4</td><td>David</td><td>2</td><td>david@example.com</td><td>2005</td><td>65</td><td>Harbin</td></tr></tbody>
+  </table></div>
+  <details class="gap-details"><summary>对应测试数据 SQL（列名按自己的表结构调整）</summary><pre><code>INSERT INTO student
+  (student_id, student_name, mentor_id, email, birth_year, score, city)
+VALUES
+  (1, &#x27;Alice&#x27;, 2, &#x27;alice@example.com&#x27;, 2004, 88, &#x27;Beijing&#x27;),
+  (2, &#x27;Bob&#x27;, NULL, NULL, 2003, 72, &#x27;Tianjin&#x27;),
+  (3, &#x27;Carol&#x27;, 1, &#x27;carol@example.com&#x27;, 2004, 91, &#x27;Beijing&#x27;),
+  (4, &#x27;David&#x27;, 2, &#x27;david@example.com&#x27;, 2005, 65, &#x27;Harbin&#x27;);</code></pre></details>
+</div>
+<div class="card"><h2>完整例子</h2><section class="example"><h3>分组聚合与 HAVING（补充示例）</h3><pre><code>SELECT birth_year,
        COUNT(*)        AS student_count,
        AVG(score)      AS avg_score,
        MAX(score)      AS max_score,
@@ -89,13 +111,13 @@ FROM student
 WHERE score IS NOT NULL
 GROUP BY birth_year
 HAVING COUNT(*) &gt; 1
-ORDER BY avg_score DESC;</code></pre><p class="sql-translation"><strong>中文翻译：</strong>从 student 表先排除分数为空的行；再按 birth_year 分组；每组统计人数、平均分、最高分、最低分，并把平均分保留 2 位小数；HAVING 只保留人数大于 1 的组；最后按平均分从高到低排序。</p><p class="intent"><strong>这个例子在干什么：</strong>这条 SQL 先用 WHERE score IS NOT NULL 排除分数为空的行，再按 birth_year 分组；每组统计人数、平均分、最高分、最低分，并把平均分保留 2 位小数。HAVING COUNT(*) &gt; 1 只保留人数大于 1 的年份组，最后按平均分倒序排列。</p><p class="effect"><strong>看完要抓住的重点：</strong>看完要分清：WHERE 是分组前筛选原始行，HAVING 是分组后筛选组；COUNT(*) 统计行数且不忽略 NULL，COUNT(列) 会忽略该列 NULL；GROUP BY 之后，SELECT 里的非聚合列通常也要出现在 GROUP BY 中。</p><p class="note">COUNT(*) 统计行数，不忽略 NULL；COUNT(列) 统计该列非 NULL 行数。WHERE 在分组前过滤行，HAVING 在分组后过滤组。</p><p class="gap"><strong>边界提醒：这里没有覆盖到什么：</strong>这里只讲分组和常见聚合。复杂聚合表达式、哪些列能分组、NULL 对平均值和计数的影响，以及报表排序和性能，这次没有展开。</p></section><section class="example"><h3>算术与取模在聚合筛选中的使用（补充示例）</h3><pre><code>SELECT birth_year,
+ORDER BY avg_score DESC;</code></pre><p class="sql-translation"><strong>中文翻译：</strong>从 student 表先排除分数为空的行；再按 birth_year 分组；每组统计人数、平均分、最高分、最低分，并把平均分保留 2 位小数；HAVING 只保留人数大于 1 的组；最后按平均分从高到低排序。</p><p class="effect"><strong>重点：</strong>这条 SQL 先用 WHERE score IS NOT NULL 排除分数为空的行，再按 birth_year 分组；每组统计人数、平均分、最高分、最低分，并把平均分保留 2 位小数。HAVING COUNT(*) &gt; 1 只保留人数大于 1 的年份组，最后按平均分倒序排列。 看完要分清：WHERE 是分组前筛选原始行，HAVING 是分组后筛选组；COUNT(*) 统计行数且不忽略 NULL，COUNT(列) 会忽略该列 NULL；GROUP BY 之后，SELECT 里的非聚合列通常也要出现在 GROUP BY 中。</p><p class="note"><strong>易错点：</strong>COUNT(*) 统计行数，不忽略 NULL；COUNT(列) 统计该列非 NULL 行数。WHERE 在分组前过滤行，HAVING 在分组后过滤组。</p><details class="gap-details"><summary>本章没有展开什么</summary><p class="gap">这里只讲分组和常见聚合。复杂聚合表达式、哪些列能分组、NULL 对平均值和计数的影响，以及报表排序和性能，这次没有展开。</p></details></section><section class="example"><h3>算术与取模在聚合筛选中的使用（补充示例）</h3><pre><code>SELECT birth_year,
        COUNT(*) AS student_count,
        SUM(score) AS total_score,
        MOD(student_id, 2) AS id_is_odd_remainder
 FROM student
 GROUP BY birth_year, student_id
-HAVING COUNT(*) DIV 1 &gt; 0;</code></pre><p class="sql-translation"><strong>中文翻译：</strong>按 birth_year 和 student_id 分组，统计人数和分数总和；MOD(student_id, 2) 计算编号除以 2 的余数；HAVING COUNT(*) DIV 1 &gt; 0 是分组后保留非空组的写法。</p><p class="intent"><strong>这个例子在干什么：</strong>这条按 birth_year 和 student_id 分组，统计每组人数、分数总和，并用 MOD(student_id, 2) 计算编号除以 2 的余数；HAVING COUNT(*) DIV 1 &gt; 0 是分组后保留至少有一行的组。重点看算术函数怎样和聚合函数一起出现在分组结果、筛选条件里。</p><p class="effect"><strong>看完要抓住的重点：</strong>看完要记住：DIV 是整数除法，MOD 或 % 用来取余数；聚合函数回答“这一组汇总后是什么”，不要把聚合列和没有分组、也没有聚合的普通列随意混在一起。</p><p class="note">DIV 是整数除法，MOD 或 % 取余数；聚合结果用于汇总，不应该在没有 GROUP BY 的列上随意搭配非聚合列。</p><p class="gap"><strong>边界提醒：这里没有覆盖到什么：</strong>这里只讲分组和常见聚合。复杂聚合表达式、哪些列能分组、NULL 对平均值和计数的影响，以及报表排序和性能，这次没有展开。</p></section></div>
+HAVING COUNT(*) DIV 1 &gt; 0;</code></pre><p class="sql-translation"><strong>中文翻译：</strong>按 birth_year 和 student_id 分组，统计人数和分数总和；MOD(student_id, 2) 计算编号除以 2 的余数；HAVING COUNT(*) DIV 1 &gt; 0 是分组后保留非空组的写法。</p><p class="effect"><strong>重点：</strong>这条按 birth_year 和 student_id 分组，统计每组人数、分数总和，并用 MOD(student_id, 2) 计算编号除以 2 的余数；HAVING COUNT(*) DIV 1 &gt; 0 是分组后保留至少有一行的组。重点看算术函数怎样和聚合函数一起出现在分组结果、筛选条件里。 看完要记住：DIV 是整数除法，MOD 或 % 用来取余数；聚合函数回答“这一组汇总后是什么”，不要把聚合列和没有分组、也没有聚合的普通列随意混在一起。</p><p class="note"><strong>易错点：</strong>DIV 是整数除法，MOD 或 % 取余数；聚合结果用于汇总，不应该在没有 GROUP BY 的列上随意搭配非聚合列。</p><details class="gap-details"><summary>本章没有展开什么</summary><p class="gap">这里只讲分组和常见聚合。复杂聚合表达式、哪些列能分组、NULL 对平均值和计数的影响，以及报表排序和性能，这次没有展开。</p></details></section></div>
 
 <div class="card animation-card">
   <h2>动画图解：聚合函数与分组</h2>
@@ -130,18 +152,15 @@ renderAnim();
 
 
 <div class="card quiz-card">
-  <h2>章节测验（按前置条件激活）</h2>
-  <p class="muted">当前页面已掌握概念：<code>c1 c2 c3 c4 c5 c6 c7</code>。题目只有在 <code>requires</code> 全部满足时才会进入正式测验；综合题会自动推迟到满足条件的章节或综合复习页。</p>
+  <h2>章节测验</h2>
   <div id="quizList"></div>
 </div>
 <script>
-const LEARNED = new Set(["c1", "c2", "c3", "c4", "c5", "c6", "c7"]);
-const QUESTIONS = [{"q": "COUNT(*) 和 COUNT(score) 的区别是？", "options": ["没有区别", "COUNT(*) 统计行数；COUNT(score) 只统计 score 非 NULL 的行", "COUNT(score) 统计所有行；COUNT(*) 忽略 NULL", "COUNT(*) 只能用于主键列"], "answer": 1, "explain": "COUNT(*) 不忽略 NULL；COUNT(列) 忽略该列为 NULL 的行。", "requires": ["c7"]}, {"q": "分组后要筛选 AVG(score) 大于 80 的组，应使用？", "options": ["WHERE AVG(score) > 80", "HAVING AVG(score) > 80", "ON AVG(score) > 80", "SET AVG(score) > 80"], "answer": 1, "explain": "聚合结果属于分组后结果，应用 HAVING；WHERE 不能在分组前直接筛选聚合结果。", "requires": ["c7"]}, {"q": "ROUND(19.876, 2) 的结果是？", "options": ["19.87", "19.88", "19.8", "20"], "answer": 1, "explain": "ROUND 把数值四舍五入到指定小数位；19.876 保留两位小数为 19.88。", "requires": ["c7"]}, {"q": "MOD(7, 3) 的结果是？", "options": ["2", "1", "3", "0"], "answer": 1, "explain": "MOD(a,b) 返回 a 除以 b 的余数；7 ÷ 3 余 1。", "requires": ["c7"]}];
-function isActivated(q) { return q.requires.every(id => LEARNED.has(id)); }
+const QUESTIONS = [{"q": "COUNT(*) 和 COUNT(score) 的区别是？", "options": ["没有区别", "COUNT(*) 统计行数；COUNT(score) 只统计 score 非 NULL 的行", "COUNT(score) 统计所有行；COUNT(*) 忽略 NULL", "COUNT(*) 只能用于主键列"], "answer": 1, "explain": "COUNT(*) 不忽略 NULL；COUNT(列) 忽略该列为 NULL 的行。"}, {"q": "分组后要筛选 AVG(score) 大于 80 的组，应使用？", "options": ["WHERE AVG(score) > 80", "HAVING AVG(score) > 80", "ON AVG(score) > 80", "SET AVG(score) > 80"], "answer": 1, "explain": "聚合结果属于分组后结果，应用 HAVING；WHERE 不能在分组前直接筛选聚合结果。"}, {"q": "ROUND(19.876, 2) 的结果是？", "options": ["19.87", "19.88", "19.8", "20"], "answer": 1, "explain": "ROUND 把数值四舍五入到指定小数位；19.876 保留两位小数为 19.88。"}, {"q": "MOD(7, 3) 的结果是？", "options": ["2", "1", "3", "0"], "answer": 1, "explain": "MOD(a,b) 返回 a 除以 b 的余数；7 ÷ 3 余 1。"}];
 function renderQuiz() {
   const list = document.getElementById('quizList');
   list.innerHTML = '';
-  QUESTIONS.filter(isActivated).forEach((q, idx) => {
+  QUESTIONS.forEach((q, idx) => {
     const card = document.createElement('section');
     card.className = 'quiz-question';
     const options = q.options.map((opt, i) => `<button type="button" data-i="${i}">${String.fromCharCode(65+i)}. ${opt}</button>`).join('');
@@ -152,13 +171,14 @@ function renderQuiz() {
       if (chosen !== q.answer) btn.classList.add('wrong');
       const ex = card.querySelector('.explanation');
       ex.className = 'explanation';
-      ex.innerHTML = `<strong>解析：</strong>${q.explain}<br><span class="muted">激活条件：${q.requires.join(', ')}</span>`;
+      ex.innerHTML = `<strong>解析：</strong>${q.explain}`;
     });
     list.appendChild(card);
   });
 }
 renderQuiz();
 </script>
+<details class="card source-appendix"><summary><h2>资料来源（备课溯源，学习时可忽略）</h2></summary><ul><li><code>COUNT(*)</code><details class="source source-inline"><summary>仓库出处</summary><p>`S7_practice_db.sql`（练习脚本，无页码）</p></details></li><li><code>COUNT(列)</code><details class="source source-inline"><summary>仓库出处</summary><p>`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）</p></details></li><li><code>SUM(列)</code><details class="source source-inline"><summary>仓库出处</summary><p>`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）</p></details></li><li><code>AVG(列)</code><details class="source source-inline"><summary>仓库出处</summary><p>`subquery_practise.sql`（练习脚本，无页码）</p></details></li><li><code>MIN(列)</code><details class="source source-inline"><summary>仓库出处</summary><p>`S7_practice_db.sql`（练习脚本，无页码）</p></details></li><li><code>MAX(列)</code><details class="source source-inline"><summary>仓库出处</summary><p>`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）</p></details></li><li><code>ROUND(数值, 位数)</code><details class="source source-inline"><summary>仓库出处</summary><p>`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）</p></details></li><li><code>MOD(a,b)</code><details class="source source-inline"><summary>仓库出处</summary><p>`Advanced-Data Manipulation 1.pdf`，第 5 页（完整知识点块）</p></details></li></ul></details>
 <div class="footer-links">
   <a class="nav" href="06-operators.html">上一章 / 返回目录</a>
   <a class="nav" href="08-joins.html">下一章 / 综合复习</a>

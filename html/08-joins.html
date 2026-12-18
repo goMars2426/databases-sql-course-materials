@@ -66,6 +66,13 @@ button:hover:not(:disabled) { border-color: var(--primary); color: var(--primary
 #joinResult { margin-top: 16px; }
 .example { border-top: 1px solid var(--line); padding-top: 14px; }
 .example:first-of-type { border-top: 0; padding-top: 0; }
+.keyword-preview { opacity: .72; }
+.keyword-preview td { color: #475569; }
+.gap-details { margin-top: 10px; border: 1px dashed var(--line); border-radius: 14px; padding: 10px 14px; background: #f8fafc; }
+.gap-details summary { cursor: pointer; color: #475569; }
+.source-appendix { margin-top: 18px; }
+.source-appendix summary h2 { display: inline; font-size: 1.15rem; }
+.source-appendix ul { margin: 12px 0 0 18px; padding: 0; }
 .footer-links { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
 @media (max-width: 760px) { .join-tables { grid-template-columns: 1fr; } .wrap { padding: 16px; } }
 </style>
@@ -77,9 +84,10 @@ button:hover:not(:disabled) { border-color: var(--primary); color: var(--primary
   <p class="boundary">本章使用第 5–7 章查询、条件和聚合；不提前写子查询、WITH、EXISTS、ANY、ALL。</p>
 </header>
 <nav class="nav"><a href="01-data-types.html">1. 数据类型</a><a href="02-ddl.html">2. DDL — 数据库对象定义</a><a href="03-constraints.html">3. 表约束 Constraints</a><a href="04-dml.html">4. DML — 数据操纵语言</a><a href="05-dql-basics.html">5. DQL — 查询基础子句</a><a href="06-operators.html">6. 条件、比较与逻辑运算符</a><a href="07-aggregate.html">7. 聚合函数与分组</a><a href="08-joins.html">8. 表连接与结果合并</a><a href="09-subqueries.html">9. 子查询概念与写法</a><a href="10-numeric-functions.html">10. 数值函数</a><a href="11-string-functions.html">11. 字符串函数</a><a href="12-date-time-functions.html">12. 日期与时间函数</a><a href="13-conversion-null.html">13. 高级函数、类型转换与 NULL 处理</a><a href="14-tcl-dcl.html">14. TCL / DCL — 事务与权限</a><a href="15-other-syntax.html">15. 其他语法元素</a><a href="16-integrated-review.html">综合复习</a></nav>
-<div class="card"><h2>本章节关键字与用途（每条配一个可运行小例子和结果）</h2><div class="table-wrap"><table><thead><tr><th>关键字 / 函数</th><th>层级</th><th>用途</th><th>可直接运行的小例子 / 运行结果</th><th>仓库溯源</th></tr></thead><tbody><tr><td><code>INNER JOIN</code></td><td>【实操】</td><td>内连接：只保留两表满足连接条件的行</td><td><pre class="mini-code sql-code"><code>FROM student s INNER JOIN enrollment e ON s.student_id = e.student_id</code></pre><pre class="mini-code translate-code"><span class="translate-label">中文翻译</span><code>把 student 和 enrollment 按 ON 条件匹配；只保留两边都能匹配上的行。</code></pre><pre class="mini-code result-code"><span class="result-label">运行结果</span><code>这条不是独立完整查询，需要放进下方完整示例后运行；结果取决于已有表和已有数据。</code></pre></td><td><details class="source source-inline"><summary>仓库出处</summary><p>`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）</p></details></td></tr><tr><td><code>LEFT JOIN</code></td><td>【实操】</td><td>左外连接：保留左表全部行，右表不匹配处为 NULL</td><td><pre class="mini-code sql-code"><code>FROM student s LEFT JOIN enrollment e ON s.student_id = e.student_id</code></pre><pre class="mini-code translate-code"><span class="translate-label">中文翻译</span><code>保留左表 student 的全部行；右表 enrollment 找不到匹配时，右表对应列填 NULL。</code></pre><pre class="mini-code result-code"><span class="result-label">运行结果</span><code>这条不是独立完整查询，需要放进下方完整示例后运行；结果取决于已有表和已有数据。</code></pre></td><td><details class="source source-inline"><summary>仓库出处</summary><p>`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）</p></details></td></tr><tr><td><code>RIGHT JOIN</code></td><td>【实操】</td><td>右外连接：保留右表全部行，左表不匹配处为 NULL</td><td><pre class="mini-code sql-code"><code>FROM student s RIGHT JOIN enrollment e ON s.student_id = e.student_id</code></pre><pre class="mini-code translate-code"><span class="translate-label">中文翻译</span><code>保留右表 enrollment 的全部行；左表 student 找不到匹配时，左表对应列填 NULL。</code></pre><pre class="mini-code result-code"><span class="result-label">运行结果</span><code>这条不是独立完整查询，需要放进下方完整示例后运行；结果取决于已有表和已有数据。</code></pre></td><td><details class="source source-inline"><summary>仓库出处</summary><p>`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）</p></details></td></tr><tr><td><code>FULL OUTER JOIN</code></td><td>【课件】</td><td>全外连接：保留两表全部行；MySQL 不直接支持，用 LEFT + UNION + RIGHT 模拟</td><td><pre class="mini-code sql-code"><code>-- MySQL 不直接支持；用 LEFT JOIN + UNION + RIGHT JOIN 模拟</code></pre><pre class="mini-code translate-code"><span class="translate-label">中文翻译</span><code>理论上保留左右两表全部行；MySQL 不直接支持，需要用 LEFT JOIN、UNION 和 RIGHT JOIN 模拟。</code></pre><pre class="mini-code result-code"><span class="result-label">运行结果</span><code>这条不是独立完整查询，需要放进下方完整示例后运行；结果取决于已有表和已有数据。</code></pre></td><td><details class="source source-inline"><summary>仓库出处</summary><p>`Session 8.pdf`，第 7 页（完整知识点块）</p></details></td></tr><tr><td><code>CROSS JOIN</code></td><td>【实操】</td><td>交叉连接：笛卡尔积，无连接条件</td><td><pre class="mini-code sql-code"><code>FROM student s CROSS JOIN course c</code></pre><pre class="mini-code translate-code"><span class="translate-label">中文翻译</span><code>student 和 course 不写连接条件；左表每一行都和右表每一行组合一次，形成笛卡尔积。</code></pre><pre class="mini-code result-code"><span class="result-label">运行结果</span><code>这条不是独立完整查询，需要放进下方完整示例后运行；结果取决于已有表和已有数据。</code></pre></td><td><details class="source source-inline"><summary>仓库出处</summary><p>`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）</p></details></td></tr><tr><td><code>NATURAL JOIN</code></td><td>【课件】</td><td>自然连接：按同名列自动连接，不保证参照完整性</td><td><pre class="mini-code sql-code"><code>FROM student NATURAL JOIN enrollment;</code></pre><pre class="mini-code translate-code"><span class="translate-label">中文翻译</span><code>数据库自动找两张表同名列进行连接；同名不代表同义，所以这种写法不一定可靠。</code></pre><pre class="mini-code result-code"><span class="result-label">运行结果</span><code>这条不是独立完整查询，需要放进下方完整示例后运行；结果取决于已有表和已有数据。</code></pre></td><td><details class="source source-inline"><summary>仓库出处</summary><p>`Fundamentals of Information Systems.pdf`，第 29 页（完整知识点块）</p></details></td></tr><tr><td><code>SELF JOIN</code></td><td>【实操】</td><td>自连接：表与其自身连接（用不同别名区分）</td><td><pre class="mini-code sql-code"><code>FROM student e LEFT JOIN student m ON e.mentor_id = m.student_id</code></pre><pre class="mini-code translate-code"><span class="translate-label">中文翻译</span><code>student 表用 e 和 m 两个别名看成两张副本；e.mentor_id = m.student_id 用来把学生和导师对上。</code></pre><pre class="mini-code result-code"><span class="result-label">运行结果</span><code>这条不是独立完整查询，需要放进下方完整示例后运行；结果取决于已有表和已有数据。</code></pre></td><td><details class="source source-inline"><summary>仓库出处</summary><p>`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）</p></details></td></tr><tr><td><code>USING</code></td><td>【课件】</td><td>按同名同名列简化连接条件</td><td><pre class="mini-code sql-code"><code>FROM student JOIN enrollment USING (student_id)</code></pre><pre class="mini-code translate-code"><span class="translate-label">中文翻译</span><code>USING (student_id) 表示两表都有 student_id 同名列，按这一列相等连接。</code></pre><pre class="mini-code result-code"><span class="result-label">运行结果</span><code>这条不是独立完整查询，需要放进下方完整示例后运行；结果取决于已有表和已有数据。</code></pre></td><td><details class="source source-inline"><summary>仓库出处</summary><p>`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）</p></details></td></tr><tr><td><code>UNION</code></td><td>【课件】</td><td>纵向合并两条 SELECT 结果并去除重复行</td><td><pre class="mini-code sql-code"><code>SELECT student_name FROM student UNION SELECT course_code FROM enrollment;</code></pre><pre class="mini-code translate-code"><span class="translate-label">中文翻译</span><code>把两个 SELECT 的结果上下拼成一个结果集；UNION 会去掉重复行。</code></pre><pre class="mini-code result-code"><span class="result-label">运行结果</span><code>这条不是独立完整查询，需要放进下方完整示例后运行；结果取决于已有表和已有数据。</code></pre></td><td><details class="source source-inline"><summary>仓库出处</summary><p>`S7_practice_db.sql`（练习脚本，无页码）</p></details></td></tr><tr><td><code>UNION ALL</code></td><td>【实操】</td><td>纵向合并两条 SELECT 结果，保留重复行（性能更好）</td><td><pre class="mini-code sql-code"><code>SELECT student_name FROM student UNION ALL SELECT course_code FROM enrollment;</code></pre><pre class="mini-code translate-code"><span class="translate-label">中文翻译</span><code>把两个 SELECT 的结果上下拼成一个结果集；UNION ALL 保留重复行，通常性能更好。</code></pre><pre class="mini-code result-code"><span class="result-label">运行结果</span><code>这条不是独立完整查询，需要放进下方完整示例后运行；结果取决于已有表和已有数据。</code></pre></td><td><details class="source source-inline"><summary>仓库出处</summary><p>`S7_practice_db.sql`（练习脚本，无页码）</p></details></td></tr></tbody></table></div></div>
+<div class="card"><h2>本章节关键字与 SQL 片段</h2><div class="table-wrap"><table><thead><tr><th>关键字 / 函数</th><th>层级</th><th>用途</th><th>SQL 片段 / 说明</th></tr></thead><tbody><tr><td><code>INNER JOIN</code></td><td>【实操】</td><td>内连接：只保留两表满足连接条件的行</td><td><pre class="mini-code sql-code"><code>FROM student s INNER JOIN enrollment e ON s.student_id = e.student_id</code></pre><pre class="mini-code translate-code"><span class="translate-label">中文翻译</span><code>把 student 和 enrollment 按 ON 条件匹配；只保留两边都能匹配上的行。</code></pre></td></tr><tr><td><code>LEFT JOIN</code></td><td>【实操】</td><td>左外连接：保留左表全部行，右表不匹配处为 NULL</td><td><pre class="mini-code sql-code"><code>FROM student s LEFT JOIN enrollment e ON s.student_id = e.student_id</code></pre><pre class="mini-code translate-code"><span class="translate-label">中文翻译</span><code>保留左表 student 的全部行；右表 enrollment 找不到匹配时，右表对应列填 NULL。</code></pre></td></tr><tr><td><code>RIGHT JOIN</code></td><td>【实操】</td><td>右外连接：保留右表全部行，左表不匹配处为 NULL</td><td><pre class="mini-code sql-code"><code>FROM student s RIGHT JOIN enrollment e ON s.student_id = e.student_id</code></pre><pre class="mini-code translate-code"><span class="translate-label">中文翻译</span><code>保留右表 enrollment 的全部行；左表 student 找不到匹配时，左表对应列填 NULL。</code></pre></td></tr><tr><td><code>FULL OUTER JOIN</code></td><td>【课件】</td><td>全外连接：保留两表全部行；MySQL 不直接支持，用 LEFT + UNION + RIGHT 模拟</td><td><pre class="mini-code sql-code"><code>-- MySQL 不直接支持；用 LEFT JOIN + UNION + RIGHT JOIN 模拟</code></pre><pre class="mini-code translate-code"><span class="translate-label">中文翻译</span><code>理论上保留左右两表全部行；MySQL 不直接支持，需要用 LEFT JOIN、UNION 和 RIGHT JOIN 模拟。</code></pre></td></tr><tr><td><code>CROSS JOIN</code></td><td>【实操】</td><td>交叉连接：笛卡尔积，无连接条件</td><td><pre class="mini-code sql-code"><code>FROM student s CROSS JOIN course c</code></pre><pre class="mini-code translate-code"><span class="translate-label">中文翻译</span><code>student 和 course 不写连接条件；左表每一行都和右表每一行组合一次，形成笛卡尔积。</code></pre></td></tr><tr><td><code>NATURAL JOIN</code></td><td>【课件】</td><td>自然连接：按同名列自动连接，不保证参照完整性</td><td><pre class="mini-code sql-code"><code>FROM student NATURAL JOIN enrollment;</code></pre><pre class="mini-code translate-code"><span class="translate-label">中文翻译</span><code>数据库自动找两张表同名列进行连接；同名不代表同义，所以这种写法不一定可靠。</code></pre></td></tr><tr><td><code>SELF JOIN</code></td><td>【实操】</td><td>自连接：表与其自身连接（用不同别名区分）</td><td><pre class="mini-code sql-code"><code>FROM student e LEFT JOIN student m ON e.mentor_id = m.student_id</code></pre><pre class="mini-code translate-code"><span class="translate-label">中文翻译</span><code>student 表用 e 和 m 两个别名看成两张副本；e.mentor_id = m.student_id 用来把学生和导师对上。</code></pre></td></tr><tr><td><code>USING</code></td><td>【课件】</td><td>按同名同名列简化连接条件</td><td><pre class="mini-code sql-code"><code>FROM student JOIN enrollment USING (student_id)</code></pre><pre class="mini-code translate-code"><span class="translate-label">中文翻译</span><code>USING (student_id) 表示两表都有 student_id 同名列，按这一列相等连接。</code></pre></td></tr><tr><td><code>UNION</code></td><td>【课件】</td><td>纵向合并两条 SELECT 结果并去除重复行</td><td><pre class="mini-code sql-code"><code>SELECT student_name FROM student UNION SELECT course_code FROM enrollment;</code></pre><pre class="mini-code translate-code"><span class="translate-label">中文翻译</span><code>把两个 SELECT 的结果上下拼成一个结果集；UNION 会去掉重复行。</code></pre></td></tr><tr><td><code>UNION ALL</code></td><td>【实操】</td><td>纵向合并两条 SELECT 结果，保留重复行（性能更好）</td><td><pre class="mini-code sql-code"><code>SELECT student_name FROM student UNION ALL SELECT course_code FROM enrollment;</code></pre><pre class="mini-code translate-code"><span class="translate-label">中文翻译</span><code>把两个 SELECT 的结果上下拼成一个结果集；UNION ALL 保留重复行，通常性能更好。</code></pre></td></tr><tr><td><code>ON</code></td><td>【实操】</td><td>JOIN 的连接条件</td><td><pre class="mini-code sql-code"><code>ON s.student_id = e.student_id</code></pre><pre class="mini-code translate-code"><span class="translate-label">中文翻译</span><code>ON s.student_id = e.student_id 表示左表 s 和右表 e 的 student_id 相等时，两边的行才能匹配到一起。</code></pre></td></tr></tbody></table></div></div>
 
-<div class="card"><h2>受控示例：例子在做什么、达成什么效果、边界在哪里</h2><section class="example"><h3>内连接、左连接和右连接（补充示例）</h3><pre><code>-- 内连接：只保留两表满足 ON 条件的行
+
+<div class="card"><h2>完整例子</h2><section class="example"><h3>内连接、左连接和右连接（补充示例）</h3><pre><code>-- 内连接：只保留两表满足 ON 条件的行
 SELECT s.student_name, e.course_code
 FROM student AS s
 INNER JOIN enrollment AS e
@@ -95,13 +103,13 @@ LEFT JOIN enrollment AS e
 SELECT s.student_name, e.course_code
 FROM student AS s
 RIGHT JOIN enrollment AS e
-  ON s.student_id = e.student_id;</code></pre><p class="sql-translation"><strong>中文翻译：</strong>内连接：student 别名 s 和 enrollment 别名 e 按 student_id 相等匹配，只保留两边都匹配的行。左连接：保留 student 全部行，enrollment 找不到匹配时课程编号填 NULL。右连接：保留 enrollment 全部行，student 找不到匹配时姓名填 NULL。</p><p class="intent"><strong>这个例子在干什么：</strong>第一段 INNER JOIN 把 student 别名 s 和 enrollment 别名 e 按 student_id 相等匹配，只保留两边都能对上的行。第二段 LEFT JOIN 保留 student 全部学生，选课记录对不上时课程编号填 NULL。第三段 RIGHT JOIN 保留 enrollment 全部选课记录，学生信息对不上时姓名填 NULL。</p><p class="effect"><strong>看完要抓住的重点：</strong>看完要能说清连接结果：ON 是两表匹配条件，AS 是表别名；内连接只留匹配行，左连接以左表为准，右连接以右表为准；未匹配的一侧会补 NULL，不是凭空补上假数据。</p><p class="note">ON 指定连接条件；AS 给表起别名；左连接重点是“左表不丢失，右表找不到时填 NULL”。</p><p class="gap"><strong>边界提醒：这里没有覆盖到什么：</strong>这里用学生和选课这种小例子讲连接。连接字段有没有索引、重复列、NULL 对外连接的影响、多张表连接顺序和 EXPLAIN，真实查询里还要再检查。</p></section><section class="example"><h3>交叉连接、自连接和纵向合并（补充示例）</h3><pre><code>-- CROSS JOIN：左表每行与右表每行组合，不设连接条件
+  ON s.student_id = e.student_id;</code></pre><p class="sql-translation"><strong>中文翻译：</strong>内连接：student 别名 s 和 enrollment 别名 e 按 student_id 相等匹配，只保留两边都匹配的行。左连接：保留 student 全部行，enrollment 找不到匹配时课程编号填 NULL。右连接：保留 enrollment 全部行，student 找不到匹配时姓名填 NULL。</p><p class="effect"><strong>重点：</strong>第一段 INNER JOIN 把 student 别名 s 和 enrollment 别名 e 按 student_id 相等匹配，只保留两边都能对上的行。第二段 LEFT JOIN 保留 student 全部学生，选课记录对不上时课程编号填 NULL。第三段 RIGHT JOIN 保留 enrollment 全部选课记录，学生信息对不上时姓名填 NULL。 看完要能说清连接结果：ON 是两表匹配条件，AS 是表别名；内连接只留匹配行，左连接以左表为准，右连接以右表为准；未匹配的一侧会补 NULL，不是凭空补上假数据。</p><p class="note"><strong>易错点：</strong>ON 指定连接条件；AS 给表起别名；左连接重点是“左表不丢失，右表找不到时填 NULL”。</p><details class="gap-details"><summary>本章没有展开什么</summary><p class="gap">这里用学生和选课这种小例子讲连接。连接字段有没有索引、重复列、NULL 对外连接的影响、多张表连接顺序和 EXPLAIN，真实查询里还要再检查。</p></details></section><section class="example"><h3>交叉连接、自连接和纵向合并（补充示例）</h3><pre><code>-- CROSS JOIN：左表每行与右表每行组合，不设连接条件
 SELECT s.student_name, c.course_name
 FROM student AS s
 CROSS JOIN course AS c;
 
 -- SELF JOIN：一张表用两个别名看作两张表
-SELECT e.student_name AS employee_name,
+SELECT e.student_name AS student_name,
        m.student_name AS mentor_name
 FROM student AS e
 LEFT JOIN student AS m
@@ -110,7 +118,7 @@ LEFT JOIN student AS m
 -- UNION 纵向合并并去重；UNION ALL 保留重复行，通常性能更好
 SELECT student_name FROM student
 UNION ALL
-SELECT course_code FROM enrollment;</code></pre><p class="sql-translation"><strong>中文翻译：</strong>CROSS JOIN 让每个学生和每门课无条件组合一次。SELF JOIN 把 student 表看成 e、m 两个副本，用 e.mentor_id = m.student_id 把学生和导师对上。UNION ALL 把学生姓名列和课程编号列纵向上下合并，并保留重复行。</p><p class="intent"><strong>这个例子在干什么：</strong>CROSS JOIN 让每个学生和每门课无条件组合一次，不写 ON 匹配条件。SELF JOIN 把同一张 student 表看成 e、m 两个副本，用 e.mentor_id = m.student_id 把学生和导师对上。UNION ALL 把学生姓名列和课程编号列纵向上下合并，并且保留重复行。</p><p class="effect"><strong>看完要抓住的重点：</strong>看完要记住：CROSS JOIN 是笛卡尔积；自连接必须用不同表别名区分同一张表；UNION 会纵向合并并去重，UNION ALL 保留重复行，通常性能更好。</p><p class="note">NATURAL JOIN 按同名列自动连接，但不保证参照完整性；USING 可在同名列上简化连接条件。MySQL 不直接支持 FULL OUTER JOIN，可用 LEFT JOIN + UNION + RIGHT JOIN 模拟。</p><p class="gap"><strong>边界提醒：这里没有覆盖到什么：</strong>这里用学生和选课这种小例子讲连接。连接字段有没有索引、重复列、NULL 对外连接的影响、多张表连接顺序和 EXPLAIN，真实查询里还要再检查。</p></section></div>
+SELECT course_code FROM enrollment;</code></pre><p class="sql-translation"><strong>中文翻译：</strong>CROSS JOIN 让每个学生和每门课无条件组合一次。SELF JOIN 把 student 表看成 e、m 两个副本，用 e.mentor_id = m.student_id 把学生和导师对上。UNION ALL 把学生姓名列和课程编号列纵向上下合并，并保留重复行。</p><p class="effect"><strong>重点：</strong>CROSS JOIN 让每个学生和每门课无条件组合一次，不写 ON 匹配条件。SELF JOIN 把同一张 student 表看成 e、m 两个副本，用 e.mentor_id = m.student_id 把学生和导师对上。UNION ALL 把学生姓名列和课程编号列纵向上下合并，并且保留重复行。 看完要记住：CROSS JOIN 是笛卡尔积；自连接必须用不同表别名区分同一张表；UNION 会纵向合并并去重，UNION ALL 保留重复行，通常性能更好。</p><p class="note"><strong>易错点：</strong>NATURAL JOIN 按同名列自动连接，但不保证参照完整性；USING 可在同名列上简化连接条件。MySQL 不直接支持 FULL OUTER JOIN，可用 LEFT JOIN + UNION + RIGHT JOIN 模拟。</p><details class="gap-details"><summary>本章没有展开什么</summary><p class="gap">这里用学生和选课这种小例子讲连接。连接字段有没有索引、重复列、NULL 对外连接的影响、多张表连接顺序和 EXPLAIN，真实查询里还要再检查。</p></details></section></div>
 
 
 <style>
@@ -301,34 +309,34 @@ NATURAL JOIN enrollment;`,
     ]
   },
   self: {
-    sql: `SELECT e.student_name AS employee_name,
+    sql: `SELECT e.student_name AS student_name,
        m.student_name AS mentor_name
 FROM student AS e
 LEFT JOIN student AS m
   ON e.mentor_id = m.student_id;`,
-    left: {title: '同一张表别名 e（学生副本）', headers: ['student_id', 'student_name / mentor_id'], rows: [
-      {id: 1, data: '1', label: 'Alice（导师 2）'},
-      {id: 2, data: '2', label: 'Bob（导师 NULL）'},
-      {id: 3, data: '3', label: 'Carol（导师 1）'},
-      {id: 4, data: '4', label: 'David（导师 2）'}
+    left: {title: 'student 表别名 e（学员侧）', headers: ['student_id', 'student_name', 'mentor_id'], rows: [
+      {id: 1, cells: ['1', 'Alice', '2']},
+      {id: 2, cells: ['2', 'Bob', 'NULL']},
+      {id: 3, cells: ['3', 'Carol', '1']},
+      {id: 4, cells: ['4', 'David', '2']}
     ]},
-    right: {title: '同一张表别名 m（导师副本）', headers: ['student_id', 'mentor_name'], rows: STUDENT_ROWS},
-    resultHeaders: ['employee_name', 'mentor_name'],
+    right: {title: 'student 表别名 m（导师侧）', headers: ['student_id', 'student_name'], rows: STUDENT_ROWS},
+    resultHeaders: ['student_name（学员）', 'mentor_name（导师）'],
     active: [null, {left: 1, right: 2}, {left: 2}, {left: 3, right: 1}, {left: 4, right: 2}, null],
     pill: [
-      '准备：SELF JOIN 把同一张表用两个别名看成两张副本。',
-      'Alice 的 mentor_id = 2，找到导师副本里的 Bob。',
-      'Bob 没有导师编号，导师列补 NULL。',
-      'Carol 的 mentor_id = 1，找到导师副本里的 Alice。',
-      'David 的 mentor_id = 2，找到导师副本里的 Bob。',
-      'SELF JOIN 的关键不是两张真表，而是一张表起两个别名后互相对照。'
+      '匹配规则：e.mentor_id = m.student_id；左侧导师编号对应右侧学生编号。',
+      '匹配规则：e.mentor_id = m.student_id；左侧导师编号对应右侧学生编号。',
+      '匹配规则：e.mentor_id = m.student_id；左侧导师编号对应右侧学生编号。',
+      '匹配规则：e.mentor_id = m.student_id；左侧导师编号对应右侧学生编号。',
+      '匹配规则：e.mentor_id = m.student_id；左侧导师编号对应右侧学生编号。',
+      '匹配规则：e.mentor_id = m.student_id；左右是同一张 student 表的两个别名，不是两张物理表。'
     ],
     steps: [
-      'SELF JOIN 是表和自己连接；本例 student 表拆成 e 学生副本和 m 导师副本。',
-      'e.mentor_id = 2 对应 m.student_id = 2，所以 Alice 的导师是 Bob。',
+      'SELF JOIN 是表和自己连接：同一张 student 表分别起别名 e（学员侧）和 m（导师侧）。',
+      'Alice 的 mentor_id = 2，在导师侧找到 student_id = 2 的 Bob。',
       'Bob 的 mentor_id 是 NULL，导师列找不到匹配，补 NULL。',
-      'Carol 的 mentor_id = 1 对应 Alice。',
-      'David 的 mentor_id = 2 对应 Bob。',
+      'Carol 的 mentor_id = 1，在导师侧找到 student_id = 1 的 Alice。',
+      'David 的 mentor_id = 2，在导师侧找到 student_id = 2 的 Bob。',
       '记住：自连接常用于上下级、好友推荐、分类层级这类“同一张表里有关系”的场景。'
     ],
     groups: [
@@ -480,7 +488,9 @@ function renderSource(meta, side, active, titleId, headId, tableId) {
   tbody.innerHTML = meta.rows.map(row => {
     const activeCls = activeIds(active, side).includes(row.id) ? 'source-active' : '';
     const excludeCls = excluded.includes(row.id) ? 'source-excluded' : '';
-    return `<tr data-id="${row.id}" class="${[activeCls, excludeCls].join(' ').trim()}"><td>${row.data}</td><td>${row.label}</td></tr>`;
+    const cells = row.cells || [row.data, row.label];
+    const tds = cells.map(value => `<td class="${value === 'NULL' ? 'null-cell' : ''}">${value}</td>`).join('');
+    return `<tr data-id="${row.id}" class="${[activeCls, excludeCls].join(' ').trim()}">${tds}</tr>`;
   }).join('');
 }
 
@@ -552,18 +562,15 @@ renderJoin();
 </script>
 
 <div class="card quiz-card">
-  <h2>章节测验（按前置条件激活）</h2>
-  <p class="muted">当前页面已掌握概念：<code>c1 c2 c3 c4 c5 c6 c7 c8</code>。题目只有在 <code>requires</code> 全部满足时才会进入正式测验；综合题会自动推迟到满足条件的章节或综合复习页。</p>
+  <h2>章节测验</h2>
   <div id="quizList"></div>
 </div>
 <script>
-const LEARNED = new Set(["c1", "c2", "c3", "c4", "c5", "c6", "c7", "c8"]);
-const QUESTIONS = [{"q": "LEFT JOIN 中，左表某行在右表没有匹配行时，结果中右表列会显示？", "options": ["该行被丢弃", "0", "NULL", "空字符串并自动删除"], "answer": 2, "explain": "左连接保留左表行；右表找不到匹配列时补 NULL。", "requires": ["c8"]}, {"q": "INNER JOIN 的结果是？", "options": ["保留左表全部行", "保留右表全部行", "只保留两表满足连接条件的行", "两张表所有行的笛卡尔积"], "answer": 2, "explain": "内连接只保留 ON 条件匹配成功的行组合。", "requires": ["c8"]}, {"q": "UNION 和 UNION ALL 的区别是？", "options": ["UNION ALL 去重，UNION 保留重复", "UNION 去除重复行；UNION ALL 保留重复行，通常性能更好", "二者完全相同", "UNION 只能连接两张表，UNION ALL 可以连接多张表"], "answer": 1, "explain": "UNION 合并后去重；UNION ALL 保留重复，减少排序去重成本。", "requires": ["c8"]}, {"q": "CROSS JOIN 生成的结果称为？", "options": ["内连接匹配集", "外连接保留集", "笛卡尔积", "公共表表达式"], "answer": 2, "explain": "交叉连接不设连接条件，左表每行与右表每行组合。", "requires": ["c8"]}, {"q": "综合：统计每个专业的选课人数和平均成绩，只显示选课人数大于 2 的专业，并按平均成绩降序排列。该题依赖分组、聚合、连接、排序和条件筛选。", "options": ["第 5 章刚学 SELECT 时即可作为正式测验", "第 6 章学完运算符后即可，不需要聚合和连接", "应在 DQL、运算符、聚合、连接全部满足后激活", "只能作为事务权限题"], "answer": 2, "explain": "题目包含 GROUP BY、COUNT/AVG、JOIN、HAVING/WHERE、ORDER BY，满足第 8 章前置条件后激活。", "requires": ["c5", "c6", "c7", "c8"]}];
-function isActivated(q) { return q.requires.every(id => LEARNED.has(id)); }
+const QUESTIONS = [{"q": "LEFT JOIN 中，左表某行在右表没有匹配行时，结果中右表列会显示？", "options": ["该行被丢弃", "0", "NULL", "空字符串并自动删除"], "answer": 2, "explain": "左连接保留左表行；右表找不到匹配列时补 NULL。"}, {"q": "INNER JOIN 的结果是？", "options": ["保留左表全部行", "保留右表全部行", "只保留两表满足连接条件的行", "两张表所有行的笛卡尔积"], "answer": 2, "explain": "内连接只保留 ON 条件匹配成功的行组合。"}, {"q": "UNION 和 UNION ALL 的区别是？", "options": ["UNION ALL 去重，UNION 保留重复", "UNION 去除重复行；UNION ALL 保留重复行，通常性能更好", "二者完全相同", "UNION 只能连接两张表，UNION ALL 可以连接多张表"], "answer": 1, "explain": "UNION 合并后去重；UNION ALL 保留重复，减少排序去重成本。"}, {"q": "CROSS JOIN 生成的结果称为？", "options": ["内连接匹配集", "外连接保留集", "笛卡尔积", "公共表表达式"], "answer": 2, "explain": "交叉连接不设连接条件，左表每行与右表每行组合。"}, {"q": "综合：统计每个专业的选课人数和平均成绩，只显示选课人数大于 2 的专业，并按平均成绩降序排列。该题依赖分组、聚合、连接、排序和条件筛选。", "options": ["第 5 章刚学 SELECT 时即可作为正式测验", "第 6 章学完运算符后即可，不需要聚合和连接", "应在 DQL、运算符、聚合、连接相关章节都学完后再做", "只能作为事务权限题"], "answer": 2, "explain": "题目包含 GROUP BY、COUNT/AVG、JOIN、HAVING/WHERE、ORDER BY，需要先学完查询、条件、聚合和连接。"}];
 function renderQuiz() {
   const list = document.getElementById('quizList');
   list.innerHTML = '';
-  QUESTIONS.filter(isActivated).forEach((q, idx) => {
+  QUESTIONS.forEach((q, idx) => {
     const card = document.createElement('section');
     card.className = 'quiz-question';
     const options = q.options.map((opt, i) => `<button type="button" data-i="${i}">${String.fromCharCode(65+i)}. ${opt}</button>`).join('');
@@ -574,13 +581,14 @@ function renderQuiz() {
       if (chosen !== q.answer) btn.classList.add('wrong');
       const ex = card.querySelector('.explanation');
       ex.className = 'explanation';
-      ex.innerHTML = `<strong>解析：</strong>${q.explain}<br><span class="muted">激活条件：${q.requires.join(', ')}</span>`;
+      ex.innerHTML = `<strong>解析：</strong>${q.explain}`;
     });
     list.appendChild(card);
   });
 }
 renderQuiz();
 </script>
+<details class="card source-appendix"><summary><h2>资料来源（备课溯源，学习时可忽略）</h2></summary><ul><li><code>INNER JOIN</code><details class="source source-inline"><summary>仓库出处</summary><p>`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）</p></details></li><li><code>LEFT JOIN</code><details class="source source-inline"><summary>仓库出处</summary><p>`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）</p></details></li><li><code>RIGHT JOIN</code><details class="source source-inline"><summary>仓库出处</summary><p>`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）</p></details></li><li><code>FULL OUTER JOIN</code><details class="source source-inline"><summary>仓库出处</summary><p>`Session 8.pdf`，第 7 页（完整知识点块）</p></details></li><li><code>CROSS JOIN</code><details class="source source-inline"><summary>仓库出处</summary><p>`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）</p></details></li><li><code>NATURAL JOIN</code><details class="source source-inline"><summary>仓库出处</summary><p>`Fundamentals of Information Systems.pdf`，第 29 页（完整知识点块）</p></details></li><li><code>SELF JOIN</code><details class="source source-inline"><summary>仓库出处</summary><p>`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）</p></details></li><li><code>USING</code><details class="source source-inline"><summary>仓库出处</summary><p>`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）</p></details></li><li><code>UNION</code><details class="source source-inline"><summary>仓库出处</summary><p>`S7_practice_db.sql`（练习脚本，无页码）</p></details></li><li><code>UNION ALL</code><details class="source source-inline"><summary>仓库出处</summary><p>`S7_practice_db.sql`（练习脚本，无页码）</p></details></li><li><code>ON</code><details class="source source-inline"><summary>仓库出处</summary><p>`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）</p></details></li></ul></details>
 <div class="footer-links">
   <a class="nav" href="07-aggregate.html">上一章 / 返回目录</a>
   <a class="nav" href="09-subqueries.html">下一章 / 综合复习</a>

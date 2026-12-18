@@ -66,6 +66,13 @@ button:hover:not(:disabled) { border-color: var(--primary); color: var(--primary
 #joinResult { margin-top: 16px; }
 .example { border-top: 1px solid var(--line); padding-top: 14px; }
 .example:first-of-type { border-top: 0; padding-top: 0; }
+.keyword-preview { opacity: .72; }
+.keyword-preview td { color: #475569; }
+.gap-details { margin-top: 10px; border: 1px dashed var(--line); border-radius: 14px; padding: 10px 14px; background: #f8fafc; }
+.gap-details summary { cursor: pointer; color: #475569; }
+.source-appendix { margin-top: 18px; }
+.source-appendix summary h2 { display: inline; font-size: 1.15rem; }
+.source-appendix ul { margin: 12px 0 0 18px; padding: 0; }
 .footer-links { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
 @media (max-width: 760px) { .join-tables { grid-template-columns: 1fr; } .wrap { padding: 16px; } }
 </style>
@@ -77,20 +84,21 @@ button:hover:not(:disabled) { border-color: var(--primary); color: var(--primary
   <p class="boundary">本章使用之前章节语法；不提前使用 CAST、CONVERT、IFNULL、CASE、NULLIF。</p>
 </header>
 <nav class="nav"><a href="01-data-types.html">1. 数据类型</a><a href="02-ddl.html">2. DDL — 数据库对象定义</a><a href="03-constraints.html">3. 表约束 Constraints</a><a href="04-dml.html">4. DML — 数据操纵语言</a><a href="05-dql-basics.html">5. DQL — 查询基础子句</a><a href="06-operators.html">6. 条件、比较与逻辑运算符</a><a href="07-aggregate.html">7. 聚合函数与分组</a><a href="08-joins.html">8. 表连接与结果合并</a><a href="09-subqueries.html">9. 子查询概念与写法</a><a href="10-numeric-functions.html">10. 数值函数</a><a href="11-string-functions.html">11. 字符串函数</a><a href="12-date-time-functions.html">12. 日期与时间函数</a><a href="13-conversion-null.html">13. 高级函数、类型转换与 NULL 处理</a><a href="14-tcl-dcl.html">14. TCL / DCL — 事务与权限</a><a href="15-other-syntax.html">15. 其他语法元素</a><a href="16-integrated-review.html">综合复习</a></nav>
-<div class="card"><h2>本章节关键字与用途（每条配一个可运行小例子和结果）</h2><div class="table-wrap"><table><thead><tr><th>关键字 / 函数</th><th>层级</th><th>用途</th><th>可直接运行的小例子 / 运行结果</th><th>仓库溯源</th></tr></thead><tbody><tr><td><code>ADDDATE</code></td><td>【课件】</td><td>给日期加时间 / 日间隔</td><td><pre class="mini-code sql-code"><code>SELECT ADDDATE(&#x27;2025-03-01&#x27;, INTERVAL 7 DAY) AS result;</code></pre><pre class="mini-code translate-code"><span class="translate-label">中文翻译</span><code>调用 ADDDATE 给日期加间隔；&#x27;2025-03-01&#x27; 是原始日期；INTERVAL 7 DAY 表示加 7 天；结果是 7 天后的日期。</code></pre><pre class="mini-code result-code"><span class="result-label">运行结果</span><code>result
-2025-03-08</code></pre></td><td><details class="source source-inline"><summary>仓库出处</summary><p>`Data Query Language with SQL.pdf`，第 22 页（完整知识点块）</p></details></td></tr><tr><td><code>ADDTIME</code></td><td>【课件】</td><td>给时间加时间间隔</td><td><pre class="mini-code sql-code"><code>SELECT ADDTIME(&#x27;14:00:00&#x27;, &#x27;01:30:00&#x27;) AS result;</code></pre><pre class="mini-code translate-code"><span class="translate-label">中文翻译</span><code>调用 ADDTIME 给时间加间隔；&#x27;14:00:00&#x27; 是原始时间；&#x27;01:30:00&#x27; 是要加上的时间长度；结果是 15:30:00。</code></pre><pre class="mini-code result-code"><span class="result-label">运行结果</span><code>result
-15:30:00</code></pre></td><td><details class="source source-inline"><summary>仓库出处</summary><p>`Data Query Language with SQL.pdf`，第 22 页（完整知识点块）</p></details></td></tr><tr><td><code>CURDATE / CURRENT_DATE</code></td><td>【课件】</td><td>当前日期</td><td><pre class="mini-code sql-code"><code>SELECT CURDATE(), CURRENT_DATE;</code></pre><pre class="mini-code translate-code"><span class="translate-label">中文翻译</span><code>CURDATE() 和 CURRENT_DATE 都返回当前服务器日期；具体日期随运行当天变化。</code></pre><pre class="mini-code result-code"><span class="result-label">运行结果</span><code>CURDATE() | CURRENT_DATE
+<div class="card"><h2>本章节关键字与 SQL 片段</h2><div class="table-wrap"><table><thead><tr><th>关键字 / 函数</th><th>层级</th><th>用途</th><th>SQL 片段 / 说明</th></tr></thead><tbody><tr><td><code>ADDDATE</code></td><td>【课件】</td><td>给日期加时间 / 日间隔</td><td><pre class="mini-code sql-code"><code>SELECT ADDDATE(&#x27;2025-03-01&#x27;, INTERVAL 7 DAY) AS result;</code></pre><pre class="mini-code translate-code"><span class="translate-label">中文翻译</span><code>调用 ADDDATE 给日期加间隔；&#x27;2025-03-01&#x27; 是原始日期；INTERVAL 7 DAY 表示加 7 天；结果是 7 天后的日期。</code></pre><pre class="mini-code result-code"><span class="result-label">运行结果</span><code>result
+2025-03-08</code></pre></td></tr><tr><td><code>ADDTIME</code></td><td>【课件】</td><td>给时间加时间间隔</td><td><pre class="mini-code sql-code"><code>SELECT ADDTIME(&#x27;14:00:00&#x27;, &#x27;01:30:00&#x27;) AS result;</code></pre><pre class="mini-code translate-code"><span class="translate-label">中文翻译</span><code>调用 ADDTIME 给时间加间隔；&#x27;14:00:00&#x27; 是原始时间；&#x27;01:30:00&#x27; 是要加上的时间长度；结果是 15:30:00。</code></pre><pre class="mini-code result-code"><span class="result-label">运行结果</span><code>result
+15:30:00</code></pre></td></tr><tr><td><code>CURDATE / CURRENT_DATE</code></td><td>【课件】</td><td>当前日期</td><td><pre class="mini-code sql-code"><code>SELECT CURDATE(), CURRENT_DATE;</code></pre><pre class="mini-code translate-code"><span class="translate-label">中文翻译</span><code>CURDATE() 和 CURRENT_DATE 都返回当前服务器日期；具体日期随运行当天变化。</code></pre><pre class="mini-code result-code"><span class="result-label">运行结果</span><code>CURDATE() | CURRENT_DATE
 2026-12-19 | 2026-12-19
-（运行当天日期，会变化）</code></pre></td><td><details class="source source-inline"><summary>仓库出处</summary><p>`Data Query Language with SQL.pdf`，第 22 页（完整知识点块）</p></details></td></tr><tr><td><code>CURRENT_TIME / CURTIME</code></td><td>【课件】</td><td>当前时间</td><td><pre class="mini-code sql-code"><code>SELECT CURTIME(), CURRENT_TIME;</code></pre><pre class="mini-code translate-code"><span class="translate-label">中文翻译</span><code>CURTIME() 和 CURRENT_TIME 都返回当前服务器时间；具体时间随运行当时变化。</code></pre><pre class="mini-code result-code"><span class="result-label">运行结果</span><code>CURTIME() | CURRENT_TIME
+（运行当天日期，会变化）</code></pre></td></tr><tr><td><code>CURRENT_TIME / CURTIME</code></td><td>【课件】</td><td>当前时间</td><td><pre class="mini-code sql-code"><code>SELECT CURTIME(), CURRENT_TIME;</code></pre><pre class="mini-code translate-code"><span class="translate-label">中文翻译</span><code>CURTIME() 和 CURRENT_TIME 都返回当前服务器时间；具体时间随运行当时变化。</code></pre><pre class="mini-code result-code"><span class="result-label">运行结果</span><code>CURTIME() | CURRENT_TIME
 14:30:00  | 14:30:00
-（运行当时时间，会变化）</code></pre></td><td><details class="source source-inline"><summary>仓库出处</summary><p>`Data Query Language with SQL.pdf`，第 22 页（完整知识点块）</p></details></td></tr><tr><td><code>CURRENT_TIMESTAMP</code></td><td>【课件】</td><td>当前日期时间戳</td><td><pre class="mini-code sql-code"><code>SELECT CURRENT_TIMESTAMP;</code></pre><pre class="mini-code translate-code"><span class="translate-label">中文翻译</span><code>CURRENT_TIMESTAMP 返回当前服务器日期和时间；具体值随运行当时变化。</code></pre><pre class="mini-code result-code"><span class="result-label">运行结果</span><code>result
+（运行当时时间，会变化）</code></pre></td></tr><tr><td><code>CURRENT_TIMESTAMP</code></td><td>【课件】</td><td>当前日期时间戳</td><td><pre class="mini-code sql-code"><code>SELECT CURRENT_TIMESTAMP;</code></pre><pre class="mini-code translate-code"><span class="translate-label">中文翻译</span><code>CURRENT_TIMESTAMP 返回当前服务器日期和时间；具体值随运行当时变化。</code></pre><pre class="mini-code result-code"><span class="result-label">运行结果</span><code>result
 2026-12-19 14:30:00
-（运行当时日期时间，会变化）</code></pre></td><td><details class="source source-inline"><summary>仓库出处</summary><p>`Data Query Language with SQL.pdf`，第 22 页（完整知识点块）</p></details></td></tr><tr><td><code>NOW()</code></td><td>【课件】</td><td>当前日期时间</td><td><pre class="mini-code sql-code"><code>SELECT NOW();</code></pre><pre class="mini-code translate-code"><span class="translate-label">中文翻译</span><code>NOW() 返回当前服务器日期和时间；它和 CURRENT_TIMESTAMP 在常见用法中很接近。</code></pre><pre class="mini-code result-code"><span class="result-label">运行结果</span><code>result
+（运行当时日期时间，会变化）</code></pre></td></tr><tr><td><code>NOW()</code></td><td>【课件】</td><td>当前日期时间</td><td><pre class="mini-code sql-code"><code>SELECT NOW();</code></pre><pre class="mini-code translate-code"><span class="translate-label">中文翻译</span><code>NOW() 返回当前服务器日期和时间；它和 CURRENT_TIMESTAMP 在常见用法中很接近。</code></pre><pre class="mini-code result-code"><span class="result-label">运行结果</span><code>result
 2026-12-19 14:30:00
-（运行当时日期时间，会变化）</code></pre></td><td><details class="source source-inline"><summary>仓库出处</summary><p>`DDL.pdf`，第 15 页（完整知识点块）</p></details></td></tr><tr><td><code>YEAR() MONTH() DAY()</code></td><td>【课件】</td><td>提取日期中的年 / 月 / 日</td><td><pre class="mini-code sql-code"><code>SELECT YEAR(&#x27;2025-03-15&#x27;) AS y, MONTH(&#x27;2025-03-15&#x27;) AS m, DAY(&#x27;2025-03-15&#x27;) AS d;</code></pre><pre class="mini-code translate-code"><span class="translate-label">中文翻译</span><code>YEAR 取年份，MONTH 取月份，DAY 取日；本例从 &#x27;2025-03-15&#x27; 取出 2025、3、15。</code></pre><pre class="mini-code result-code"><span class="result-label">运行结果</span><code>y    | m | d
-2025 | 3 | 15</code></pre></td><td><details class="source source-inline"><summary>仓库出处</summary><p>`DDL.pdf`，第 19 页（完整知识点块）</p></details></td></tr></tbody></table></div></div>
+（运行当时日期时间，会变化）</code></pre></td></tr><tr><td><code>YEAR() MONTH() DAY()</code></td><td>【课件】</td><td>提取日期中的年 / 月 / 日</td><td><pre class="mini-code sql-code"><code>SELECT YEAR(&#x27;2025-03-15&#x27;) AS y, MONTH(&#x27;2025-03-15&#x27;) AS m, DAY(&#x27;2025-03-15&#x27;) AS d;</code></pre><pre class="mini-code translate-code"><span class="translate-label">中文翻译</span><code>YEAR 取年份，MONTH 取月份，DAY 取日；本例从 &#x27;2025-03-15&#x27; 取出 2025、3、15。</code></pre><pre class="mini-code result-code"><span class="result-label">运行结果</span><code>y    | m | d
+2025 | 3 | 15</code></pre></td></tr></tbody></table></div></div>
 
-<div class="card"><h2>受控示例：例子在做什么、达成什么效果、边界在哪里</h2><section class="example"><h3>当前时间与日期提取（补充示例）</h3><pre><code>SELECT
+
+<div class="card"><h2>完整例子</h2><section class="example"><h3>当前时间与日期提取（补充示例）</h3><pre><code>SELECT
   CURDATE()             AS current_date,
   CURRENT_DATE          AS current_date_alias,
   CURTIME()             AS current_time,
@@ -100,10 +108,10 @@ button:hover:not(:disabled) { border-color: var(--primary); color: var(--primary
   YEAR(enrollment_date)   AS year_part,
   MONTH(enrollment_date)  AS month_part,
   DAY(enrollment_date)    AS day_part
-FROM enrollment;</code></pre><p class="sql-translation"><strong>中文翻译：</strong>SELECT 先取当前日期、当前时间、当前日期时间；再从 enrollment_date 中提取年、月、日。CURDATE、CURTIME、NOW 的结果会随运行时间变化，YEAR/MONTH/DAY 是对日期值做拆分。</p><p class="intent"><strong>这个例子在干什么：</strong>这条 SELECT 先取当前日期、当前时间、当前日期时间，再从 enrollment_date 提取年、月、日。CURDATE/CURRENT_DATE 只返回日期，CURTIME/CURRENT_TIME 只返回时间，NOW/CURRENT_TIMESTAMP 返回日期加时间；YEAR、MONTH、DAY 是对已经存在的日期值做拆分。</p><p class="effect"><strong>看完要抓住的重点：</strong>看完要分清当前时间函数和日期提取函数：前者结果随运行时刻变化，后者输入固定日期、输出其中某一部分。做练习时不要把当前日期结果背成固定值。</p><p class="note">CURDATE/CURRENT_DATE 取当前日期；CURTIME/CURRENT_TIME 取当前时间；NOW/CURRENT_TIMESTAMP 取当前日期时间；YEAR/MONTH/DAY 提取日期组成部分。</p><p class="gap"><strong>边界提醒：这里没有覆盖到什么：</strong>这里只演示取日期、提取年月日和日期加减。时区、DATETIME 和 TIMESTAMP 的区别、非法日期、跨年月加减以及函数影响索引，这次没有展开。</p></section><section class="example"><h3>日期和时间加法（补充示例）</h3><pre><code>SELECT
+FROM enrollment;</code></pre><p class="sql-translation"><strong>中文翻译：</strong>SELECT 先取当前日期、当前时间、当前日期时间；再从 enrollment_date 中提取年、月、日。CURDATE、CURTIME、NOW 的结果会随运行时间变化，YEAR/MONTH/DAY 是对日期值做拆分。</p><p class="effect"><strong>重点：</strong>这条 SELECT 先取当前日期、当前时间、当前日期时间，再从 enrollment_date 提取年、月、日。CURDATE/CURRENT_DATE 只返回日期，CURTIME/CURRENT_TIME 只返回时间，NOW/CURRENT_TIMESTAMP 返回日期加时间；YEAR、MONTH、DAY 是对已经存在的日期值做拆分。 看完要分清当前时间函数和日期提取函数：前者结果随运行时刻变化，后者输入固定日期、输出其中某一部分。做练习时不要把当前日期结果背成固定值。</p><p class="note"><strong>易错点：</strong>CURDATE/CURRENT_DATE 取当前日期；CURTIME/CURRENT_TIME 取当前时间；NOW/CURRENT_TIMESTAMP 取当前日期时间；YEAR/MONTH/DAY 提取日期组成部分。</p><details class="gap-details"><summary>本章没有展开什么</summary><p class="gap">这里只演示取日期、提取年月日和日期加减。时区、DATETIME 和 TIMESTAMP 的区别、非法日期、跨年月加减以及函数影响索引，这次没有展开。</p></details></section><section class="example"><h3>日期和时间加法（补充示例）</h3><pre><code>SELECT
   ADDDATE(enrollment_date, INTERVAL 7 DAY) AS due_date,
   ADDTIME(start_time, &#x27;01:30:00&#x27;)          AS end_time
-FROM course_schedule;</code></pre><p class="sql-translation"><strong>中文翻译：</strong>从 course_schedule 表查询：ADDDATE 给 enrollment_date 加 7 天，得到到期日；ADDTIME 给 start_time 加 1 小时 30 分钟，得到结束时间。</p><p class="intent"><strong>这个例子在干什么：</strong>这条从 course_schedule 表查询：ADDDATE 给 enrollment_date 加 7 天得到到期日，INTERVAL 后面写明加的是 7 天；ADDTIME 给 start_time 加 1 小时 30 分钟得到结束时间。</p><p class="effect"><strong>看完要抓住的重点：</strong>看完要记住：ADDDATE 处理日期加日期间隔，ADDTIME 处理时间加时间间隔；日期函数返回的仍是日期或时间类型，不能随意按普通文本比较或拼接。</p><p class="note">ADDDATE 给日期加日间隔；ADDTIME 给时间加时间间隔；DATE 既可表示日期类型，也可用于日期提取相关上下文。</p><p class="gap"><strong>边界提醒：这里没有覆盖到什么：</strong>这里只演示取日期、提取年月日和日期加减。时区、DATETIME 和 TIMESTAMP 的区别、非法日期、跨年月加减以及函数影响索引，这次没有展开。</p></section></div>
+FROM course_schedule;</code></pre><p class="sql-translation"><strong>中文翻译：</strong>从 course_schedule 表查询：ADDDATE 给 enrollment_date 加 7 天，得到到期日；ADDTIME 给 start_time 加 1 小时 30 分钟，得到结束时间。</p><p class="effect"><strong>重点：</strong>这条从 course_schedule 表查询：ADDDATE 给 enrollment_date 加 7 天得到到期日，INTERVAL 后面写明加的是 7 天；ADDTIME 给 start_time 加 1 小时 30 分钟得到结束时间。 看完要记住：ADDDATE 处理日期加日期间隔，ADDTIME 处理时间加时间间隔；日期函数返回的仍是日期或时间类型，不能随意按普通文本比较或拼接。</p><p class="note"><strong>易错点：</strong>ADDDATE 给日期加日间隔；ADDTIME 给时间加时间间隔；DATE 既可表示日期类型，也可用于日期提取相关上下文。</p><details class="gap-details"><summary>本章没有展开什么</summary><p class="gap">这里只演示取日期、提取年月日和日期加减。时区、DATETIME 和 TIMESTAMP 的区别、非法日期、跨年月加减以及函数影响索引，这次没有展开。</p></details></section></div>
 
 <div class="card animation-card">
   <h2>动画图解：日期与时间函数</h2>
@@ -138,18 +146,15 @@ renderAnim();
 
 
 <div class="card quiz-card">
-  <h2>章节测验（按前置条件激活）</h2>
-  <p class="muted">当前页面已掌握概念：<code>c1 c2 c3 c4 c5 c6 c7 c8 c9 c10 c11 c12</code>。题目只有在 <code>requires</code> 全部满足时才会进入正式测验；综合题会自动推迟到满足条件的章节或综合复习页。</p>
+  <h2>章节测验</h2>
   <div id="quizList"></div>
 </div>
 <script>
-const LEARNED = new Set(["c1", "c2", "c3", "c4", "c5", "c6", "c7", "c8", "c9", "c10", "c11", "c12"]);
-const QUESTIONS = [{"q": "NOW() 返回的是？", "options": ["仅当前日期", "仅当前时间", "当前日期和时间", "1970-01-01 以来的固定时间戳"], "answer": 2, "explain": "NOW() 返回当前日期时间；CURDATE 只返回日期，CURTIME 只返回时间。", "requires": ["c12"]}, {"q": "要从 enrollment_date 中提取月份，应使用？", "options": ["MONTH(enrollment_date)", "DAY(enrollment_date)", "YEAR(enrollment_date)", "DATE(enrollment_date)"], "answer": 0, "explain": "MONTH 提取月份；DAY 提取日，YEAR 提取年。", "requires": ["c12"]}, {"q": "ADDDATE(order_date, INTERVAL 7 DAY) 的作用是？", "options": ["把日期减去 7 天", "把日期加上 7 天", "提取日期中的 7 号", "把时间格式化为 7 位字符串"], "answer": 1, "explain": "ADDDATE 用于给日期添加时间/日间隔。", "requires": ["c12"]}];
-function isActivated(q) { return q.requires.every(id => LEARNED.has(id)); }
+const QUESTIONS = [{"q": "NOW() 返回的是？", "options": ["仅当前日期", "仅当前时间", "当前日期和时间", "1970-01-01 以来的固定时间戳"], "answer": 2, "explain": "NOW() 返回当前日期时间；CURDATE 只返回日期，CURTIME 只返回时间。"}, {"q": "要从 enrollment_date 中提取月份，应使用？", "options": ["MONTH(enrollment_date)", "DAY(enrollment_date)", "YEAR(enrollment_date)", "DATE(enrollment_date)"], "answer": 0, "explain": "MONTH 提取月份；DAY 提取日，YEAR 提取年。"}, {"q": "ADDDATE(order_date, INTERVAL 7 DAY) 的作用是？", "options": ["把日期减去 7 天", "把日期加上 7 天", "提取日期中的 7 号", "把时间格式化为 7 位字符串"], "answer": 1, "explain": "ADDDATE 用于给日期添加时间/日间隔。"}];
 function renderQuiz() {
   const list = document.getElementById('quizList');
   list.innerHTML = '';
-  QUESTIONS.filter(isActivated).forEach((q, idx) => {
+  QUESTIONS.forEach((q, idx) => {
     const card = document.createElement('section');
     card.className = 'quiz-question';
     const options = q.options.map((opt, i) => `<button type="button" data-i="${i}">${String.fromCharCode(65+i)}. ${opt}</button>`).join('');
@@ -160,13 +165,14 @@ function renderQuiz() {
       if (chosen !== q.answer) btn.classList.add('wrong');
       const ex = card.querySelector('.explanation');
       ex.className = 'explanation';
-      ex.innerHTML = `<strong>解析：</strong>${q.explain}<br><span class="muted">激活条件：${q.requires.join(', ')}</span>`;
+      ex.innerHTML = `<strong>解析：</strong>${q.explain}`;
     });
     list.appendChild(card);
   });
 }
 renderQuiz();
 </script>
+<details class="card source-appendix"><summary><h2>资料来源（备课溯源，学习时可忽略）</h2></summary><ul><li><code>ADDDATE</code><details class="source source-inline"><summary>仓库出处</summary><p>`Data Query Language with SQL.pdf`，第 22 页（完整知识点块）</p></details></li><li><code>ADDTIME</code><details class="source source-inline"><summary>仓库出处</summary><p>`Data Query Language with SQL.pdf`，第 22 页（完整知识点块）</p></details></li><li><code>CURDATE / CURRENT_DATE</code><details class="source source-inline"><summary>仓库出处</summary><p>`Data Query Language with SQL.pdf`，第 22 页（完整知识点块）</p></details></li><li><code>CURRENT_TIME / CURTIME</code><details class="source source-inline"><summary>仓库出处</summary><p>`Data Query Language with SQL.pdf`，第 22 页（完整知识点块）</p></details></li><li><code>CURRENT_TIMESTAMP</code><details class="source source-inline"><summary>仓库出处</summary><p>`Data Query Language with SQL.pdf`，第 22 页（完整知识点块）</p></details></li><li><code>NOW()</code><details class="source source-inline"><summary>仓库出处</summary><p>`DDL.pdf`，第 15 页（完整知识点块）</p></details></li><li><code>YEAR() MONTH() DAY()</code><details class="source source-inline"><summary>仓库出处</summary><p>`DDL.pdf`，第 19 页（完整知识点块）</p></details></li></ul></details>
 <div class="footer-links">
   <a class="nav" href="11-string-functions.html">上一章 / 返回目录</a>
   <a class="nav" href="13-conversion-null.html">下一章 / 综合复习</a>

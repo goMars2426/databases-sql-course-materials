@@ -66,6 +66,13 @@ button:hover:not(:disabled) { border-color: var(--primary); color: var(--primary
 #joinResult { margin-top: 16px; }
 .example { border-top: 1px solid var(--line); padding-top: 14px; }
 .example:first-of-type { border-top: 0; padding-top: 0; }
+.keyword-preview { opacity: .72; }
+.keyword-preview td { color: #475569; }
+.gap-details { margin-top: 10px; border: 1px dashed var(--line); border-radius: 14px; padding: 10px 14px; background: #f8fafc; }
+.gap-details summary { cursor: pointer; color: #475569; }
+.source-appendix { margin-top: 18px; }
+.source-appendix summary h2 { display: inline; font-size: 1.15rem; }
+.source-appendix ul { margin: 12px 0 0 18px; padding: 0; }
 .footer-links { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
 @media (max-width: 760px) { .join-tables { grid-template-columns: 1fr; } .wrap { padding: 16px; } }
 </style>
@@ -73,21 +80,21 @@ button:hover:not(:disabled) { border-color: var(--primary); color: var(--primary
 <body><div class="wrap">
 <header class="hero">
   <h1>第 1 章：数据类型</h1>
-  <p>类型决定一列能保存什么值、值以什么方式存储，以及数据库可以怎样比较和计算它。本章按“知识点 → 对应示例 → 综合识别代码”的顺序整理；约束、数据写入和查询在后续章节展开。</p>
+  <p>类型决定一列能保存什么值、值以什么方式存储，以及数据库可以怎样比较和计算它。本章按“知识点 → 对应示例 → 综合练习”的顺序整理；约束、数据写入和查询在后续章节展开。</p>
   <p class="boundary">本章重点是看懂字段类型和样本值；下面的简化建表字段只用于说明类型用法，完整约束、DML 和 DQL 不在本章要求掌握。</p>
 </header>
 <nav class="nav"><a href="01-data-types.html">1. 数据类型</a><a href="02-ddl.html">2. DDL — 数据库对象定义</a><a href="03-constraints.html">3. 表约束 Constraints</a><a href="04-dml.html">4. DML — 数据操纵语言</a><a href="05-dql-basics.html">5. DQL — 查询基础子句</a><a href="06-operators.html">6. 条件、比较与逻辑运算符</a><a href="07-aggregate.html">7. 聚合函数与分组</a><a href="08-joins.html">8. 表连接与结果合并</a><a href="09-subqueries.html">9. 子查询概念与写法</a><a href="10-numeric-functions.html">10. 数值函数</a><a href="11-string-functions.html">11. 字符串函数</a><a href="12-date-time-functions.html">12. 日期与时间函数</a><a href="13-conversion-null.html">13. 高级函数、类型转换与 NULL 处理</a><a href="14-tcl-dcl.html">14. TCL / DCL — 事务与权限</a><a href="15-other-syntax.html">15. 其他语法元素</a><a href="16-integrated-review.html">综合复习</a></nav>
 
-<div class="card type-cards"><h2>知识点、示例与综合识别代码</h2><section class="example type-card"><h3><code>DECIMAL(M,D)</code></h3><p class="plain-line"><strong>先用大白话理解：</strong>现实例子：学费是 12500.50 元。<code>DECIMAL(10,2)</code> 里的 <code>10</code> 是总数字位数，<code>2</code> 是小数点后位数；小数点前最多 <code>10 - 2 = 8</code> 位。它是定点小数，金额、价格优先使用 DECIMAL，不用 FLOAT/DOUBLE 存钱。</p><pre><code>tuition DECIMAL(10,2)
+<div class="card type-cards"><h2>知识点卡片与综合练习</h2><section class="example type-card"><h3><code>DECIMAL(M,D)</code></h3><p class="plain-line"><strong>先用大白话理解：</strong>现实例子：学费是 12500.50 元。<code>DECIMAL(10,2)</code> 里的 <code>10</code> 是总数字位数，<code>2</code> 是小数点后位数；小数点前最多 <code>10 - 2 = 8</code> 位。它是定点小数，金额、价格优先使用 DECIMAL，不用 FLOAT/DOUBLE 存钱。</p><pre><code>tuition DECIMAL(10,2)
 -- 可保存示例：12500.50
 -- 10 = 总共最多 10 位数字；2 = 小数点后保留 2 位
--- 小数点前最多 8 位，适合存 99,999,999.99 以内的金额</code></pre><p class="sql-translation"><strong>中文翻译：</strong>tuition 是定点小数列；DECIMAL(10,2) 表示总共最多 10 位数字，小数点后保留 2 位。</p><p class="note">不要把金额存成 VARCHAR，否则不能准确求和、比较，也容易受到浮点精度误差影响。</p><details class="source source-inline"><summary>仓库出处</summary><p>`S7_practice_db.sql`（练习脚本，无页码）</p></details></section><section class="example type-card"><h3><code>VARCHAR(M) / CHAR(M)</code></h3><p class="plain-line"><strong>先用大白话理解：</strong><code>VARCHAR(60)</code> 中的 60 是最多可保存的**字符数**，不是固定 60 字节。MySQL 中 VARCHAR 的长度参数按字符理解；实际字节占用取决于字符集。utf8mb4 中常见英文字母约 1 字节，汉字通常 3 字节，emoji 可能 4 字节。</p><pre><code>student_name VARCHAR(60) -- 最多 60 个字符，不是固定 60 字节
+-- 小数点前最多 8 位，适合存 99,999,999.99 以内的金额</code></pre><p class="sql-translation"><strong>中文翻译：</strong>tuition 是定点小数列；DECIMAL(10,2) 表示总共最多 10 位数字，小数点后保留 2 位。</p><p class="note"><strong>易错点：</strong>不要把金额存成 VARCHAR，否则不能准确求和、比较，也容易受到浮点精度误差影响。</p></section><section class="example type-card"><h3><code>VARCHAR(M) / CHAR(M)</code></h3><p class="plain-line"><strong>先用大白话理解：</strong><code>VARCHAR(60)</code> 中的 60 是最多可保存的**字符数**，不是固定 60 字节。MySQL 中 VARCHAR 的长度参数按字符理解；实际字节占用取决于字符集。utf8mb4 中常见英文字母约 1 字节，汉字通常 3 字节，emoji 可能 4 字节。</p><pre><code>student_name VARCHAR(60) -- 最多 60 个字符，不是固定 60 字节
 email         VARCHAR(80)
 city          VARCHAR(40)
 phone         VARCHAR(25)
 signup_note   VARCHAR(20)
 
-student_code  CHAR(10) -- 定长字符串；不足长度时按字符集规则补齐</code></pre><p class="sql-translation"><strong>中文翻译：</strong>student_name VARCHAR(60) 是最多保存 60 个字符的变长文本列；student_code CHAR(10) 是定长字符串列；括号里的长度决定这一列能保存多少字符。</p><p class="note">原脚本里的 <code>signup_date VARCHAR(20)</code> 是把日期当文本保存的反面例子；真实日期更推荐使用 DATE、DATETIME 或 TIMESTAMP。</p></section><section class="example type-card"><h3><code>BLOB</code></h3><p class="plain-line"><strong>先用大白话理解：</strong>BLOB 存二进制大对象，例如学生证件照、PDF 简历、扫描附件、音频片段等。实际项目中也常把文件存在服务器或对象存储，数据库只保存文件路径；只有小文件需要随数据库一起备份、或不便于文件系统管理时，才把二进制内容放进 BLOB。</p><pre><code>CREATE TABLE student_asset (
+student_code  CHAR(10) -- 定长字符串；不足长度时按字符集规则补齐</code></pre><p class="sql-translation"><strong>中文翻译：</strong>student_name VARCHAR(60) 是最多保存 60 个字符的变长文本列；student_code CHAR(10) 是定长字符串列；括号里的长度决定这一列能保存多少字符。</p><p class="note"><strong>易错点：</strong>原脚本里的 <code>signup_date VARCHAR(20)</code> 是把日期当文本保存的反面例子；真实日期更推荐使用 DATE、DATETIME 或 TIMESTAMP。</p></section><section class="example type-card"><h3><code>BLOB</code></h3><p class="plain-line"><strong>先用大白话理解：</strong>BLOB 存二进制大对象，例如学生证件照、PDF 简历、扫描附件、音频片段等。实际项目中也常把文件存在服务器或对象存储，数据库只保存文件路径；只有小文件需要随数据库一起备份、或不便于文件系统管理时，才把二进制内容放进 BLOB。</p><pre><code>CREATE TABLE student_asset (
   student_asset_id INT,
   file_name        VARCHAR(120),
   mime_type        VARCHAR(50),
@@ -95,21 +102,21 @@ student_code  CHAR(10) -- 定长字符串；不足长度时按字符集规则补
 );
 
 -- 应用程序把文件二进制内容绑定到 file_content
--- 不要把图片或 PDF 直接写成 SQL 字符串</code></pre><p class="sql-translation"><strong>中文翻译：</strong>profile_photo 是 BLOB 二进制列，用来保存图片、PDF 这类二进制内容。</p><p class="note">BLOB 保存二进制内容，区分大小写；TEXT 保存文本，不适合保存图片、PDF 或可执行文件。</p><details class="source source-inline"><summary>仓库出处</summary><p>`DDL.pdf`，第 17 页（完整知识点块）</p></details></section><section class="example type-card"><h3><code>ENUM(&#x27;a&#x27;,&#x27;b&#x27;,...)</code></h3><p class="plain-line"><strong>先用大白话理解：</strong>ENUM 的作用是把一列允许填写的值限制在预先列好的清单里，像一个数据库层面的“下拉选项”：只能取列表中的值，或为 NULL。它可以避免录入错别字、未定义分类和随意填值。</p><pre><code>gender            ENUM(&#x27;F&#x27;, &#x27;M&#x27;, &#x27;O&#x27;)
+-- 不要把图片或 PDF 直接写成 SQL 字符串</code></pre><p class="sql-translation"><strong>中文翻译：</strong>profile_photo 是 BLOB 二进制列，用来保存图片、PDF 这类二进制内容。</p><p class="note"><strong>易错点：</strong>BLOB 保存二进制内容，区分大小写；TEXT 保存文本，不适合保存图片、PDF 或可执行文件。</p></section><section class="example type-card"><h3><code>ENUM(&#x27;a&#x27;,&#x27;b&#x27;,...)</code></h3><p class="plain-line"><strong>先用大白话理解：</strong>ENUM 的作用是把一列允许填写的值限制在预先列好的清单里，像一个数据库层面的“下拉选项”：只能取列表中的值，或为 NULL。它可以避免录入错别字、未定义分类和随意填值。</p><pre><code>gender            ENUM(&#x27;F&#x27;, &#x27;M&#x27;, &#x27;O&#x27;)
 enrollment_status ENUM(&#x27;pending&#x27;, &#x27;enrolled&#x27;, &#x27;dropped&#x27;, &#x27;graduated&#x27;)
 
 -- 合法值示例：&#x27;enrolled&#x27;
--- 非法值示例：&#x27;Enrolled&#x27;、&#x27;graduate&#x27;、&#x27;unknown&#x27;，因为不在枚举清单中</code></pre><p class="sql-translation"><strong>中文翻译：</strong>gender 只能取 ENUM 清单里的 &#x27;F&#x27;、&#x27;M&#x27;、&#x27;O&#x27;，清单外的值不能插入。</p><p class="note">性别、报名状态、课程难度这类固定少量分类适合 ENUM；如果以后可能不断新增很多类别，更适合用关联表维护。</p><details class="source source-inline"><summary>仓库出处</summary><p>`DDL.pdf`，第 17 页（完整知识点块）</p></details></section><section class="example type-card"><h3><code>DATE / DATETIME / TIMESTAMP / TIME / YEAR</code></h3><p class="plain-line"><strong>先用大白话理解：</strong>这里的 DATE 是**日期数据类型**，不是第 12 章的日期提取函数：DATE 只保存日期；DATETIME 保存日期加时间；TIMESTAMP 是时间戳，常记录创建或最后更新时间；TIME 保存一天内的时间；YEAR 保存年份。</p><pre><code>birth_date    DATE        -- 只保存日期：&#x27;2004-05-01&#x27;
+-- 非法值示例：&#x27;Enrolled&#x27;、&#x27;graduate&#x27;、&#x27;unknown&#x27;，因为不在枚举清单中</code></pre><p class="sql-translation"><strong>中文翻译：</strong>gender 只能取 ENUM 清单里的 &#x27;F&#x27;、&#x27;M&#x27;、&#x27;O&#x27;，清单外的值不能插入。</p><p class="note"><strong>易错点：</strong>性别、报名状态、课程难度这类固定少量分类适合 ENUM；如果以后可能不断新增很多类别，更适合用关联表维护。</p></section><section class="example type-card"><h3><code>DATE / DATETIME / TIMESTAMP / TIME / YEAR</code></h3><p class="plain-line"><strong>先用大白话理解：</strong>这里的 DATE 是**日期数据类型**，不是第 12 章的日期提取函数：DATE 只保存日期；DATETIME 保存日期加时间；TIMESTAMP 是时间戳，常记录创建或最后更新时间；TIME 保存一天内的时间；YEAR 保存年份。</p><pre><code>birth_date    DATE        -- 只保存日期：&#x27;2004-05-01&#x27;
 enrolled_at    DATETIME    -- 日期+时间：&#x27;2025-03-01 14:30:00&#x27;
 last_login     TIMESTAMP   -- 时间戳，常用于记录最后登录时间
 class_time     TIME        -- 一天内的时间：&#x27;14:30:00&#x27;
-entry_year     YEAR        -- 年份：2025</code></pre><p class="sql-translation"><strong>中文翻译：</strong>DATE 只保存日期，DATETIME 保存日期加时间，TIMESTAMP 记录时间戳，TIME 保存一天内的时间，YEAR 保存年份；引号里的值是示例，不是固定写入的数据。</p><p class="note">DATE 确实是本章数据类型之一；前面版本只在注释里提到 DATE，没有单独展示列定义和样本值，现在补齐。</p></section><section class="example type-card"><h3><code>INT / FLOAT / DOUBLE / TEXT</code></h3><p class="plain-line"><strong>先用大白话理解：</strong>INT 保存整数；FLOAT 是单精度近似浮点；DOUBLE 是双精度近似浮点；TEXT 保存较长文本，不需要在括号里写固定长度上限。</p><pre><code>student_id    INT      -- 整数编号
+entry_year     YEAR        -- 年份：2025</code></pre><p class="sql-translation"><strong>中文翻译：</strong>DATE 只保存日期，DATETIME 保存日期加时间，TIMESTAMP 记录时间戳，TIME 保存一天内的时间，YEAR 保存年份；引号里的值是示例，不是固定写入的数据。</p><p class="note"><strong>易错点：</strong>DATE 确实是本章数据类型之一；前面版本只在注释里提到 DATE，没有单独展示列定义和样本值，现在补齐。</p></section><section class="example type-card"><h3><code>INT / FLOAT / DOUBLE / TEXT</code></h3><p class="plain-line"><strong>先用大白话理解：</strong>INT 保存整数；FLOAT 是单精度近似浮点；DOUBLE 是双精度近似浮点；TEXT 保存较长文本，不需要在括号里写固定长度上限。</p><pre><code>student_id    INT      -- 整数编号
 lab_score     FLOAT    -- 单精度近似浮点，适合实验测量值
 sensor_value  DOUBLE   -- 双精度近似浮点
-profile       TEXT     -- 较长文本，例如简介、备注</code></pre><p class="sql-translation"><strong>中文翻译：</strong>INT 保存整数编号，FLOAT 和 DOUBLE 保存近似浮点测量值，TEXT 保存较长文本；类型写在列名后面，用来说明这一列以后能保存什么数据。</p><p class="note">TEXT 和 VARCHAR 不同：VARCHAR(M) 指定最大字符数；TEXT 适合较长、长度不确定的文本，具体最大长度由 TEXT 子类型决定。</p></section><section class="example type-card"><h3><code>一个字符等于一个字节吗？</code></h3><p class="plain-line"><strong>先用大白话理解：</strong>不一定。字符是逻辑上的一个文字符号，字节是计算机存储单位。英文字母在 utf8mb4 中通常 1 字节；常见汉字约 3 字节；emoji 或部分特殊字符可能 4 字节。判断能存多少“字”看字符长度，判断磁盘或网络字节数要看字符集编码。</p><pre><code>-- VARCHAR(60)：最多 60 个字符
+profile       TEXT     -- 较长文本，例如简介、备注</code></pre><p class="sql-translation"><strong>中文翻译：</strong>INT 保存整数编号，FLOAT 和 DOUBLE 保存近似浮点测量值，TEXT 保存较长文本；类型写在列名后面，用来说明这一列以后能保存什么数据。</p><p class="note"><strong>易错点：</strong>TEXT 和 VARCHAR 不同：VARCHAR(M) 指定最大字符数；TEXT 适合较长、长度不确定的文本，具体最大长度由 TEXT 子类型决定。</p></section><section class="example type-card"><h3><code>一个字符等于一个字节吗？</code></h3><p class="plain-line"><strong>先用大白话理解：</strong>不一定。字符是逻辑上的一个文字符号，字节是计算机存储单位。英文字母在 utf8mb4 中通常 1 字节；常见汉字约 3 字节；emoji 或部分特殊字符可能 4 字节。判断能存多少“字”看字符长度，判断磁盘或网络字节数要看字符集编码。</p><pre><code>-- VARCHAR(60)：最多 60 个字符
 -- 60 个英文字母 ≈ 60 字节
 -- 60 个汉字在 utf8mb4 中可能接近 180 字节
--- BLOB、VARBINARY 等二进制类型才按字节管理内容</code></pre><p class="sql-translation"><strong>中文翻译：</strong>VARCHAR(60) 表示最多 60 个字符，不是固定占 60 字节；60 个英文字母约 60 字节，60 个汉字在 utf8mb4 中可能接近 180 字节；只有 BLOB、VARBINARY 这类二进制类型才按字节管理内容。</p><p class="note">易错点：不要把 VARCHAR(60) 理解成“固定占 60 字节”，也不要把一个字符和一个字节画等号。</p></section><section class="example comprehensive-code"><h3>本章综合识别代码：一次识别所有数据类型</h3><pre><code>CREATE TABLE student_profile (
+-- BLOB、VARBINARY 等二进制类型才按字节管理内容</code></pre><p class="sql-translation"><strong>中文翻译：</strong>VARCHAR(60) 表示最多 60 个字符，不是固定占 60 字节；60 个英文字母约 60 字节，60 个汉字在 utf8mb4 中可能接近 180 字节；只有 BLOB、VARBINARY 这类二进制类型才按字节管理内容。</p><p class="note"><strong>易错点：</strong>易错点：不要把 VARCHAR(60) 理解成“固定占 60 字节”，也不要把一个字符和一个字节画等号。</p></section><section class="example comprehensive-code"><h3>本章综合练习：一次识别所有数据类型</h3><pre><code>CREATE TABLE student_profile (
   student_id      INT,                        -- 整数编号
   lab_score       FLOAT,                      -- 单精度近似浮点
   sensor_value    DOUBLE,                     -- 双精度近似浮点
@@ -124,24 +131,22 @@ profile       TEXT     -- 较长文本，例如简介、备注</code></pre><p cl
   last_login      TIMESTAMP,                  -- 时间戳
   class_time      TIME,                       -- 一天内时间：&#x27;14:30:00&#x27;
   entry_year      YEAR                        -- 年份：2025
-);</code></pre><p class="sql-translation"><strong>中文翻译：</strong>创建名叫 student_profile 的表；括号里每一行都是“列名 + 类型”定义，依次说明编号用整数、成绩用浮点、金额用定点小数、编码用定长文本、姓名用变长文本、简介用长文本、附件用二进制、性别用枚举、生日/报名时间/登录时间/课时/年份分别用对应日期时间类型。</p><p class="note">识别规则：字段名在前，类型在中间，注释说明现实含义。约束、INSERT 写入、SELECT 查询会在后续章节展开。</p></section></div>
+);</code></pre><p class="sql-translation"><strong>中文翻译：</strong>创建名叫 student_profile 的表；括号里每一行都是“列名 + 类型”定义，依次说明编号用整数、成绩用浮点、金额用定点小数、编码用定长文本、姓名用变长文本、简介用长文本、附件用二进制、性别用枚举、生日/报名时间/登录时间/课时/年份分别用对应日期时间类型。</p><p class="note"><strong>识别重点：</strong>识别规则：字段名在前，类型在中间，注释说明现实含义。约束、INSERT 写入、SELECT 查询会在后续章节展开。</p></section></div>
+
 
 
 
 
 <div class="card quiz-card">
-  <h2>章节测验（按前置条件激活）</h2>
-  <p class="muted">当前页面已掌握概念：<code>c1</code>。题目只有在 <code>requires</code> 全部满足时才会进入正式测验；综合题会自动推迟到满足条件的章节或综合复习页。</p>
+  <h2>章节测验</h2>
   <div id="quizList"></div>
 </div>
 <script>
-const LEARNED = new Set(["c1"]);
-const QUESTIONS = [{"q": "`DECIMAL(10,2)` 中的 10 和 2 分别表示什么？", "options": ["10 字节、2 个字符", "总数字位数 10、小数点后 2 位", "小数点后 10 位、小数点前 2 位", "10 KB 存储空间、2 个小数位"], "answer": 1, "explain": "M=10 是总数字位数，D=2 是小数点后位数；小数点前最多 8 位。", "requires": ["c1"]}, {"q": "`VARCHAR(60)` 中的 60 表示什么？", "options": ["固定占用 60 字节", "最多可保存 60 个字符", "必须填满 60 个字符", "60 个小数位"], "answer": 1, "explain": "VARCHAR(M) 的 M 是字符数上限；实际字节数取决于字符集和编码。", "requires": ["c1"]}, {"q": "ENUM 的主要作用是？", "options": ["把列值限制在预先定义的允许清单中", "自动把数字转换成字符串", "存储图片二进制内容", "给日期设置默认格式"], "answer": 0, "explain": "ENUM 像数据库层面的下拉选项，只允许填入清单中的值或 NULL。", "requires": ["c1"]}, {"q": "哪种类型适合保存学生证件照或 PDF 简历这类二进制附件？", "options": ["TEXT", "VARCHAR(255)", "BLOB", "DATE"], "answer": 2, "explain": "BLOB 保存二进制大对象；TEXT/VARCHAR 保存文本，DATE 保存日期。", "requires": ["c1"]}, {"q": "DATE 和 DATETIME 的区别是？", "options": ["DATE 保存日期+时间，DATETIME 只保存日期", "DATE 只保存日期，DATETIME 保存日期加时间", "二者完全相同", "DATE 保存二进制，DATETIME 保存文本"], "answer": 1, "explain": "DATE 格式为 YYYY-MM-DD；DATETIME 还包含时分秒。", "requires": ["c1"]}, {"q": "关于“一个字符等于一个字节”，正确说法是？", "options": ["一定成立，因为字符和字节都是 8 位", "不一定，取决于字符集和编码；utf8mb4 中汉字常为 3 字节，emoji 可能 4 字节", "只有中文字符占 1 字节", "BLOB 长度参数才按字符计算"], "answer": 1, "explain": "字符数和字节数不是同一个概念；实际字节占用要看编码。", "requires": ["c1"]}];
-function isActivated(q) { return q.requires.every(id => LEARNED.has(id)); }
+const QUESTIONS = [{"q": "`DECIMAL(10,2)` 中的 10 和 2 分别表示什么？", "options": ["10 字节、2 个字符", "总数字位数 10、小数点后 2 位", "小数点后 10 位、小数点前 2 位", "10 KB 存储空间、2 个小数位"], "answer": 1, "explain": "M=10 是总数字位数，D=2 是小数点后位数；小数点前最多 8 位。"}, {"q": "`VARCHAR(60)` 中的 60 表示什么？", "options": ["固定占用 60 字节", "最多可保存 60 个字符", "必须填满 60 个字符", "60 个小数位"], "answer": 1, "explain": "VARCHAR(M) 的 M 是字符数上限；实际字节数取决于字符集和编码。"}, {"q": "ENUM 的主要作用是？", "options": ["把列值限制在预先定义的允许清单中", "自动把数字转换成字符串", "存储图片二进制内容", "给日期设置默认格式"], "answer": 0, "explain": "ENUM 像数据库层面的下拉选项，只允许填入清单中的值或 NULL。"}, {"q": "哪种类型适合保存学生证件照或 PDF 简历这类二进制附件？", "options": ["TEXT", "VARCHAR(255)", "BLOB", "DATE"], "answer": 2, "explain": "BLOB 保存二进制大对象；TEXT/VARCHAR 保存文本，DATE 保存日期。"}, {"q": "DATE 和 DATETIME 的区别是？", "options": ["DATE 保存日期+时间，DATETIME 只保存日期", "DATE 只保存日期，DATETIME 保存日期加时间", "二者完全相同", "DATE 保存二进制，DATETIME 保存文本"], "answer": 1, "explain": "DATE 格式为 YYYY-MM-DD；DATETIME 还包含时分秒。"}, {"q": "关于“一个字符等于一个字节”，正确说法是？", "options": ["一定成立，因为字符和字节都是 8 位", "不一定，取决于字符集和编码；utf8mb4 中汉字常为 3 字节，emoji 可能 4 字节", "只有中文字符占 1 字节", "BLOB 长度参数才按字符计算"], "answer": 1, "explain": "字符数和字节数不是同一个概念；实际字节占用要看编码。"}];
 function renderQuiz() {
   const list = document.getElementById('quizList');
   list.innerHTML = '';
-  QUESTIONS.filter(isActivated).forEach((q, idx) => {
+  QUESTIONS.forEach((q, idx) => {
     const card = document.createElement('section');
     card.className = 'quiz-question';
     const options = q.options.map((opt, i) => `<button type="button" data-i="${i}">${String.fromCharCode(65+i)}. ${opt}</button>`).join('');
@@ -152,13 +157,14 @@ function renderQuiz() {
       if (chosen !== q.answer) btn.classList.add('wrong');
       const ex = card.querySelector('.explanation');
       ex.className = 'explanation';
-      ex.innerHTML = `<strong>解析：</strong>${q.explain}<br><span class="muted">激活条件：${q.requires.join(', ')}</span>`;
+      ex.innerHTML = `<strong>解析：</strong>${q.explain}`;
     });
     list.appendChild(card);
   });
 }
 renderQuiz();
 </script>
+<details class="card source-appendix"><summary><h2>资料来源（备课溯源，学习时可忽略）</h2></summary><ul><li><code>INT</code><details class="source source-inline"><summary>仓库出处</summary><p>`S7_practice_db.sql`（练习脚本，无页码）</p></details></li><li><code>FLOAT</code><details class="source source-inline"><summary>仓库出处</summary><p>`DDL.pdf`，第 16 页（完整知识点块）</p></details></li><li><code>DOUBLE</code><details class="source source-inline"><summary>仓库出处</summary><p>`DDL.pdf`，第 16 页（完整知识点块）</p></details></li><li><code>DECIMAL(M,D)</code><details class="source source-inline"><summary>仓库出处</summary><p>`S7_practice_db.sql`（练习脚本，无页码）</p></details></li><li><code>CHAR(M)</code><details class="source source-inline"><summary>仓库出处</summary><p>`S7_practice_db.sql`（练习脚本，无页码）</p></details></li><li><code>VARCHAR(M)</code><details class="source source-inline"><summary>仓库出处</summary><p>`S7_practice_db.sql`（练习脚本，无页码）</p></details></li><li><code>BLOB</code><details class="source source-inline"><summary>仓库出处</summary><p>`DDL.pdf`，第 17 页（完整知识点块）</p></details></li><li><code>TEXT</code><details class="source source-inline"><summary>仓库出处</summary><p>`S7_practice_db.sql`（练习脚本，无页码）</p></details></li><li><code>ENUM(&#x27;a&#x27;,&#x27;b&#x27;,...)</code><details class="source source-inline"><summary>仓库出处</summary><p>`DDL.pdf`，第 17 页（完整知识点块）</p></details></li><li><code>DATE</code><details class="source source-inline"><summary>仓库出处</summary><p>`S7_practice_db.sql`（练习脚本，无页码）</p></details></li><li><code>DATETIME</code><details class="source source-inline"><summary>仓库出处</summary><p>`DDL.pdf`，第 19 页（完整知识点块）</p></details></li><li><code>TIMESTAMP</code><details class="source source-inline"><summary>仓库出处</summary><p>`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）</p></details></li><li><code>TIME</code><details class="source source-inline"><summary>仓库出处</summary><p>`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）</p></details></li><li><code>YEAR</code><details class="source source-inline"><summary>仓库出处</summary><p>`DDL.pdf`，第 19 页（完整知识点块）</p></details></li></ul></details>
 <div class="footer-links">
   <a class="nav" href="index.html">上一章 / 返回目录</a>
   <a class="nav" href="02-ddl.html">下一章 / 综合复习</a>
