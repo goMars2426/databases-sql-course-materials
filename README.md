@@ -857,3 +857,4 @@ lesson-repo/
 - 练习统一复用 `student`、`course`、`enrollment` 三张表和固定样例学生/课程/选课记录；页面附最小样例表和可复制的测试数据 SQL。
 - 目录页和章节页通过浏览器 localStorage 记录章节完成、已掌握测验题、错题待巩固和下一步推荐；进度只保存在本机。
 - SQL 示例带中文行内注释，代码使用黑色便于离线阅读；第 9 章及之后与项目任务关系较弱的流程动画已删除，JOIN 等仍保留必要图解。综合复习页见 [`html/16-integrated-review.html`](./html/16-integrated-review.html)。
+- 概念篇目录：[`html/concepts/index.html`](./html/concepts/index.html)，共 11 个学生向静态页面，覆盖信息系统、DFD、关系模型、键、ER 模型、表转换、规范化、ETL/数据清洗和 BI 可视化；使用独立的 localStorage 进度键记录概念测验结果。

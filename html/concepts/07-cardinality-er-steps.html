@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>基数与画 ERD 三步：一对多还是多对多｜MySQL 概念小课堂</title>
+<style>
+:root {
+  --bg:#fff8f3; --card:#ffffff; --ink:#241b18; --muted:#766761; --line:#f0ddd4;
+  --primary:#e85d75; --primary2:#7c5cff; --good:#15803d; --bad:#dc2626; --warn:#b45309;
+  --soft:#fff0f3; --blue:#eef4ff; --green:#ecfdf5; --yellow:#fff7ed; --shadow:0 14px 34px rgba(91,54,42,.10);
+}
+* { box-sizing:border-box; }
+body { margin:0; background:radial-gradient(circle at top left,#ffe4ec 0,#fff8f3 34%,#f7f4ff 100%); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif; line-height:1.78; }
+.wrap { max-width:1080px; margin:0 auto; padding:28px 20px 64px; }
+.hero { background:linear-gradient(135deg,#ff6b8a,#8b5cf6); color:#fff; border-radius:28px; padding:32px; box-shadow:var(--shadow); margin-bottom:18px; }
+.hero .kicker { display:inline-block; background:rgba(255,255,255,.2); border:1px solid rgba(255,255,255,.35); border-radius:999px; padding:4px 12px; font-size:13px; margin-bottom:10px; }
+.hero h1 { margin:0 0 10px; font-size:30px; line-height:1.3; }
+.hero p { margin:6px 0; opacity:.96; }
+.nav { display:flex; flex-wrap:wrap; gap:9px; margin:16px 0; }
+.nav a { text-decoration:none; color:#7c2d42; background:#fff; border:1px solid var(--line); border-radius:999px; padding:8px 13px; font-size:14px; }
+.nav a:hover { border-color:var(--primary); color:var(--primary); }
+.card, .story, .analogy, .remember, .pitfall, .project { background:var(--card); border:1px solid var(--line); border-radius:22px; padding:20px 22px; margin:16px 0; box-shadow:var(--shadow); }
+.story { background:linear-gradient(135deg,#fff1f2,#fff7ed); border-color:#fecdd3; }
+.analogy { background:linear-gradient(135deg,#eef2ff,#f5f3ff); border-color:#c7d2fe; }
+.remember { background:linear-gradient(135deg,#ecfdf5,#f0fdfa); border-color:#a7f3d0; }
+.project { background:linear-gradient(135deg,#fff7ed,#fef3c7); border-color:#fed7aa; }
+.pitfall { background:#fff1f2; border-color:#fecdd3; }
+.tag { display:inline-block; background:var(--primary); color:white; border-radius:999px; padding:3px 10px; font-size:12px; font-weight:700; margin-bottom:8px; }
+h2 { font-size:23px; margin:0 0 12px; } h3 { margin:0 0 8px; color:#4c1d95; }
+p { margin:8px 0; } ul,ol { margin:8px 0 0 22px; padding:0; } li { margin:6px 0; }
+.grid { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin:16px 0; }
+.concept-card { background:#fff; border:1px solid var(--line); border-top:4px solid var(--primary); border-radius:18px; padding:16px; box-shadow:0 8px 22px rgba(91,54,42,.07); }
+.concept-card h3 { font-size:16px; } .concept-card p { color:#5f524d; font-size:14px; }
+.flow { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:14px 0; }
+.flow-node { background:var(--blue); border:1px solid #c7d2fe; color:#312e81; border-radius:14px; padding:9px 12px; font-size:14px; font-weight:700; }
+.flow-arrow { color:var(--primary2); font-weight:900; }
+.table-wrap { overflow-x:auto; margin:14px 0; border:1px solid var(--line); border-radius:16px; background:white; }
+table { border-collapse:collapse; width:100%; font-size:14px; } th,td { border-bottom:1px solid var(--line); padding:10px 12px; text-align:left; vertical-align:top; } th { background:#fff1f2; color:#881337; } tr:last-child td { border-bottom:0; }
+.code-block { margin:14px 0; background:#f8fafc; border:1px solid #e2e8f0; border-left:4px solid #111827; border-radius:16px; padding:14px 16px; }
+.code-block pre { margin:0; overflow-x:auto; color:#111827; font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:13px; line-height:1.65; }
+.code-note { color:#475569; font-size:13px; margin-bottom:0; }
+p code, li code, td code { background:#f1f5f9; color:#111827; border:1px solid #e2e8f0; border-radius:6px; padding:1px 5px; font-size:.92em; }
+.progress-panel { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin:16px 0; }
+.progress-stat { background:#fff; border:1px solid var(--line); border-radius:18px; padding:14px; text-align:center; box-shadow:var(--shadow); }
+.progress-stat strong { display:block; color:var(--primary); font-size:22px; }
+.progress-stat span { color:var(--muted); font-size:13px; }
+.quiz-card { background:#fff; }
+.quiz-question { border-top:1px solid var(--line); padding:18px 0; }
+.quiz-question:first-of-type { border-top:0; }
+.options { display:grid; gap:10px; margin:12px 0; }
+.options button { display:flex; gap:10px; align-items:flex-start; text-align:left; border:1px solid var(--line); background:#fffaf8; border-radius:14px; padding:11px 13px; cursor:pointer; color:var(--ink); }
+.options button:hover:not(:disabled) { border-color:var(--primary); background:#fff1f2; }
+.options button b { color:var(--primary); }
+.options .correct { background:#ecfdf5; border-color:var(--good); }
+.options .wrong { background:#fef2f2; border-color:var(--bad); }
+.explanation { border-radius:14px; background:#f8fafc; border:1px solid #e2e8f0; padding:12px 14px; }
+.hidden { display:none; }
+.footer-links { display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-top:22px; }
+.footer-links a { text-decoration:none; background:#fff; border:1px solid var(--line); color:#7c2d42; border-radius:999px; padding:9px 15px; }
+.concept-index .chapter-card { display:block; text-decoration:none; color:inherit; }
+.concept-index .chapter-card:hover { border-color:var(--primary); transform:translateY(-2px); transition:.15s; }
+.pill { float:right; font-size:12px; border-radius:999px; padding:3px 9px; background:#fff7ed; color:#b45309; }
+.pill.done { background:#dcfce7; color:#166534; }
+@media (max-width:780px) { .grid { grid-template-columns:1fr; } .progress-panel { grid-template-columns:1fr; } .hero { padding:24px; } .hero h1 { font-size:24px; } }
+</style>
+</head>
+<body data-concept-id="p07">
+<div class="wrap">
+  <header class="hero">
+    <span class="kicker">概念篇 07 · 关系的数量约束</span>
+    <h1>基数与画 ERD 三步：一对多还是多对多</h1>
+    <p>面向只学过一点 C 语言的初学者：先讲“为什么需要这个概念”，再放回学生成绩查询项目。</p>
+  </header>
+  <nav class="nav">
+    <a href="index.html">概念目录</a>
+    <a href="../index.html">SQL 主目录</a>
+    <a href="08-er-to-relational-tables.html">下一篇</a>
+  </nav>
+  <div id="conceptProgress" class="progress-panel"></div>
+  <section class="story"><span class="tag">小红书式开场</span><p>一个学生可以选多门课，一门课也可以被多个学生选，这就是典型的多对多。若把它当成一对多，表结构很快就会装不下。基数就是在说：“一边一个，另一边可能有几个？”</p></section>
+  <section class="analogy"><h3>用你学过的 C 语言想一想：像数组和指针的对应数量</h3><p>一个班级数组里有多个学生，是一对多；学生和课程之间则像两边都有多个元素互相引用，不能只在某一个 struct 里放单个 id，通常需要中间关系数组。</p></section>
+  <div class="content-stack">
+    <div class="table-wrap"><table><thead><tr><th>基数</th><th>含义</th><th>成绩系统例子</th></tr></thead><tbody><tr><td>1:1 一对一</td><td>A 的一条记录最多对应 B 的一条记录。</td><td>学生和校园卡账号在严格规则下可设计为一对一。</td></tr><tr><td>1:M 一对多</td><td>A 的一条记录可对应 B 的多条记录。</td><td>一个专业/班级对应多名学生。</td></tr><tr><td>M:1 多对一</td><td>多个 B 对应同一个 A，是一对多的反向说法。</td><td>多名学生属于同一个班级。</td></tr><tr><td>M:M 多对多</td><td>两边都可以有多条关联记录。</td><td>学生和课程通过选课记录形成多对多。</td></tr></tbody></table></div>
+<div class="flow" aria-label="流程示意"><span class="flow-node">第一步：找实体</span><span class="flow-arrow">→</span><span class="flow-node">第二步：确定关系和基数</span><span class="flow-arrow">→</span><span class="flow-node">第三步：补属性与键</span><span class="flow-arrow">→</span><span class="flow-node">检查是否有遗漏的业务规则</span></div>
+<section class='card'><h3>参与约束也要问清楚</h3><p>关系除了“最多几个”，还要看“是否必须参与”。例如学生是否必须属于一个班级？选课记录是否必须同时有学生和课程？外键是否允许 NULL，对应可选参与；NOT NULL 则更接近强制参与。</p></section>
+<div class="grid"><article class="concept-card"><h3>先抓主要实体</h3><p>不要一开始被电话、邮箱、地址等细节淹没；先确定系统管理哪些核心对象。</p></article><article class="concept-card"><h3>再确认关系</h3><p>问业务问题：一个学生能选几门课？一门课能有多少学生？能否退课后重选？</p></article><article class="concept-card"><h3>最后补属性</h3><p>给每个实体补字段、主键和必要约束；关系本身有日期、成绩、状态时也要记录。</p></article></div>
+<section class="pitfall"><h3>易错点预警</h3><ul><li>M:M 不能只靠在一列里存多个 id，否则查询、连接和约束都会很困难。</li><li>基数方向要说清楚：“一个班有多个学生”和“多个学生属于一个班”是同一条 1:M 关系的两个方向。</li><li>业务规则可能变化：是否允许同一学生重复选同一门课，会影响主键和唯一约束。</li></ul></section>
+<section class="project"><h3>放回学生成绩查询项目</h3><p>学生与课程是 M:M，因此需要 enrollment 作为中间表。enrollment 还能保存关系自身的数据：选课时间、状态和最终成绩。</p></section>
+  </div>
+  
+<section class="card quiz-card">
+  <h2>合上书测一下</h2>
+  <p class="muted">选错也没关系，解析会立刻告诉你错在哪里；进度只保存在当前浏览器。</p>
+  <div id="quizList"></div>
+</section>
+<script>
+const QUESTIONS = [{"q": "“一门课程可以有多名学生，一名学生可以选多门课程”属于？", "options": ["1:1", "1:M", "M:M", "没有关系"], "answer": 2, "explain": "两边都可对应多个实例，是多对多关系。"}, {"q": "画 ERD 的合理顺序是？", "options": ["先确定实体，再识别关系，最后补属性和键", "先写所有 SQL 函数，再猜实体", "先决定颜色，再删除主键", "只画属性，不画关系"], "answer": 0, "explain": "通常先找实体，再找动词关系，最后补特征和键。"}, {"q": "选课日期、成绩放在哪里更合适？", "options": ["学生表", "课程表", "学生与课程之间的选课关系表", "数据库名字里"], "answer": 2, "explain": "这些属性描述的是“某个学生选某门课”这一关系，而不是学生或课程单独的属性。"}];
+const CONCEPT_ID = document.body.dataset.conceptId;
+const PROGRESS_KEY = "mysql-concept-progress-v1";
+function loadProgress() {
+  try { return JSON.parse(localStorage.getItem(PROGRESS_KEY)) || {answers: {}, wrong: []}; }
+  catch (e) { return {answers: {}, wrong: []}; }
+}
+function saveProgress(p) { localStorage.setItem(PROGRESS_KEY, JSON.stringify(p)); }
+function renderProgress() {
+  const p = loadProgress();
+  const answers = Object.values((p.answers || {})[CONCEPT_ID] || {});
+  const right = answers.filter(x => x.correct).length;
+  const wrong = (p.wrong || []).filter(x => x.concept === CONCEPT_ID).length;
+  const box = document.getElementById('conceptProgress');
+  box.innerHTML = `
+    <div class="progress-stat"><strong>${right}/${QUESTIONS.length}</strong><span>已答对</span></div>
+    <div class="progress-stat"><strong>${wrong}</strong><span>待巩固</span></div>
+    <div class="progress-stat"><strong>${answers.length === QUESTIONS.length && right === QUESTIONS.length ? '完成' : '学习中'}</strong><span>本节状态</span></div>`;
+}
+function recordAnswer(idx, correct, q) {
+  const p = loadProgress();
+  p.answers = p.answers || {};
+  p.answers[CONCEPT_ID] = p.answers[CONCEPT_ID] || {};
+  const old = p.answers[CONCEPT_ID][idx];
+  if (!(old && old.correct)) {
+    p.answers[CONCEPT_ID][idx] = {correct, q: q.q, answer: q.answer, explain: q.explain};
+  }
+  p.wrong = (p.wrong || []).filter(x => !(x.concept === CONCEPT_ID && x.index === idx));
+  if (!correct) {
+    p.wrong.push({concept: CONCEPT_ID, file: location.pathname.split('/').pop(), index: idx, q: q.q, answer: q.answer, options: q.options, explain: q.explain});
+  }
+  saveProgress(p);
+  renderProgress();
+}
+function renderQuiz() {
+  const list = document.getElementById('quizList');
+  QUESTIONS.forEach((q, idx) => {
+    const card = document.createElement('section');
+    card.className = 'quiz-question';
+    const options = q.options.map((opt, i) =>
+      `<button type="button" data-i="${i}"><b>${String.fromCharCode(65+i)}</b><span>${opt}</span></button>`
+    ).join('');
+    card.innerHTML = `<h3>${idx+1}. ${q.q}</h3><div class="options">${options}</div><div class="explanation hidden"></div>`;
+    card.querySelectorAll('button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const chosen = Number(btn.dataset.i);
+        card.querySelectorAll('button').forEach((b, bi) => {
+          b.disabled = true;
+          if (bi === q.answer) b.classList.add('correct');
+        });
+        if (chosen !== q.answer) btn.classList.add('wrong');
+        recordAnswer(idx, chosen === q.answer, q);
+        const ex = card.querySelector('.explanation');
+        ex.classList.remove('hidden');
+        ex.innerHTML = `<strong>${chosen === q.answer ? '答对了：' : '错在这里：'}</strong>${q.explain}`;
+      });
+    });
+    list.appendChild(card);
+  });
+}
+renderProgress();
+renderQuiz();
+</script>
+
+  <div class="footer-links">
+    <a href="06-er-model.html">← 上一篇：ER 模型：先画清楚有哪些东西和联系</a>
+    <a href="08-er-to-relational-tables.html">下一篇 →</a>
+  </div>
+</div>
+</body>
+</html>

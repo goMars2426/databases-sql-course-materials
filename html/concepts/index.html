@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MySQL 概念小课堂｜11 篇学生版</title>
+<style>
+:root {
+  --bg:#fff8f3; --card:#ffffff; --ink:#241b18; --muted:#766761; --line:#f0ddd4;
+  --primary:#e85d75; --primary2:#7c5cff; --good:#15803d; --bad:#dc2626; --warn:#b45309;
+  --soft:#fff0f3; --blue:#eef4ff; --green:#ecfdf5; --yellow:#fff7ed; --shadow:0 14px 34px rgba(91,54,42,.10);
+}
+* { box-sizing:border-box; }
+body { margin:0; background:radial-gradient(circle at top left,#ffe4ec 0,#fff8f3 34%,#f7f4ff 100%); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif; line-height:1.78; }
+.wrap { max-width:1080px; margin:0 auto; padding:28px 20px 64px; }
+.hero { background:linear-gradient(135deg,#ff6b8a,#8b5cf6); color:#fff; border-radius:28px; padding:32px; box-shadow:var(--shadow); margin-bottom:18px; }
+.hero .kicker { display:inline-block; background:rgba(255,255,255,.2); border:1px solid rgba(255,255,255,.35); border-radius:999px; padding:4px 12px; font-size:13px; margin-bottom:10px; }
+.hero h1 { margin:0 0 10px; font-size:30px; line-height:1.3; }
+.hero p { margin:6px 0; opacity:.96; }
+.nav { display:flex; flex-wrap:wrap; gap:9px; margin:16px 0; }
+.nav a { text-decoration:none; color:#7c2d42; background:#fff; border:1px solid var(--line); border-radius:999px; padding:8px 13px; font-size:14px; }
+.nav a:hover { border-color:var(--primary); color:var(--primary); }
+.card, .story, .analogy, .remember, .pitfall, .project { background:var(--card); border:1px solid var(--line); border-radius:22px; padding:20px 22px; margin:16px 0; box-shadow:var(--shadow); }
+.story { background:linear-gradient(135deg,#fff1f2,#fff7ed); border-color:#fecdd3; }
+.analogy { background:linear-gradient(135deg,#eef2ff,#f5f3ff); border-color:#c7d2fe; }
+.remember { background:linear-gradient(135deg,#ecfdf5,#f0fdfa); border-color:#a7f3d0; }
+.project { background:linear-gradient(135deg,#fff7ed,#fef3c7); border-color:#fed7aa; }
+.pitfall { background:#fff1f2; border-color:#fecdd3; }
+.tag { display:inline-block; background:var(--primary); color:white; border-radius:999px; padding:3px 10px; font-size:12px; font-weight:700; margin-bottom:8px; }
+h2 { font-size:23px; margin:0 0 12px; } h3 { margin:0 0 8px; color:#4c1d95; }
+p { margin:8px 0; } ul,ol { margin:8px 0 0 22px; padding:0; } li { margin:6px 0; }
+.grid { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin:16px 0; }
+.concept-card { background:#fff; border:1px solid var(--line); border-top:4px solid var(--primary); border-radius:18px; padding:16px; box-shadow:0 8px 22px rgba(91,54,42,.07); }
+.concept-card h3 { font-size:16px; } .concept-card p { color:#5f524d; font-size:14px; }
+.flow { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:14px 0; }
+.flow-node { background:var(--blue); border:1px solid #c7d2fe; color:#312e81; border-radius:14px; padding:9px 12px; font-size:14px; font-weight:700; }
+.flow-arrow { color:var(--primary2); font-weight:900; }
+.table-wrap { overflow-x:auto; margin:14px 0; border:1px solid var(--line); border-radius:16px; background:white; }
+table { border-collapse:collapse; width:100%; font-size:14px; } th,td { border-bottom:1px solid var(--line); padding:10px 12px; text-align:left; vertical-align:top; } th { background:#fff1f2; color:#881337; } tr:last-child td { border-bottom:0; }
+.code-block { margin:14px 0; background:#f8fafc; border:1px solid #e2e8f0; border-left:4px solid #111827; border-radius:16px; padding:14px 16px; }
+.code-block pre { margin:0; overflow-x:auto; color:#111827; font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:13px; line-height:1.65; }
+.code-note { color:#475569; font-size:13px; margin-bottom:0; }
+p code, li code, td code { background:#f1f5f9; color:#111827; border:1px solid #e2e8f0; border-radius:6px; padding:1px 5px; font-size:.92em; }
+.progress-panel { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin:16px 0; }
+.progress-stat { background:#fff; border:1px solid var(--line); border-radius:18px; padding:14px; text-align:center; box-shadow:var(--shadow); }
+.progress-stat strong { display:block; color:var(--primary); font-size:22px; }
+.progress-stat span { color:var(--muted); font-size:13px; }
+.quiz-card { background:#fff; }
+.quiz-question { border-top:1px solid var(--line); padding:18px 0; }
+.quiz-question:first-of-type { border-top:0; }
+.options { display:grid; gap:10px; margin:12px 0; }
+.options button { display:flex; gap:10px; align-items:flex-start; text-align:left; border:1px solid var(--line); background:#fffaf8; border-radius:14px; padding:11px 13px; cursor:pointer; color:var(--ink); }
+.options button:hover:not(:disabled) { border-color:var(--primary); background:#fff1f2; }
+.options button b { color:var(--primary); }
+.options .correct { background:#ecfdf5; border-color:var(--good); }
+.options .wrong { background:#fef2f2; border-color:var(--bad); }
+.explanation { border-radius:14px; background:#f8fafc; border:1px solid #e2e8f0; padding:12px 14px; }
+.hidden { display:none; }
+.footer-links { display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-top:22px; }
+.footer-links a { text-decoration:none; background:#fff; border:1px solid var(--line); color:#7c2d42; border-radius:999px; padding:9px 15px; }
+.concept-index .chapter-card { display:block; text-decoration:none; color:inherit; }
+.concept-index .chapter-card:hover { border-color:var(--primary); transform:translateY(-2px); transition:.15s; }
+.pill { float:right; font-size:12px; border-radius:999px; padding:3px 9px; background:#fff7ed; color:#b45309; }
+.pill.done { background:#dcfce7; color:#166534; }
+@media (max-width:780px) { .grid { grid-template-columns:1fr; } .progress-panel { grid-template-columns:1fr; } .hero { padding:24px; } .hero h1 { font-size:24px; } }
+</style>
+</head>
+<body class="concept-index">
+<div class="wrap">
+  <header class="hero">
+    <span class="kicker">语法学完后，开始建立数据库思维</span>
+    <h1>MySQL 概念小课堂：11 篇讲清“为什么”</h1>
+    <p>不堆关键字，不展示教师维护字段；每篇用生活故事、C 语言类比和学生成绩项目讲一个核心概念，并配 3 道即时测验。</p>
+  </header>
+  <nav class="nav"><a href="../index.html">返回 SQL 主目录</a></nav>
+  <div id="conceptSummary" class="progress-panel"></div>
+  
+    <a class="card chapter-card" href="01-information-system.html" data-id="p01">
+      <span class="pill" data-pill="p01">学习中</span>
+      <h2>1. 信息系统：不只是买几台电脑</h2>
+      <p>概念篇 01 · 数据从哪里来</p>
+    </a>
+    <a class="card chapter-card" href="02-data-information-process.html" data-id="p02">
+      <span class="pill" data-pill="p02">学习中</span>
+      <h2>2. 数据、信息与业务过程：20123 到底是什么</h2>
+      <p>概念篇 02 · 原始事实怎样变得有用</p>
+    </a>
+    <a class="card chapter-card" href="03-dfd-data-flow-diagram.html" data-id="p03">
+      <span class="pill" data-pill="p03">学习中</span>
+      <h2>3. DFD 数据流图：画清数据往哪里走</h2>
+      <p>概念篇 03 · 需求分析的“地图”</p>
+    </a>
+    <a class="card chapter-card" href="04-relational-database.html" data-id="p04">
+      <span class="pill" data-pill="p04">学习中</span>
+      <h2>4. 关系数据库：把数据放进一张张有关联的表</h2>
+      <p>概念篇 04 · 为什么不用一个大 Excel 硬扛</p>
+    </a>
+    <a class="card chapter-card" href="05-keys-referential-integrity.html" data-id="p05">
+      <span class="pill" data-pill="p05">学习中</span>
+      <h2>5. 键与参照完整性：为什么 id 不能乱填</h2>
+      <p>概念篇 05 · 主键、外键和复合键</p>
+    </a>
+    <a class="card chapter-card" href="06-er-model.html" data-id="p06">
+      <span class="pill" data-pill="p06">学习中</span>
+      <h2>6. ER 模型：先画清楚有哪些东西和联系</h2>
+      <p>概念篇 06 · 实体、属性、关系</p>
+    </a>
+    <a class="card chapter-card" href="07-cardinality-er-steps.html" data-id="p07">
+      <span class="pill" data-pill="p07">学习中</span>
+      <h2>7. 基数与画 ERD 三步：一对多还是多对多</h2>
+      <p>概念篇 07 · 关系的数量约束</p>
+    </a>
+    <a class="card chapter-card" href="08-er-to-relational-tables.html" data-id="p08">
+      <span class="pill" data-pill="p08">学习中</span>
+      <h2>8. ER 图怎么变成表：外键放哪、中间表怎么拆</h2>
+      <p>概念篇 08 · 从设计图到关系模式</p>
+    </a>
+    <a class="card chapter-card" href="09-normalization.html" data-id="p09">
+      <span class="pill" data-pill="p09">学习中</span>
+      <h2>9. 规范化：一张大表为什么会出三种异常</h2>
+      <p>概念篇 09 · 1NF、2NF、3NF</p>
+    </a>
+    <a class="card chapter-card" href="10-etl-data-cleaning.html" data-id="p10">
+      <span class="pill" data-pill="p10">学习中</span>
+      <h2>10. ETL 与数据清洗：真实数据为什么总是脏的</h2>
+      <p>概念篇 10 · 分析前的数据管道</p>
+    </a>
+    <a class="card chapter-card" href="11-bi-tableau-visualization.html" data-id="p11">
+      <span class="pill" data-pill="p11">学习中</span>
+      <h2>11. BI 与可视化：让图表回答业务问题</h2>
+      <p>概念篇 11 · Tableau Desktop 与仪表盘思维</p>
+    </a>
+</div>
+<script>
+const META = [{"id": "p01", "file": "01-information-system.html", "title": "信息系统：不只是买几台电脑", "total": 3}, {"id": "p02", "file": "02-data-information-process.html", "title": "数据、信息与业务过程：20123 到底是什么", "total": 3}, {"id": "p03", "file": "03-dfd-data-flow-diagram.html", "title": "DFD 数据流图：画清数据往哪里走", "total": 3}, {"id": "p04", "file": "04-relational-database.html", "title": "关系数据库：把数据放进一张张有关联的表", "total": 3}, {"id": "p05", "file": "05-keys-referential-integrity.html", "title": "键与参照完整性：为什么 id 不能乱填", "total": 3}, {"id": "p06", "file": "06-er-model.html", "title": "ER 模型：先画清楚有哪些东西和联系", "total": 3}, {"id": "p07", "file": "07-cardinality-er-steps.html", "title": "基数与画 ERD 三步：一对多还是多对多", "total": 3}, {"id": "p08", "file": "08-er-to-relational-tables.html", "title": "ER 图怎么变成表：外键放哪、中间表怎么拆", "total": 3}, {"id": "p09", "file": "09-normalization.html", "title": "规范化：一张大表为什么会出三种异常", "total": 3}, {"id": "p10", "file": "10-etl-data-cleaning.html", "title": "ETL 与数据清洗：真实数据为什么总是脏的", "total": 3}, {"id": "p11", "file": "11-bi-tableau-visualization.html", "title": "BI 与可视化：让图表回答业务问题", "total": 3}];
+const KEY = "mysql-concept-progress-v1";
+function load() { try { return JSON.parse(localStorage.getItem(KEY)) || {answers:{},wrong:[]}; } catch(e) { return {answers:{},wrong:[]}; } }
+const p = load();
+let done = 0, right = 0, total = 0;
+META.forEach(m => {
+  const ans = Object.values((p.answers || {})[m.id] || {});
+  const r = ans.filter(x => x.correct).length;
+  total += m.total; right += r;
+  const isDone = ans.length === m.total && r === m.total;
+  if (isDone) done++;
+  const pill = document.querySelector(`[data-pill="${m.id}"]`);
+  if (pill) { pill.textContent = isDone ? '已完成' : `${r}/${m.total} 答对`; pill.className = 'pill' + (isDone ? ' done' : ''); }
+});
+document.getElementById('conceptSummary').innerHTML = `
+  <div class="progress-stat"><strong>${done}/${META.length}</strong><span>已完成篇目</span></div>
+  <div class="progress-stat"><strong>${right}/${total}</strong><span>累计答对题数</span></div>
+  <div class="progress-stat"><strong>${(p.wrong||[]).length}</strong><span>错题记录</span></div>`;
+</script>
+</body>
+</html>

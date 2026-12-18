@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>规范化：一张大表为什么会出三种异常｜MySQL 概念小课堂</title>
+<style>
+:root {
+  --bg:#fff8f3; --card:#ffffff; --ink:#241b18; --muted:#766761; --line:#f0ddd4;
+  --primary:#e85d75; --primary2:#7c5cff; --good:#15803d; --bad:#dc2626; --warn:#b45309;
+  --soft:#fff0f3; --blue:#eef4ff; --green:#ecfdf5; --yellow:#fff7ed; --shadow:0 14px 34px rgba(91,54,42,.10);
+}
+* { box-sizing:border-box; }
+body { margin:0; background:radial-gradient(circle at top left,#ffe4ec 0,#fff8f3 34%,#f7f4ff 100%); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif; line-height:1.78; }
+.wrap { max-width:1080px; margin:0 auto; padding:28px 20px 64px; }
+.hero { background:linear-gradient(135deg,#ff6b8a,#8b5cf6); color:#fff; border-radius:28px; padding:32px; box-shadow:var(--shadow); margin-bottom:18px; }
+.hero .kicker { display:inline-block; background:rgba(255,255,255,.2); border:1px solid rgba(255,255,255,.35); border-radius:999px; padding:4px 12px; font-size:13px; margin-bottom:10px; }
+.hero h1 { margin:0 0 10px; font-size:30px; line-height:1.3; }
+.hero p { margin:6px 0; opacity:.96; }
+.nav { display:flex; flex-wrap:wrap; gap:9px; margin:16px 0; }
+.nav a { text-decoration:none; color:#7c2d42; background:#fff; border:1px solid var(--line); border-radius:999px; padding:8px 13px; font-size:14px; }
+.nav a:hover { border-color:var(--primary); color:var(--primary); }
+.card, .story, .analogy, .remember, .pitfall, .project { background:var(--card); border:1px solid var(--line); border-radius:22px; padding:20px 22px; margin:16px 0; box-shadow:var(--shadow); }
+.story { background:linear-gradient(135deg,#fff1f2,#fff7ed); border-color:#fecdd3; }
+.analogy { background:linear-gradient(135deg,#eef2ff,#f5f3ff); border-color:#c7d2fe; }
+.remember { background:linear-gradient(135deg,#ecfdf5,#f0fdfa); border-color:#a7f3d0; }
+.project { background:linear-gradient(135deg,#fff7ed,#fef3c7); border-color:#fed7aa; }
+.pitfall { background:#fff1f2; border-color:#fecdd3; }
+.tag { display:inline-block; background:var(--primary); color:white; border-radius:999px; padding:3px 10px; font-size:12px; font-weight:700; margin-bottom:8px; }
+h2 { font-size:23px; margin:0 0 12px; } h3 { margin:0 0 8px; color:#4c1d95; }
+p { margin:8px 0; } ul,ol { margin:8px 0 0 22px; padding:0; } li { margin:6px 0; }
+.grid { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin:16px 0; }
+.concept-card { background:#fff; border:1px solid var(--line); border-top:4px solid var(--primary); border-radius:18px; padding:16px; box-shadow:0 8px 22px rgba(91,54,42,.07); }
+.concept-card h3 { font-size:16px; } .concept-card p { color:#5f524d; font-size:14px; }
+.flow { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:14px 0; }
+.flow-node { background:var(--blue); border:1px solid #c7d2fe; color:#312e81; border-radius:14px; padding:9px 12px; font-size:14px; font-weight:700; }
+.flow-arrow { color:var(--primary2); font-weight:900; }
+.table-wrap { overflow-x:auto; margin:14px 0; border:1px solid var(--line); border-radius:16px; background:white; }
+table { border-collapse:collapse; width:100%; font-size:14px; } th,td { border-bottom:1px solid var(--line); padding:10px 12px; text-align:left; vertical-align:top; } th { background:#fff1f2; color:#881337; } tr:last-child td { border-bottom:0; }
+.code-block { margin:14px 0; background:#f8fafc; border:1px solid #e2e8f0; border-left:4px solid #111827; border-radius:16px; padding:14px 16px; }
+.code-block pre { margin:0; overflow-x:auto; color:#111827; font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:13px; line-height:1.65; }
+.code-note { color:#475569; font-size:13px; margin-bottom:0; }
+p code, li code, td code { background:#f1f5f9; color:#111827; border:1px solid #e2e8f0; border-radius:6px; padding:1px 5px; font-size:.92em; }
+.progress-panel { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin:16px 0; }
+.progress-stat { background:#fff; border:1px solid var(--line); border-radius:18px; padding:14px; text-align:center; box-shadow:var(--shadow); }
+.progress-stat strong { display:block; color:var(--primary); font-size:22px; }
+.progress-stat span { color:var(--muted); font-size:13px; }
+.quiz-card { background:#fff; }
+.quiz-question { border-top:1px solid var(--line); padding:18px 0; }
+.quiz-question:first-of-type { border-top:0; }
+.options { display:grid; gap:10px; margin:12px 0; }
+.options button { display:flex; gap:10px; align-items:flex-start; text-align:left; border:1px solid var(--line); background:#fffaf8; border-radius:14px; padding:11px 13px; cursor:pointer; color:var(--ink); }
+.options button:hover:not(:disabled) { border-color:var(--primary); background:#fff1f2; }
+.options button b { color:var(--primary); }
+.options .correct { background:#ecfdf5; border-color:var(--good); }
+.options .wrong { background:#fef2f2; border-color:var(--bad); }
+.explanation { border-radius:14px; background:#f8fafc; border:1px solid #e2e8f0; padding:12px 14px; }
+.hidden { display:none; }
+.footer-links { display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-top:22px; }
+.footer-links a { text-decoration:none; background:#fff; border:1px solid var(--line); color:#7c2d42; border-radius:999px; padding:9px 15px; }
+.concept-index .chapter-card { display:block; text-decoration:none; color:inherit; }
+.concept-index .chapter-card:hover { border-color:var(--primary); transform:translateY(-2px); transition:.15s; }
+.pill { float:right; font-size:12px; border-radius:999px; padding:3px 9px; background:#fff7ed; color:#b45309; }
+.pill.done { background:#dcfce7; color:#166534; }
+@media (max-width:780px) { .grid { grid-template-columns:1fr; } .progress-panel { grid-template-columns:1fr; } .hero { padding:24px; } .hero h1 { font-size:24px; } }
+</style>
+</head>
+<body data-concept-id="p09">
+<div class="wrap">
+  <header class="hero">
+    <span class="kicker">概念篇 09 · 1NF、2NF、3NF</span>
+    <h1>规范化：一张大表为什么会出三种异常</h1>
+    <p>面向只学过一点 C 语言的初学者：先讲“为什么需要这个概念”，再放回学生成绩查询项目。</p>
+  </header>
+  <nav class="nav">
+    <a href="index.html">概念目录</a>
+    <a href="../index.html">SQL 主目录</a>
+    <a href="10-etl-data-cleaning.html">下一篇</a>
+  </nav>
+  <div id="conceptProgress" class="progress-panel"></div>
+  <section class="story"><span class="tag">小红书式开场</span><p>把学生、课程、老师、院系电话全塞进一张成绩表，看起来查询方便，实际改一个老师电话要改几百行；删完某门课最后一个学生，课程信息也跟着消失。规范化就是科学地拆表，让每列只依赖“完整的主键”。</p></section>
+  <section class="analogy"><h3>用你学过的 C 语言想一想：像避免同一个值在多个结构体里复制</h3><p>如果你在每个成绩结构体里都复制课程名和老师电话，老师换电话时就要遍历所有数组元素修改；漏掉一个就不一致。拆成 course/teacher 表后，只改一处，其他记录通过 id 引用。</p></section>
+  <div class="content-stack">
+    <div class="table-wrap"><table><thead><tr><th>异常</th><th>发生场景</th><th>成绩大表示例</th></tr></thead><tbody><tr><td>插入异常</td><td>缺少主键或依赖信息时，无法插入另一部分信息。</td><td>课程还没有学生选，就无法保存课程和老师信息。</td></tr><tr><td>更新异常</td><td>同一信息重复很多行，修改时必须全部更新，漏一行就不一致。</td><td>老师换电话，需要更新该老师所有成绩行。</td></tr><tr><td>删除异常</td><td>删除某实体记录时，把混在一起的另一实体信息也删掉。</td><td>删除某门课最后一条选课记录，课程和老师信息也丢失。</td></tr></tbody></table></div>
+<section class='card'><h3>范式是一步步升级的</h3><ul><li><strong>UNF 非第一范式</strong>：表里还有重复组或一个单元格存多个值。</li><li><strong>1NF 第一范式</strong>：列原子、列名唯一、每列值来自同一域，不把多个值塞进一个格子。</li><li><strong>2NF 第二范式</strong>：在 1NF 基础上消除部分依赖；非键属性必须依赖整个复合主键，而不是只依赖其中一部分。</li><li><strong>3NF 第三范式</strong>：在 2NF 基础上消除传递依赖；非键属性不能依赖另一个非键属性。</li></ul></section>
+<div class="table-wrap"><table><thead><tr><th>大表中的列</th><th>主要依赖</th><th>应放到哪里</th></tr></thead><tbody><tr><td>student_name、email</td><td>只依赖 student_id</td><td>student 表</td></tr><tr><td>course_name、credit</td><td>只依赖 course_id</td><td>course 表</td></tr><tr><td>score、enroll_date、status</td><td>依赖 student_id + course_id</td><td>enrollment 表</td></tr><tr><td>teacher_phone</td><td>依赖 teacher_id，而不是直接依赖成绩主键</td><td>teacher 表</td></tr></tbody></table></div>
+<section class="remember"><strong>先记住这一句</strong><p>经典解释：每个非键属性都应依赖主键、整个主键，且只依赖主键。</p></section>
+<section class="pitfall"><h3>易错点预警</h3><ul><li>2NF 的“部分依赖”只在复合主键场景下才有意义；单列主键不会出现典型的部分依赖。</li><li>3NF 处理传递依赖：例如 student → major → department_office，办公室电话依赖专业/院系，而不是直接依赖学号。</li><li>规范化不是越高越好：拆得太细会导致 JOIN 变多、查询变复杂；实际设计常在 3NF/BCNF 与查询性能之间权衡。</li><li>范式解决的是结构冗余和异常，不替代数据类型、外键、索引和权限设计。</li></ul></section>
+<section class="project"><h3>放回学生成绩查询项目</h3><p>把成绩大表拆成 student、course、enrollment 后，学生邮箱只在 student 表改一次，课程学分只在 course 表维护，成绩则作为选课关系保存。这就是 3NF 思想在小项目里的落地。</p></section>
+  </div>
+  
+<section class="card quiz-card">
+  <h2>合上书测一下</h2>
+  <p class="muted">选错也没关系，解析会立刻告诉你错在哪里；进度只保存在当前浏览器。</p>
+  <div id="quizList"></div>
+</section>
+<script>
+const QUESTIONS = [{"q": "一个单元格里用逗号保存“Math,Chemistry,Physics”违反了哪一范式的基本要求？", "options": ["1NF 的原子性", "3NF 的传递依赖", "不需要任何范式", "排序规则"], "answer": 0, "explain": "一列应保存原子值，多个课程应拆成多行或关联表。"}, {"q": "复合主键 (student_id, course_id) 下，课程名只依赖 course_id，这属于什么问题？", "options": ["部分依赖，违反 2NF 思路", "传递依赖，违反 3NF 思路", "没有问题", "外键重复"], "answer": 0, "explain": "非键属性只依赖复合主键的一部分，是部分依赖。"}, {"q": "老师电话依赖老师编号，而老师编号依赖课程，这种间接依赖最接近？", "options": ["传递依赖，考虑 3NF", "原子值要求", "多对多基数", "DFD 外部实体"], "answer": 0, "explain": "非键属性通过另一个非键属性传递依赖主键，应继续拆分实体。"}];
+const CONCEPT_ID = document.body.dataset.conceptId;
+const PROGRESS_KEY = "mysql-concept-progress-v1";
+function loadProgress() {
+  try { return JSON.parse(localStorage.getItem(PROGRESS_KEY)) || {answers: {}, wrong: []}; }
+  catch (e) { return {answers: {}, wrong: []}; }
+}
+function saveProgress(p) { localStorage.setItem(PROGRESS_KEY, JSON.stringify(p)); }
+function renderProgress() {
+  const p = loadProgress();
+  const answers = Object.values((p.answers || {})[CONCEPT_ID] || {});
+  const right = answers.filter(x => x.correct).length;
+  const wrong = (p.wrong || []).filter(x => x.concept === CONCEPT_ID).length;
+  const box = document.getElementById('conceptProgress');
+  box.innerHTML = `
+    <div class="progress-stat"><strong>${right}/${QUESTIONS.length}</strong><span>已答对</span></div>
+    <div class="progress-stat"><strong>${wrong}</strong><span>待巩固</span></div>
+    <div class="progress-stat"><strong>${answers.length === QUESTIONS.length && right === QUESTIONS.length ? '完成' : '学习中'}</strong><span>本节状态</span></div>`;
+}
+function recordAnswer(idx, correct, q) {
+  const p = loadProgress();
+  p.answers = p.answers || {};
+  p.answers[CONCEPT_ID] = p.answers[CONCEPT_ID] || {};
+  const old = p.answers[CONCEPT_ID][idx];
+  if (!(old && old.correct)) {
+    p.answers[CONCEPT_ID][idx] = {correct, q: q.q, answer: q.answer, explain: q.explain};
+  }
+  p.wrong = (p.wrong || []).filter(x => !(x.concept === CONCEPT_ID && x.index === idx));
+  if (!correct) {
+    p.wrong.push({concept: CONCEPT_ID, file: location.pathname.split('/').pop(), index: idx, q: q.q, answer: q.answer, options: q.options, explain: q.explain});
+  }
+  saveProgress(p);
+  renderProgress();
+}
+function renderQuiz() {
+  const list = document.getElementById('quizList');
+  QUESTIONS.forEach((q, idx) => {
+    const card = document.createElement('section');
+    card.className = 'quiz-question';
+    const options = q.options.map((opt, i) =>
+      `<button type="button" data-i="${i}"><b>${String.fromCharCode(65+i)}</b><span>${opt}</span></button>`
+    ).join('');
+    card.innerHTML = `<h3>${idx+1}. ${q.q}</h3><div class="options">${options}</div><div class="explanation hidden"></div>`;
+    card.querySelectorAll('button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const chosen = Number(btn.dataset.i);
+        card.querySelectorAll('button').forEach((b, bi) => {
+          b.disabled = true;
+          if (bi === q.answer) b.classList.add('correct');
+        });
+        if (chosen !== q.answer) btn.classList.add('wrong');
+        recordAnswer(idx, chosen === q.answer, q);
+        const ex = card.querySelector('.explanation');
+        ex.classList.remove('hidden');
+        ex.innerHTML = `<strong>${chosen === q.answer ? '答对了：' : '错在这里：'}</strong>${q.explain}`;
+      });
+    });
+    list.appendChild(card);
+  });
+}
+renderProgress();
+renderQuiz();
+</script>
+
+  <div class="footer-links">
+    <a href="08-er-to-relational-tables.html">← 上一篇：ER 图怎么变成表：外键放哪、中间表怎么拆</a>
+    <a href="10-etl-data-cleaning.html">下一篇 →</a>
+  </div>
+</div>
+</body>
+</html>

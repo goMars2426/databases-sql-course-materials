@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ER 图怎么变成表：外键放哪、中间表怎么拆｜MySQL 概念小课堂</title>
+<style>
+:root {
+  --bg:#fff8f3; --card:#ffffff; --ink:#241b18; --muted:#766761; --line:#f0ddd4;
+  --primary:#e85d75; --primary2:#7c5cff; --good:#15803d; --bad:#dc2626; --warn:#b45309;
+  --soft:#fff0f3; --blue:#eef4ff; --green:#ecfdf5; --yellow:#fff7ed; --shadow:0 14px 34px rgba(91,54,42,.10);
+}
+* { box-sizing:border-box; }
+body { margin:0; background:radial-gradient(circle at top left,#ffe4ec 0,#fff8f3 34%,#f7f4ff 100%); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif; line-height:1.78; }
+.wrap { max-width:1080px; margin:0 auto; padding:28px 20px 64px; }
+.hero { background:linear-gradient(135deg,#ff6b8a,#8b5cf6); color:#fff; border-radius:28px; padding:32px; box-shadow:var(--shadow); margin-bottom:18px; }
+.hero .kicker { display:inline-block; background:rgba(255,255,255,.2); border:1px solid rgba(255,255,255,.35); border-radius:999px; padding:4px 12px; font-size:13px; margin-bottom:10px; }
+.hero h1 { margin:0 0 10px; font-size:30px; line-height:1.3; }
+.hero p { margin:6px 0; opacity:.96; }
+.nav { display:flex; flex-wrap:wrap; gap:9px; margin:16px 0; }
+.nav a { text-decoration:none; color:#7c2d42; background:#fff; border:1px solid var(--line); border-radius:999px; padding:8px 13px; font-size:14px; }
+.nav a:hover { border-color:var(--primary); color:var(--primary); }
+.card, .story, .analogy, .remember, .pitfall, .project { background:var(--card); border:1px solid var(--line); border-radius:22px; padding:20px 22px; margin:16px 0; box-shadow:var(--shadow); }
+.story { background:linear-gradient(135deg,#fff1f2,#fff7ed); border-color:#fecdd3; }
+.analogy { background:linear-gradient(135deg,#eef2ff,#f5f3ff); border-color:#c7d2fe; }
+.remember { background:linear-gradient(135deg,#ecfdf5,#f0fdfa); border-color:#a7f3d0; }
+.project { background:linear-gradient(135deg,#fff7ed,#fef3c7); border-color:#fed7aa; }
+.pitfall { background:#fff1f2; border-color:#fecdd3; }
+.tag { display:inline-block; background:var(--primary); color:white; border-radius:999px; padding:3px 10px; font-size:12px; font-weight:700; margin-bottom:8px; }
+h2 { font-size:23px; margin:0 0 12px; } h3 { margin:0 0 8px; color:#4c1d95; }
+p { margin:8px 0; } ul,ol { margin:8px 0 0 22px; padding:0; } li { margin:6px 0; }
+.grid { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin:16px 0; }
+.concept-card { background:#fff; border:1px solid var(--line); border-top:4px solid var(--primary); border-radius:18px; padding:16px; box-shadow:0 8px 22px rgba(91,54,42,.07); }
+.concept-card h3 { font-size:16px; } .concept-card p { color:#5f524d; font-size:14px; }
+.flow { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:14px 0; }
+.flow-node { background:var(--blue); border:1px solid #c7d2fe; color:#312e81; border-radius:14px; padding:9px 12px; font-size:14px; font-weight:700; }
+.flow-arrow { color:var(--primary2); font-weight:900; }
+.table-wrap { overflow-x:auto; margin:14px 0; border:1px solid var(--line); border-radius:16px; background:white; }
+table { border-collapse:collapse; width:100%; font-size:14px; } th,td { border-bottom:1px solid var(--line); padding:10px 12px; text-align:left; vertical-align:top; } th { background:#fff1f2; color:#881337; } tr:last-child td { border-bottom:0; }
+.code-block { margin:14px 0; background:#f8fafc; border:1px solid #e2e8f0; border-left:4px solid #111827; border-radius:16px; padding:14px 16px; }
+.code-block pre { margin:0; overflow-x:auto; color:#111827; font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:13px; line-height:1.65; }
+.code-note { color:#475569; font-size:13px; margin-bottom:0; }
+p code, li code, td code { background:#f1f5f9; color:#111827; border:1px solid #e2e8f0; border-radius:6px; padding:1px 5px; font-size:.92em; }
+.progress-panel { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin:16px 0; }
+.progress-stat { background:#fff; border:1px solid var(--line); border-radius:18px; padding:14px; text-align:center; box-shadow:var(--shadow); }
+.progress-stat strong { display:block; color:var(--primary); font-size:22px; }
+.progress-stat span { color:var(--muted); font-size:13px; }
+.quiz-card { background:#fff; }
+.quiz-question { border-top:1px solid var(--line); padding:18px 0; }
+.quiz-question:first-of-type { border-top:0; }
+.options { display:grid; gap:10px; margin:12px 0; }
+.options button { display:flex; gap:10px; align-items:flex-start; text-align:left; border:1px solid var(--line); background:#fffaf8; border-radius:14px; padding:11px 13px; cursor:pointer; color:var(--ink); }
+.options button:hover:not(:disabled) { border-color:var(--primary); background:#fff1f2; }
+.options button b { color:var(--primary); }
+.options .correct { background:#ecfdf5; border-color:var(--good); }
+.options .wrong { background:#fef2f2; border-color:var(--bad); }
+.explanation { border-radius:14px; background:#f8fafc; border:1px solid #e2e8f0; padding:12px 14px; }
+.hidden { display:none; }
+.footer-links { display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-top:22px; }
+.footer-links a { text-decoration:none; background:#fff; border:1px solid var(--line); color:#7c2d42; border-radius:999px; padding:9px 15px; }
+.concept-index .chapter-card { display:block; text-decoration:none; color:inherit; }
+.concept-index .chapter-card:hover { border-color:var(--primary); transform:translateY(-2px); transition:.15s; }
+.pill { float:right; font-size:12px; border-radius:999px; padding:3px 9px; background:#fff7ed; color:#b45309; }
+.pill.done { background:#dcfce7; color:#166534; }
+@media (max-width:780px) { .grid { grid-template-columns:1fr; } .progress-panel { grid-template-columns:1fr; } .hero { padding:24px; } .hero h1 { font-size:24px; } }
+</style>
+</head>
+<body data-concept-id="p08">
+<div class="wrap">
+  <header class="hero">
+    <span class="kicker">概念篇 08 · 从设计图到关系模式</span>
+    <h1>ER 图怎么变成表：外键放哪、中间表怎么拆</h1>
+    <p>面向只学过一点 C 语言的初学者：先讲“为什么需要这个概念”，再放回学生成绩查询项目。</p>
+  </header>
+  <nav class="nav">
+    <a href="index.html">概念目录</a>
+    <a href="../index.html">SQL 主目录</a>
+    <a href="09-normalization.html">下一篇</a>
+  </nav>
+  <div id="conceptProgress" class="progress-panel"></div>
+  <section class="story"><span class="tag">小红书式开场</span><p>ER 图还只是“设计草图”，真正建表时要回答：外键写在哪张表？多对多为什么要多出一张表？多值属性去哪了？这一节就是把图形翻译成关系模式。</p></section>
+  <section class="analogy"><h3>用你学过的 C 语言想一想：像把 struct 设计落实成字段和引用</h3><p>C 语言里你不能直接让一个结构体“拥有”另一个结构体数组的全部对象；常见做法是保存 id 或索引。数据库外键也是类似的引用思路，但由数据库保证一致性。</p></section>
+  <div class="content-stack">
+    <div class="table-wrap"><table><thead><tr><th>ER 设计</th><th>关系表转换规则</th><th>成绩项目落地</th></tr></thead><tbody><tr><td>实体</td><td>转成一张表，实体名作为表名。</td><td>student、course。</td></tr><tr><td>简单属性</td><td>转成列。</td><td>name、email、course_name、credit。</td></tr><tr><td>键属性</td><td>转成主键约束。</td><td>student_id、course_id。</td></tr><tr><td>1:M 关系</td><td>把“1”端主键放到“多”端作为外键。</td><td>若班级与学生是 1:M，在 student 表放 class_id。</td></tr><tr><td>1:1 关系</td><td>外键通常放在更依赖另一方的表，并可加唯一约束。</td><td>账号与学生资料可按业务合并或分离。</td></tr><tr><td>M:M 关系</td><td>新建关联表，两端主键作为外键；关系自身属性也放进去。</td><td>enrollment(student_id, course_id, enroll_date, status, score)。</td></tr><tr><td>多值属性</td><td>单独建表，用外键指向主实体。</td><td>一个学生多个电话时建 student_phone 表。</td></tr></tbody></table></div>
+<figure class="code-block"><pre><code>-- 关系模式示意（不是让你现在背语法）
+student(student_id PK, name, email, birth_year, score, city)
+course(course_id PK, course_name, credit, capacity, class_time)
+enrollment(student_id FK, course_id FK, enroll_date, status, score,
+           PK(student_id, course_id))</code></pre></figure>
+<section class='card'><h3>为什么 M:M 要中间表？</h3><p>如果在 student 表的一个 course_id 列里存多个课程，就会出现多值列，无法方便地连接、约束和统计。中间表的一行代表“一次选课关系”，既能引用学生和课程，也能保存成绩和选课状态。</p></section>
+<section class="pitfall"><h3>易错点预警</h3><ul><li>1:M 的外键放在“多”的一边，而不是“一”的一边。</li><li>M:M 中间表的两个外键组合通常需要唯一约束或复合主键，防止重复选课。</li><li>关系自身的属性不要硬塞进任意一端实体；成绩属于“学生选的某门课”。</li><li>转换后还要检查类型、NOT NULL、唯一约束、默认值和索引是否符合业务。</li></ul></section>
+<section class="project"><h3>放回学生成绩查询项目</h3><p>三张固定样例表正是 ER 转换结果：student/course 是实体表，enrollment 是 M:M 关联表。后面的 JOIN 本质上就是沿着这些外键把拆开的数据重新拼起来。</p></section>
+  </div>
+  
+<section class="card quiz-card">
+  <h2>合上书测一下</h2>
+  <p class="muted">选错也没关系，解析会立刻告诉你错在哪里；进度只保存在当前浏览器。</p>
+  <div id="quizList"></div>
+</section>
+<script>
+const QUESTIONS = [{"q": "一对多关系中，外键通常放在哪一边？", "options": ["“一”的一边", "“多”的一边", "两边都不能放", "数据库名中"], "answer": 1, "explain": "例如一个班级对应多名学生，student 表保存 class_id。"}, {"q": "学生和课程的多对多关系应如何落地？", "options": ["在学生表一个单元格存所有课程号", "新建 enrollment 关联表，保存两端主键", "只建 student 和 course，不保存选课", "把课程名重复写进学生姓名"], "answer": 1, "explain": "M:M 需要关联表，关系属性也放在该表。"}, {"q": "enrollment 表中的 score 描述的是？", "options": ["学生实体单独的固定属性", "课程实体单独的固定属性", "某个学生选修某门课程这一关系的属性", "数据库软件版本"], "answer": 2, "explain": "成绩依赖学生和课程双方，属于选课关系。"}];
+const CONCEPT_ID = document.body.dataset.conceptId;
+const PROGRESS_KEY = "mysql-concept-progress-v1";
+function loadProgress() {
+  try { return JSON.parse(localStorage.getItem(PROGRESS_KEY)) || {answers: {}, wrong: []}; }
+  catch (e) { return {answers: {}, wrong: []}; }
+}
+function saveProgress(p) { localStorage.setItem(PROGRESS_KEY, JSON.stringify(p)); }
+function renderProgress() {
+  const p = loadProgress();
+  const answers = Object.values((p.answers || {})[CONCEPT_ID] || {});
+  const right = answers.filter(x => x.correct).length;
+  const wrong = (p.wrong || []).filter(x => x.concept === CONCEPT_ID).length;
+  const box = document.getElementById('conceptProgress');
+  box.innerHTML = `
+    <div class="progress-stat"><strong>${right}/${QUESTIONS.length}</strong><span>已答对</span></div>
+    <div class="progress-stat"><strong>${wrong}</strong><span>待巩固</span></div>
+    <div class="progress-stat"><strong>${answers.length === QUESTIONS.length && right === QUESTIONS.length ? '完成' : '学习中'}</strong><span>本节状态</span></div>`;
+}
+function recordAnswer(idx, correct, q) {
+  const p = loadProgress();
+  p.answers = p.answers || {};
+  p.answers[CONCEPT_ID] = p.answers[CONCEPT_ID] || {};
+  const old = p.answers[CONCEPT_ID][idx];
+  if (!(old && old.correct)) {
+    p.answers[CONCEPT_ID][idx] = {correct, q: q.q, answer: q.answer, explain: q.explain};
+  }
+  p.wrong = (p.wrong || []).filter(x => !(x.concept === CONCEPT_ID && x.index === idx));
+  if (!correct) {
+    p.wrong.push({concept: CONCEPT_ID, file: location.pathname.split('/').pop(), index: idx, q: q.q, answer: q.answer, options: q.options, explain: q.explain});
+  }
+  saveProgress(p);
+  renderProgress();
+}
+function renderQuiz() {
+  const list = document.getElementById('quizList');
+  QUESTIONS.forEach((q, idx) => {
+    const card = document.createElement('section');
+    card.className = 'quiz-question';
+    const options = q.options.map((opt, i) =>
+      `<button type="button" data-i="${i}"><b>${String.fromCharCode(65+i)}</b><span>${opt}</span></button>`
+    ).join('');
+    card.innerHTML = `<h3>${idx+1}. ${q.q}</h3><div class="options">${options}</div><div class="explanation hidden"></div>`;
+    card.querySelectorAll('button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const chosen = Number(btn.dataset.i);
+        card.querySelectorAll('button').forEach((b, bi) => {
+          b.disabled = true;
+          if (bi === q.answer) b.classList.add('correct');
+        });
+        if (chosen !== q.answer) btn.classList.add('wrong');
+        recordAnswer(idx, chosen === q.answer, q);
+        const ex = card.querySelector('.explanation');
+        ex.classList.remove('hidden');
+        ex.innerHTML = `<strong>${chosen === q.answer ? '答对了：' : '错在这里：'}</strong>${q.explain}`;
+      });
+    });
+    list.appendChild(card);
+  });
+}
+renderProgress();
+renderQuiz();
+</script>
+
+  <div class="footer-links">
+    <a href="07-cardinality-er-steps.html">← 上一篇：基数与画 ERD 三步：一对多还是多对多</a>
+    <a href="09-normalization.html">下一篇 →</a>
+  </div>
+</div>
+</body>
+</html>
