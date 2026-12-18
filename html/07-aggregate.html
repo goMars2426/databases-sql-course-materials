@@ -22,6 +22,14 @@ header.hero p { margin: 6px 0; opacity: .94; }
 h2 { margin-top: 0; font-size: 22px; } h3 { margin-bottom: 8px; color: #1e3a8a; }
 .muted, .note { color: var(--muted); }
 .boundary { border-left: 4px solid var(--primary-2); background: #ecfdf5; padding: 12px 16px; border-radius: 12px; }
+.beginner-card { border-left: 4px solid var(--primary); }
+.beginner-card summary { cursor: pointer; font-weight: 700; color: var(--primary); }
+.teacher-line { background: #eff6ff; border-radius: 12px; padding: 12px 16px; }
+.glossary-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 14px; }
+.glossary-item { background: #f8fafc; border: 1px solid var(--line); border-radius: 14px; padding: 12px; display: grid; gap: 6px; }
+.glossary-item strong { color: #1e3a8a; }
+.glossary-item span { color: var(--muted); font-size: 14px; }
+.plain-line { font-size: 15px; }
 pre { background: var(--code); color: var(--code-ink); border-radius: 16px; padding: 18px; overflow-x: auto; }
 code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
 pre code { background: transparent; padding: 0; }
@@ -60,7 +68,7 @@ button:hover:not(:disabled) { border-color: var(--primary); color: var(--primary
 .example { border-top: 1px solid var(--line); padding-top: 14px; }
 .example:first-of-type { border-top: 0; padding-top: 0; }
 .footer-links { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
-@media (max-width: 760px) { .join-tables { grid-template-columns: 1fr; } .wrap { padding: 16px; } }
+@media (max-width: 760px) { .join-tables, .glossary-grid { grid-template-columns: 1fr; } .wrap { padding: 16px; } }
 </style>
 </head>
 <body><div class="wrap">
@@ -70,6 +78,14 @@ button:hover:not(:disabled) { border-color: var(--primary); color: var(--primary
   <p class="boundary">本章使用第 5–6 章查询和条件；不提前写表连接、子查询或 CTE。</p>
 </header>
 <nav class="nav"><a href="01-data-types.html">1. 数据类型</a><a href="02-ddl.html">2. DDL — 数据库对象定义</a><a href="03-constraints.html">3. 表约束 Constraints</a><a href="04-dml.html">4. DML — 数据操纵语言</a><a href="05-dql-basics.html">5. DQL — 查询基础子句</a><a href="06-operators.html">6. 条件、比较与逻辑运算符</a><a href="07-aggregate.html">7. 聚合函数与分组</a><a href="08-joins.html">8. 表连接与结果合并</a><a href="09-subqueries.html">9. 子查询概念与写法</a><a href="10-numeric-functions.html">10. 数值函数</a><a href="11-string-functions.html">11. 字符串函数</a><a href="12-date-time-functions.html">12. 日期与时间函数</a><a href="13-conversion-null.html">13. 高级函数、类型转换与 NULL 处理</a><a href="14-tcl-dcl.html">14. TCL / DCL — 事务与权限</a><a href="15-other-syntax.html">15. 其他语法元素</a><a href="16-integrated-review.html">综合复习</a></nav>
+
+<div class="card beginner-card">
+  <details open>
+    <summary>小白先看：老师可以直接照念的开场</summary>
+    <p class="teacher-line">这一章不用先让学生背命令。我们先弄清楚：现在操作的是一张表、一行记录、一列字段，还是最后查出来的结果。这一章主要解决：聚合函数把一组行压缩成一个汇总值：COUNT 计数，SUM 求和，AVG 平均值，MIN/MAX 找极值。GROUP BY 把行分成组，HAVING 在分组后筛选组；WHERE 先筛行，HAVING 后筛组。</p>
+    <div class="glossary-grid"><div class="glossary-item"><strong>表</strong><span>像 Excel 里的一张工作表，用来存同一类东西，例如学生表、选课表。</span></div><div class="glossary-item"><strong>行</strong><span>一条记录，例如一个学生、一条选课记录。</span></div><div class="glossary-item"><strong>列</strong><span>一个字段，例如学号、姓名、课程号。</span></div><div class="glossary-item"><strong>NULL</strong><span>空值，表示“现在还不知道或没填”；它不是 0，也不是空字符串。</span></div><div class="glossary-item"><strong>主键</strong><span>这一行的唯一身份编号，像学号或身份证号，用来区分每一行。</span></div><div class="glossary-item"><strong>外键</strong><span>这一行指向另一张表记录的编号，像选课记录里的学号指向学生表。</span></div><div class="glossary-item"><strong>约束</strong><span>数据库提前定好的规矩；不符合规矩的数据，数据库会拒绝保存。</span></div><div class="glossary-item"><strong>查询</strong><span>用 SELECT 把需要的数据从表里找出来。</span></div><div class="glossary-item"><strong>SQL 关键字</strong><span>SQL 句子里的固定词，例如 SELECT、FROM、WHERE；先认位置，再记用法。</span></div></div>
+  </details>
+</div>
 <div class="card"><h2>本章节关键字与用途（每条配一个小例子）</h2><div class="table-wrap"><table><thead><tr><th>关键字 / 函数</th><th>层级</th><th>用途</th><th>一眼看懂的小例子</th><th>仓库溯源</th></tr></thead><tbody><tr><td><code>COUNT(*)</code></td><td>【实操】</td><td>统计行数，不忽略 NULL</td><td><pre class="mini-code"><code>SELECT COUNT(*) FROM student;</code></pre></td><td><details class="source source-inline"><summary>仓库出处</summary><p>`S7_practice_db.sql`（练习脚本，无页码）</p></details></td></tr><tr><td><code>COUNT(列)</code></td><td>【实操】</td><td>统计该列非 NULL 行数</td><td><pre class="mini-code"><code>SELECT COUNT(email) FROM student; -- 忽略 NULL</code></pre></td><td><details class="source source-inline"><summary>仓库出处</summary><p>`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）</p></details></td></tr><tr><td><code>SUM(列)</code></td><td>【实操】</td><td>数值列求和</td><td><pre class="mini-code"><code>SELECT SUM(score) FROM student;</code></pre></td><td><details class="source source-inline"><summary>仓库出处</summary><p>`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）</p></details></td></tr><tr><td><code>AVG(列)</code></td><td>【实操】</td><td>数值列平均值</td><td><pre class="mini-code"><code>SELECT AVG(score) FROM student;</code></pre></td><td><details class="source source-inline"><summary>仓库出处</summary><p>`subquery_practise.sql`（练习脚本，无页码）</p></details></td></tr><tr><td><code>MIN(列)</code></td><td>【课件】</td><td>列内最小值</td><td><pre class="mini-code"><code>SELECT MIN(score) FROM student;</code></pre></td><td><details class="source source-inline"><summary>仓库出处</summary><p>`S7_practice_db.sql`（练习脚本，无页码）</p></details></td></tr><tr><td><code>MAX(列)</code></td><td>【实操】</td><td>列内最大值</td><td><pre class="mini-code"><code>SELECT MAX(score) FROM student;</code></pre></td><td><details class="source source-inline"><summary>仓库出处</summary><p>`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）</p></details></td></tr><tr><td><code>ROUND(数值, 位数)</code></td><td>【实操】</td><td>四舍五入到指定小数位</td><td><pre class="mini-code"><code>SELECT ROUND(AVG(score), 2);</code></pre></td><td><details class="source source-inline"><summary>仓库出处</summary><p>`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）</p></details></td></tr><tr><td><code>MOD(a,b)</code></td><td>【课件】</td><td>取模，同 `a % b`</td><td><pre class="mini-code"><code>SELECT MOD(student_id, 2);</code></pre></td><td><details class="source source-inline"><summary>仓库出处</summary><p>`Advanced-Data Manipulation 1.pdf`，第 5 页（完整知识点块）</p></details></td></tr></tbody></table></div></div>
 
 <div class="card"><h2>受控示例：例子在做什么、达成什么效果、边界在哪里</h2><section class="example"><h3>分组聚合与 HAVING（补充示例）</h3><pre><code>SELECT birth_year,
@@ -82,13 +98,13 @@ FROM student
 WHERE score IS NOT NULL
 GROUP BY birth_year
 HAVING COUNT(*) &gt; 1
-ORDER BY avg_score DESC;</code></pre><p class="intent"><strong>这个例子在干什么：</strong>围绕“分组聚合与 HAVING（补充示例）”，用最小可识别 SQL 展示本章关键字在语句中的位置、参数顺序和作用对象。</p><p class="effect"><strong>我们达成了哪些效果：</strong>示例把下面 note 说明的语法点落地到可识别 SQL 中：COUNT(*) 统计行数，不忽略 NULL；COUNT(列) 统计该列非 NULL 行数。WHERE 在分组前过滤行，HAVING 在分组后过滤组。 同时可以直接对照关键字位置，判断该操作作用于库、表、行、结果集还是函数返回值。</p><p class="note">COUNT(*) 统计行数，不忽略 NULL；COUNT(列) 统计该列非 NULL 行数。WHERE 在分组前过滤行，HAVING 在分组后过滤组。</p><p class="gap"><strong>哪些还没有完美诠释：</strong>示例没有演示 HAVING 中复杂聚合表达式、多个非聚合列与 GROUP BY 的严格模式问题、NULL 对 AVG/COUNT 的细分影响；真实报表还要考虑分组后排序、空值分组和聚合性能。</p></section><section class="example"><h3>算术与取模在聚合筛选中的使用（补充示例）</h3><pre><code>SELECT birth_year,
+ORDER BY avg_score DESC;</code></pre><p class="intent"><strong>老师口播（这个例子在干什么）：</strong>这一小段 SQL 解决的是“分组聚合与 HAVING（补充示例）”。老师先带学生看它操作哪张表、哪一列或哪一行；看懂对象，再看命令，不用一开始就背完整语法。</p><p class="effect"><strong>学生看完要记住：</strong>看完这个例子，学生应该能在 SQL 里认出本章关键字的位置，并说出这条语句最后影响的是表结构、数据行还是查询结果。</p><p class="note">COUNT(*) 统计行数，不忽略 NULL；COUNT(列) 统计该列非 NULL 行数。WHERE 在分组前过滤行，HAVING 在分组后过滤组。</p><p class="gap"><strong>边界提醒：这里没有覆盖到什么：</strong>示例没有演示 HAVING 中复杂聚合表达式、多个非聚合列与 GROUP BY 的严格模式问题、NULL 对 AVG/COUNT 的细分影响；真实报表还要考虑分组后排序、空值分组和聚合性能。</p></section><section class="example"><h3>算术与取模在聚合筛选中的使用（补充示例）</h3><pre><code>SELECT birth_year,
        COUNT(*) AS student_count,
        SUM(score) AS total_score,
        MOD(student_id, 2) AS id_is_odd_remainder
 FROM student
 GROUP BY birth_year, student_id
-HAVING COUNT(*) DIV 1 &gt; 0;</code></pre><p class="intent"><strong>这个例子在干什么：</strong>围绕“算术与取模在聚合筛选中的使用（补充示例）”，用最小可识别 SQL 展示本章关键字在语句中的位置、参数顺序和作用对象。</p><p class="effect"><strong>我们达成了哪些效果：</strong>示例把下面 note 说明的语法点落地到可识别 SQL 中：DIV 是整数除法，MOD 或 % 取余数；聚合结果用于汇总，不应该在没有 GROUP BY 的列上随意搭配非聚合列。 同时可以直接对照关键字位置，判断该操作作用于库、表、行、结果集还是函数返回值。</p><p class="note">DIV 是整数除法，MOD 或 % 取余数；聚合结果用于汇总，不应该在没有 GROUP BY 的列上随意搭配非聚合列。</p><p class="gap"><strong>哪些还没有完美诠释：</strong>示例没有演示 HAVING 中复杂聚合表达式、多个非聚合列与 GROUP BY 的严格模式问题、NULL 对 AVG/COUNT 的细分影响；真实报表还要考虑分组后排序、空值分组和聚合性能。</p></section></div>
+HAVING COUNT(*) DIV 1 &gt; 0;</code></pre><p class="intent"><strong>老师口播（这个例子在干什么）：</strong>这一小段 SQL 解决的是“算术与取模在聚合筛选中的使用（补充示例）”。老师先带学生看它操作哪张表、哪一列或哪一行；看懂对象，再看命令，不用一开始就背完整语法。</p><p class="effect"><strong>学生看完要记住：</strong>看完这个例子，学生应该能在 SQL 里认出本章关键字的位置，并说出这条语句最后影响的是表结构、数据行还是查询结果。</p><p class="note">DIV 是整数除法，MOD 或 % 取余数；聚合结果用于汇总，不应该在没有 GROUP BY 的列上随意搭配非聚合列。</p><p class="gap"><strong>边界提醒：这里没有覆盖到什么：</strong>示例没有演示 HAVING 中复杂聚合表达式、多个非聚合列与 GROUP BY 的严格模式问题、NULL 对 AVG/COUNT 的细分影响；真实报表还要考虑分组后排序、空值分组和聚合性能。</p></section></div>
 
 <div class="card animation-card">
   <h2>动画图解：聚合函数与分组</h2>
