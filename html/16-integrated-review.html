@@ -23,7 +23,8 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
 pre code { background: transparent; padding: 0; }
 .table-wrap { overflow-x: auto; } table { border-collapse: collapse; width: 100%; font-size: 14px; } th, td { border-bottom: 1px solid var(--line); padding: 10px 12px; vertical-align: top; } th { color: #334155; background: #f8fafc; }
 .mini-code { margin: 0; padding: 8px 10px; background: #f8fafc; border: 1px solid var(--line); border-radius: 10px; font-size: 12px; white-space: nowrap; }
-.sql-code { border-left: 3px solid var(--primary); }
+.sql-code { border-left: 3px solid var(--primary); color: #111827; background: #f8fafc; }
+.sql-code code { color: inherit; }
 .translate-code { margin-top: 8px; background: #eff6ff; border-color: #bfdbfe; color: #1e3a8a; white-space: pre-wrap; line-height: 1.6; }
 .translate-code .translate-label, .sql-translation .translate-label { display: inline-block; margin-right: 8px; padding: 1px 7px; border-radius: 999px; background: #2563eb; color: white; font-size: 11px; font-weight: 700; }
 .result-code { margin-top: 8px; background: #ecfdf5; border-color: #a7f3d0; color: #064e3b; white-space: pre-wrap; line-height: 1.6; }
@@ -68,8 +69,20 @@ button:hover:not(:disabled) { border-color: var(--primary); color: var(--primary
 .source-appendix { margin-top: 18px; }
 .source-appendix summary h2 { display: inline; font-size: 1.15rem; }
 .source-appendix ul { margin: 12px 0 0 18px; padding: 0; }
+.sample-tables { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.sample-tables h3 { margin: 0 0 8px; font-size: 14px; }
+.sample-tables table { font-size: 12px; }
+.progress-panel { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 14px 0; }
+.progress-stat { background: #f8fafc; border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; }
+.progress-stat strong { display: block; font-size: 20px; color: var(--primary); }
+.progress-pill { display: inline-flex; margin-left: 8px; padding: 2px 10px; border-radius: 999px; background: #ecfdf5; color: var(--good); font-size: 12px; font-weight: 700; }
+.progress-pill.pending { background: #fff7ed; color: #b45309; }
+.chapter-task { margin: 6px 0 0; color: #1e3a8a; font-weight: 700; }
+.next-card { border-left: 4px solid var(--primary-2); background: #f0fdfa; }
+.wrong-item { border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; margin: 10px 0; background: #f8fafc; }
+.wrong-item p { margin: 6px 0; }
 .footer-links { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
-@media (max-width: 760px) { .join-tables { grid-template-columns: 1fr; } .wrap { padding: 16px; } }
+@media (max-width: 760px) { .join-tables, .sample-tables, .progress-panel { grid-template-columns: 1fr; } .wrap { padding: 16px; } }
 </style></head>
 <body><div class='wrap'><header class='hero'><h1>综合复习与综合练习</h1><p>本页放在 15 章学完后做综合练习；题目会在前面相关概念都学过后出现，避免一上来就碰到没讲过的语法。</p></header>
 <nav class='nav'><a href="01-data-types.html">1. 数据类型</a><a href="02-ddl.html">2. DDL — 数据库对象定义</a><a href="03-constraints.html">3. 表约束 Constraints</a><a href="04-dml.html">4. DML — 数据操纵语言</a><a href="05-dql-basics.html">5. DQL — 查询基础子句</a><a href="06-operators.html">6. 条件、比较与逻辑运算符</a><a href="07-aggregate.html">7. 聚合函数与分组</a><a href="08-joins.html">8. 表连接与结果合并</a><a href="09-subqueries.html">9. 子查询概念与写法</a><a href="10-numeric-functions.html">10. 数值函数</a><a href="11-string-functions.html">11. 字符串函数</a><a href="12-date-time-functions.html">12. 日期与时间函数</a><a href="13-conversion-null.html">13. 高级函数、类型转换与 NULL 处理</a><a href="14-tcl-dcl.html">14. TCL / DCL — 事务与权限</a><a href="15-other-syntax.html">15. 其他语法元素</a><a href='16-integrated-review.html'>综合复习</a></nav>

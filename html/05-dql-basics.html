@@ -28,7 +28,8 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
 pre code { background: transparent; padding: 0; }
 .table-wrap { overflow-x: auto; } table { border-collapse: collapse; width: 100%; font-size: 14px; } th, td { border-bottom: 1px solid var(--line); padding: 10px 12px; vertical-align: top; } th { color: #334155; background: #f8fafc; }
 .mini-code { margin: 0; padding: 8px 10px; background: #f8fafc; border: 1px solid var(--line); border-radius: 10px; font-size: 12px; white-space: nowrap; }
-.sql-code { border-left: 3px solid var(--primary); }
+.sql-code { border-left: 3px solid var(--primary); color: #111827; background: #f8fafc; }
+.sql-code code { color: inherit; }
 .translate-code { margin-top: 8px; background: #eff6ff; border-color: #bfdbfe; color: #1e3a8a; white-space: pre-wrap; line-height: 1.6; }
 .translate-code .translate-label, .sql-translation .translate-label { display: inline-block; margin-right: 8px; padding: 1px 7px; border-radius: 999px; background: #2563eb; color: white; font-size: 11px; font-weight: 700; }
 .result-code { margin-top: 8px; background: #ecfdf5; border-color: #a7f3d0; color: #064e3b; white-space: pre-wrap; line-height: 1.6; }
@@ -73,33 +74,65 @@ button:hover:not(:disabled) { border-color: var(--primary); color: var(--primary
 .source-appendix { margin-top: 18px; }
 .source-appendix summary h2 { display: inline; font-size: 1.15rem; }
 .source-appendix ul { margin: 12px 0 0 18px; padding: 0; }
+.sample-tables { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.sample-tables h3 { margin: 0 0 8px; font-size: 14px; }
+.sample-tables table { font-size: 12px; }
+.progress-panel { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 14px 0; }
+.progress-stat { background: #f8fafc; border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; }
+.progress-stat strong { display: block; font-size: 20px; color: var(--primary); }
+.progress-pill { display: inline-flex; margin-left: 8px; padding: 2px 10px; border-radius: 999px; background: #ecfdf5; color: var(--good); font-size: 12px; font-weight: 700; }
+.progress-pill.pending { background: #fff7ed; color: #b45309; }
+.chapter-task { margin: 6px 0 0; color: #1e3a8a; font-weight: 700; }
+.next-card { border-left: 4px solid var(--primary-2); background: #f0fdfa; }
+.wrong-item { border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; margin: 10px 0; background: #f8fafc; }
+.wrong-item p { margin: 6px 0; }
 .footer-links { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
-@media (max-width: 760px) { .join-tables { grid-template-columns: 1fr; } .wrap { padding: 16px; } }
+@media (max-width: 760px) { .join-tables, .sample-tables, .progress-panel { grid-template-columns: 1fr; } .wrap { padding: 16px; } }
 </style>
 </head>
 <body><div class="wrap">
 <header class="hero">
   <h1>第 5 章：DQL — 查询基础子句</h1>
+  <p class="chapter-task">本章任务：查出学生名单、成绩和排序后的前几行</p>
   <p>DQL 用 SELECT 从表中取数：指定返回列、数据来源、排序和返回行数。本章先掌握查询骨架和列/表别名；分组与聚合在第 7 章展开，连接和子查询分别在第 8、9 章展开。</p>
   <p class="boundary">本章使用第 1–4 章表和数据；不提前写 JOIN、UNION、子查询、CTE 或聚合函数。</p>
 </header>
+<div id="chapterProgress" class="progress-panel"></div>
 <nav class="nav"><a href="01-data-types.html">1. 数据类型</a><a href="02-ddl.html">2. DDL — 数据库对象定义</a><a href="03-constraints.html">3. 表约束 Constraints</a><a href="04-dml.html">4. DML — 数据操纵语言</a><a href="05-dql-basics.html">5. DQL — 查询基础子句</a><a href="06-operators.html">6. 条件、比较与逻辑运算符</a><a href="07-aggregate.html">7. 聚合函数与分组</a><a href="08-joins.html">8. 表连接与结果合并</a><a href="09-subqueries.html">9. 子查询概念与写法</a><a href="10-numeric-functions.html">10. 数值函数</a><a href="11-string-functions.html">11. 字符串函数</a><a href="12-date-time-functions.html">12. 日期与时间函数</a><a href="13-conversion-null.html">13. 高级函数、类型转换与 NULL 处理</a><a href="14-tcl-dcl.html">14. TCL / DCL — 事务与权限</a><a href="15-other-syntax.html">15. 其他语法元素</a><a href="16-integrated-review.html">综合复习</a></nav>
 <div class="card"><h2>本章节关键字与 SQL 片段</h2><div class="table-wrap"><table><thead><tr><th>关键字 / 函数</th><th>层级</th><th>用途</th><th>SQL 片段 / 说明</th></tr></thead><tbody><tr><td><code>SELECT</code></td><td>【实操】</td><td>指定查询结果要返回的列或表达式；`*` 取全部列</td><td><pre class="mini-code sql-code"><code>SELECT student_id, student_name FROM student;</code></pre><pre class="mini-code translate-code"><span class="translate-label">中文翻译</span><code>从 student 表选择 student_id 和 student_name 两列；结果里的每一行都来自这张表。</code></pre></td></tr><tr><td><code>FROM</code></td><td>【实操】</td><td>指定数据来源表（或子查询、连接结果）</td><td><pre class="mini-code sql-code"><code>FROM student</code></pre><pre class="mini-code translate-code"><span class="translate-label">中文翻译</span><code>FROM student 说明查询数据来自 student 表；它回答“从哪里取数”。</code></pre></td></tr><tr><td><code>WHERE</code></td><td>【实操】</td><td>分组前按行条件过滤</td><td><pre class="mini-code sql-code"><code>WHERE birth_year = 2004</code></pre><pre class="mini-code translate-code"><span class="translate-label">中文翻译</span><code>WHERE birth_year = 2004 只保留出生年份等于 2004 的行。</code></pre></td></tr><tr><td><code>ORDER BY</code></td><td>【实操】</td><td>结果排序</td><td><pre class="mini-code sql-code"><code>ORDER BY score DESC</code></pre><pre class="mini-code translate-code"><span class="translate-label">中文翻译</span><code>ORDER BY score 表示按 score 排序；DESC 表示从高到低，ASC 表示从低到高。</code></pre></td></tr><tr><td><code>ASC</code></td><td>【课件】</td><td>升序（默认方向）</td><td><pre class="mini-code sql-code"><code>ORDER BY score ASC; -- 升序，默认</code></pre><pre class="mini-code translate-code"><span class="translate-label">中文翻译</span><code>ORDER BY score ASC 表示按 score 从小到大排序；ASC 是升序，通常也是默认顺序。</code></pre></td></tr><tr><td><code>DESC</code></td><td>【实操】</td><td>降序</td><td><pre class="mini-code sql-code"><code>ORDER BY score DESC;</code></pre><pre class="mini-code translate-code"><span class="translate-label">中文翻译</span><code>ORDER BY score DESC 表示按 score 从高到低排序。</code></pre></td></tr><tr><td><code>LIMIT</code></td><td>【实操】</td><td>限制返回行数（如 Top 5）</td><td><pre class="mini-code sql-code"><code>LIMIT 10;</code></pre><pre class="mini-code translate-code"><span class="translate-label">中文翻译</span><code>LIMIT 10 表示结果最多只返回 10 行；它是最后限制返回数量。</code></pre></td></tr><tr><td><code>AS</code></td><td>【实操】</td><td>列别名 / 表别名，缩短查询并美化结果列名</td><td><pre class="mini-code sql-code"><code>student_name AS name</code></pre><pre class="mini-code translate-code"><span class="translate-label">中文翻译</span><code>student_name AS name 表示在查询结果里把 student_name 这一列临时叫作 name。</code></pre></td></tr><tr><td><code>DISTINCT</code></td><td>【实操】</td><td>对结果去重</td><td><pre class="mini-code sql-code"><code>SELECT DISTINCT birth_year FROM student;</code></pre><pre class="mini-code translate-code"><span class="translate-label">中文翻译</span><code>SELECT DISTINCT birth_year 表示结果中相同的 birth_year 只保留一行。</code></pre></td></tr></tbody></table></div></div>
 
 
 <div class="card sample-data">
-  <h2>本章示例使用的最小 student 表</h2>
-  <div class="table-wrap"><table>
-    <thead><tr><th>student_id</th><th>student_name</th><th>mentor_id</th><th>email</th><th>birth_year</th><th>score</th><th>city</th></tr></thead>
-    <tbody><tr><td>1</td><td>Alice</td><td>2</td><td>alice@example.com</td><td>2004</td><td>88</td><td>Beijing</td></tr><tr><td>2</td><td>Bob</td><td><span class="null-cell">NULL</span></td><td><span class="null-cell">NULL</span></td><td>2003</td><td>72</td><td>Tianjin</td></tr><tr><td>3</td><td>Carol</td><td>1</td><td>carol@example.com</td><td>2004</td><td>91</td><td>Beijing</td></tr><tr><td>4</td><td>David</td><td>2</td><td>david@example.com</td><td>2005</td><td>65</td><td>Harbin</td></tr></tbody>
-  </table></div>
-  <details class="gap-details"><summary>对应测试数据 SQL（列名按自己的表结构调整）</summary><pre><code>INSERT INTO student
+  <h2>贯穿项目：学生成绩查询样例数据</h2>
+  <p class="muted">后面章节尽量复用这三张表和这四名学生；列名可按自己的练习环境调整。</p>
+  <div class="sample-tables">
+    <div><h3>student</h3><table><thead><tr><th>student_id</th><th>student_name</th><th>mentor_id</th><th>email</th><th>birth_year</th><th>score</th><th>city</th></tr></thead><tbody><tr><td>1</td><td>Alice</td><td>2</td><td>alice@example.com</td><td>2004</td><td>88</td><td>Beijing</td></tr><tr><td>2</td><td>Bob</td><td><span class="null-cell">NULL</span></td><td><span class="null-cell">NULL</span></td><td>2003</td><td>72</td><td>Tianjin</td></tr><tr><td>3</td><td>Carol</td><td>1</td><td>carol@example.com</td><td>2004</td><td>91</td><td>Beijing</td></tr><tr><td>4</td><td>David</td><td>2</td><td>david@example.com</td><td>2005</td><td>65</td><td>Harbin</td></tr></tbody></table></div>
+    <div><h3>course</h3><table><thead><tr><th>course_code</th><th>course_name</th><th>credits</th><th>capacity</th><th>start_time</th></tr></thead><tbody><tr><td>101</td><td>Math</td><td>3</td><td>30</td><td>09:00:00</td></tr><tr><td>102</td><td>Chemistry</td><td>4</td><td>25</td><td>10:30:00</td></tr><tr><td>103</td><td>Physics</td><td>4</td><td>20</td><td>14:00:00</td></tr></tbody></table></div>
+    <div><h3>enrollment</h3><table><thead><tr><th>student_id</th><th>course_code</th><th>enrollment_date</th><th>status</th></tr></thead><tbody><tr><td>1</td><td>101</td><td>2025-03-01</td><td>enrolled</td></tr><tr><td>1</td><td>102</td><td>2025-03-01</td><td>enrolled</td></tr><tr><td>2</td><td>101</td><td>2025-03-02</td><td>enrolled</td></tr><tr><td>3</td><td>102</td><td>2025-03-01</td><td>enrolled</td></tr><tr><td>4</td><td>103</td><td>2025-03-03</td><td>pending</td></tr></tbody></table></div>
+  </div>
+  <details class="gap-details"><summary>对应测试数据 SQL</summary><pre><code>INSERT INTO student
   (student_id, student_name, mentor_id, email, birth_year, score, city)
 VALUES
   (1, &#x27;Alice&#x27;, 2, &#x27;alice@example.com&#x27;, 2004, 88, &#x27;Beijing&#x27;),
   (2, &#x27;Bob&#x27;, NULL, NULL, 2003, 72, &#x27;Tianjin&#x27;),
   (3, &#x27;Carol&#x27;, 1, &#x27;carol@example.com&#x27;, 2004, 91, &#x27;Beijing&#x27;),
-  (4, &#x27;David&#x27;, 2, &#x27;david@example.com&#x27;, 2005, 65, &#x27;Harbin&#x27;);</code></pre></details>
+  (4, &#x27;David&#x27;, 2, &#x27;david@example.com&#x27;, 2005, 65, &#x27;Harbin&#x27;);
+
+INSERT INTO course
+  (course_code, course_name, credits, capacity, start_time)
+VALUES
+  (&#x27;101&#x27;, &#x27;Math&#x27;, 3, 30, &#x27;09:00:00&#x27;),
+  (&#x27;102&#x27;, &#x27;Chemistry&#x27;, 4, 25, &#x27;10:30:00&#x27;),
+  (&#x27;103&#x27;, &#x27;Physics&#x27;, 4, 20, &#x27;14:00:00&#x27;);
+
+INSERT INTO enrollment
+  (student_id, course_code, enrollment_date, status)
+VALUES
+  (1, &#x27;101&#x27;, &#x27;2025-03-01&#x27;, &#x27;enrolled&#x27;),
+  (1, &#x27;102&#x27;, &#x27;2025-03-01&#x27;, &#x27;enrolled&#x27;),
+  (2, &#x27;101&#x27;, &#x27;2025-03-02&#x27;, &#x27;enrolled&#x27;),
+  (3, &#x27;102&#x27;, &#x27;2025-03-01&#x27;, &#x27;enrolled&#x27;),
+  (4, &#x27;103&#x27;, &#x27;2025-03-03&#x27;, &#x27;pending&#x27;);</code></pre></details>
 </div>
 <div class="card"><h2>完整例子</h2><section class="example"><h3>基础查询骨架（补充示例）</h3><pre><code>SELECT student_id, student_name AS name, email
 FROM student
@@ -154,6 +187,9 @@ renderAnim();
 </div>
 <script>
 const QUESTIONS = [{"q": "SELECT 语句中 FROM 的作用是？", "options": ["指定结果排序方向", "指定数据来自哪张表", "限制返回行数", "给列设置默认值"], "answer": 1, "explain": "FROM 指定查询的数据来源；ORDER BY 排序，LIMIT 限制行数。"}, {"q": "要让结果列显示为更短的别名 name，应使用？", "options": ["AS name", "DEFAULT name", "CHECK name", "REFERENCES name"], "answer": 0, "explain": "AS 用于列别名或表别名；例如 student_name AS name。"}, {"q": "DISTINCT 的作用是？", "options": ["按条件删除重复行", "对查询结果中的重复行去重", "把多行合并成一个聚合值", "按主键连接两张表"], "answer": 1, "explain": "DISTINCT 作用于最终结果行，返回不重复组合；分组聚合见第 7 章。"}, {"q": "LIMIT 3 在查询中的典型作用是？", "options": ["只返回前 3 行结果", "只显示 3 个列", "把数值四舍五入到 3 位", "限制数据库只能保存 3 张表"], "answer": 0, "explain": "LIMIT 限制查询返回的行数，常见于 Top N 结果。"}];
+window.CHAPTER_FILE = "05-dql-basics.html";
+window.CHAPTER_TOTAL = QUESTIONS.length;
+renderChapterProgress(window.CHAPTER_FILE, window.CHAPTER_TOTAL);
 function renderQuiz() {
   const list = document.getElementById('quizList');
   list.innerHTML = '';
@@ -166,6 +202,8 @@ function renderQuiz() {
       const chosen = Number(btn.dataset.i);
       card.querySelectorAll('button').forEach((b, bi) => { b.disabled = true; if (bi === q.answer) b.classList.add('correct'); });
       if (chosen !== q.answer) btn.classList.add('wrong');
+      recordQuizAnswer(window.CHAPTER_FILE, idx, chosen === q.answer, q, QUESTIONS.length);
+      renderChapterProgress(window.CHAPTER_FILE, QUESTIONS.length);
       const ex = card.querySelector('.explanation');
       ex.className = 'explanation';
       ex.innerHTML = `<strong>解析：</strong>${q.explain}`;
@@ -180,4 +218,50 @@ renderQuiz();
   <a class="nav" href="04-dml.html">上一章 / 返回目录</a>
   <a class="nav" href="06-operators.html">下一章 / 综合复习</a>
 </div>
+
+<script>
+const PROGRESS_KEY = 'mysql-course-progress-v1';
+function esc(value) {
+  return String(value ?? '').replace(/[&<>"']/g, ch => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[ch]));
+}
+function loadProgress() {
+  try { return JSON.parse(localStorage.getItem(PROGRESS_KEY)) || {}; }
+  catch (e) { return {}; }
+}
+function saveProgress(p) {
+  localStorage.setItem(PROGRESS_KEY, JSON.stringify(p));
+}
+function chapterKey(file) { return (file || 'index.html').replace('.html', ''); }
+function recordQuizAnswer(file, idx, correct, q, total) {
+  const p = loadProgress();
+  const key = chapterKey(file);
+  p.answers = p.answers || {};
+  p.answers[key] = p.answers[key] || {};
+  const old = p.answers[key][idx];
+  if (!(old && old.correct)) p.answers[key][idx] = {correct, q: q.q, options: q.options, answer: q.answer, explain: q.explain};
+  p.wrong = (p.wrong || []).filter(x => !(x.chapter === key && x.index === idx));
+  if (!correct) p.wrong.push({chapter: key, file, index: idx, q: q.q, options: q.options, answer: q.answer, explain: q.explain});
+  const answered = Object.values(p.answers[key]);
+  p.completed = p.completed || {};
+  p.completed[key] = total > 0 && answered.length === total && answered.every(x => x.correct);
+  saveProgress(p);
+}
+function chapterState(file) {
+  const p = loadProgress();
+  const key = chapterKey(file);
+  const answers = Object.values((p.answers && p.answers[key]) || {});
+  const wrong = (p.wrong || []).filter(x => x.chapter === key).length;
+  return {completed: !!(p.completed && p.completed[key]), mastered: answers.filter(x => x.correct).length, wrong, total: answers.length};
+}
+function renderChapterProgress(file, total) {
+  const box = document.getElementById('chapterProgress');
+  if (!box) return;
+  const state = chapterState(file);
+  const wrongCount = state.wrong;
+  box.innerHTML = `
+    <div class="progress-stat"><strong>${state.completed ? '已完成' : '未完成'}</strong><span>章节完成状态</span></div>
+    <div class="progress-stat"><strong>${state.mastered}/${total}</strong><span>已掌握测验题</span></div>
+    <div class="progress-stat"><strong>${wrongCount}</strong><span>待巩固错题</span></div>`;
+}
+</script>
 </div></body></html>

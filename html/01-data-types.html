@@ -28,7 +28,8 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
 pre code { background: transparent; padding: 0; }
 .table-wrap { overflow-x: auto; } table { border-collapse: collapse; width: 100%; font-size: 14px; } th, td { border-bottom: 1px solid var(--line); padding: 10px 12px; vertical-align: top; } th { color: #334155; background: #f8fafc; }
 .mini-code { margin: 0; padding: 8px 10px; background: #f8fafc; border: 1px solid var(--line); border-radius: 10px; font-size: 12px; white-space: nowrap; }
-.sql-code { border-left: 3px solid var(--primary); }
+.sql-code { border-left: 3px solid var(--primary); color: #111827; background: #f8fafc; }
+.sql-code code { color: inherit; }
 .translate-code { margin-top: 8px; background: #eff6ff; border-color: #bfdbfe; color: #1e3a8a; white-space: pre-wrap; line-height: 1.6; }
 .translate-code .translate-label, .sql-translation .translate-label { display: inline-block; margin-right: 8px; padding: 1px 7px; border-radius: 999px; background: #2563eb; color: white; font-size: 11px; font-weight: 700; }
 .result-code { margin-top: 8px; background: #ecfdf5; border-color: #a7f3d0; color: #064e3b; white-space: pre-wrap; line-height: 1.6; }
@@ -73,16 +74,30 @@ button:hover:not(:disabled) { border-color: var(--primary); color: var(--primary
 .source-appendix { margin-top: 18px; }
 .source-appendix summary h2 { display: inline; font-size: 1.15rem; }
 .source-appendix ul { margin: 12px 0 0 18px; padding: 0; }
+.sample-tables { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.sample-tables h3 { margin: 0 0 8px; font-size: 14px; }
+.sample-tables table { font-size: 12px; }
+.progress-panel { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 14px 0; }
+.progress-stat { background: #f8fafc; border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; }
+.progress-stat strong { display: block; font-size: 20px; color: var(--primary); }
+.progress-pill { display: inline-flex; margin-left: 8px; padding: 2px 10px; border-radius: 999px; background: #ecfdf5; color: var(--good); font-size: 12px; font-weight: 700; }
+.progress-pill.pending { background: #fff7ed; color: #b45309; }
+.chapter-task { margin: 6px 0 0; color: #1e3a8a; font-weight: 700; }
+.next-card { border-left: 4px solid var(--primary-2); background: #f0fdfa; }
+.wrong-item { border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; margin: 10px 0; background: #f8fafc; }
+.wrong-item p { margin: 6px 0; }
 .footer-links { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
-@media (max-width: 760px) { .join-tables { grid-template-columns: 1fr; } .wrap { padding: 16px; } }
+@media (max-width: 760px) { .join-tables, .sample-tables, .progress-panel { grid-template-columns: 1fr; } .wrap { padding: 16px; } }
 </style>
 </head>
 <body><div class="wrap">
 <header class="hero">
   <h1>第 1 章：数据类型</h1>
+  <p class="chapter-task">本章任务：认识所有的数据类型</p>
   <p>类型决定一列能保存什么值、值以什么方式存储，以及数据库可以怎样比较和计算它。本章按“知识点 → 对应示例 → 综合练习”的顺序整理；约束、数据写入和查询在后续章节展开。</p>
   <p class="boundary">本章重点是看懂字段类型和样本值；下面的简化建表字段只用于说明类型用法，完整约束、DML 和 DQL 不在本章要求掌握。</p>
 </header>
+<div id="chapterProgress" class="progress-panel"></div>
 <nav class="nav"><a href="01-data-types.html">1. 数据类型</a><a href="02-ddl.html">2. DDL — 数据库对象定义</a><a href="03-constraints.html">3. 表约束 Constraints</a><a href="04-dml.html">4. DML — 数据操纵语言</a><a href="05-dql-basics.html">5. DQL — 查询基础子句</a><a href="06-operators.html">6. 条件、比较与逻辑运算符</a><a href="07-aggregate.html">7. 聚合函数与分组</a><a href="08-joins.html">8. 表连接与结果合并</a><a href="09-subqueries.html">9. 子查询概念与写法</a><a href="10-numeric-functions.html">10. 数值函数</a><a href="11-string-functions.html">11. 字符串函数</a><a href="12-date-time-functions.html">12. 日期与时间函数</a><a href="13-conversion-null.html">13. 高级函数、类型转换与 NULL 处理</a><a href="14-tcl-dcl.html">14. TCL / DCL — 事务与权限</a><a href="15-other-syntax.html">15. 其他语法元素</a><a href="16-integrated-review.html">综合复习</a></nav>
 
 <div class="card type-cards"><h2>知识点卡片与综合练习</h2><section class="example type-card"><h3><code>DECIMAL(M,D)</code></h3><p class="plain-line"><strong>先用大白话理解：</strong>现实例子：学费是 12500.50 元。<code>DECIMAL(10,2)</code> 里的 <code>10</code> 是总数字位数，<code>2</code> 是小数点后位数；小数点前最多 <code>10 - 2 = 8</code> 位。它是定点小数，金额、价格优先使用 DECIMAL，不用 FLOAT/DOUBLE 存钱。</p><pre><code>tuition DECIMAL(10,2)
@@ -91,7 +106,6 @@ button:hover:not(:disabled) { border-color: var(--primary); color: var(--primary
 -- 小数点前最多 8 位，适合存 99,999,999.99 以内的金额</code></pre><p class="sql-translation"><strong>中文翻译：</strong>tuition 是定点小数列；DECIMAL(10,2) 表示总共最多 10 位数字，小数点后保留 2 位。</p><p class="note"><strong>易错点：</strong>不要把金额存成 VARCHAR，否则不能准确求和、比较，也容易受到浮点精度误差影响。</p></section><section class="example type-card"><h3><code>VARCHAR(M) / CHAR(M)</code></h3><p class="plain-line"><strong>先用大白话理解：</strong><code>VARCHAR(60)</code> 中的 60 是最多可保存的**字符数**，不是固定 60 字节。MySQL 中 VARCHAR 的长度参数按字符理解；实际字节占用取决于字符集。utf8mb4 中常见英文字母约 1 字节，汉字通常 3 字节，emoji 可能 4 字节。</p><pre><code>student_name VARCHAR(60) -- 最多 60 个字符，不是固定 60 字节
 email         VARCHAR(80)
 city          VARCHAR(40)
-phone         VARCHAR(25)
 signup_note   VARCHAR(20)
 
 student_code  CHAR(10) -- 定长字符串；不足长度时按字符集规则补齐</code></pre><p class="sql-translation"><strong>中文翻译：</strong>student_name VARCHAR(60) 是最多保存 60 个字符的变长文本列；student_code CHAR(10) 是定长字符串列；括号里的长度决定这一列能保存多少字符。</p><p class="note"><strong>易错点：</strong>原脚本里的 <code>signup_date VARCHAR(20)</code> 是把日期当文本保存的反面例子；真实日期更推荐使用 DATE、DATETIME 或 TIMESTAMP。</p></section><section class="example type-card"><h3><code>BLOB</code></h3><p class="plain-line"><strong>先用大白话理解：</strong>BLOB 存二进制大对象，例如学生证件照、PDF 简历、扫描附件、音频片段等。实际项目中也常把文件存在服务器或对象存储，数据库只保存文件路径；只有小文件需要随数据库一起备份、或不便于文件系统管理时，才把二进制内容放进 BLOB。</p><pre><code>CREATE TABLE student_asset (
@@ -143,6 +157,9 @@ profile       TEXT     -- 较长文本，例如简介、备注</code></pre><p cl
 </div>
 <script>
 const QUESTIONS = [{"q": "`DECIMAL(10,2)` 中的 10 和 2 分别表示什么？", "options": ["10 字节、2 个字符", "总数字位数 10、小数点后 2 位", "小数点后 10 位、小数点前 2 位", "10 KB 存储空间、2 个小数位"], "answer": 1, "explain": "M=10 是总数字位数，D=2 是小数点后位数；小数点前最多 8 位。"}, {"q": "`VARCHAR(60)` 中的 60 表示什么？", "options": ["固定占用 60 字节", "最多可保存 60 个字符", "必须填满 60 个字符", "60 个小数位"], "answer": 1, "explain": "VARCHAR(M) 的 M 是字符数上限；实际字节数取决于字符集和编码。"}, {"q": "ENUM 的主要作用是？", "options": ["把列值限制在预先定义的允许清单中", "自动把数字转换成字符串", "存储图片二进制内容", "给日期设置默认格式"], "answer": 0, "explain": "ENUM 像数据库层面的下拉选项，只允许填入清单中的值或 NULL。"}, {"q": "哪种类型适合保存学生证件照或 PDF 简历这类二进制附件？", "options": ["TEXT", "VARCHAR(255)", "BLOB", "DATE"], "answer": 2, "explain": "BLOB 保存二进制大对象；TEXT/VARCHAR 保存文本，DATE 保存日期。"}, {"q": "DATE 和 DATETIME 的区别是？", "options": ["DATE 保存日期+时间，DATETIME 只保存日期", "DATE 只保存日期，DATETIME 保存日期加时间", "二者完全相同", "DATE 保存二进制，DATETIME 保存文本"], "answer": 1, "explain": "DATE 格式为 YYYY-MM-DD；DATETIME 还包含时分秒。"}, {"q": "关于“一个字符等于一个字节”，正确说法是？", "options": ["一定成立，因为字符和字节都是 8 位", "不一定，取决于字符集和编码；utf8mb4 中汉字常为 3 字节，emoji 可能 4 字节", "只有中文字符占 1 字节", "BLOB 长度参数才按字符计算"], "answer": 1, "explain": "字符数和字节数不是同一个概念；实际字节占用要看编码。"}];
+window.CHAPTER_FILE = "01-data-types.html";
+window.CHAPTER_TOTAL = QUESTIONS.length;
+renderChapterProgress(window.CHAPTER_FILE, window.CHAPTER_TOTAL);
 function renderQuiz() {
   const list = document.getElementById('quizList');
   list.innerHTML = '';
@@ -155,6 +172,8 @@ function renderQuiz() {
       const chosen = Number(btn.dataset.i);
       card.querySelectorAll('button').forEach((b, bi) => { b.disabled = true; if (bi === q.answer) b.classList.add('correct'); });
       if (chosen !== q.answer) btn.classList.add('wrong');
+      recordQuizAnswer(window.CHAPTER_FILE, idx, chosen === q.answer, q, QUESTIONS.length);
+      renderChapterProgress(window.CHAPTER_FILE, QUESTIONS.length);
       const ex = card.querySelector('.explanation');
       ex.className = 'explanation';
       ex.innerHTML = `<strong>解析：</strong>${q.explain}`;
@@ -169,4 +188,50 @@ renderQuiz();
   <a class="nav" href="index.html">上一章 / 返回目录</a>
   <a class="nav" href="02-ddl.html">下一章 / 综合复习</a>
 </div>
+
+<script>
+const PROGRESS_KEY = 'mysql-course-progress-v1';
+function esc(value) {
+  return String(value ?? '').replace(/[&<>"']/g, ch => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[ch]));
+}
+function loadProgress() {
+  try { return JSON.parse(localStorage.getItem(PROGRESS_KEY)) || {}; }
+  catch (e) { return {}; }
+}
+function saveProgress(p) {
+  localStorage.setItem(PROGRESS_KEY, JSON.stringify(p));
+}
+function chapterKey(file) { return (file || 'index.html').replace('.html', ''); }
+function recordQuizAnswer(file, idx, correct, q, total) {
+  const p = loadProgress();
+  const key = chapterKey(file);
+  p.answers = p.answers || {};
+  p.answers[key] = p.answers[key] || {};
+  const old = p.answers[key][idx];
+  if (!(old && old.correct)) p.answers[key][idx] = {correct, q: q.q, options: q.options, answer: q.answer, explain: q.explain};
+  p.wrong = (p.wrong || []).filter(x => !(x.chapter === key && x.index === idx));
+  if (!correct) p.wrong.push({chapter: key, file, index: idx, q: q.q, options: q.options, answer: q.answer, explain: q.explain});
+  const answered = Object.values(p.answers[key]);
+  p.completed = p.completed || {};
+  p.completed[key] = total > 0 && answered.length === total && answered.every(x => x.correct);
+  saveProgress(p);
+}
+function chapterState(file) {
+  const p = loadProgress();
+  const key = chapterKey(file);
+  const answers = Object.values((p.answers && p.answers[key]) || {});
+  const wrong = (p.wrong || []).filter(x => x.chapter === key).length;
+  return {completed: !!(p.completed && p.completed[key]), mastered: answers.filter(x => x.correct).length, wrong, total: answers.length};
+}
+function renderChapterProgress(file, total) {
+  const box = document.getElementById('chapterProgress');
+  if (!box) return;
+  const state = chapterState(file);
+  const wrongCount = state.wrong;
+  box.innerHTML = `
+    <div class="progress-stat"><strong>${state.completed ? '已完成' : '未完成'}</strong><span>章节完成状态</span></div>
+    <div class="progress-stat"><strong>${state.mastered}/${total}</strong><span>已掌握测验题</span></div>
+    <div class="progress-stat"><strong>${wrongCount}</strong><span>待巩固错题</span></div>`;
+}
+</script>
 </div></body></html>

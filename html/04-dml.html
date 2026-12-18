@@ -28,7 +28,8 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
 pre code { background: transparent; padding: 0; }
 .table-wrap { overflow-x: auto; } table { border-collapse: collapse; width: 100%; font-size: 14px; } th, td { border-bottom: 1px solid var(--line); padding: 10px 12px; vertical-align: top; } th { color: #334155; background: #f8fafc; }
 .mini-code { margin: 0; padding: 8px 10px; background: #f8fafc; border: 1px solid var(--line); border-radius: 10px; font-size: 12px; white-space: nowrap; }
-.sql-code { border-left: 3px solid var(--primary); }
+.sql-code { border-left: 3px solid var(--primary); color: #111827; background: #f8fafc; }
+.sql-code code { color: inherit; }
 .translate-code { margin-top: 8px; background: #eff6ff; border-color: #bfdbfe; color: #1e3a8a; white-space: pre-wrap; line-height: 1.6; }
 .translate-code .translate-label, .sql-translation .translate-label { display: inline-block; margin-right: 8px; padding: 1px 7px; border-radius: 999px; background: #2563eb; color: white; font-size: 11px; font-weight: 700; }
 .result-code { margin-top: 8px; background: #ecfdf5; border-color: #a7f3d0; color: #064e3b; white-space: pre-wrap; line-height: 1.6; }
@@ -73,40 +74,87 @@ button:hover:not(:disabled) { border-color: var(--primary); color: var(--primary
 .source-appendix { margin-top: 18px; }
 .source-appendix summary h2 { display: inline; font-size: 1.15rem; }
 .source-appendix ul { margin: 12px 0 0 18px; padding: 0; }
+.sample-tables { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.sample-tables h3 { margin: 0 0 8px; font-size: 14px; }
+.sample-tables table { font-size: 12px; }
+.progress-panel { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 14px 0; }
+.progress-stat { background: #f8fafc; border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; }
+.progress-stat strong { display: block; font-size: 20px; color: var(--primary); }
+.progress-pill { display: inline-flex; margin-left: 8px; padding: 2px 10px; border-radius: 999px; background: #ecfdf5; color: var(--good); font-size: 12px; font-weight: 700; }
+.progress-pill.pending { background: #fff7ed; color: #b45309; }
+.chapter-task { margin: 6px 0 0; color: #1e3a8a; font-weight: 700; }
+.next-card { border-left: 4px solid var(--primary-2); background: #f0fdfa; }
+.wrong-item { border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; margin: 10px 0; background: #f8fafc; }
+.wrong-item p { margin: 6px 0; }
 .footer-links { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
-@media (max-width: 760px) { .join-tables { grid-template-columns: 1fr; } .wrap { padding: 16px; } }
+@media (max-width: 760px) { .join-tables, .sample-tables, .progress-panel { grid-template-columns: 1fr; } .wrap { padding: 16px; } }
 </style>
 </head>
 <body><div class="wrap">
 <header class="hero">
   <h1>第 4 章：DML — 数据操纵语言</h1>
+  <p class="chapter-task">本章任务：写入并修改学生、课程、选课记录</p>
   <p>DML 操作表中的数据行：INSERT 插入新行，UPDATE 修改已有行，DELETE 删除行。本章重点是三条语句的结构和作用对象；按行筛选的条件运算符在第 6 章系统展开。</p>
   <p class="boundary">本章使用第 1–3 章表结构和约束；示例不写 SELECT、JOIN、聚合或子查询。</p>
 </header>
+<div id="chapterProgress" class="progress-panel"></div>
 <nav class="nav"><a href="01-data-types.html">1. 数据类型</a><a href="02-ddl.html">2. DDL — 数据库对象定义</a><a href="03-constraints.html">3. 表约束 Constraints</a><a href="04-dml.html">4. DML — 数据操纵语言</a><a href="05-dql-basics.html">5. DQL — 查询基础子句</a><a href="06-operators.html">6. 条件、比较与逻辑运算符</a><a href="07-aggregate.html">7. 聚合函数与分组</a><a href="08-joins.html">8. 表连接与结果合并</a><a href="09-subqueries.html">9. 子查询概念与写法</a><a href="10-numeric-functions.html">10. 数值函数</a><a href="11-string-functions.html">11. 字符串函数</a><a href="12-date-time-functions.html">12. 日期与时间函数</a><a href="13-conversion-null.html">13. 高级函数、类型转换与 NULL 处理</a><a href="14-tcl-dcl.html">14. TCL / DCL — 事务与权限</a><a href="15-other-syntax.html">15. 其他语法元素</a><a href="16-integrated-review.html">综合复习</a></nav>
-<div class="card"><h2>本章节关键字与 SQL 片段</h2><div class="table-wrap"><table><thead><tr><th>关键字 / 函数</th><th>层级</th><th>用途</th><th>SQL 片段 / 说明</th></tr></thead><tbody><tr><td><code>INSERT INTO</code></td><td>【实操】</td><td>向表插入新行</td><td><pre class="mini-code sql-code"><code>INSERT INTO student (student_id, student_name) VALUES (1, &#x27;Alice&#x27;);</code></pre><pre class="mini-code translate-code"><span class="translate-label">中文翻译</span><code>向 student 表插入一行；括号里的 student_id、student_name 是列名；VALUES 后面的 1、&#x27;Alice&#x27; 依次填进这些列。</code></pre></td></tr><tr><td><code>VALUES</code></td><td>【实操】</td><td>给出插入行的具体值（支持多行逗号分隔）</td><td><pre class="mini-code sql-code"><code>VALUES (1, &#x27;Alice&#x27;), (2, &#x27;Bob&#x27;);</code></pre><pre class="mini-code translate-code"><span class="translate-label">中文翻译</span><code>VALUES 后面给出要插入的行；(1, &#x27;Alice&#x27;) 是第一行，(2, &#x27;Bob&#x27;) 是第二行，每行值和前面列名一一对应。</code></pre></td></tr><tr><td><code>UPDATE</code></td><td>【课件】</td><td>更新表中已有行的列值</td><td><pre class="mini-code sql-code"><code>UPDATE student SET email = &#x27;a@example.com&#x27; WHERE student_id = 1;</code></pre><pre class="mini-code translate-code"><span class="translate-label">中文翻译</span><code>修改 student 表；SET 后面写要改成的新值；WHERE student_id = 1 是定位只修改编号为 1 的那一行。</code></pre></td></tr><tr><td><code>SET</code></td><td>【课件】</td><td>UPDATE 中指定要修改的列与新值；事务语句中也用于设置参数</td><td><pre class="mini-code sql-code"><code>SET email = &#x27;a@example.com&#x27;, graduation_year = 2026;</code></pre><pre class="mini-code translate-code"><span class="translate-label">中文翻译</span><code>SET 是 UPDATE 里的赋值部分：把 email 改成 a@example.com，把 graduation_year 改成 2026。</code></pre></td></tr><tr><td><code>DELETE</code></td><td>【课件】</td><td>删除表中满足条件的行（DML，可带 WHERE）</td><td><pre class="mini-code sql-code"><code>DELETE FROM student WHERE student_id = 1;</code></pre><pre class="mini-code translate-code"><span class="translate-label">中文翻译</span><code>从 student 表删除行；WHERE student_id = 1 是定位只删除编号为 1 的那一行，不是清空整张表。</code></pre></td></tr><tr class='keyword-preview'><td><code>MERGE</code></td><td>【课件】</td><td>UPSERT：存在则更新、不存在则插入（补充了解，本章不要求背诵）</td><td><pre class="mini-code sql-code"><code>INSERT INTO student (student_id, student_name) VALUES (1, &#x27;Alice&#x27;) ON DUPLICATE KEY UPDATE student_name = &#x27;Alice&#x27;;</code></pre><pre class="mini-code translate-code"><span class="translate-label">中文翻译</span><code>如果 student_id = 1 的行已存在，就更新 student_name；如果不存在，就插入 Alice。MySQL 示例用 ON DUPLICATE KEY UPDATE 表达这个“有则更新、无则插入”的效果。</code></pre></td></tr><tr class='keyword-preview'><td><code>CALL</code></td><td>【课件】</td><td>调用存储过程 / 子程序（补充了解，本章不要求背诵）</td><td><pre class="mini-code sql-code"><code>CALL update_student_email(1, &#x27;a@example.com&#x27;);</code></pre><pre class="mini-code translate-code"><span class="translate-label">中文翻译</span><code>调用名叫 update_student_email 的存储过程，并传入两个参数：编号 1 和新邮箱 &#x27;a@example.com&#x27;。</code></pre></td></tr><tr class='keyword-preview'><td><code>LOCK TABLE</code></td><td>【课件】</td><td>并发控制，锁定表（补充了解，本章不要求背诵）</td><td><pre class="mini-code sql-code"><code>LOCK TABLES student WRITE; -- 课程材料写作 LOCK TABLE</code></pre><pre class="mini-code translate-code"><span class="translate-label">中文翻译</span><code>给 student 表加写锁；课程材料写作 LOCK TABLE，MySQL 实际示例通常写 LOCK TABLES。</code></pre></td></tr><tr class='keyword-preview'><td><code>EXPLAIN PLAN</code></td><td>【课件】</td><td>解释 SQL 的数据访问执行路径（补充了解，本章不要求背诵）</td><td><pre class="mini-code sql-code"><code>EXPLAIN SELECT student_id, student_name FROM student WHERE student_id = 1;</code></pre><pre class="mini-code translate-code"><span class="translate-label">中文翻译</span><code>让数据库展示这条 SELECT 的执行计划；本例查看 student_id = 1 的查询准备用什么方式执行。</code></pre></td></tr></tbody></table></div></div>
+<div class="card"><h2>本章节关键字与 SQL 片段</h2><div class="table-wrap"><table><thead><tr><th>关键字 / 函数</th><th>层级</th><th>用途</th><th>SQL 片段 / 说明</th></tr></thead><tbody><tr><td><code>INSERT INTO</code></td><td>【实操】</td><td>向表插入新行</td><td><pre class="mini-code sql-code"><code>INSERT INTO student (student_id, student_name) VALUES (1, &#x27;Alice&#x27;);</code></pre><pre class="mini-code translate-code"><span class="translate-label">中文翻译</span><code>向 student 表插入一行；括号里的 student_id、student_name 是列名；VALUES 后面的 1、&#x27;Alice&#x27; 依次填进这些列。</code></pre></td></tr><tr><td><code>VALUES</code></td><td>【实操】</td><td>给出插入行的具体值（支持多行逗号分隔）</td><td><pre class="mini-code sql-code"><code>VALUES (1, &#x27;Alice&#x27;), (2, &#x27;Bob&#x27;);</code></pre><pre class="mini-code translate-code"><span class="translate-label">中文翻译</span><code>VALUES 后面给出要插入的行；(1, &#x27;Alice&#x27;) 是第一行，(2, &#x27;Bob&#x27;) 是第二行，每行值和前面列名一一对应。</code></pre></td></tr><tr><td><code>UPDATE</code></td><td>【课件】</td><td>更新表中已有行的列值</td><td><pre class="mini-code sql-code"><code>UPDATE student SET email = &#x27;a@example.com&#x27; WHERE student_id = 1;</code></pre><pre class="mini-code translate-code"><span class="translate-label">中文翻译</span><code>修改 student 表；SET 后面写要改成的新值；WHERE student_id = 1 是定位只修改编号为 1 的那一行。</code></pre></td></tr><tr><td><code>SET</code></td><td>【课件】</td><td>UPDATE 中指定要修改的列与新值；事务语句中也用于设置参数</td><td><pre class="mini-code sql-code"><code>SET capacity = capacity - 1</code></pre><pre class="mini-code translate-code"><span class="translate-label">中文翻译</span><code>SET 是 UPDATE 里的赋值部分；这里把课程剩余名额 capacity 减 1。</code></pre></td></tr><tr><td><code>DELETE</code></td><td>【课件】</td><td>删除表中满足条件的行（DML，可带 WHERE）</td><td><pre class="mini-code sql-code"><code>DELETE FROM student WHERE student_id = 1;</code></pre><pre class="mini-code translate-code"><span class="translate-label">中文翻译</span><code>从 student 表删除行；WHERE student_id = 1 是定位只删除编号为 1 的那一行，不是清空整张表。</code></pre></td></tr><tr class='keyword-preview'><td><code>MERGE</code></td><td>【课件】</td><td>UPSERT：存在则更新、不存在则插入（补充了解，本章不要求背诵）</td><td><pre class="mini-code sql-code"><code>INSERT INTO student (student_id, student_name) VALUES (1, &#x27;Alice&#x27;) ON DUPLICATE KEY UPDATE student_name = &#x27;Alice&#x27;;</code></pre><pre class="mini-code translate-code"><span class="translate-label">中文翻译</span><code>如果 student_id = 1 的行已存在，就更新 student_name；如果不存在，就插入 Alice。MySQL 示例用 ON DUPLICATE KEY UPDATE 表达这个“有则更新、无则插入”的效果。</code></pre></td></tr><tr class='keyword-preview'><td><code>CALL</code></td><td>【课件】</td><td>调用存储过程 / 子程序（补充了解，本章不要求背诵）</td><td><pre class="mini-code sql-code"><code>CALL update_student_email(1, &#x27;a@example.com&#x27;);</code></pre><pre class="mini-code translate-code"><span class="translate-label">中文翻译</span><code>调用名叫 update_student_email 的存储过程，并传入两个参数：编号 1 和新邮箱 &#x27;a@example.com&#x27;。</code></pre></td></tr><tr class='keyword-preview'><td><code>LOCK TABLE</code></td><td>【课件】</td><td>并发控制，锁定表（补充了解，本章不要求背诵）</td><td><pre class="mini-code sql-code"><code>LOCK TABLES student WRITE; -- 课程材料写作 LOCK TABLE</code></pre><pre class="mini-code translate-code"><span class="translate-label">中文翻译</span><code>给 student 表加写锁；课程材料写作 LOCK TABLE，MySQL 实际示例通常写 LOCK TABLES。</code></pre></td></tr><tr class='keyword-preview'><td><code>EXPLAIN PLAN</code></td><td>【课件】</td><td>解释 SQL 的数据访问执行路径（补充了解，本章不要求背诵）</td><td><pre class="mini-code sql-code"><code>EXPLAIN SELECT student_id, student_name FROM student WHERE student_id = 1;</code></pre><pre class="mini-code translate-code"><span class="translate-label">中文翻译</span><code>让数据库展示这条 SELECT 的执行计划；本例查看 student_id = 1 的查询准备用什么方式执行。</code></pre></td></tr></tbody></table></div></div>
 
 
-<div class="card"><h2>完整例子</h2><section class="example"><h3>插入、更新、删除的语句结构（补充示例）</h3><pre><code>-- 插入一行；列名清单与 VALUES 中的值一一对应
-INSERT INTO student (student_id, student_name, email, birth_year)
-VALUES (1, &#x27;Alice Chen&#x27;, &#x27;alice@example.com&#x27;, 2004);
-
--- 修改已有行的列值；定位条件的完整运算符在第 6 章展开
-UPDATE student
-SET email = &#x27;alice.chen@example.com&#x27;, graduation_year = 2026
-WHERE student_id = 1;
-
--- 删除满足条件的行；DELETE 是 DML，可以按条件删除，与 TRUNCATE 不同
-DELETE FROM student
-WHERE student_id = 1;</code></pre><p class="sql-translation"><strong>中文翻译：</strong>第一段 INSERT：往 student 表插入一行，student_id、student_name、email、birth_year 依次对应 VALUES 里的 1、&#x27;Alice Chen&#x27;、邮箱和 2004。第二段 UPDATE：修改 student 表中 student_id = 1 的行，把邮箱和毕业年份改成新值。第三段 DELETE：删除 student 表中 student_id = 1 的那一行；它按条件删行，和清空整表的 TRUNCATE 不同。</p><p class="effect"><strong>重点：</strong>第一条 INSERT 往 student 表新增 Alice Chen 这一行，student_id、student_name、email、birth_year 依次和 VALUES 里的 1、&#x27;Alice Chen&#x27;、邮箱、2004 对应。第二条 UPDATE 只定位 student_id = 1 的已有行，把邮箱和毕业年份改成新值。第三条 DELETE 只删除 student_id = 1 的那一行；它是按条件删行，不是清空整张表。 看完要能区分三种写操作：INSERT 是新增一行，UPDATE 是改已有行的列值，DELETE 是删除满足条件的已有行。重点检查 UPDATE 和 DELETE 前面的 WHERE：没有定位条件时，误改或误删的范围会变成整张表。</p><p class="note"><strong>易错点：</strong>INSERT 配合 VALUES 提供新行；UPDATE 配合 SET 修改列；DELETE 移除行。TRUNCATE 是 DDL，会清空整表并回收空间，不能按普通行条件逐行删除。</p><details class="gap-details"><summary>本章没有展开什么</summary><p class="gap">这里只演示怎么插入、修改、删除行。事务提交/回滚、批量写入性能、约束报错怎么处理、备份和权限检查，真实项目里还要再看。</p></details></section><section class="example"><h3>多行插入与执行顺序提醒（补充示例）</h3><pre><code>INSERT INTO student (student_id, student_name, birth_year)
+<div class="card sample-data">
+  <h2>贯穿项目：学生成绩查询样例数据</h2>
+  <p class="muted">后面章节尽量复用这三张表和这四名学生；列名可按自己的练习环境调整。</p>
+  <div class="sample-tables">
+    <div><h3>student</h3><table><thead><tr><th>student_id</th><th>student_name</th><th>mentor_id</th><th>email</th><th>birth_year</th><th>score</th><th>city</th></tr></thead><tbody><tr><td>1</td><td>Alice</td><td>2</td><td>alice@example.com</td><td>2004</td><td>88</td><td>Beijing</td></tr><tr><td>2</td><td>Bob</td><td><span class="null-cell">NULL</span></td><td><span class="null-cell">NULL</span></td><td>2003</td><td>72</td><td>Tianjin</td></tr><tr><td>3</td><td>Carol</td><td>1</td><td>carol@example.com</td><td>2004</td><td>91</td><td>Beijing</td></tr><tr><td>4</td><td>David</td><td>2</td><td>david@example.com</td><td>2005</td><td>65</td><td>Harbin</td></tr></tbody></table></div>
+    <div><h3>course</h3><table><thead><tr><th>course_code</th><th>course_name</th><th>credits</th><th>capacity</th><th>start_time</th></tr></thead><tbody><tr><td>101</td><td>Math</td><td>3</td><td>30</td><td>09:00:00</td></tr><tr><td>102</td><td>Chemistry</td><td>4</td><td>25</td><td>10:30:00</td></tr><tr><td>103</td><td>Physics</td><td>4</td><td>20</td><td>14:00:00</td></tr></tbody></table></div>
+    <div><h3>enrollment</h3><table><thead><tr><th>student_id</th><th>course_code</th><th>enrollment_date</th><th>status</th></tr></thead><tbody><tr><td>1</td><td>101</td><td>2025-03-01</td><td>enrolled</td></tr><tr><td>1</td><td>102</td><td>2025-03-01</td><td>enrolled</td></tr><tr><td>2</td><td>101</td><td>2025-03-02</td><td>enrolled</td></tr><tr><td>3</td><td>102</td><td>2025-03-01</td><td>enrolled</td></tr><tr><td>4</td><td>103</td><td>2025-03-03</td><td>pending</td></tr></tbody></table></div>
+  </div>
+  <details class="gap-details"><summary>对应测试数据 SQL</summary><pre><code>INSERT INTO student
+  (student_id, student_name, mentor_id, email, birth_year, score, city)
 VALUES
-  (2, &#x27;Bob Wang&#x27;, 2003),
-  (3, &#x27;Carol Li&#x27;, 2005),
-  (4, &#x27;David Zhao&#x27;, 2004);
+  (1, &#x27;Alice&#x27;, 2, &#x27;alice@example.com&#x27;, 2004, 88, &#x27;Beijing&#x27;),
+  (2, &#x27;Bob&#x27;, NULL, NULL, 2003, 72, &#x27;Tianjin&#x27;),
+  (3, &#x27;Carol&#x27;, 1, &#x27;carol@example.com&#x27;, 2004, 91, &#x27;Beijing&#x27;),
+  (4, &#x27;David&#x27;, 2, &#x27;david@example.com&#x27;, 2005, 65, &#x27;Harbin&#x27;);
+
+INSERT INTO course
+  (course_code, course_name, credits, capacity, start_time)
+VALUES
+  (&#x27;101&#x27;, &#x27;Math&#x27;, 3, 30, &#x27;09:00:00&#x27;),
+  (&#x27;102&#x27;, &#x27;Chemistry&#x27;, 4, 25, &#x27;10:30:00&#x27;),
+  (&#x27;103&#x27;, &#x27;Physics&#x27;, 4, 20, &#x27;14:00:00&#x27;);
+
+INSERT INTO enrollment
+  (student_id, course_code, enrollment_date, status)
+VALUES
+  (1, &#x27;101&#x27;, &#x27;2025-03-01&#x27;, &#x27;enrolled&#x27;),
+  (1, &#x27;102&#x27;, &#x27;2025-03-01&#x27;, &#x27;enrolled&#x27;),
+  (2, &#x27;101&#x27;, &#x27;2025-03-02&#x27;, &#x27;enrolled&#x27;),
+  (3, &#x27;102&#x27;, &#x27;2025-03-01&#x27;, &#x27;enrolled&#x27;),
+  (4, &#x27;103&#x27;, &#x27;2025-03-03&#x27;, &#x27;pending&#x27;);</code></pre></details>
+</div>
+<div class="card"><h2>完整例子</h2><section class="example"><h3>插入、更新、删除的语句结构（补充示例）</h3><pre><code>-- 插入 Alice 这条学生记录；列名清单与 VALUES 中的值一一对应
+INSERT INTO student (student_id, student_name, mentor_id, email, birth_year, score, city)
+VALUES (1, &#x27;Alice&#x27;, 2, &#x27;alice@example.com&#x27;, 2004, 88, &#x27;Beijing&#x27;);
+
+-- 修改 101 课程剩余名额；UPDATE ... SET 指定要修改的列和新值
+UPDATE course
+SET capacity = capacity - 1
+WHERE course_code = &#x27;101&#x27;;
+
+-- 删除 4 号学生的待确认选课记录；DELETE 按条件删除行，与 TRUNCATE 不同
+DELETE FROM enrollment
+WHERE student_id = 4 AND course_code = &#x27;103&#x27;;</code></pre><p class="sql-translation"><strong>中文翻译：</strong>第一段 INSERT：往 student 表插入一行，student_id、student_name、email、birth_year 依次对应 VALUES 里的 1、&#x27;Alice&#x27;、邮箱和 2004。第二段 UPDATE：修改 student 表中 student_id = 1 的行，把 101 课程剩余名额减 1。第三段 DELETE：删除 student 表中 student_id = 1 的那一行；它按条件删行，和清空整表的 TRUNCATE 不同。</p><p class="effect"><strong>重点：</strong>第一条 INSERT 往 student 表新增 Alice 这一行，student_id、student_name、email、birth_year 依次和 VALUES 里的 1、&#x27;Alice&#x27;、邮箱、2004 对应。第二条 UPDATE 只定位 student_id = 1 的已有行，把 101 课程剩余名额减 1。第三条 DELETE 只删除 student_id = 1 的那一行；它是按条件删行，不是清空整张表。 看完要能区分三种写操作：INSERT 是新增一行，UPDATE 是改已有行的列值，DELETE 是删除满足条件的已有行。重点检查 UPDATE 和 DELETE 前面的 WHERE：没有定位条件时，误改或误删的范围会变成整张表。</p><p class="note"><strong>易错点：</strong>INSERT 配合 VALUES 提供新行；UPDATE 配合 SET 修改列；DELETE 移除行。TRUNCATE 是 DDL，会清空整表并回收空间，不能按普通行条件逐行删除。</p><details class="gap-details"><summary>本章没有展开什么</summary><p class="gap">这里只演示怎么插入、修改、删除行。事务提交/回滚、批量写入性能、约束报错怎么处理、备份和权限检查，真实项目里还要再看。</p></details></section><section class="example"><h3>多行插入与执行顺序提醒（补充示例）</h3><pre><code>-- 一次插入多行学生记录；每行用逗号分隔
+INSERT INTO student (student_id, student_name, mentor_id, email, birth_year, score, city)
+VALUES
+  (2, &#x27;Bob&#x27;, NULL, NULL, 2003, 72, &#x27;Tianjin&#x27;),
+  (3, &#x27;Carol&#x27;, 1, &#x27;carol@example.com&#x27;, 2004, 91, &#x27;Beijing&#x27;),
+  (4, &#x27;David&#x27;, 2, &#x27;david@example.com&#x27;, 2005, 65, &#x27;Harbin&#x27;);
 
 -- 警告：练习环境中没有 WHERE 的 UPDATE/DELETE 会影响所有行
--- UPDATE student SET graduation_year = 2026;
--- DELETE FROM student;</code></pre><p class="sql-translation"><strong>中文翻译：</strong>一次插入三行学生记录；VALUES 后每对括号代表一行，行与行之间用逗号分隔。注释掉的 UPDATE 和 DELETE 是提醒：如果去掉 WHERE，修改或删除会作用于整张表的所有行。</p><p class="effect"><strong>重点：</strong>这条 INSERT 一次写入 Bob Wang、Carol Li、David Zhao 三行；VALUES 后每对括号代表一行，括号之间用逗号分隔。下面被注释掉的 UPDATE 和 DELETE 是安全提醒：如果去掉 WHERE，修改毕业年份或删除记录都会作用于整张 student 表的所有行。 看完要记住：多行插入靠逗号分隔多行 VALUES；写 UPDATE、DELETE 之前先确认 WHERE 会影响哪些行。注释只是写给人看的说明，数据库不会执行注释里的 SQL。</p><p class="note"><strong>易错点：</strong>VALUES 后可用逗号分隔多行；真实写操作前应先确认定位条件和影响范围。</p><details class="gap-details"><summary>本章没有展开什么</summary><p class="gap">这里只演示怎么插入、修改、删除行。事务提交/回滚、批量写入性能、约束报错怎么处理、备份和权限检查，真实项目里还要再看。</p></details></section></div>
+-- UPDATE course SET capacity = 25;
+-- DELETE FROM enrollment;</code></pre><p class="sql-translation"><strong>中文翻译：</strong>一次插入三行学生记录；VALUES 后每对括号代表一行，行与行之间用逗号分隔。注释掉的 UPDATE 和 DELETE 是提醒：如果去掉 WHERE，修改或删除会作用于整张表的所有行。</p><p class="effect"><strong>重点：</strong>这条 INSERT 一次写入 Bob、Carol、David 三行；VALUES 后每对括号代表一行，括号之间用逗号分隔。下面被注释掉的 UPDATE 和 DELETE 是安全提醒：如果去掉 WHERE，修改课程名额或删除选课记录都会作用于整张相关表的所有行。 看完要记住：多行插入靠逗号分隔多行 VALUES；写 UPDATE、DELETE 之前先确认 WHERE 会影响哪些行。注释只是写给人看的说明，数据库不会执行注释里的 SQL。</p><p class="note"><strong>易错点：</strong>VALUES 后可用逗号分隔多行；真实写操作前应先确认定位条件和影响范围。</p><details class="gap-details"><summary>本章没有展开什么</summary><p class="gap">这里只演示怎么插入、修改、删除行。事务提交/回滚、批量写入性能、约束报错怎么处理、备份和权限检查，真实项目里还要再看。</p></details></section></div>
 
 
 
@@ -116,6 +164,9 @@ VALUES
 </div>
 <script>
 const QUESTIONS = [{"q": "UPDATE 语句中用来指定要修改的列和新值的子句是？", "options": ["VALUES", "SET", "FROM", "GROUP BY"], "answer": 1, "explain": "UPDATE ... SET column = value 修改列；VALUES 主要出现在 INSERT 中。"}, {"q": "下列关于 DELETE 和 TRUNCATE 的说法，正确的是？", "options": ["二者都是 DML", "DELETE 可以按条件删除行；TRUNCATE 是 DDL，清空整表并回收空间", "TRUNCATE 可以逐行删除并保留事务日志中的逐行撤销语义", "DELETE 会重置表结构，TRUNCATE 只删除部分行"], "answer": 1, "explain": "DELETE 是 DML，删除满足条件的行；TRUNCATE 是 DDL，快速清空表并回收记录占用空间。"}, {"q": "向表中插入多行数据时，VALUES 后如何组织各行？", "options": ["每行写一条 VALUES，行之间用分号", "用逗号分隔多组括号值，例如 (…), (…), (…)", "必须使用 SELECT 才能插入多行", "必须先调用 MERGE 才能插入第二行"], "answer": 1, "explain": "标准 INSERT ... VALUES 支持多行元组，行之间用逗号分隔。"}];
+window.CHAPTER_FILE = "04-dml.html";
+window.CHAPTER_TOTAL = QUESTIONS.length;
+renderChapterProgress(window.CHAPTER_FILE, window.CHAPTER_TOTAL);
 function renderQuiz() {
   const list = document.getElementById('quizList');
   list.innerHTML = '';
@@ -128,6 +179,8 @@ function renderQuiz() {
       const chosen = Number(btn.dataset.i);
       card.querySelectorAll('button').forEach((b, bi) => { b.disabled = true; if (bi === q.answer) b.classList.add('correct'); });
       if (chosen !== q.answer) btn.classList.add('wrong');
+      recordQuizAnswer(window.CHAPTER_FILE, idx, chosen === q.answer, q, QUESTIONS.length);
+      renderChapterProgress(window.CHAPTER_FILE, QUESTIONS.length);
       const ex = card.querySelector('.explanation');
       ex.className = 'explanation';
       ex.innerHTML = `<strong>解析：</strong>${q.explain}`;
@@ -142,4 +195,50 @@ renderQuiz();
   <a class="nav" href="03-constraints.html">上一章 / 返回目录</a>
   <a class="nav" href="05-dql-basics.html">下一章 / 综合复习</a>
 </div>
+
+<script>
+const PROGRESS_KEY = 'mysql-course-progress-v1';
+function esc(value) {
+  return String(value ?? '').replace(/[&<>"']/g, ch => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[ch]));
+}
+function loadProgress() {
+  try { return JSON.parse(localStorage.getItem(PROGRESS_KEY)) || {}; }
+  catch (e) { return {}; }
+}
+function saveProgress(p) {
+  localStorage.setItem(PROGRESS_KEY, JSON.stringify(p));
+}
+function chapterKey(file) { return (file || 'index.html').replace('.html', ''); }
+function recordQuizAnswer(file, idx, correct, q, total) {
+  const p = loadProgress();
+  const key = chapterKey(file);
+  p.answers = p.answers || {};
+  p.answers[key] = p.answers[key] || {};
+  const old = p.answers[key][idx];
+  if (!(old && old.correct)) p.answers[key][idx] = {correct, q: q.q, options: q.options, answer: q.answer, explain: q.explain};
+  p.wrong = (p.wrong || []).filter(x => !(x.chapter === key && x.index === idx));
+  if (!correct) p.wrong.push({chapter: key, file, index: idx, q: q.q, options: q.options, answer: q.answer, explain: q.explain});
+  const answered = Object.values(p.answers[key]);
+  p.completed = p.completed || {};
+  p.completed[key] = total > 0 && answered.length === total && answered.every(x => x.correct);
+  saveProgress(p);
+}
+function chapterState(file) {
+  const p = loadProgress();
+  const key = chapterKey(file);
+  const answers = Object.values((p.answers && p.answers[key]) || {});
+  const wrong = (p.wrong || []).filter(x => x.chapter === key).length;
+  return {completed: !!(p.completed && p.completed[key]), mastered: answers.filter(x => x.correct).length, wrong, total: answers.length};
+}
+function renderChapterProgress(file, total) {
+  const box = document.getElementById('chapterProgress');
+  if (!box) return;
+  const state = chapterState(file);
+  const wrongCount = state.wrong;
+  box.innerHTML = `
+    <div class="progress-stat"><strong>${state.completed ? '已完成' : '未完成'}</strong><span>章节完成状态</span></div>
+    <div class="progress-stat"><strong>${state.mastered}/${total}</strong><span>已掌握测验题</span></div>
+    <div class="progress-stat"><strong>${wrongCount}</strong><span>待巩固错题</span></div>`;
+}
+</script>
 </div></body></html>

@@ -28,7 +28,8 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
 pre code { background: transparent; padding: 0; }
 .table-wrap { overflow-x: auto; } table { border-collapse: collapse; width: 100%; font-size: 14px; } th, td { border-bottom: 1px solid var(--line); padding: 10px 12px; vertical-align: top; } th { color: #334155; background: #f8fafc; }
 .mini-code { margin: 0; padding: 8px 10px; background: #f8fafc; border: 1px solid var(--line); border-radius: 10px; font-size: 12px; white-space: nowrap; }
-.sql-code { border-left: 3px solid var(--primary); }
+.sql-code { border-left: 3px solid var(--primary); color: #111827; background: #f8fafc; }
+.sql-code code { color: inherit; }
 .translate-code { margin-top: 8px; background: #eff6ff; border-color: #bfdbfe; color: #1e3a8a; white-space: pre-wrap; line-height: 1.6; }
 .translate-code .translate-label, .sql-translation .translate-label { display: inline-block; margin-right: 8px; padding: 1px 7px; border-radius: 999px; background: #2563eb; color: white; font-size: 11px; font-weight: 700; }
 .result-code { margin-top: 8px; background: #ecfdf5; border-color: #a7f3d0; color: #064e3b; white-space: pre-wrap; line-height: 1.6; }
@@ -73,33 +74,65 @@ button:hover:not(:disabled) { border-color: var(--primary); color: var(--primary
 .source-appendix { margin-top: 18px; }
 .source-appendix summary h2 { display: inline; font-size: 1.15rem; }
 .source-appendix ul { margin: 12px 0 0 18px; padding: 0; }
+.sample-tables { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.sample-tables h3 { margin: 0 0 8px; font-size: 14px; }
+.sample-tables table { font-size: 12px; }
+.progress-panel { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 14px 0; }
+.progress-stat { background: #f8fafc; border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; }
+.progress-stat strong { display: block; font-size: 20px; color: var(--primary); }
+.progress-pill { display: inline-flex; margin-left: 8px; padding: 2px 10px; border-radius: 999px; background: #ecfdf5; color: var(--good); font-size: 12px; font-weight: 700; }
+.progress-pill.pending { background: #fff7ed; color: #b45309; }
+.chapter-task { margin: 6px 0 0; color: #1e3a8a; font-weight: 700; }
+.next-card { border-left: 4px solid var(--primary-2); background: #f0fdfa; }
+.wrong-item { border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; margin: 10px 0; background: #f8fafc; }
+.wrong-item p { margin: 6px 0; }
 .footer-links { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
-@media (max-width: 760px) { .join-tables { grid-template-columns: 1fr; } .wrap { padding: 16px; } }
+@media (max-width: 760px) { .join-tables, .sample-tables, .progress-panel { grid-template-columns: 1fr; } .wrap { padding: 16px; } }
 </style>
 </head>
 <body><div class="wrap">
 <header class="hero">
   <h1>第 7 章：聚合函数与分组</h1>
+  <p class="chapter-task">本章任务：按年份或课程统计人数、总分、均分和极值</p>
   <p>聚合函数把一组行压缩成一个汇总值：COUNT 计数，SUM 求和，AVG 平均值，MIN/MAX 找极值。GROUP BY 把行分成组，HAVING 在分组后筛选组；WHERE 先筛行，HAVING 后筛组。</p>
   <p class="boundary">本章使用第 5–6 章查询和条件；不提前写表连接、子查询或 CTE。</p>
 </header>
+<div id="chapterProgress" class="progress-panel"></div>
 <nav class="nav"><a href="01-data-types.html">1. 数据类型</a><a href="02-ddl.html">2. DDL — 数据库对象定义</a><a href="03-constraints.html">3. 表约束 Constraints</a><a href="04-dml.html">4. DML — 数据操纵语言</a><a href="05-dql-basics.html">5. DQL — 查询基础子句</a><a href="06-operators.html">6. 条件、比较与逻辑运算符</a><a href="07-aggregate.html">7. 聚合函数与分组</a><a href="08-joins.html">8. 表连接与结果合并</a><a href="09-subqueries.html">9. 子查询概念与写法</a><a href="10-numeric-functions.html">10. 数值函数</a><a href="11-string-functions.html">11. 字符串函数</a><a href="12-date-time-functions.html">12. 日期与时间函数</a><a href="13-conversion-null.html">13. 高级函数、类型转换与 NULL 处理</a><a href="14-tcl-dcl.html">14. TCL / DCL — 事务与权限</a><a href="15-other-syntax.html">15. 其他语法元素</a><a href="16-integrated-review.html">综合复习</a></nav>
 <div class="card"><h2>本章节关键字与 SQL 片段</h2><div class="table-wrap"><table><thead><tr><th>关键字 / 函数</th><th>层级</th><th>用途</th><th>SQL 片段 / 说明</th></tr></thead><tbody><tr><td><code>COUNT(*)</code></td><td>【实操】</td><td>统计行数，不忽略 NULL</td><td><pre class="mini-code sql-code"><code>SELECT COUNT(*) FROM student;</code></pre><pre class="mini-code translate-code"><span class="translate-label">中文翻译</span><code>COUNT(*) 统计每组或结果里一共有多少行；它不忽略 NULL。</code></pre></td></tr><tr><td><code>COUNT(列)</code></td><td>【实操】</td><td>统计该列非 NULL 行数</td><td><pre class="mini-code sql-code"><code>SELECT COUNT(email) FROM student; -- 忽略 NULL</code></pre><pre class="mini-code translate-code"><span class="translate-label">中文翻译</span><code>COUNT(email) 统计 email 列非 NULL 的行数；NULL 不计入。</code></pre></td></tr><tr><td><code>SUM(列)</code></td><td>【实操】</td><td>数值列求和</td><td><pre class="mini-code sql-code"><code>SELECT SUM(score) FROM student;</code></pre><pre class="mini-code translate-code"><span class="translate-label">中文翻译</span><code>SUM(score) 把一组行里的 score 加总求和。</code></pre></td></tr><tr><td><code>AVG(列)</code></td><td>【实操】</td><td>数值列平均值</td><td><pre class="mini-code sql-code"><code>SELECT AVG(score) FROM student;</code></pre><pre class="mini-code translate-code"><span class="translate-label">中文翻译</span><code>AVG(score) 计算一组行里 score 的平均值。</code></pre></td></tr><tr><td><code>MIN(列)</code></td><td>【课件】</td><td>列内最小值</td><td><pre class="mini-code sql-code"><code>SELECT MIN(score) FROM student;</code></pre><pre class="mini-code translate-code"><span class="translate-label">中文翻译</span><code>MIN(score) 找出一组行里 score 的最小值。</code></pre></td></tr><tr><td><code>MAX(列)</code></td><td>【实操】</td><td>列内最大值</td><td><pre class="mini-code sql-code"><code>SELECT MAX(score) FROM student;</code></pre><pre class="mini-code translate-code"><span class="translate-label">中文翻译</span><code>MAX(score) 找出一组行里 score 的最大值。</code></pre></td></tr><tr><td><code>ROUND(数值, 位数)</code></td><td>【实操】</td><td>四舍五入到指定小数位</td><td><pre class="mini-code sql-code"><code>SELECT ROUND(AVG(score), 2);</code></pre><pre class="mini-code translate-code"><span class="translate-label">中文翻译</span><code>ROUND(AVG(score), 2) 表示先求平均分，再把结果保留 2 位小数。</code></pre></td></tr><tr><td><code>MOD(a,b)</code></td><td>【课件】</td><td>取模，同 `a % b`</td><td><pre class="mini-code sql-code"><code>SELECT MOD(student_id, 2);</code></pre><pre class="mini-code translate-code"><span class="translate-label">中文翻译</span><code>MOD(student_id, 2) 表示把 student_id 除以 2，取余数；余数可用来判断奇偶。</code></pre></td></tr></tbody></table></div></div>
 
 
 <div class="card sample-data">
-  <h2>本章示例使用的最小 student 表</h2>
-  <div class="table-wrap"><table>
-    <thead><tr><th>student_id</th><th>student_name</th><th>mentor_id</th><th>email</th><th>birth_year</th><th>score</th><th>city</th></tr></thead>
-    <tbody><tr><td>1</td><td>Alice</td><td>2</td><td>alice@example.com</td><td>2004</td><td>88</td><td>Beijing</td></tr><tr><td>2</td><td>Bob</td><td><span class="null-cell">NULL</span></td><td><span class="null-cell">NULL</span></td><td>2003</td><td>72</td><td>Tianjin</td></tr><tr><td>3</td><td>Carol</td><td>1</td><td>carol@example.com</td><td>2004</td><td>91</td><td>Beijing</td></tr><tr><td>4</td><td>David</td><td>2</td><td>david@example.com</td><td>2005</td><td>65</td><td>Harbin</td></tr></tbody>
-  </table></div>
-  <details class="gap-details"><summary>对应测试数据 SQL（列名按自己的表结构调整）</summary><pre><code>INSERT INTO student
+  <h2>贯穿项目：学生成绩查询样例数据</h2>
+  <p class="muted">后面章节尽量复用这三张表和这四名学生；列名可按自己的练习环境调整。</p>
+  <div class="sample-tables">
+    <div><h3>student</h3><table><thead><tr><th>student_id</th><th>student_name</th><th>mentor_id</th><th>email</th><th>birth_year</th><th>score</th><th>city</th></tr></thead><tbody><tr><td>1</td><td>Alice</td><td>2</td><td>alice@example.com</td><td>2004</td><td>88</td><td>Beijing</td></tr><tr><td>2</td><td>Bob</td><td><span class="null-cell">NULL</span></td><td><span class="null-cell">NULL</span></td><td>2003</td><td>72</td><td>Tianjin</td></tr><tr><td>3</td><td>Carol</td><td>1</td><td>carol@example.com</td><td>2004</td><td>91</td><td>Beijing</td></tr><tr><td>4</td><td>David</td><td>2</td><td>david@example.com</td><td>2005</td><td>65</td><td>Harbin</td></tr></tbody></table></div>
+    <div><h3>course</h3><table><thead><tr><th>course_code</th><th>course_name</th><th>credits</th><th>capacity</th><th>start_time</th></tr></thead><tbody><tr><td>101</td><td>Math</td><td>3</td><td>30</td><td>09:00:00</td></tr><tr><td>102</td><td>Chemistry</td><td>4</td><td>25</td><td>10:30:00</td></tr><tr><td>103</td><td>Physics</td><td>4</td><td>20</td><td>14:00:00</td></tr></tbody></table></div>
+    <div><h3>enrollment</h3><table><thead><tr><th>student_id</th><th>course_code</th><th>enrollment_date</th><th>status</th></tr></thead><tbody><tr><td>1</td><td>101</td><td>2025-03-01</td><td>enrolled</td></tr><tr><td>1</td><td>102</td><td>2025-03-01</td><td>enrolled</td></tr><tr><td>2</td><td>101</td><td>2025-03-02</td><td>enrolled</td></tr><tr><td>3</td><td>102</td><td>2025-03-01</td><td>enrolled</td></tr><tr><td>4</td><td>103</td><td>2025-03-03</td><td>pending</td></tr></tbody></table></div>
+  </div>
+  <details class="gap-details"><summary>对应测试数据 SQL</summary><pre><code>INSERT INTO student
   (student_id, student_name, mentor_id, email, birth_year, score, city)
 VALUES
   (1, &#x27;Alice&#x27;, 2, &#x27;alice@example.com&#x27;, 2004, 88, &#x27;Beijing&#x27;),
   (2, &#x27;Bob&#x27;, NULL, NULL, 2003, 72, &#x27;Tianjin&#x27;),
   (3, &#x27;Carol&#x27;, 1, &#x27;carol@example.com&#x27;, 2004, 91, &#x27;Beijing&#x27;),
-  (4, &#x27;David&#x27;, 2, &#x27;david@example.com&#x27;, 2005, 65, &#x27;Harbin&#x27;);</code></pre></details>
+  (4, &#x27;David&#x27;, 2, &#x27;david@example.com&#x27;, 2005, 65, &#x27;Harbin&#x27;);
+
+INSERT INTO course
+  (course_code, course_name, credits, capacity, start_time)
+VALUES
+  (&#x27;101&#x27;, &#x27;Math&#x27;, 3, 30, &#x27;09:00:00&#x27;),
+  (&#x27;102&#x27;, &#x27;Chemistry&#x27;, 4, 25, &#x27;10:30:00&#x27;),
+  (&#x27;103&#x27;, &#x27;Physics&#x27;, 4, 20, &#x27;14:00:00&#x27;);
+
+INSERT INTO enrollment
+  (student_id, course_code, enrollment_date, status)
+VALUES
+  (1, &#x27;101&#x27;, &#x27;2025-03-01&#x27;, &#x27;enrolled&#x27;),
+  (1, &#x27;102&#x27;, &#x27;2025-03-01&#x27;, &#x27;enrolled&#x27;),
+  (2, &#x27;101&#x27;, &#x27;2025-03-02&#x27;, &#x27;enrolled&#x27;),
+  (3, &#x27;102&#x27;, &#x27;2025-03-01&#x27;, &#x27;enrolled&#x27;),
+  (4, &#x27;103&#x27;, &#x27;2025-03-03&#x27;, &#x27;pending&#x27;);</code></pre></details>
 </div>
 <div class="card"><h2>完整例子</h2><section class="example"><h3>分组聚合与 HAVING（补充示例）</h3><pre><code>SELECT birth_year,
        COUNT(*)        AS student_count,
@@ -157,6 +190,9 @@ renderAnim();
 </div>
 <script>
 const QUESTIONS = [{"q": "COUNT(*) 和 COUNT(score) 的区别是？", "options": ["没有区别", "COUNT(*) 统计行数；COUNT(score) 只统计 score 非 NULL 的行", "COUNT(score) 统计所有行；COUNT(*) 忽略 NULL", "COUNT(*) 只能用于主键列"], "answer": 1, "explain": "COUNT(*) 不忽略 NULL；COUNT(列) 忽略该列为 NULL 的行。"}, {"q": "分组后要筛选 AVG(score) 大于 80 的组，应使用？", "options": ["WHERE AVG(score) > 80", "HAVING AVG(score) > 80", "ON AVG(score) > 80", "SET AVG(score) > 80"], "answer": 1, "explain": "聚合结果属于分组后结果，应用 HAVING；WHERE 不能在分组前直接筛选聚合结果。"}, {"q": "ROUND(19.876, 2) 的结果是？", "options": ["19.87", "19.88", "19.8", "20"], "answer": 1, "explain": "ROUND 把数值四舍五入到指定小数位；19.876 保留两位小数为 19.88。"}, {"q": "MOD(7, 3) 的结果是？", "options": ["2", "1", "3", "0"], "answer": 1, "explain": "MOD(a,b) 返回 a 除以 b 的余数；7 ÷ 3 余 1。"}];
+window.CHAPTER_FILE = "07-aggregate.html";
+window.CHAPTER_TOTAL = QUESTIONS.length;
+renderChapterProgress(window.CHAPTER_FILE, window.CHAPTER_TOTAL);
 function renderQuiz() {
   const list = document.getElementById('quizList');
   list.innerHTML = '';
@@ -169,6 +205,8 @@ function renderQuiz() {
       const chosen = Number(btn.dataset.i);
       card.querySelectorAll('button').forEach((b, bi) => { b.disabled = true; if (bi === q.answer) b.classList.add('correct'); });
       if (chosen !== q.answer) btn.classList.add('wrong');
+      recordQuizAnswer(window.CHAPTER_FILE, idx, chosen === q.answer, q, QUESTIONS.length);
+      renderChapterProgress(window.CHAPTER_FILE, QUESTIONS.length);
       const ex = card.querySelector('.explanation');
       ex.className = 'explanation';
       ex.innerHTML = `<strong>解析：</strong>${q.explain}`;
@@ -183,4 +221,50 @@ renderQuiz();
   <a class="nav" href="06-operators.html">上一章 / 返回目录</a>
   <a class="nav" href="08-joins.html">下一章 / 综合复习</a>
 </div>
+
+<script>
+const PROGRESS_KEY = 'mysql-course-progress-v1';
+function esc(value) {
+  return String(value ?? '').replace(/[&<>"']/g, ch => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[ch]));
+}
+function loadProgress() {
+  try { return JSON.parse(localStorage.getItem(PROGRESS_KEY)) || {}; }
+  catch (e) { return {}; }
+}
+function saveProgress(p) {
+  localStorage.setItem(PROGRESS_KEY, JSON.stringify(p));
+}
+function chapterKey(file) { return (file || 'index.html').replace('.html', ''); }
+function recordQuizAnswer(file, idx, correct, q, total) {
+  const p = loadProgress();
+  const key = chapterKey(file);
+  p.answers = p.answers || {};
+  p.answers[key] = p.answers[key] || {};
+  const old = p.answers[key][idx];
+  if (!(old && old.correct)) p.answers[key][idx] = {correct, q: q.q, options: q.options, answer: q.answer, explain: q.explain};
+  p.wrong = (p.wrong || []).filter(x => !(x.chapter === key && x.index === idx));
+  if (!correct) p.wrong.push({chapter: key, file, index: idx, q: q.q, options: q.options, answer: q.answer, explain: q.explain});
+  const answered = Object.values(p.answers[key]);
+  p.completed = p.completed || {};
+  p.completed[key] = total > 0 && answered.length === total && answered.every(x => x.correct);
+  saveProgress(p);
+}
+function chapterState(file) {
+  const p = loadProgress();
+  const key = chapterKey(file);
+  const answers = Object.values((p.answers && p.answers[key]) || {});
+  const wrong = (p.wrong || []).filter(x => x.chapter === key).length;
+  return {completed: !!(p.completed && p.completed[key]), mastered: answers.filter(x => x.correct).length, wrong, total: answers.length};
+}
+function renderChapterProgress(file, total) {
+  const box = document.getElementById('chapterProgress');
+  if (!box) return;
+  const state = chapterState(file);
+  const wrongCount = state.wrong;
+  box.innerHTML = `
+    <div class="progress-stat"><strong>${state.completed ? '已完成' : '未完成'}</strong><span>章节完成状态</span></div>
+    <div class="progress-stat"><strong>${state.mastered}/${total}</strong><span>已掌握测验题</span></div>
+    <div class="progress-stat"><strong>${wrongCount}</strong><span>待巩固错题</span></div>`;
+}
+</script>
 </div></body></html>

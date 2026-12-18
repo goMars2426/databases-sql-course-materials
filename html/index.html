@@ -22,7 +22,8 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
 pre code { background: transparent; padding: 0; }
 .table-wrap { overflow-x: auto; } table { border-collapse: collapse; width: 100%; font-size: 14px; } th, td { border-bottom: 1px solid var(--line); padding: 10px 12px; vertical-align: top; } th { color: #334155; background: #f8fafc; }
 .mini-code { margin: 0; padding: 8px 10px; background: #f8fafc; border: 1px solid var(--line); border-radius: 10px; font-size: 12px; white-space: nowrap; }
-.sql-code { border-left: 3px solid var(--primary); }
+.sql-code { border-left: 3px solid var(--primary); color: #111827; background: #f8fafc; }
+.sql-code code { color: inherit; }
 .translate-code { margin-top: 8px; background: #eff6ff; border-color: #bfdbfe; color: #1e3a8a; white-space: pre-wrap; line-height: 1.6; }
 .translate-code .translate-label, .sql-translation .translate-label { display: inline-block; margin-right: 8px; padding: 1px 7px; border-radius: 999px; background: #2563eb; color: white; font-size: 11px; font-weight: 700; }
 .result-code { margin-top: 8px; background: #ecfdf5; border-color: #a7f3d0; color: #064e3b; white-space: pre-wrap; line-height: 1.6; }
@@ -67,10 +68,103 @@ button:hover:not(:disabled) { border-color: var(--primary); color: var(--primary
 .source-appendix { margin-top: 18px; }
 .source-appendix summary h2 { display: inline; font-size: 1.15rem; }
 .source-appendix ul { margin: 12px 0 0 18px; padding: 0; }
+.sample-tables { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.sample-tables h3 { margin: 0 0 8px; font-size: 14px; }
+.sample-tables table { font-size: 12px; }
+.progress-panel { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 14px 0; }
+.progress-stat { background: #f8fafc; border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; }
+.progress-stat strong { display: block; font-size: 20px; color: var(--primary); }
+.progress-pill { display: inline-flex; margin-left: 8px; padding: 2px 10px; border-radius: 999px; background: #ecfdf5; color: var(--good); font-size: 12px; font-weight: 700; }
+.progress-pill.pending { background: #fff7ed; color: #b45309; }
+.chapter-task { margin: 6px 0 0; color: #1e3a8a; font-weight: 700; }
+.next-card { border-left: 4px solid var(--primary-2); background: #f0fdfa; }
+.wrong-item { border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; margin: 10px 0; background: #f8fafc; }
+.wrong-item p { margin: 6px 0; }
 .footer-links { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
-@media (max-width: 760px) { .join-tables { grid-template-columns: 1fr; } .wrap { padding: 16px; } }
+@media (max-width: 760px) { .join-tables, .sample-tables, .progress-panel { grid-template-columns: 1fr; } .wrap { padding: 16px; } }
 </style></head>
-<body><div class="wrap"><header class="hero"><h1>MySQL 课程讲解版 HTML 目录</h1><p>按 15 章顺序学习；每章只讲当前必须会的内容，前面没学过的语法不会提前出现。老师可以照着页面里的“大白话、例子、记住什么、边界提醒”直接讲。</p></header>
-<section class="card chapter-card"><h2><a href="01-data-types.html">1. 数据类型</a></h2><p>类型决定一列能保存什么值、值以什么方式存储，以及数据库可以怎样比较和计算它。本章按“知识点 → 对应示例 → 综合练习”的顺序整理；约束、数据写入和查询在后续章节展开。</p><p class="muted">这一章先不要急着学：本章重点是看懂字段类型和样本值；下面的简化建表字段只用于说明类型用法，完整约束、DML 和 DQL 不在本章要求掌握。</p></section><section class="card chapter-card"><h2><a href="02-ddl.html">2. DDL — 数据库对象定义</a></h2><p>DDL（Data Definition Language）定义数据库结构：创建、删除、修改数据库和表。本章掌握数据库、表、列、字符集、注释和索引等结构对象的概念；主键、外键等约束在下一章展开。</p><p class="muted">这一章先不要急着学：本章可以使用第 1 章类型和 DDL 语句；不提前写约束、DML 数据变更或 SELECT 查询。</p></section><section class="card chapter-card"><h2><a href="03-constraints.html">3. 表约束 Constraints</a></h2><p>约束是数据库保证数据正确性的规则：主键唯一标识一行，外键维护表间参照完整性，唯一、非空、检查、默认值和自增分别限制列值。约束让错误数据在写入前就被拒绝。</p><p class="muted">这一章先不要急着学：本章使用第 1–2 章内容和约束定义；不提前写 DML 或查询。</p></section><section class="card chapter-card"><h2><a href="04-dml.html">4. DML — 数据操纵语言</a></h2><p>DML 操作表中的数据行：INSERT 插入新行，UPDATE 修改已有行，DELETE 删除行。本章重点是三条语句的结构和作用对象；按行筛选的条件运算符在第 6 章系统展开。</p><p class="muted">这一章先不要急着学：本章使用第 1–3 章表结构和约束；示例不写 SELECT、JOIN、聚合或子查询。</p></section><section class="card chapter-card"><h2><a href="05-dql-basics.html">5. DQL — 查询基础子句</a></h2><p>DQL 用 SELECT 从表中取数：指定返回列、数据来源、排序和返回行数。本章先掌握查询骨架和列/表别名；分组与聚合在第 7 章展开，连接和子查询分别在第 8、9 章展开。</p><p class="muted">这一章先不要急着学：本章使用第 1–4 章表和数据；不提前写 JOIN、UNION、子查询、CTE 或聚合函数。</p></section><section class="card chapter-card"><h2><a href="06-operators.html">6. 条件、比较与逻辑运算符</a></h2><p>运算符决定一行是否满足条件：比较符判断大小和相等，AND/OR/NOT 组合条件，IN、BETWEEN、LIKE、IS NULL 处理列表、范围、模式和空值。本章不引入表连接、聚合或子查询。</p><p class="muted">这一章先不要急着学：本章使用第 5 章查询骨架；不提前写 JOIN、UNION、聚合函数或子查询。</p></section><section class="card chapter-card"><h2><a href="07-aggregate.html">7. 聚合函数与分组</a></h2><p>聚合函数把一组行压缩成一个汇总值：COUNT 计数，SUM 求和，AVG 平均值，MIN/MAX 找极值。GROUP BY 把行分成组，HAVING 在分组后筛选组；WHERE 先筛行，HAVING 后筛组。</p><p class="muted">这一章先不要急着学：本章使用第 5–6 章查询和条件；不提前写表连接、子查询或 CTE。</p></section><section class="card chapter-card"><h2><a href="08-joins.html">8. 表连接与结果合并</a></h2><p>连接把多张表按相关列拼成一张更宽的结果表。INNER JOIN 只保留匹配行；LEFT JOIN 保留左表全部行；RIGHT JOIN 保留右表全部行；CROSS JOIN 生成笛卡尔积；UNION/UNION ALL 纵向合并结果。本章不使用子查询或 CTE。</p><p class="muted">这一章先不要急着学：本章使用第 5–7 章查询、条件和聚合；不提前写子查询、WITH、EXISTS、ANY、ALL。</p></section><section class="card chapter-card"><h2><a href="09-subqueries.html">9. 子查询概念与写法</a></h2><p>子查询是嵌套在另一个查询中的查询。非相关子查询可以独立执行一次；相关子查询引用外层查询列，对外层每行执行一次。单行子查询用比较符，多行子查询配合 IN、EXISTS、ANY、ALL；CTE 用 WITH 命名临时结果集。</p><p class="muted">这一章先不要急着学：本章使用第 8 章连接和之前内容；函数类章节还未展开，不在子查询示例中提前调用后续函数。</p></section><section class="card chapter-card"><h2><a href="10-numeric-functions.html">10. 数值函数</a></h2><p>数值函数处理数字输入并返回数字结果：绝对值、符号、平方根、最大最小值等。本章函数只作用于数值，不提前引入字符串、日期或类型转换函数。</p><p class="muted">这一章先不要急着学：本章使用之前章节的查询和子查询语法；不引入后续字符串、日期、CAST、NULL 处理函数。</p></section><section class="card chapter-card"><h2><a href="11-string-functions.html">11. 字符串函数</a></h2><p>字符串函数处理文本：大小写转换、长度统计、截取、拼接、替换、查找位置、重复和反转等。本章使用之前查询结构，不引入日期函数、类型转换或 NULL 处理函数。</p><p class="muted">这一章先不要急着学：本章使用之前章节语法；示例不提前调用日期函数、CAST、IFNULL、CASE 等后续内容。</p></section><section class="card chapter-card"><h2><a href="12-date-time-functions.html">12. 日期与时间函数</a></h2><p>日期时间函数处理时间值：取当前日期/时间、提取年月日、给日期或时间加上间隔。本章在已有日期类型和查询语法上展开，不提前引入类型转换或 NULL 处理。</p><p class="muted">这一章先不要急着学：本章使用之前章节语法；不提前使用 CAST、CONVERT、IFNULL、CASE、NULLIF。</p></section><section class="card chapter-card"><h2><a href="13-conversion-null.html">13. 高级函数、类型转换与 NULL 处理</a></h2><p>本章处理条件分支、类型转换和缺失值：CASE 分支，IF 简单判断，IFNULL/NULLIF/ISNULL 处理 NULL，CAST/CONVERT 转换类型。NULL 在普通运算中常会传播，需要主动处理。</p><p class="muted">这一章先不要急着学：本章使用之前章节语法；不引入事务、权限、注释等后续章节内容。</p></section><section class="card chapter-card"><h2><a href="14-tcl-dcl.html">14. TCL / DCL — 事务与权限</a></h2><p>TCL（事务控制语言）管理一组数据库改动的提交和回滚；DCL（数据控制语言）管理用户权限。事务保证一组操作要么一起生效，要么一起撤销；GRANT 把指定权限授予用户。</p><p class="muted">这一章先不要急着学：本章使用之前章节的数据操作和查询；不引入其他语法元素之外的新概念。</p></section><section class="card chapter-card"><h2><a href="15-other-syntax.html">15. 其他语法元素</a></h2><p>最后整理课程中出现但不属于前面模块的语法元素：NULL 字面量、单行/多行注释、表别名和列别名、Workbench 中刷新 SCHEMAS 面板等。这些元素贯穿所有 SQL 语句。</p><p class="muted">这一章先不要急着学：本章复习前 14 章已出现内容；不引入新课程关键字。</p></section>
-<section class="card chapter-card"><h2><a href="16-integrated-review.html">16. 综合复习与综合练习</a></h2><p>学完主线章节后再做的综合练习。</p></section>
+<body><div class="wrap"><header class="hero"><h1>小项目：学生成绩查询</h1><p>先做学生成绩查询这个项目：每章先遇到一个真实任务，再在需要时引出 SQL 语法；章节测验通过，就用练习结果证明已经掌握。知识量保持不变，只是学习顺序从“先背 SQL 词汇”改成“任务驱动”。</p></header>
+<div id="progressSummary" class="progress-panel"></div>
+<div id="nextRecommendation"></div>
+<section class="card chapter-card" data-file="01-data-types.html"><h2><a href="01-data-types.html">1. 数据类型</a></h2><p class="chapter-task">本章任务：认识所有的数据类型</p><p>类型决定一列能保存什么值、值以什么方式存储，以及数据库可以怎样比较和计算它。本章按“知识点 → 对应示例 → 综合练习”的顺序整理；约束、数据写入和查询在后续章节展开。</p></section><section class="card chapter-card" data-file="02-ddl.html"><h2><a href="02-ddl.html">2. DDL — 数据库对象定义</a></h2><p class="chapter-task">本章任务：建出 student、course、enrollment 三张表结构</p><p>DDL（Data Definition Language）定义数据库结构：创建、删除、修改数据库和表。本章掌握数据库、表、列、字符集、注释和索引等结构对象的概念；主键、外键等约束在下一章展开。</p></section><section class="card chapter-card" data-file="03-constraints.html"><h2><a href="03-constraints.html">3. 表约束 Constraints</a></h2><p class="chapter-task">本章任务：给三张表补主键、外键和必填规则</p><p>约束是数据库保证数据正确性的规则：主键唯一标识一行，外键维护表间参照完整性，唯一、非空、检查、默认值和自增分别限制列值。约束让错误数据在写入前就被拒绝。</p></section><section class="card chapter-card" data-file="04-dml.html"><h2><a href="04-dml.html">4. DML — 数据操纵语言</a></h2><p class="chapter-task">本章任务：写入并修改学生、课程、选课记录</p><p>DML 操作表中的数据行：INSERT 插入新行，UPDATE 修改已有行，DELETE 删除行。本章重点是三条语句的结构和作用对象；按行筛选的条件运算符在第 6 章系统展开。</p></section><section class="card chapter-card" data-file="05-dql-basics.html"><h2><a href="05-dql-basics.html">5. DQL — 查询基础子句</a></h2><p class="chapter-task">本章任务：查出学生名单、成绩和排序后的前几行</p><p>DQL 用 SELECT 从表中取数：指定返回列、数据来源、排序和返回行数。本章先掌握查询骨架和列/表别名；分组与聚合在第 7 章展开，连接和子查询分别在第 8、9 章展开。</p></section><section class="card chapter-card" data-file="06-operators.html"><h2><a href="06-operators.html">6. 条件、比较与逻辑运算符</a></h2><p class="chapter-task">本章任务：按成绩、城市、NULL 等条件筛选学生</p><p>运算符决定一行是否满足条件：比较符判断大小和相等，AND/OR/NOT 组合条件，IN、BETWEEN、LIKE、IS NULL 处理列表、范围、模式和空值。本章不引入表连接、聚合或子查询。</p></section><section class="card chapter-card" data-file="07-aggregate.html"><h2><a href="07-aggregate.html">7. 聚合函数与分组</a></h2><p class="chapter-task">本章任务：按年份或课程统计人数、总分、均分和极值</p><p>聚合函数把一组行压缩成一个汇总值：COUNT 计数，SUM 求和，AVG 平均值，MIN/MAX 找极值。GROUP BY 把行分成组，HAVING 在分组后筛选组；WHERE 先筛行，HAVING 后筛组。</p></section><section class="card chapter-card" data-file="08-joins.html"><h2><a href="08-joins.html">8. 表连接与结果合并</a></h2><p class="chapter-task">本章任务：把学生、课程、选课记录连接成完整结果</p><p>连接把多张表按相关列拼成一张更宽的结果表。INNER JOIN 只保留匹配行；LEFT JOIN 保留左表全部行；RIGHT JOIN 保留右表全部行；CROSS JOIN 生成笛卡尔积；UNION/UNION ALL 纵向合并结果。本章不使用子查询或 CTE。</p></section><section class="card chapter-card" data-file="09-subqueries.html"><h2><a href="09-subqueries.html">9. 子查询概念与写法</a></h2><p class="chapter-task">本章任务：用子查询找出高于平均分、已选课等学生</p><p>子查询是嵌套在另一个查询中的查询。非相关子查询可以独立执行一次；相关子查询引用外层查询列，对外层每行执行一次。单行子查询用比较符，多行子查询配合 IN、EXISTS、ANY、ALL；CTE 用 WITH 命名临时结果集。</p></section><section class="card chapter-card" data-file="10-numeric-functions.html"><h2><a href="10-numeric-functions.html">10. 数值函数</a></h2><p class="chapter-task">本章任务：对成绩和数值做绝对值、符号、平方根等处理</p><p>数值函数处理数字输入并返回数字结果：绝对值、符号、平方根、最大最小值等。本章函数只作用于数值，不提前引入字符串、日期或类型转换函数。</p></section><section class="card chapter-card" data-file="11-string-functions.html"><h2><a href="11-string-functions.html">11. 字符串函数</a></h2><p class="chapter-task">本章任务：整理学生姓名、课程名等文本信息</p><p>字符串函数处理文本：大小写转换、长度统计、截取、拼接、替换、查找位置、重复和反转等。本章使用之前查询结构，不引入日期函数、类型转换或 NULL 处理函数。</p></section><section class="card chapter-card" data-file="12-date-time-functions.html"><h2><a href="12-date-time-functions.html">12. 日期与时间函数</a></h2><p class="chapter-task">本章任务：提取报名日期、上课时间并做日期计算</p><p>日期时间函数处理时间值：取当前日期/时间、提取年月日、给日期或时间加上间隔。本章在已有日期类型和查询语法上展开，不提前引入类型转换或 NULL 处理。</p></section><section class="card chapter-card" data-file="13-conversion-null.html"><h2><a href="13-conversion-null.html">13. 高级函数、类型转换与 NULL 处理</a></h2><p class="chapter-task">本章任务：处理成绩等级、空邮箱和类型转换</p><p>本章处理条件分支、类型转换和缺失值：CASE 分支，IF 简单判断，IFNULL/NULLIF/ISNULL 处理 NULL，CAST/CONVERT 转换类型。NULL 在普通运算中常会传播，需要主动处理。</p></section><section class="card chapter-card" data-file="14-tcl-dcl.html"><h2><a href="14-tcl-dcl.html">14. TCL / DCL — 事务与权限</a></h2><p class="chapter-task">本章任务：用事务保证选课名额一组改动同时成功或撤销</p><p>TCL（事务控制语言）管理一组数据库改动的提交和回滚；DCL（数据控制语言）管理用户权限。事务保证一组操作要么一起生效，要么一起撤销；GRANT 把指定权限授予用户。</p></section><section class="card chapter-card" data-file="15-other-syntax.html"><h2><a href="15-other-syntax.html">15. 其他语法元素</a></h2><p class="chapter-task">本章任务：写注释、别名和 NULL 判断，完成收尾</p><p>最后整理课程中出现但不属于前面模块的语法元素：NULL 字面量、单行/多行注释、表别名和列别名、Workbench 中刷新 SCHEMAS 面板等。这些元素贯穿所有 SQL 语句。</p></section>
+<section class="card chapter-card"><h2><a href="16-integrated-review.html">16. 综合复习与综合练习</a></h2><p>学完主线章节后，用综合题检验完整项目查询能力。</p></section>
+<div id="wrongList"></div>
+
+<script>
+const PROGRESS_KEY = 'mysql-course-progress-v1';
+function esc(value) {
+  return String(value ?? '').replace(/[&<>"']/g, ch => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[ch]));
+}
+function loadProgress() {
+  try { return JSON.parse(localStorage.getItem(PROGRESS_KEY)) || {}; }
+  catch (e) { return {}; }
+}
+function saveProgress(p) {
+  localStorage.setItem(PROGRESS_KEY, JSON.stringify(p));
+}
+function chapterKey(file) { return (file || 'index.html').replace('.html', ''); }
+function recordQuizAnswer(file, idx, correct, q, total) {
+  const p = loadProgress();
+  const key = chapterKey(file);
+  p.answers = p.answers || {};
+  p.answers[key] = p.answers[key] || {};
+  const old = p.answers[key][idx];
+  if (!(old && old.correct)) p.answers[key][idx] = {correct, q: q.q, options: q.options, answer: q.answer, explain: q.explain};
+  p.wrong = (p.wrong || []).filter(x => !(x.chapter === key && x.index === idx));
+  if (!correct) p.wrong.push({chapter: key, file, index: idx, q: q.q, options: q.options, answer: q.answer, explain: q.explain});
+  const answered = Object.values(p.answers[key]);
+  p.completed = p.completed || {};
+  p.completed[key] = total > 0 && answered.length === total && answered.every(x => x.correct);
+  saveProgress(p);
+}
+function chapterState(file) {
+  const p = loadProgress();
+  const key = chapterKey(file);
+  const answers = Object.values((p.answers && p.answers[key]) || {});
+  const wrong = (p.wrong || []).filter(x => x.chapter === key).length;
+  return {completed: !!(p.completed && p.completed[key]), mastered: answers.filter(x => x.correct).length, wrong, total: answers.length};
+}
+function renderChapterProgress(file, total) {
+  const box = document.getElementById('chapterProgress');
+  if (!box) return;
+  const state = chapterState(file);
+  const wrongCount = state.wrong;
+  box.innerHTML = `
+    <div class="progress-stat"><strong>${state.completed ? '已完成' : '未完成'}</strong><span>章节完成状态</span></div>
+    <div class="progress-stat"><strong>${state.mastered}/${total}</strong><span>已掌握测验题</span></div>
+    <div class="progress-stat"><strong>${wrongCount}</strong><span>待巩固错题</span></div>`;
+}
+</script>
+<script>
+const CHAPTER_META = [{"file": "01-data-types.html", "title": "数据类型", "task": "认识所有的数据类型", "quizCount": 6}, {"file": "02-ddl.html", "title": "DDL — 数据库对象定义", "task": "建出 student、course、enrollment 三张表结构", "quizCount": 3}, {"file": "03-constraints.html", "title": "表约束 Constraints", "task": "给三张表补主键、外键和必填规则", "quizCount": 4}, {"file": "04-dml.html", "title": "DML — 数据操纵语言", "task": "写入并修改学生、课程、选课记录", "quizCount": 3}, {"file": "05-dql-basics.html", "title": "DQL — 查询基础子句", "task": "查出学生名单、成绩和排序后的前几行", "quizCount": 4}, {"file": "06-operators.html", "title": "条件、比较与逻辑运算符", "task": "按成绩、城市、NULL 等条件筛选学生", "quizCount": 4}, {"file": "07-aggregate.html", "title": "聚合函数与分组", "task": "按年份或课程统计人数、总分、均分和极值", "quizCount": 4}, {"file": "08-joins.html", "title": "表连接与结果合并", "task": "把学生、课程、选课记录连接成完整结果", "quizCount": 5}, {"file": "09-subqueries.html", "title": "子查询概念与写法", "task": "用子查询找出高于平均分、已选课等学生", "quizCount": 5}, {"file": "10-numeric-functions.html", "title": "数值函数", "task": "对成绩和数值做绝对值、符号、平方根等处理", "quizCount": 3}, {"file": "11-string-functions.html", "title": "字符串函数", "task": "整理学生姓名、课程名等文本信息", "quizCount": 4}, {"file": "12-date-time-functions.html", "title": "日期与时间函数", "task": "提取报名日期、上课时间并做日期计算", "quizCount": 3}, {"file": "13-conversion-null.html", "title": "高级函数、类型转换与 NULL 处理", "task": "处理成绩等级、空邮箱和类型转换", "quizCount": 5}, {"file": "14-tcl-dcl.html", "title": "TCL / DCL — 事务与权限", "task": "用事务保证选课名额一组改动同时成功或撤销", "quizCount": 4}, {"file": "15-other-syntax.html", "title": "其他语法元素", "task": "写注释、别名和 NULL 判断，完成收尾", "quizCount": 3}];
+const progress = loadProgress();
+const totalQuestions = CHAPTER_META.reduce((sum, ch) => sum + ch.quizCount, 0);
+const masteredCount = Object.values(progress.answers || {}).reduce((sum, answers) => sum + Object.values(answers).filter(x => x.correct).length, 0);
+const completedCount = CHAPTER_META.filter(ch => progress.completed && progress.completed[chapterKey(ch.file)]).length;
+document.getElementById('progressSummary').innerHTML = `
+  <div class="progress-stat"><strong>${completedCount} / ${CHAPTER_META.length}</strong><span>已完成章节</span></div>
+  <div class="progress-stat"><strong>${masteredCount} / ${totalQuestions}</strong><span>已掌握测验题</span></div>
+  <div class="progress-stat"><strong>${(progress.wrong || []).length}</strong><span>错题待巩固</span></div>`;
+const next = CHAPTER_META.find(ch => !(progress.completed && progress.completed[chapterKey(ch.file)])) || null;
+document.getElementById('nextRecommendation').innerHTML = next
+  ? `<section class="card next-card"><h2>下一步：第 ${CHAPTER_META.indexOf(next)+1} 章 · ${esc(next.title)}</h2><p>${esc(next.task)}</p><a class="nav" href="${next.file}">进入本章</a></section>`
+  : `<section class="card next-card"><h2>主线章节已完成</h2><p>现在可以做综合复习，巩固完整学生成绩查询项目。</p><a class="nav" href="16-integrated-review.html">进入综合复习</a></section>`;
+document.querySelectorAll('.chapter-card[data-file]').forEach(card => {
+  const file = card.dataset.file;
+  const state = chapterState(file);
+  const pill = document.createElement('span');
+  pill.className = 'progress-pill' + (state.completed ? '' : ' pending');
+  pill.textContent = state.completed ? '已完成' : `${state.mastered} 题已掌握`;
+  card.querySelector('h2').appendChild(pill);
+});
+const wrongBox = document.getElementById('wrongList');
+const wrong = progress.wrong || [];
+if (wrong.length) {
+  wrongBox.innerHTML = '<section class="card"><h2>错题待巩固</h2>' + wrong.map(x => {
+    const meta = CHAPTER_META.find(ch => ch.file === x.file) || {title: '综合复习', file: '16-integrated-review.html'};
+    const answerText = `${String.fromCharCode(65 + x.answer)}. ${x.options[x.answer]}`;
+    return `<div class="wrong-item"><p><strong>${esc(meta.title)}</strong></p><p>${esc(x.q)}</p><p class="muted">正确答案：${esc(answerText)}</p><a class="nav" href="${x.file}">回到题目</a></div>`;
+  }).join('') + '</section>';
+}
+</script>
 </div></body></html>
