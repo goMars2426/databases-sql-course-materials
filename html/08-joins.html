@@ -105,44 +105,41 @@ SELECT student_name FROM student
 UNION ALL
 SELECT course_code FROM enrollment;</code></pre><p class="intent"><strong>这个例子在干什么：</strong>围绕“交叉连接、自连接和纵向合并（补充示例）”，用最小可识别 SQL 展示本章关键字在语句中的位置、参数顺序和作用对象。</p><p class="effect"><strong>我们达成了哪些效果：</strong>示例把下面 note 说明的语法点落地到可识别 SQL 中：NATURAL JOIN 按同名列自动连接，但不保证参照完整性；USING 可在同名列上简化连接条件。MySQL 不直接支持 FULL OUTER JOIN，可用 LEFT JOIN + UNION + RIGHT JOIN 模拟。 同时可以直接对照关键字位置，判断该操作作用于库、表、行、结果集还是函数返回值。</p><p class="note">NATURAL JOIN 按同名列自动连接，但不保证参照完整性；USING 可在同名列上简化连接条件。MySQL 不直接支持 FULL OUTER JOIN，可用 LEFT JOIN + UNION + RIGHT JOIN 模拟。</p><p class="gap"><strong>哪些还没有完美诠释：</strong>示例用简化学生/选课表，没有演示连接条件索引、重复连接列、NULL 对外连接结果的影响、多表连接顺序和 EXPLAIN；真实多表查询还要防止笛卡尔积和重复行膨胀。</p></section></div>
 
-<div class="card animation-card">
-  <h2>动画图解：表连接与结果合并</h2>
-  <div id="scene" class="scene"><svg class="flow-svg" viewBox="0 0 900 250" role="img" aria-label="表连接与结果合并 流程图"><rect class="flow-box" x="20" y="24" width="230" height="34" rx="14"/><text class="flow-text" x="36" y="46">ON</text><path class="flow-arrow" d="M258 41 L334 41 M326 35 L334 41 L326 47"/><rect class="flow-box" x="350" y="24" width="230" height="34" rx="14"/><text class="flow-text" x="366" y="46">按相关列匹配</text><path class="flow-arrow" d="M588 41 L654 41 M646 35 L654 41 L646 47"/><rect class="flow-box" x="670" y="24" width="210" height="34" rx="14"/><text class="flow-text" x="686" y="46">s.student_id = e.student</text><rect class="flow-box-2" x="20" y="72" width="230" height="34" rx="14"/><text class="flow-text" x="36" y="94">INNER JOIN</text><path class="flow-arrow" d="M258 89 L334 89 M326 83 L334 89 L326 95"/><rect class="flow-box-2" x="350" y="72" width="230" height="34" rx="14"/><text class="flow-text" x="366" y="94">只保留匹配行</text><path class="flow-arrow" d="M588 89 L654 89 M646 83 L654 89 L646 95"/><rect class="flow-box-2" x="670" y="72" width="210" height="34" rx="14"/><text class="flow-text" x="686" y="94">两侧都有值</text><rect class="flow-box" x="20" y="120" width="230" height="34" rx="14"/><text class="flow-text" x="36" y="142">LEFT JOIN</text><path class="flow-arrow" d="M258 137 L334 137 M326 131 L334 137 L326 143"/><rect class="flow-box" x="350" y="120" width="230" height="34" rx="14"/><text class="flow-text" x="366" y="142">保留左表，未匹配补 NULL</text><path class="flow-arrow" d="M588 137 L654 137 M646 131 L654 137 L646 143"/><rect class="flow-box" x="670" y="120" width="210" height="34" rx="14"/><text class="flow-text" x="686" y="142">左表行不丢失</text><rect class="flow-box-2" x="20" y="168" width="230" height="34" rx="14"/><text class="flow-text" x="36" y="190">RIGHT / CROSS / SELF / U</text><path class="flow-arrow" d="M258 185 L334 185 M326 179 L334 185 L326 191"/><rect class="flow-box-2" x="350" y="168" width="230" height="34" rx="14"/><text class="flow-text" x="366" y="190">其他连接与合并</text><path class="flow-arrow" d="M588 185 L654 185 M646 179 L654 185 L646 191"/><rect class="flow-box-2" x="670" y="168" width="210" height="34" rx="14"/><text class="flow-text" x="686" y="190">右表保留 / 笛卡尔积 / 自连接 / 纵向合并</text></svg><div class="table-wrap"><table><thead><tr><th>ON</th><th>按相关列匹配</th><th>s.student_id = e.student_id</th></tr></thead><tbody><tr><td><code>INNER JOIN</code></td><td>只保留匹配行</td><td>两侧都有值</td></tr><tr><td><code>LEFT JOIN</code></td><td>保留左表，未匹配补 NULL</td><td>左表行不丢失</td></tr><tr><td><code>RIGHT / CROSS / SELF / UNION</code></td><td>其他连接与合并</td><td>右表保留 / 笛卡尔积 / 自连接 / 纵向合并</td></tr></tbody></table></div></div>
-  <div class="step-bar">
-    <button id="prevBtn" type="button">上一步</button>
-    <button id="playBtn" type="button">播放</button>
-    <button id="nextBtn" type="button">下一步</button>
-    <span id="stepBadge" class="badge"></span>
-  </div>
-  <p id="stepCaption" class="step-caption"></p>
-</div>
-<script>
-const ANIM_STEPS = ["第 1 步：只保留匹配行。两侧都有值", "第 2 步：保留左表，未匹配补 NULL。左表行不丢失", "第 3 步：其他连接与合并。右表保留 / 笛卡尔积 / 自连接 / 纵向合并"];
-let animStep = 0;
-function renderAnim() {
-  document.getElementById('stepBadge').textContent = `步骤 ${animStep + 1} / ${ANIM_STEPS.length}`;
-  document.getElementById('stepCaption').textContent = ANIM_STEPS[animStep];
-  document.getElementById('prevBtn').disabled = animStep === 0;
-  document.getElementById('nextBtn').disabled = animStep === ANIM_STEPS.length - 1;
-}
-document.getElementById('prevBtn').onclick = () => { animStep = Math.max(0, animStep - 1); renderAnim(); };
-document.getElementById('nextBtn').onclick = () => { animStep = Math.min(ANIM_STEPS.length - 1, animStep + 1); renderAnim(); };
-let animTimer = null;
-document.getElementById('playBtn').onclick = () => {
-  if (animTimer) { clearInterval(animTimer); animTimer = null; document.getElementById('playBtn').textContent = '播放'; return; }
-  document.getElementById('playBtn').textContent = '暂停';
-  animTimer = setInterval(() => { animStep = (animStep + 1) % ANIM_STEPS.length; renderAnim(); }, 1600);
-};
-renderAnim();
-</script>
 
-<div class="card join-card">
-  <h2>左连接专题动画：左表如何被完整保留</h2>
-  <p class="muted">补充示例：左表 <code>student</code> 保存学生，右表 <code>enrollment</code> 保存选课记录；连接条件是 <code>ON student.student_id = enrollment.student_id</code>。</p>
+<style>
+.enhanced-join .join-tabs button.active { background: var(--primary); border-color: var(--primary); color: white; }
+.enhanced-join .join-sql { display: grid; gap: 8px; background: #0f172a; color: #e2e8f0; border-radius: 16px; padding: 14px 16px; margin: 14px 0; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.enhanced-join .sql-clause { opacity: .42; border-left: 3px solid transparent; padding-left: 8px; transition: opacity .35s ease, color .35s ease, border-color .35s ease, transform .35s cubic-bezier(.22,1,.36,1); }
+.enhanced-join .sql-clause.lit { opacity: 1; color: #67e8f9; border-color: #0ea5a4; transform: translateX(5px); }
+.enhanced-join .source-active { background: #dbeafe !important; box-shadow: inset 3px 0 0 #2563eb; animation: matchPulse .9s ease; }
+.enhanced-join .source-excluded { opacity: .34; filter: grayscale(.65); transition: opacity .35s ease, filter .35s ease; }
+.enhanced-join .matched-cell { color: #0f766e; font-weight: 700; }
+.enhanced-join .match-pill { margin: 12px 0; padding: 12px 16px; border-radius: 14px; background: #f0f9ff; border: 1px solid #bae6fd; color: #075985; transition: all .35s ease; }
+.enhanced-join .row-enter { animation: rowIn .45s cubic-bezier(.22,1,.36,1); }
+.enhanced-join .null-cell { animation: nullPulse 1.3s ease-in-out infinite; }
+@keyframes rowIn { from { opacity: 0; transform: translateY(12px) scale(.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes matchPulse { 0% { box-shadow: inset 3px 0 0 #2563eb, 0 0 0 0 rgba(14,165,164,.35); } 100% { box-shadow: inset 3px 0 0 #2563eb, 0 0 0 14px rgba(14,165,164,0); } }
+@keyframes nullPulse { 50% { opacity: .55; } }
+</style>
+<div class="card join-card enhanced-join">
+  <h2>连接专题动画：LEFT JOIN 与 RIGHT JOIN 如何保留行</h2>
+  <p class="muted">动态示例：左表 <code>student</code>，右表 <code>enrollment</code>；连接条件是 <code>ON s.student_id = e.student_id</code>。可以切换连接方向、逐步观察匹配行与未匹配行，也可以自动播放。</p>
+  <div class="step-bar join-tabs">
+    <button id="modeLeft" type="button" class="active">LEFT JOIN</button>
+    <button id="modeRight" type="button">RIGHT JOIN</button>
+    <button id="joinPlay" type="button">自动播放</button>
+    <span id="joinBadge" class="badge"></span>
+  </div>
+  <div class="join-sql" aria-label="动态高亮 SQL">
+    <span class="sql-clause" data-clause="select">SELECT s.student_name, e.course_code</span>
+    <span class="sql-clause" data-clause="from">FROM student AS s</span>
+    <span class="sql-clause" data-clause="join"><b id="joinModeSql">LEFT JOIN</b> enrollment AS e</span>
+    <span class="sql-clause" data-clause="on">ON s.student_id = e.student_id</span>
+  </div>
   <div class="join-tables">
     <div>
       <h3>左表 student</h3>
-      <table id="leftTable"><thead><tr><th>student_id</th><th>student_name</th></tr></tbody><tbody>
+      <table id="leftTable"><thead><tr><th>student_id</th><th>student_name</th></tr></thead><tbody>
         <tr data-l="1"><td>1</td><td>Alice</td></tr>
         <tr data-l="2"><td>2</td><td>Bob</td></tr>
         <tr data-l="3"><td>3</td><td>Carol</td></tr>
@@ -151,51 +148,152 @@ renderAnim();
     </div>
     <div>
       <h3>右表 enrollment</h3>
-      <table id="rightTable"><thead><tr><th>student_id</th><th>course_code</th></tr></tbody><tbody>
+      <table id="rightTable"><thead><tr><th>student_id</th><th>course_code</th></tr></thead><tbody>
         <tr data-r="1"><td>1</td><td>Math</td></tr>
         <tr data-r="3"><td>3</td><td>Chemistry</td></tr>
+        <tr data-r="5"><td>5</td><td>Physics</td></tr>
       </tbody></table>
     </div>
   </div>
+  <div id="matchPill" class="match-pill">准备观察 ON 条件如何匹配 student_id。</div>
   <table id="joinResult"><thead><tr><th>student_id</th><th>student_name</th><th>course_code</th></tr></thead><tbody></tbody></table>
   <div class="step-bar">
     <button id="joinPrev" type="button">上一步</button>
     <button id="joinNext" type="button">下一步</button>
-    <span id="joinBadge" class="badge"></span>
   </div>
   <p id="joinCaption" class="step-caption"></p>
 </div>
 <script>
-const joinSteps = [
-  '准备两张表：左表是 student，右表是 enrollment；ON 条件比较 student_id。',
-  '第 1 行：左表 Alice 与右表 student_id = 1 的 Math 匹配，匹配列进入结果。',
-  '第 2 行：左表 Bob 在右表没有匹配记录；左连接仍保留 Bob，右表列 course_code 补 NULL。',
-  '第 3 行：左表 Carol 与右表 student_id = 3 的 Chemistry 匹配，匹配列进入结果。',
-  '第 4 行：左表 David 在右表没有匹配记录；左连接仍保留 David，右表列补 NULL。',
-  '最终结果：左表 4 行全部保留；右表只提供匹配到的课程，未匹配位置显示 NULL。'
-];
-const joinRows = [
-  [[1,'Alice','Math']],
-  [[2,'Bob','NULL']],
-  [[3,'Carol','Chemistry']],
-  [[4,'David','NULL']]
-];
+const JOIN_DATA = {
+  left: {
+    modeText: 'LEFT JOIN',
+    clauses: [['from', 'join', 'on'], ['select', 'join', 'on'], ['select'], ['select', 'join', 'on'], ['select'], ['select']],
+    active: [null, {l: 1, r: 1}, {l: 2}, {l: 3, r: 3}, {l: 4}, {excludeR: 5}],
+    pill: [
+      '准备：LEFT JOIN 先承诺左表 student 的每一行都会进入结果。',
+      '匹配成功：左表 student_id = 1 对上右表 student_id = 1。',
+      '左表保留：Bob 在右表没有匹配，但 LEFT JOIN 不丢弃 Bob。',
+      '匹配成功：左表 student_id = 3 对上右表 student_id = 3。',
+      '左表保留：David 在右表没有匹配，但 LEFT JOIN 不丢弃 David。',
+      '右表独有 Physics 没有对应学生，因此不进入 LEFT JOIN 结果。'
+    ],
+    steps: [
+      '准备：ON s.student_id = e.student_id；LEFT JOIN 的规则是左表 student 每一行都进入结果。',
+      'Alice 与右表 student_id = 1 的 Math 匹配，两行通过 ON 条件对上，组合成结果行。',
+      'Bob 在右表没有匹配：LEFT JOIN 仍保留 Bob，右表 course_code 显示 NULL。',
+      'Carol 与右表 student_id = 3 的 Chemistry 匹配，组合成结果行。',
+      'David 在右表没有匹配：LEFT JOIN 仍保留 David，右表列补 NULL。',
+      '最终：左表 4 行全部保留；右表独有、左表没有对应学生的 Physics 不进入 LEFT JOIN 结果。'
+    ],
+    rows: [
+      {id: 1, name: 'Alice', course: 'Math', l: 1, r: 1, matched: true},
+      {id: 2, name: 'Bob', course: 'NULL', l: 2, r: null, matched: false},
+      {id: 3, name: 'Carol', course: 'Chemistry', l: 3, r: 3, matched: true},
+      {id: 4, name: 'David', course: 'NULL', l: 4, r: null, matched: false}
+    ]
+  },
+  right: {
+    modeText: 'RIGHT JOIN',
+    clauses: [['from', 'join', 'on'], ['select', 'join', 'on'], ['select', 'join', 'on'], ['select'], ['select', 'join', 'on'], ['select']],
+    active: [null, {l: 1, r: 1}, {l: 3, r: 3}, {excludeL: [2, 4]}, {r: 5}, null],
+    pill: [
+      '准备：RIGHT JOIN 先承诺右表 enrollment 的每一行都会进入结果。',
+      '匹配成功：右表 student_id = 1 找到左表 Alice。',
+      '匹配成功：右表 student_id = 3 找到左表 Carol。',
+      '左表独有的 Bob、David 没有选课记录，因此不进入 RIGHT JOIN 结果。',
+      '右表独有 Physics 保留进入结果；左表找不到对应学生，学生列补 NULL。',
+      '最终：右表 3 行全部保留；左表独有学生不进入 RIGHT JOIN 结果。'
+    ],
+    steps: [
+      '准备：RIGHT JOIN 的规则是右表 enrollment 每一行都进入结果。',
+      'Alice 与 Math 匹配：右表 student_id = 1 找到左表 Alice，组合成结果行。',
+      'Carol 与 Chemistry 匹配：右表 student_id = 3 找到左表 Carol，组合成结果行。',
+      'Bob、David 是左表独有行；RIGHT JOIN 不保留没有选课记录的左表学生。',
+      'Physics 是右表独有记录：左表找不到 student_id = 5 的学生，左表列补 NULL。',
+      '最终：右表 3 行全部保留；左表独有、右表没有选课记录的学生不进入 RIGHT JOIN 结果。'
+    ],
+    rows: [
+      {id: 1, name: 'Alice', course: 'Math', l: 1, r: 1, matched: true},
+      {id: 3, name: 'Carol', course: 'Chemistry', l: 3, r: 3, matched: true},
+      {id: 5, name: 'NULL', course: 'Physics', l: null, r: 5, matched: false}
+    ]
+  }
+};
+
+let joinMode = 'left';
 let joinStep = 0;
+let joinTimer = null;
+
 function renderJoin() {
+  const data = JOIN_DATA[joinMode];
+  const active = data.active[joinStep] || {};
+  document.getElementById('joinModeSql').textContent = data.modeText;
+  document.getElementById('joinBadge').textContent = `步骤 ${joinStep + 1} / ${data.steps.length}`;
+  document.getElementById('joinCaption').textContent = data.steps[joinStep];
+  document.getElementById('matchPill').textContent = data.pill[joinStep];
+
+  document.querySelectorAll('.sql-clause').forEach(el => {
+    el.classList.toggle('lit', data.clauses[joinStep].includes(el.dataset.clause));
+  });
+
+  document.querySelectorAll('#leftTable tbody tr').forEach(tr => {
+    const lid = Number(tr.dataset.l);
+    tr.className = active.l === lid ? 'source-active' : (active.excludeL && active.excludeL.includes(lid) ? 'source-excluded' : '');
+  });
+  document.querySelectorAll('#rightTable tbody tr').forEach(tr => {
+    const rid = Number(tr.dataset.r);
+    tr.className = active.r === rid ? 'source-active' : (active.excludeR === rid ? 'source-excluded' : '');
+  });
+
   const tbody = document.querySelector('#joinResult tbody');
   tbody.innerHTML = '';
-  joinRows.slice(0, joinStep + 1).flat().forEach(r => {
+  data.rows.slice(0, joinStep + 1).forEach(row => {
     const tr = document.createElement('tr');
-    r.forEach(v => { const td = document.createElement('td'); td.textContent = v; if (v === 'NULL') td.className = 'null-cell'; tr.appendChild(td); });
+    tr.className = 'row-enter';
+    [row.id, row.name, row.course].forEach(value => {
+      const td = document.createElement('td');
+      td.textContent = value;
+      if (value === 'NULL') td.className = 'null-cell';
+      if (row.matched && value !== 'NULL') td.classList.add('matched-cell');
+      tr.appendChild(td);
+    });
     tbody.appendChild(tr);
   });
-  document.getElementById('joinBadge').textContent = `步骤 ${joinStep + 1} / ${joinSteps.length}`;
-  document.getElementById('joinCaption').textContent = joinSteps[joinStep];
+
   document.getElementById('joinPrev').disabled = joinStep === 0;
-  document.getElementById('joinNext').disabled = joinStep === joinSteps.length - 1;
+  document.getElementById('joinNext').disabled = joinStep === data.steps.length - 1;
 }
-document.getElementById('joinPrev').onclick = () => { joinStep = Math.max(0, joinStep - 1); renderJoin(); };
-document.getElementById('joinNext').onclick = () => { joinStep = Math.min(joinSteps.length - 1, joinStep + 1); renderJoin(); };
+
+function stopJoinPlay() {
+  if (joinTimer) {
+    window.clearInterval(joinTimer);
+    joinTimer = null;
+    document.getElementById('joinPlay').textContent = '自动播放';
+  }
+}
+
+function setJoinMode(mode) {
+  stopJoinPlay();
+  joinMode = mode;
+  joinStep = 0;
+  document.getElementById('modeLeft').classList.toggle('active', mode === 'left');
+  document.getElementById('modeRight').classList.toggle('active', mode === 'right');
+  renderJoin();
+}
+
+document.getElementById('modeLeft').onclick = () => setJoinMode('left');
+document.getElementById('modeRight').onclick = () => setJoinMode('right');
+document.getElementById('joinPrev').onclick = () => { stopJoinPlay(); joinStep = Math.max(0, joinStep - 1); renderJoin(); };
+document.getElementById('joinNext').onclick = () => { stopJoinPlay(); joinStep = Math.min(JOIN_DATA[joinMode].steps.length - 1, joinStep + 1); renderJoin(); };
+document.getElementById('joinPlay').onclick = () => {
+  if (joinTimer) { stopJoinPlay(); return; }
+  document.getElementById('joinPlay').textContent = '暂停';
+  joinTimer = window.setInterval(() => {
+    if (joinStep >= JOIN_DATA[joinMode].steps.length - 1) { stopJoinPlay(); return; }
+    joinStep += 1;
+    renderJoin();
+  }, 1500);
+};
 renderJoin();
 </script>
 
