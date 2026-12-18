@@ -124,12 +124,11 @@ SELECT course_code FROM enrollment;</code></pre><p class="intent"><strong>老师
 
 <style>
 .enhanced-join .join-tabs button.active { background: var(--primary); border-color: var(--primary); color: white; }
-.enhanced-join .join-sql { display: grid; gap: 8px; background: #0f172a; color: #e2e8f0; border-radius: 16px; padding: 14px 16px; margin: 14px 0; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
-.enhanced-join .sql-clause { opacity: .42; border-left: 3px solid transparent; padding-left: 8px; transition: opacity .35s ease, color .35s ease, border-color .35s ease, transform .35s cubic-bezier(.22,1,.36,1); }
-.enhanced-join .sql-clause.lit { opacity: 1; color: #67e8f9; border-color: #0ea5a4; transform: translateX(5px); }
+.enhanced-join .mode-sql { background: #0f172a; color: #e2e8f0; border-radius: 16px; padding: 14px 16px; margin: 14px 0; white-space: pre-wrap; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
 .enhanced-join .source-active { background: #dbeafe !important; box-shadow: inset 3px 0 0 #2563eb; animation: matchPulse .9s ease; }
 .enhanced-join .source-excluded { opacity: .34; filter: grayscale(.65); transition: opacity .35s ease, filter .35s ease; }
 .enhanced-join .matched-cell { color: #0f766e; font-weight: 700; }
+.enhanced-join .duplicate-cell { color: #d97706; font-weight: 700; }
 .enhanced-join .match-pill { margin: 12px 0; padding: 12px 16px; border-radius: 14px; background: #f0f9ff; border: 1px solid #bae6fd; color: #075985; transition: all .35s ease; }
 .enhanced-join .row-enter { animation: rowIn .45s cubic-bezier(.22,1,.36,1); }
 .enhanced-join .null-cell { animation: nullPulse 1.3s ease-in-out infinite; }
@@ -138,41 +137,33 @@ SELECT course_code FROM enrollment;</code></pre><p class="intent"><strong>老师
 @keyframes nullPulse { 50% { opacity: .55; } }
 </style>
 <div class="card join-card enhanced-join">
-  <h2>连接专题动画：LEFT JOIN 与 RIGHT JOIN 如何保留行</h2>
-  <p class="muted">动态示例：左表 <code>student</code>，右表 <code>enrollment</code>；连接条件是 <code>ON s.student_id = e.student_id</code>。可以切换连接方向、逐步观察匹配行与未匹配行，也可以自动播放。</p>
-  <div class="step-bar join-tabs">
-    <button id="modeLeft" type="button" class="active">LEFT JOIN</button>
-    <button id="modeRight" type="button">RIGHT JOIN</button>
+  <h2>连接与合并专题动画：每一种 JOIN / UNION 都动态演示</h2>
+  <p class="muted">下面把 <code>LEFT JOIN</code>、<code>RIGHT JOIN</code>、<code>CROSS JOIN</code>、<code>NATURAL JOIN</code>、<code>SELF JOIN</code>、<code>USING</code>、<code>UNION</code>、<code>UNION ALL</code> 分开演示。切换标签后，可以逐步观察源表行如何进入结果，也可以自动播放。</p>
+  <div class="step-bar join-tabs" id="modeTabs">
+    <button type="button" data-mode="left" class="active">LEFT JOIN</button>
+    <button type="button" data-mode="right">RIGHT JOIN</button>
+    <button type="button" data-mode="cross">CROSS JOIN</button>
+    <button type="button" data-mode="natural">NATURAL JOIN</button>
+    <button type="button" data-mode="self">SELF JOIN</button>
+    <button type="button" data-mode="using">USING</button>
+    <button type="button" data-mode="union">UNION</button>
+    <button type="button" data-mode="unionAll">UNION ALL</button>
     <button id="joinPlay" type="button">自动播放</button>
     <span id="joinBadge" class="badge"></span>
   </div>
-  <div class="join-sql" aria-label="动态高亮 SQL">
-    <span class="sql-clause" data-clause="select">SELECT s.student_name, e.course_code</span>
-    <span class="sql-clause" data-clause="from">FROM student AS s</span>
-    <span class="sql-clause" data-clause="join"><b id="joinModeSql">LEFT JOIN</b> enrollment AS e</span>
-    <span class="sql-clause" data-clause="on">ON s.student_id = e.student_id</span>
-  </div>
+  <pre id="modeSql" class="mode-sql"></pre>
   <div class="join-tables">
     <div>
-      <h3>左表 student</h3>
-      <table id="leftTable"><thead><tr><th>student_id</th><th>student_name</th></tr></thead><tbody>
-        <tr data-l="1"><td>1</td><td>Alice</td></tr>
-        <tr data-l="2"><td>2</td><td>Bob</td></tr>
-        <tr data-l="3"><td>3</td><td>Carol</td></tr>
-        <tr data-l="4"><td>4</td><td>David</td></tr>
-      </tbody></table>
+      <h3 id="leftTitle" class="source-title"></h3>
+      <table id="leftTable"><thead id="leftHead"></thead><tbody></tbody></table>
     </div>
     <div>
-      <h3>右表 enrollment</h3>
-      <table id="rightTable"><thead><tr><th>student_id</th><th>course_code</th></tr></thead><tbody>
-        <tr data-r="1"><td>1</td><td>Math</td></tr>
-        <tr data-r="3"><td>3</td><td>Chemistry</td></tr>
-        <tr data-r="5"><td>5</td><td>Physics</td></tr>
-      </tbody></table>
+      <h3 id="rightTitle" class="source-title"></h3>
+      <table id="rightTable"><thead id="rightHead"></thead><tbody></tbody></table>
     </div>
   </div>
-  <div id="matchPill" class="match-pill">准备观察 ON 条件如何匹配 student_id。</div>
-  <table id="joinResult"><thead><tr><th>student_id</th><th>student_name</th><th>course_code</th></tr></thead><tbody></tbody></table>
+  <div id="matchPill" class="match-pill"></div>
+  <table id="joinResult"><thead id="resultHead"></thead><tbody></tbody></table>
   <div class="step-bar">
     <button id="joinPrev" type="button">上一步</button>
     <button id="joinNext" type="button">下一步</button>
@@ -180,11 +171,28 @@ SELECT course_code FROM enrollment;</code></pre><p class="intent"><strong>老师
   <p id="joinCaption" class="step-caption"></p>
 </div>
 <script>
+const STUDENT_ROWS = [
+  {id: 1, data: '1', label: 'Alice'},
+  {id: 2, data: '2', label: 'Bob'},
+  {id: 3, data: '3', label: 'Carol'},
+  {id: 4, data: '4', label: 'David'}
+];
+const ENROLLMENT_ROWS = [
+  {id: 1, data: '1', label: 'Math'},
+  {id: 3, data: '3', label: 'Chemistry'},
+  {id: 5, data: '5', label: 'Physics'}
+];
+
 const JOIN_DATA = {
   left: {
-    modeText: 'LEFT JOIN',
-    clauses: [['from', 'join', 'on'], ['select', 'join', 'on'], ['select'], ['select', 'join', 'on'], ['select'], ['select']],
-    active: [null, {l: 1, r: 1}, {l: 2}, {l: 3, r: 3}, {l: 4}, {excludeR: 5}],
+    sql: `SELECT s.student_name, e.course_code
+FROM student AS s
+LEFT JOIN enrollment AS e
+  ON s.student_id = e.student_id;`,
+    left: {title: '左表 student', headers: ['student_id', 'student_name'], rows: STUDENT_ROWS},
+    right: {title: '右表 enrollment', headers: ['student_id', 'course_code'], rows: ENROLLMENT_ROWS},
+    resultHeaders: ['student_id', 'student_name', 'course_code'],
+    active: [null, {left: 1, right: 1}, {left: 2}, {left: 3, right: 3}, {left: 4}, {excludeRight: [5]}],
     pill: [
       '准备：LEFT JOIN 先承诺左表 student 的每一行都会进入结果。',
       '匹配成功：左表 student_id = 1 对上右表 student_id = 1。',
@@ -201,17 +209,22 @@ const JOIN_DATA = {
       'David 在右表没有匹配：LEFT JOIN 仍保留 David，右表列补 NULL。',
       '最终：左表 4 行全部保留；右表独有、左表没有对应学生的 Physics 不进入 LEFT JOIN 结果。'
     ],
-    rows: [
-      {id: 1, name: 'Alice', course: 'Math', l: 1, r: 1, matched: true},
-      {id: 2, name: 'Bob', course: 'NULL', l: 2, r: null, matched: false},
-      {id: 3, name: 'Carol', course: 'Chemistry', l: 3, r: 3, matched: true},
-      {id: 4, name: 'David', course: 'NULL', l: 4, r: null, matched: false}
+    groups: [
+      [{cells: ['1', 'Alice', 'Math'], matched: true, left: 1, right: 1}],
+      [{cells: ['2', 'Bob', 'NULL'], left: 2}],
+      [{cells: ['3', 'Carol', 'Chemistry'], matched: true, left: 3, right: 3}],
+      [{cells: ['4', 'David', 'NULL'], left: 4}]
     ]
   },
   right: {
-    modeText: 'RIGHT JOIN',
-    clauses: [['from', 'join', 'on'], ['select', 'join', 'on'], ['select', 'join', 'on'], ['select'], ['select', 'join', 'on'], ['select']],
-    active: [null, {l: 1, r: 1}, {l: 3, r: 3}, {excludeL: [2, 4]}, {r: 5}, null],
+    sql: `SELECT s.student_name, e.course_code
+FROM student AS s
+RIGHT JOIN enrollment AS e
+  ON s.student_id = e.student_id;`,
+    left: {title: '左表 student', headers: ['student_id', 'student_name'], rows: STUDENT_ROWS},
+    right: {title: '右表 enrollment', headers: ['student_id', 'course_code'], rows: ENROLLMENT_ROWS},
+    resultHeaders: ['student_id', 'student_name', 'course_code'],
+    active: [null, {left: 1, right: 1}, {left: 3, right: 3}, {excludeLeft: [2, 4]}, {right: 5}, null],
     pill: [
       '准备：RIGHT JOIN 先承诺右表 enrollment 的每一行都会进入结果。',
       '匹配成功：右表 student_id = 1 找到左表 Alice。',
@@ -228,10 +241,232 @@ const JOIN_DATA = {
       'Physics 是右表独有记录：左表找不到 student_id = 5 的学生，左表列补 NULL。',
       '最终：右表 3 行全部保留；左表独有、右表没有选课记录的学生不进入 RIGHT JOIN 结果。'
     ],
-    rows: [
-      {id: 1, name: 'Alice', course: 'Math', l: 1, r: 1, matched: true},
-      {id: 3, name: 'Carol', course: 'Chemistry', l: 3, r: 3, matched: true},
-      {id: 5, name: 'NULL', course: 'Physics', l: null, r: 5, matched: false}
+    groups: [
+      [{cells: ['1', 'Alice', 'Math'], matched: true, left: 1, right: 1}],
+      [{cells: ['3', 'Carol', 'Chemistry'], matched: true, left: 3, right: 3}],
+      [{cells: ['5', 'NULL', 'Physics'], right: 5}]
+    ]
+  },
+  cross: {
+    sql: `SELECT s.student_name, c.course_name
+FROM student AS s
+CROSS JOIN course AS c;`,
+    left: {title: '左表 student', headers: ['student_id', 'student_name'], rows: STUDENT_ROWS},
+    right: {title: '右表 course', headers: ['course_id', 'course_name'], rows: [
+      {id: 1, data: '1', label: 'Math'},
+      {id: 2, data: '2', label: 'Chemistry'},
+      {id: 3, data: '3', label: 'Physics'}
+    ]},
+    resultHeaders: ['student_name', 'course_name'],
+    active: [null, {left: 1, right: [1, 2, 3]}, {left: 2, right: [1, 2, 3]}, {left: 3, right: [1, 2, 3]}, {left: 4, right: [1, 2, 3]}, null],
+    pill: [
+      '准备：CROSS JOIN 没有 ON 连接条件。',
+      'Alice 和每一门课都组合一次。',
+      'Bob 也和每一门课组合一次。',
+      'Carol 也和每一门课组合一次。',
+      'David 也和每一门课组合一次。',
+      '最终是 4 个学生 × 3 门课 = 12 行，这就是笛卡尔积。'
+    ],
+    steps: [
+      'CROSS JOIN 不判断两表值是否相等；它让左表每一行都和右表每一行组合。',
+      'Alice 分别搭配 Math、Chemistry、Physics，生成 3 行。',
+      'Bob 分别搭配 Math、Chemistry、Physics，再生成 3 行。',
+      'Carol 分别搭配 Math、Chemistry、Physics，再生成 3 行。',
+      'David 分别搭配 Math、Chemistry、Physics，再生成 3 行。',
+      '最终结果叫笛卡尔积：行数 = 左表行数 × 右表行数。'
+    ],
+    groups: [
+      [{cells: ['Alice', 'Math']}, {cells: ['Alice', 'Chemistry']}, {cells: ['Alice', 'Physics']}],
+      [{cells: ['Bob', 'Math']}, {cells: ['Bob', 'Chemistry']}, {cells: ['Bob', 'Physics']}],
+      [{cells: ['Carol', 'Math']}, {cells: ['Carol', 'Chemistry']}, {cells: ['Carol', 'Physics']}],
+      [{cells: ['David', 'Math']}, {cells: ['David', 'Chemistry']}, {cells: ['David', 'Physics']}]
+    ]
+  },
+  natural: {
+    sql: `SELECT *
+FROM student
+NATURAL JOIN enrollment;`,
+    left: {title: '左表 student（同名列 student_id）', headers: ['student_id', 'student_name'], rows: STUDENT_ROWS},
+    right: {title: '右表 enrollment（同名列 student_id）', headers: ['student_id', 'course_code'], rows: ENROLLMENT_ROWS},
+    resultHeaders: ['student_id', 'student_name', 'course_code'],
+    active: [null, {left: 1, right: 1}, {left: 3, right: 3}, {excludeLeft: [2, 4], excludeRight: [5]}, null],
+    pill: [
+      '准备：NATURAL JOIN 自动找两张表里同名的列，这里是 student_id。',
+      'student_id = 1 的 Alice 和 Math 自动对上。',
+      'student_id = 3 的 Carol 和 Chemistry 自动对上。',
+      'Bob、David、Physics 没有同值同名列，因此不进入结果。',
+      '注意：同名不代表同义；如果两张表有同名但含义不同的列，NATURAL JOIN 可能连错。'
+    ],
+    steps: [
+      'NATURAL JOIN 不写 ON；数据库自动按两张表同名的列连接。本例同名列是 student_id。',
+      'student_id = 1 的 Alice 自动匹配右表 Math。',
+      'student_id = 3 的 Carol 自动匹配右表 Chemistry。',
+      '未匹配的左表行和右表行都不保留，结果类似按同名列做内连接。',
+      '边界提醒：同名不等于同义；真实项目更建议显式写 ON 或 USING，避免误连。'
+    ],
+    groups: [
+      [{cells: ['1', 'Alice', 'Math'], matched: true, left: 1, right: 1}],
+      [{cells: ['3', 'Carol', 'Chemistry'], matched: true, left: 3, right: 3}]
+    ]
+  },
+  self: {
+    sql: `SELECT e.student_name AS employee_name,
+       m.student_name AS mentor_name
+FROM student AS e
+LEFT JOIN student AS m
+  ON e.mentor_id = m.student_id;`,
+    left: {title: '同一张表别名 e（学生副本）', headers: ['student_id', 'student_name / mentor_id'], rows: [
+      {id: 1, data: '1', label: 'Alice（导师 2）'},
+      {id: 2, data: '2', label: 'Bob（导师 NULL）'},
+      {id: 3, data: '3', label: 'Carol（导师 1）'},
+      {id: 4, data: '4', label: 'David（导师 2）'}
+    ]},
+    right: {title: '同一张表别名 m（导师副本）', headers: ['student_id', 'mentor_name'], rows: STUDENT_ROWS},
+    resultHeaders: ['employee_name', 'mentor_name'],
+    active: [null, {left: 1, right: 2}, {left: 2}, {left: 3, right: 1}, {left: 4, right: 2}, null],
+    pill: [
+      '准备：SELF JOIN 把同一张表用两个别名看成两张副本。',
+      'Alice 的 mentor_id = 2，找到导师副本里的 Bob。',
+      'Bob 没有导师编号，导师列补 NULL。',
+      'Carol 的 mentor_id = 1，找到导师副本里的 Alice。',
+      'David 的 mentor_id = 2，找到导师副本里的 Bob。',
+      'SELF JOIN 的关键不是两张真表，而是一张表起两个别名后互相对照。'
+    ],
+    steps: [
+      'SELF JOIN 是表和自己连接；本例 student 表拆成 e 学生副本和 m 导师副本。',
+      'e.mentor_id = 2 对应 m.student_id = 2，所以 Alice 的导师是 Bob。',
+      'Bob 的 mentor_id 是 NULL，导师列找不到匹配，补 NULL。',
+      'Carol 的 mentor_id = 1 对应 Alice。',
+      'David 的 mentor_id = 2 对应 Bob。',
+      '记住：自连接常用于上下级、好友推荐、分类层级这类“同一张表里有关系”的场景。'
+    ],
+    groups: [
+      [{cells: ['Alice', 'Bob'], matched: true, left: 1, right: 2}],
+      [{cells: ['Bob', 'NULL'], left: 2}],
+      [{cells: ['Carol', 'Alice'], matched: true, left: 3, right: 1}],
+      [{cells: ['David', 'Bob'], matched: true, left: 4, right: 2}]
+    ]
+  },
+  using: {
+    sql: `SELECT s.student_name, e.course_code
+FROM student AS s
+JOIN enrollment AS e
+USING (student_id);`,
+    left: {title: '左表 student', headers: ['student_id', 'student_name'], rows: STUDENT_ROWS},
+    right: {title: '右表 enrollment', headers: ['student_id', 'course_code'], rows: ENROLLMENT_ROWS},
+    resultHeaders: ['student_id', 'student_name', 'course_code'],
+    active: [null, {left: 1, right: 1}, {left: 3, right: 3}, {excludeLeft: [2, 4], excludeRight: [5]}, null],
+    pill: [
+      '准备：USING 用于两张表同名同名列的简化连接。',
+      'USING (student_id) 等价于 ON s.student_id = e.student_id。',
+      'Carol 和 Chemistry 按同一个 student_id 匹配。',
+      '未匹配行不进入内连接结果。',
+      'USING 会把被连接的同名列只保留一份，避免结果里出现两列重复的 student_id。'
+    ],
+    steps: [
+      '当连接列在两张表里名字完全一样时，可以用 USING (列名) 简化 ON 条件。',
+      'student_id = 1 的 Alice 和 Math 匹配。',
+      'student_id = 3 的 Carol 和 Chemistry 匹配。',
+      'Bob、David、Physics 没有匹配值，不进入这个内连接结果。',
+      'USING 和 NATURAL JOIN 都和同名列有关：USING 明确指定列，NATURAL JOIN 自动选所有同名列。'
+    ],
+    groups: [
+      [{cells: ['1', 'Alice', 'Math'], matched: true, left: 1, right: 1}],
+      [{cells: ['3', 'Carol', 'Chemistry'], matched: true, left: 3, right: 3}]
+    ]
+  },
+  union: {
+    sql: `SELECT student_name AS value_name
+FROM student
+WHERE student_id IN (1, 2, 3)
+UNION
+SELECT student_name
+FROM student
+WHERE student_id IN (2, 3, 4);`,
+    left: {title: '第一条 SELECT 结果', headers: ['顺序', 'value_name'], rows: [
+      {id: 1, data: 'Q1', label: 'Alice'},
+      {id: 2, data: 'Q1', label: 'Bob'},
+      {id: 3, data: 'Q1', label: 'Carol'}
+    ]},
+    right: {title: '第二条 SELECT 结果', headers: ['顺序', 'value_name'], rows: [
+      {id: 1, data: 'Q2', label: 'Bob'},
+      {id: 2, data: 'Q2', label: 'Carol'},
+      {id: 3, data: 'Q2', label: 'David'}
+    ]},
+    resultHeaders: ['value_name', '结果来源'],
+    active: [null, {left: 1}, {left: 2}, {left: 3}, {right: 1}, {right: 2}, {right: 3}],
+    pill: [
+      '准备：UNION 是把两条查询结果上下叠起来，不是左右拼接。',
+      'Alice 来自第一条 SELECT，进入结果。',
+      'Bob 第一次出现，进入结果。',
+      'Carol 第一次出现，进入结果。',
+      'Bob 第二次出现是重复行，UNION 会去掉它。',
+      'Carol 第二次出现也是重复行，UNION 会去掉它。',
+      'David 是第二次 SELECT 带来的新值，进入结果。'
+    ],
+    steps: [
+      'UNION 纵向合并两个结果集：列数和类型要对应，结果不保留重复行。',
+      '第一条 SELECT 带来 Alice。',
+      'Bob 第一次出现，保留。',
+      'Carol 第一次出现，保留。',
+      '第二条 SELECT 里的 Bob 已经出现过，UNION 去重，不再加入。',
+      '第二条 SELECT 里的 Carol 也已经出现过，UNION 去重，不再加入。',
+      'David 是新值，加入结果；最终结果是 Alice、Bob、Carol、David。'
+    ],
+    groups: [
+      [{cells: ['Alice', '第一条 SELECT'], matched: true, left: 1}],
+      [{cells: ['Bob', '第一条 SELECT'], matched: true, left: 2}],
+      [{cells: ['Carol', '第一条 SELECT'], matched: true, left: 3}],
+      [],
+      [],
+      [{cells: ['David', '第二条 SELECT'], matched: true, right: 3}]
+    ]
+  },
+  unionAll: {
+    sql: `SELECT student_name AS value_name
+FROM student
+WHERE student_id IN (1, 2, 3)
+UNION ALL
+SELECT student_name
+FROM student
+WHERE student_id IN (2, 3, 4);`,
+    left: {title: '第一条 SELECT 结果', headers: ['顺序', 'value_name'], rows: [
+      {id: 1, data: 'Q1', label: 'Alice'},
+      {id: 2, data: 'Q1', label: 'Bob'},
+      {id: 3, data: 'Q1', label: 'Carol'}
+    ]},
+    right: {title: '第二条 SELECT 结果', headers: ['顺序', 'value_name'], rows: [
+      {id: 1, data: 'Q2', label: 'Bob'},
+      {id: 2, data: 'Q2', label: 'Carol'},
+      {id: 3, data: 'Q2', label: 'David'}
+    ]},
+    resultHeaders: ['value_name', '结果来源'],
+    active: [null, {left: 1}, {left: 2}, {left: 3}, {right: 1}, {right: 2}, {right: 3}],
+    pill: [
+      '准备：UNION ALL 也把两条查询结果上下叠起来，但不去重。',
+      'Alice 来自第一条 SELECT。',
+      'Bob 第一次出现。',
+      'Carol 第一次出现。',
+      'Bob 第二次出现；UNION ALL 保留这个重复行。',
+      'Carol 第二次出现；UNION ALL 也保留这个重复行。',
+      'David 来自第二条 SELECT。'
+    ],
+    steps: [
+      'UNION ALL 纵向合并两个结果集，并且保留重复行。',
+      '第一条 SELECT 带来 Alice。',
+      'Bob 第一次出现。',
+      'Carol 第一次出现。',
+      '第二条 SELECT 的 Bob 是重复行，但 UNION ALL 仍然保留。',
+      '第二条 SELECT 的 Carol 也是重复行，仍然保留。',
+      'David 加入结果；因为不需要排序去重，UNION ALL 通常比 UNION 性能更好。'
+    ],
+    groups: [
+      [{cells: ['Alice', '第一条 SELECT'], matched: true, left: 1}],
+      [{cells: ['Bob', '第一条 SELECT'], matched: true, left: 2}],
+      [{cells: ['Carol', '第一条 SELECT'], matched: true, left: 3}],
+      [{cells: ['Bob', '第二条 SELECT'], duplicate: true, right: 1}],
+      [{cells: ['Carol', '第二条 SELECT'], duplicate: true, right: 2}],
+      [{cells: ['David', '第二条 SELECT'], matched: true, right: 3}]
     ]
   }
 };
@@ -240,37 +475,47 @@ let joinMode = 'left';
 let joinStep = 0;
 let joinTimer = null;
 
+function activeIds(active, side) {
+  if (!active) return [];
+  const value = active[side];
+  return Array.isArray(value) ? value : (value == null ? [] : [value]);
+}
+
+function renderSource(meta, side, active, titleId, headId, tableId) {
+  document.getElementById(titleId).textContent = meta.title;
+  document.getElementById(headId).innerHTML = `<tr>${meta.headers.map(h => `<th>${h}</th>`).join('')}</tr>`;
+  const tbody = document.querySelector(`#${tableId} tbody`);
+  const excluded = side === 'left' ? (active?.excludeLeft || []) : (active?.excludeRight || []);
+  tbody.innerHTML = meta.rows.map(row => {
+    const activeCls = activeIds(active, side).includes(row.id) ? 'source-active' : '';
+    const excludeCls = excluded.includes(row.id) ? 'source-excluded' : '';
+    return `<tr data-id="${row.id}" class="${[activeCls, excludeCls].join(' ').trim()}"><td>${row.data}</td><td>${row.label}</td></tr>`;
+  }).join('');
+}
+
 function renderJoin() {
   const data = JOIN_DATA[joinMode];
   const active = data.active[joinStep] || {};
-  document.getElementById('joinModeSql').textContent = data.modeText;
+  document.getElementById('modeSql').textContent = data.sql;
   document.getElementById('joinBadge').textContent = `步骤 ${joinStep + 1} / ${data.steps.length}`;
   document.getElementById('joinCaption').textContent = data.steps[joinStep];
   document.getElementById('matchPill').textContent = data.pill[joinStep];
 
-  document.querySelectorAll('.sql-clause').forEach(el => {
-    el.classList.toggle('lit', data.clauses[joinStep].includes(el.dataset.clause));
-  });
+  renderSource(data.left, 'left', active, 'leftTitle', 'leftHead', 'leftTable');
+  renderSource(data.right, 'right', active, 'rightTitle', 'rightHead', 'rightTable');
 
-  document.querySelectorAll('#leftTable tbody tr').forEach(tr => {
-    const lid = Number(tr.dataset.l);
-    tr.className = active.l === lid ? 'source-active' : (active.excludeL && active.excludeL.includes(lid) ? 'source-excluded' : '');
-  });
-  document.querySelectorAll('#rightTable tbody tr').forEach(tr => {
-    const rid = Number(tr.dataset.r);
-    tr.className = active.r === rid ? 'source-active' : (active.excludeR === rid ? 'source-excluded' : '');
-  });
-
+  document.getElementById('resultHead').innerHTML = `<tr>${data.resultHeaders.map(h => `<th>${h}</th>`).join('')}</tr>`;
   const tbody = document.querySelector('#joinResult tbody');
   tbody.innerHTML = '';
-  data.rows.slice(0, joinStep + 1).forEach(row => {
+  data.groups.slice(0, joinStep + 1).flat().forEach(row => {
     const tr = document.createElement('tr');
     tr.className = 'row-enter';
-    [row.id, row.name, row.course].forEach(value => {
+    row.cells.forEach(value => {
       const td = document.createElement('td');
       td.textContent = value;
       if (value === 'NULL') td.className = 'null-cell';
       if (row.matched && value !== 'NULL') td.classList.add('matched-cell');
+      if (row.duplicate) td.classList.add('duplicate-cell');
       tr.appendChild(td);
     });
     tbody.appendChild(tr);
@@ -292,13 +537,15 @@ function setJoinMode(mode) {
   stopJoinPlay();
   joinMode = mode;
   joinStep = 0;
-  document.getElementById('modeLeft').classList.toggle('active', mode === 'left');
-  document.getElementById('modeRight').classList.toggle('active', mode === 'right');
+  document.querySelectorAll('#modeTabs button[data-mode]').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.mode === mode);
+  });
   renderJoin();
 }
 
-document.getElementById('modeLeft').onclick = () => setJoinMode('left');
-document.getElementById('modeRight').onclick = () => setJoinMode('right');
+document.querySelectorAll('#modeTabs button[data-mode]').forEach(btn => {
+  btn.onclick = () => setJoinMode(btn.dataset.mode);
+});
 document.getElementById('joinPrev').onclick = () => { stopJoinPlay(); joinStep = Math.max(0, joinStep - 1); renderJoin(); };
 document.getElementById('joinNext').onclick = () => { stopJoinPlay(); joinStep = Math.min(JOIN_DATA[joinMode].steps.length - 1, joinStep + 1); renderJoin(); };
 document.getElementById('joinPlay').onclick = () => {
