@@ -39,6 +39,11 @@ button:hover:not(:disabled) { border-color: var(--primary); color: var(--primary
 .step-caption { min-height: 52px; background: var(--soft); border-radius: 14px; padding: 12px 16px; }
 .source summary, .source-sql summary { cursor: pointer; color: var(--primary); }
 .source p { margin: 8px 0; }
+.source-inline { margin: 8px 0 0; font-size: 13px; }
+.type-card p code, .note code { background: #e8f0fe; padding: 2px 5px; border-radius: 6px; color: #1e3a8a; }
+.type-card { border-top: 1px solid var(--line); padding-top: 18px; margin-top: 18px; }
+.type-card:first-of-type { border-top: 0; margin-top: 0; }
+.comprehensive-code { border-top: 2px solid var(--primary-2); margin-top: 22px; padding-top: 18px; background: #f8fafc; border-radius: 16px; padding-left: 16px; padding-right: 16px; }
 .options { display: grid; gap: 10px; margin: 12px 0; }
 .options button { text-align: left; }
 .options .correct { background: #ecfdf5; border-color: var(--good); color: var(--good); }
@@ -61,42 +66,8 @@ button:hover:not(:disabled) { border-color: var(--primary); color: var(--primary
   <p class="boundary">本章使用第 5–6 章查询和条件；不提前写表连接、子查询或 CTE。</p>
 </header>
 <nav class="nav"><a href="01-data-types.html">1. 数据类型</a><a href="02-ddl.html">2. DDL — 数据库对象定义</a><a href="03-constraints.html">3. 表约束 Constraints</a><a href="04-dml.html">4. DML — 数据操纵语言</a><a href="05-dql-basics.html">5. DQL — 查询基础子句</a><a href="06-operators.html">6. 条件、比较与逻辑运算符</a><a href="07-aggregate.html">7. 聚合函数与分组</a><a href="08-joins.html">8. 表连接与结果合并</a><a href="09-subqueries.html">9. 子查询概念与写法</a><a href="10-numeric-functions.html">10. 数值函数</a><a href="11-string-functions.html">11. 字符串函数</a><a href="12-date-time-functions.html">12. 日期与时间函数</a><a href="13-conversion-null.html">13. 高级函数、类型转换与 NULL 处理</a><a href="14-tcl-dcl.html">14. TCL / DCL — 事务与权限</a><a href="15-other-syntax.html">15. 其他语法元素</a><a href="16-integrated-review.html">综合复习</a></nav>
-<div class="card"><h2>本章节关键字与用途</h2><div class="table-wrap"><table><thead><tr><th>关键字 / 函数</th><th>层级</th><th>用途</th><th>仓库溯源</th></tr></thead><tbody><tr><td><code>COUNT(*)</code></td><td>【实操】</td><td>统计行数，不忽略 NULL</td><td><details class="source"><summary>仓库出处</summary><p>`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）</p><details class="source-sql"><summary>原始溯源 SQL / 知识点摘录</summary><pre><code>SELECT PlaylistId, COUNT(TrackId) AS Nb_Track
-FROM PlaylistTrack
-GROUP BY PlaylistId
-ORDER BY Nb_Track DESC</code></pre><p class="muted">原始摘录可能包含课程后段的综合写法；本章节正式练习只使用本章及前置章节语法。</p></details></details></td></tr><tr><td><code>COUNT(列)</code></td><td>【实操】</td><td>统计该列非 NULL 行数</td><td><details class="source"><summary>仓库出处</summary><p>`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）</p><details class="source-sql"><summary>原始溯源 SQL / 知识点摘录</summary><pre><code>SELECT PlaylistId, COUNT(TrackId) AS Nb_Track
-FROM PlaylistTrack
-GROUP BY PlaylistId
-ORDER BY Nb_Track DESC</code></pre><p class="muted">原始摘录可能包含课程后段的综合写法；本章节正式练习只使用本章及前置章节语法。</p></details></details></td></tr><tr><td><code>SUM(列)</code></td><td>【实操】</td><td>数值列求和</td><td><details class="source"><summary>仓库出处</summary><p>`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）</p><details class="source-sql"><summary>原始溯源 SQL / 知识点摘录</summary><pre><code>SELECT
- m1.country,
- m1.director_name,
- ROUND(SUM(m2.gross),0) AS total_gross
-FROM metadata m1 -- m1 for metadata 1 (alias table 1)
-JOIN metadata m2 -- m2 for metadata 1 (alias table 2)
- ON m1.director_name = m2.director_name
-GROUP BY
- m1.director_name,
- m1.country
-ORDER BY
- m1.country</code></pre><p class="muted">原始摘录可能包含课程后段的综合写法；本章节正式练习只使用本章及前置章节语法。</p></details></details></td></tr><tr><td><code>AVG(列)</code></td><td>【实操】</td><td>数值列平均值</td><td><details class="source"><summary>仓库出处</summary><p>`subquery_practise.sql`（练习脚本，无页码）</p><details class="source-sql"><summary>原始溯源 SQL / 知识点摘录</summary><pre><code>SELECT name, salary
-FROM Employees
-WHERE salary &gt; (SELECT AVG(salary) FROM Employees)</code></pre><p class="muted">原始摘录可能包含课程后段的综合写法；本章节正式练习只使用本章及前置章节语法。</p></details></details></td></tr><tr><td><code>MIN(列)</code></td><td>【课件】</td><td>列内最小值</td><td><details class="source"><summary>仓库出处</summary><p>`S7_practice_db.sql`（练习脚本，无页码）</p><details class="source-sql"><summary>原始溯源 SQL / 知识点摘录</summary><pre><code>INSERT INTO customers_raw VALUES
-(101, &#x27; Li Wei&#x27;, &#x27;li.wei@hit.edu.cn&#x27;, &#x27;Harbin&#x27;, &#x27;+86 138 0000 1111&#x27;, &#x27;05/01/2024&#x27;, 1734686100),
-(102, &#x27;MARIE DUPONT&#x27;, &#x27;marie.dupont@em-lyon.com&#x27;, &#x27;Lyon&#x27;, &#x27;06-12-34-56-78&#x27;, &#x27;17/02/2024&#x27;, 1730572800),
-(103, &#x27;zhang min&#x27;, &#x27;Zhang.Min@Example.com&#x27;, &#x27;harbin &#x27;, &#x27;13900002222&#x27;, &#x27;29/02/2024&#x27;, 1735596300),
-(104, &#x27;Tom Baker&#x27;, &#x27;tom.baker@example.com&#x27;, NULL, NULL, &#x27;11/03/2024&#x27;, NULL),
-(105, &#x27;Anna Schmidt&#x27;, &#x27;anna.schmidt@example.de&#x27;, &#x27;N/A&#x27;, &#x27;+49 30 1234567&#x27;, &#x27;02/04/2024&#x27;, 1720944000),
-(106, &#x27;Marie Dupont&#x27;, &#x27;MARIE.DUPONT@em-lyon.com &#x27;, &#x27;Lyon&#x27;, &#x27;0612345678&#x27;, &#x27;20/04/2024&#x27;, 1728649800),
-(107, &#x27;Chen Jie&#x27;, &#x27;chen.jie@hit.edu.cn&#x27;, &#x27;&#x27;, &#x27;138-0000-3333&#x27;, &#x27;08/05/2024&#x27;, 1733384700),
-(108, &#x27;Omar Haddad&#x27;, NULL, &#x27;Paris&#x27;, &#x27;+33 6 98 76 54 32&#x27;, &#x27;30/05/2024&#x27;, 1725207600),
-(109, &#x27;zhang min&#x27;, &#x27;zhang.min@example.com&#x27;, &#x27;Harbin&#x27;, &#x27;139 0000 2222&#x27;, &#x27;2024-06-14&#x27;, 1735380000),
-(110, &#x27;Sofia Rossi&#x27;, &#x27;sofia.rossi@example.it&#x27;, &#x27;Milan&#x27;, &#x27;N/A&#x27;, &#x27;01/07/2024&#x27;, 1724076600),
-(111, &#x27;Li Wei&#x27;, &#x27;li.wei@hit.edu.cn&#x27;, &#x27;Harbin&#x27;, &#x27;+86 138 0000 1111&#x27;, &#x27;05/01/2024&#x27;, 1717413060),
-(112, &#x27;Lucas Martin&#x27;, &#x27;lucas.martin@example.fr&#x27;, &#x27;NULL&#x27;, &#x27;0700000000&#x27;, &#x27;13/07/2024&#x27;, 1735687800)</code></pre><p class="muted">原始摘录可能包含课程后段的综合写法；本章节正式练习只使用本章及前置章节语法。</p></details></details></td></tr><tr><td><code>MAX(列)</code></td><td>【实操】</td><td>列内最大值</td><td><details class="source"><summary>仓库出处</summary><p>`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）</p><details class="source-sql"><summary>原始溯源 SQL / 知识点摘录</summary><pre><code>SELECT MAX(rating) AS Max_Rating
- FROM ratings
- WHERE movieId = 160</code></pre><p class="muted">原始摘录可能包含课程后段的综合写法；本章节正式练习只使用本章及前置章节语法。</p></details></details></td></tr><tr><td><code>ROUND(数值, 位数)</code></td><td>【实操】</td><td>四舍五入到指定小数位</td><td><details class="source"><summary>仓库出处</summary><p>`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）</p><details class="source-sql"><summary>原始溯源 SQL / 知识点摘录</summary><pre><code>/*The last question: Show the country of origin for each Director and their Gross earnings rounded to 0
-used to answer this question, even without needing to use a SELF JOIN - for example by grouping the data */
-USE movies</code></pre><p class="muted">原始摘录可能包含课程后段的综合写法；本章节正式练习只使用本章及前置章节语法。</p></details></details></td></tr><tr><td><code>MOD(a,b)</code></td><td>【课件】</td><td>取模，同 `a % b`</td><td></td></tr></tbody></table></div></div>
+<div class="card"><h2>本章节关键字与用途</h2><div class="table-wrap"><table><thead><tr><th>关键字 / 函数</th><th>层级</th><th>用途</th><th>仓库溯源</th></tr></thead><tbody><tr><td><code>COUNT(*)</code></td><td>【实操】</td><td>统计行数，不忽略 NULL</td><td><details class="source source-inline"><summary>仓库出处</summary><p>`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）</p></details></td></tr><tr><td><code>COUNT(列)</code></td><td>【实操】</td><td>统计该列非 NULL 行数</td><td><details class="source source-inline"><summary>仓库出处</summary><p>`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）</p></details></td></tr><tr><td><code>SUM(列)</code></td><td>【实操】</td><td>数值列求和</td><td><details class="source source-inline"><summary>仓库出处</summary><p>`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）</p></details></td></tr><tr><td><code>AVG(列)</code></td><td>【实操】</td><td>数值列平均值</td><td><details class="source source-inline"><summary>仓库出处</summary><p>`subquery_practise.sql`（练习脚本，无页码）</p></details></td></tr><tr><td><code>MIN(列)</code></td><td>【课件】</td><td>列内最小值</td><td><details class="source source-inline"><summary>仓库出处</summary><p>`S7_practice_db.sql`（练习脚本，无页码）</p></details></td></tr><tr><td><code>MAX(列)</code></td><td>【实操】</td><td>列内最大值</td><td><details class="source source-inline"><summary>仓库出处</summary><p>`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）</p></details></td></tr><tr><td><code>ROUND(数值, 位数)</code></td><td>【实操】</td><td>四舍五入到指定小数位</td><td><details class="source source-inline"><summary>仓库出处</summary><p>`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）</p></details></td></tr><tr><td><code>MOD(a,b)</code></td><td>【课件】</td><td>取模，同 `a % b`</td><td></td></tr></tbody></table></div></div>
+
 <div class="card"><h2>受控示例</h2><section class="example"><h3>分组聚合与 HAVING（补充示例）</h3><pre><code>SELECT birth_year,
        COUNT(*)        AS student_count,
        AVG(score)      AS avg_score,

@@ -39,6 +39,11 @@ button:hover:not(:disabled) { border-color: var(--primary); color: var(--primary
 .step-caption { min-height: 52px; background: var(--soft); border-radius: 14px; padding: 12px 16px; }
 .source summary, .source-sql summary { cursor: pointer; color: var(--primary); }
 .source p { margin: 8px 0; }
+.source-inline { margin: 8px 0 0; font-size: 13px; }
+.type-card p code, .note code { background: #e8f0fe; padding: 2px 5px; border-radius: 6px; color: #1e3a8a; }
+.type-card { border-top: 1px solid var(--line); padding-top: 18px; margin-top: 18px; }
+.type-card:first-of-type { border-top: 0; margin-top: 0; }
+.comprehensive-code { border-top: 2px solid var(--primary-2); margin-top: 22px; padding-top: 18px; background: #f8fafc; border-radius: 16px; padding-left: 16px; padding-right: 16px; }
 .options { display: grid; gap: 10px; margin: 12px 0; }
 .options button { text-align: left; }
 .options .correct { background: #ecfdf5; border-color: var(--good); color: var(--good); }
@@ -61,74 +66,8 @@ button:hover:not(:disabled) { border-color: var(--primary); color: var(--primary
   <p class="boundary">本章使用第 5 章查询骨架；不提前写 JOIN、UNION、聚合函数或子查询。</p>
 </header>
 <nav class="nav"><a href="01-data-types.html">1. 数据类型</a><a href="02-ddl.html">2. DDL — 数据库对象定义</a><a href="03-constraints.html">3. 表约束 Constraints</a><a href="04-dml.html">4. DML — 数据操纵语言</a><a href="05-dql-basics.html">5. DQL — 查询基础子句</a><a href="06-operators.html">6. 条件、比较与逻辑运算符</a><a href="07-aggregate.html">7. 聚合函数与分组</a><a href="08-joins.html">8. 表连接与结果合并</a><a href="09-subqueries.html">9. 子查询概念与写法</a><a href="10-numeric-functions.html">10. 数值函数</a><a href="11-string-functions.html">11. 字符串函数</a><a href="12-date-time-functions.html">12. 日期与时间函数</a><a href="13-conversion-null.html">13. 高级函数、类型转换与 NULL 处理</a><a href="14-tcl-dcl.html">14. TCL / DCL — 事务与权限</a><a href="15-other-syntax.html">15. 其他语法元素</a><a href="16-integrated-review.html">综合复习</a></nav>
-<div class="card"><h2>本章节关键字与用途</h2><div class="table-wrap"><table><thead><tr><th>关键字 / 函数</th><th>层级</th><th>用途</th><th>仓库溯源</th></tr></thead><tbody><tr><td><code>=</code></td><td>【实操】</td><td>等于</td><td><details class="source"><summary>仓库出处</summary><p>`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）</p><details class="source-sql"><summary>原始溯源 SQL / 知识点摘录</summary><pre><code>SELECT PlaylistId, COUNT(TrackId) AS Nb_Track
-FROM PlaylistTrack
-GROUP BY PlaylistId
-ORDER BY Nb_Track DESC</code></pre><p class="muted">原始摘录可能包含课程后段的综合写法；本章节正式练习只使用本章及前置章节语法。</p></details></details></td></tr><tr><td><code>&lt;&gt; / !=</code></td><td>【实操】</td><td>不等于</td><td><details class="source"><summary>仓库出处</summary><p>`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）</p><details class="source-sql"><summary>原始溯源 SQL / 知识点摘录</summary><pre><code>SELECT PlaylistId, COUNT(TrackId) AS Nb_Track
-FROM PlaylistTrack
-GROUP BY PlaylistId
-ORDER BY Nb_Track DESC</code></pre><p class="muted">原始摘录可能包含课程后段的综合写法；本章节正式练习只使用本章及前置章节语法。</p></details></details></td></tr><tr><td><code>&gt; &lt; &gt;= &lt;=</code></td><td>【课件】</td><td>大于 / 小于 / 大于等于 / 小于等于</td><td><details class="source"><summary>仓库出处</summary><p>`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）</p><details class="source-sql"><summary>原始溯源 SQL / 知识点摘录</summary><pre><code>SELECT PlaylistId, COUNT(TrackId) AS Nb_Track
-FROM PlaylistTrack
-GROUP BY PlaylistId
-ORDER BY Nb_Track DESC</code></pre><p class="muted">原始摘录可能包含课程后段的综合写法；本章节正式练习只使用本章及前置章节语法。</p></details></details></td></tr><tr><td><code>AND</code></td><td>【实操】</td><td>逻辑与：两个条件同时成立</td><td><details class="source"><summary>仓库出处</summary><p>`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）</p><details class="source-sql"><summary>原始溯源 SQL / 知识点摘录</summary><pre><code>SELECT PlaylistId, COUNT(TrackId) AS Nb_Tracks
-FROM PlaylistTrack
-GROUP BY PlaylistId
-HAVING PlaylistId %2 != 0 AND Nb_Tracks &lt; 50
-ORDER BY Nb_Tracks DESC</code></pre><p class="muted">原始摘录可能包含课程后段的综合写法；本章节正式练习只使用本章及前置章节语法。</p></details></details></td></tr><tr><td><code>OR</code></td><td>【课件】</td><td>逻辑或：任一条件成立</td><td><details class="source"><summary>仓库出处</summary><p>`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）</p><details class="source-sql"><summary>原始溯源 SQL / 知识点摘录</summary><pre><code>SELECT PlaylistId, COUNT(TrackId) AS Nb_Track
-FROM PlaylistTrack
-GROUP BY PlaylistId
-ORDER BY Nb_Track DESC</code></pre><p class="muted">原始摘录可能包含课程后段的综合写法；本章节正式练习只使用本章及前置章节语法。</p></details></details></td></tr><tr><td><code>NOT</code></td><td>【课件】</td><td>逻辑非：取反</td><td><details class="source"><summary>仓库出处</summary><p>`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）</p><details class="source-sql"><summary>原始溯源 SQL / 知识点摘录</summary><pre><code>/*Again here, your query first performs a JOIN to form a table
-then retrieves the data you have asked for in the SELECT clause
-Did you notice that you can shortern the query by using aliases?*/
-SELECT * FROM Playlist</code></pre><p class="muted">原始摘录可能包含课程后段的综合写法；本章节正式练习只使用本章及前置章节语法。</p></details></details></td></tr><tr><td><code>IN</code></td><td>【实操】</td><td>匹配列表中任一值</td><td><details class="source"><summary>仓库出处</summary><p>`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）</p><details class="source-sql"><summary>原始溯源 SQL / 知识点摘录</summary><pre><code>SELECT *
-FROM Chinook.PlaylistTrack</code></pre><p class="muted">原始摘录可能包含课程后段的综合写法；本章节正式练习只使用本章及前置章节语法。</p></details></details></td></tr><tr><td><code>NOT IN</code></td><td>【课件】</td><td>不匹配列表中任一值</td><td><details class="source"><summary>仓库出处</summary><p>`Advanced-Data Manipulation 1.pdf`，第 13 页（完整知识点块）</p></details></td></tr><tr><td><code>BETWEEN ... AND ...</code></td><td>【课件】</td><td>取值落在某闭区间内</td><td></td></tr><tr><td><code>LIKE</code></td><td>【课件】</td><td>模式匹配：`%` 匹配零到多字符，`_` 匹配单字符</td><td><details class="source"><summary>仓库出处</summary><p>`DDL.pdf`，第 12 页（完整知识点块）</p></details></td></tr><tr><td><code>IS NULL</code></td><td>【实操】</td><td>判断列值为 NULL</td><td><details class="source"><summary>仓库出处</summary><p>`Data Query Language with SQL.pdf`，第 24 页（完整知识点块）</p></details></td></tr><tr><td><code>IS NOT NULL</code></td><td>【课件】</td><td>判断列值非 NULL</td><td><details class="source"><summary>仓库出处</summary><p>`1. Class excercise nested queries (Q&amp;A).docx`（练习题文档：参考答案汇总 / 建表脚本）</p><details class="source-sql"><summary>原始溯源 SQL / 知识点摘录</summary><pre><code>Part 1:
--- Q1 Solution
-SELECT student_code, full_name, enrollment_date
-FROM Students
-WHERE enrollment_date &gt; (SELECT MIN(enrollment_date) FROM Students);
--- Q2 Solution
-SELECT course_code, course_name
-FROM Courses
-WHERE course_id IN (SELECT DISTINCT course_id FROM Course_Assignments);
--- Q3 Solution
-SELECT
-full_name,
-enrollment_date,
-(SELECT AVG(enrollment_date) FROM Students) as avg_enrollment_date
-FROM Students;
--- Q4 Solution
-SELECT DISTINCT s.full_name, ca.attendance_rate
-FROM Students s, Course_Assignments ca
-WHERE s.student_id = ca.student_id
-AND ca.attendance_rate &gt; (SELECT AVG(attendance_rate) FROM Course_Assignments);
--- Q5 Solution
-SELECT employee_code, full_name
-FROM Instructors
-WHERE instructor_id NOT IN (SELECT DISTINCT instructor_id FROM Course_Assignments WHERE instructor_id IS NOT NULL);
--- Q6 Solution
-SELECT student_code, full_name
-FROM Students s
-WHERE EXISTS (
-SELECT 1
-FROM Course_Assignments ca
-WHERE ca.student_id = s.student_id
-AND ca.final_grade &gt; 85
-);
--- Q7 Solution
-SELECT course_code, course_name, fee_amount
-FROM Courses
-WHERE fee_amount = (SELECT MAX(fee_amount) FROM Courses);
--- Q8 Solution
-SELECT full_name
-FROM Students
-WHERE student_id IN (
-SELECT stude</code></pre><p class="muted">原始摘录可能包含课程后段的综合写法；本章节正式练习只使用本章及前置章节语法。</p></details></details></td></tr><tr><td><code>EXISTS</code></td><td>【实操】</td><td>子查询是否存在返回行（存在性判断）</td><td><details class="source"><summary>仓库出处</summary><p>`S7_practice_db.sql`（练习脚本，无页码）</p><details class="source-sql"><summary>原始溯源 SQL / 知识点摘录</summary><pre><code>DROP DATABASE IF EXISTS s7_practice</code></pre><p class="muted">原始摘录可能包含课程后段的综合写法；本章节正式练习只使用本章及前置章节语法。</p></details></details></td></tr><tr><td><code>ANY</code></td><td>【课件】</td><td>与子查询列表中任一值比较成立即可</td><td><details class="source"><summary>仓库出处</summary><p>`Advanced-Data Manipulation 1.pdf`，第 10 页（完整知识点块）</p></details></td></tr><tr><td><code>SOME</code></td><td>【课件】</td><td>`ANY` 的同义词</td><td><details class="source"><summary>仓库出处</summary><p>`Advanced-Data Manipulation 1.pdf`，第 10 页（完整知识点块）</p></details></td></tr><tr><td><code>ALL</code></td><td>【课件】</td><td>与子查询列表中所有值比较都成立</td><td><details class="source"><summary>仓库出处</summary><p>`S7_practice_db.sql`（练习脚本，无页码）</p><details class="source-sql"><summary>原始溯源 SQL / 知识点摘录</summary><pre><code>SELECT &#x27;customers_raw&#x27; AS table_name, COUNT(*) AS nb_rows FROM customers_raw
-UNION ALL SELECT &#x27;orders&#x27;, COUNT(*) FROM orders
-UNION ALL SELECT &#x27;employees&#x27;, COUNT(*) FROM employees
-UNION ALL SELECT &#x27;products_raw&#x27;, COUNT(*) FROM products_raw</code></pre><p class="muted">原始摘录可能包含课程后段的综合写法；本章节正式练习只使用本章及前置章节语法。</p></details></details></td></tr><tr><td><code>+ - * /</code></td><td>【课件】</td><td>算术加、减、乘、除</td><td><details class="source"><summary>仓库出处</summary><p>`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）</p><details class="source-sql"><summary>原始溯源 SQL / 知识点摘录</summary><pre><code>SELECT PlaylistId, COUNT(TrackId) AS Nb_Track
-FROM PlaylistTrack
-GROUP BY PlaylistId
-ORDER BY Nb_Track DESC</code></pre><p class="muted">原始摘录可能包含课程后段的综合写法；本章节正式练习只使用本章及前置章节语法。</p></details></details></td></tr><tr><td><code>DIV</code></td><td>【课件】</td><td>整数除法</td><td><details class="source"><summary>仓库出处</summary><p>`Advanced-Data Manipulation 1.pdf`，第 5 页（完整知识点块）</p></details></td></tr><tr><td><code>MOD / %</code></td><td>【实操】</td><td>取模（求余数）；脚本用 `%` 判断奇偶</td><td><details class="source"><summary>仓库出处</summary><p>`Advanced-Data Manipulation 1.pdf`，第 5 页（完整知识点块）</p></details></td></tr></tbody></table></div></div>
+<div class="card"><h2>本章节关键字与用途</h2><div class="table-wrap"><table><thead><tr><th>关键字 / 函数</th><th>层级</th><th>用途</th><th>仓库溯源</th></tr></thead><tbody><tr><td><code>=</code></td><td>【实操】</td><td>等于</td><td><details class="source source-inline"><summary>仓库出处</summary><p>`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）</p></details></td></tr><tr><td><code>&lt;&gt; / !=</code></td><td>【实操】</td><td>不等于</td><td><details class="source source-inline"><summary>仓库出处</summary><p>`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）</p></details></td></tr><tr><td><code>&gt; &lt; &gt;= &lt;=</code></td><td>【课件】</td><td>大于 / 小于 / 大于等于 / 小于等于</td><td><details class="source source-inline"><summary>仓库出处</summary><p>`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）</p></details></td></tr><tr><td><code>AND</code></td><td>【实操】</td><td>逻辑与：两个条件同时成立</td><td><details class="source source-inline"><summary>仓库出处</summary><p>`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）</p></details></td></tr><tr><td><code>OR</code></td><td>【课件】</td><td>逻辑或：任一条件成立</td><td><details class="source source-inline"><summary>仓库出处</summary><p>`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）</p></details></td></tr><tr><td><code>NOT</code></td><td>【课件】</td><td>逻辑非：取反</td><td><details class="source source-inline"><summary>仓库出处</summary><p>`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）</p></details></td></tr><tr><td><code>IN</code></td><td>【实操】</td><td>匹配列表中任一值</td><td><details class="source source-inline"><summary>仓库出处</summary><p>`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）</p></details></td></tr><tr><td><code>NOT IN</code></td><td>【课件】</td><td>不匹配列表中任一值</td><td><details class="source source-inline"><summary>仓库出处</summary><p>`Advanced-Data Manipulation 1.pdf`，第 13 页（完整知识点块）</p></details></td></tr><tr><td><code>BETWEEN ... AND ...</code></td><td>【课件】</td><td>取值落在某闭区间内</td><td></td></tr><tr><td><code>LIKE</code></td><td>【课件】</td><td>模式匹配：`%` 匹配零到多字符，`_` 匹配单字符</td><td><details class="source source-inline"><summary>仓库出处</summary><p>`DDL.pdf`，第 12 页（完整知识点块）</p></details></td></tr><tr><td><code>IS NULL</code></td><td>【实操】</td><td>判断列值为 NULL</td><td><details class="source source-inline"><summary>仓库出处</summary><p>`Data Query Language with SQL.pdf`，第 24 页（完整知识点块）</p></details></td></tr><tr><td><code>IS NOT NULL</code></td><td>【课件】</td><td>判断列值非 NULL</td><td><details class="source source-inline"><summary>仓库出处</summary><p>`1. Class excercise nested queries (Q&amp;A).docx`（练习题文档：参考答案汇总 / 建表脚本）</p></details></td></tr><tr><td><code>EXISTS</code></td><td>【实操】</td><td>子查询是否存在返回行（存在性判断）</td><td><details class="source source-inline"><summary>仓库出处</summary><p>`S7_practice_db.sql`（练习脚本，无页码）</p></details></td></tr><tr><td><code>ANY</code></td><td>【课件】</td><td>与子查询列表中任一值比较成立即可</td><td><details class="source source-inline"><summary>仓库出处</summary><p>`Advanced-Data Manipulation 1.pdf`，第 10 页（完整知识点块）</p></details></td></tr><tr><td><code>SOME</code></td><td>【课件】</td><td>`ANY` 的同义词</td><td><details class="source source-inline"><summary>仓库出处</summary><p>`Advanced-Data Manipulation 1.pdf`，第 10 页（完整知识点块）</p></details></td></tr><tr><td><code>ALL</code></td><td>【课件】</td><td>与子查询列表中所有值比较都成立</td><td><details class="source source-inline"><summary>仓库出处</summary><p>`S7_practice_db.sql`（练习脚本，无页码）</p></details></td></tr><tr><td><code>+ - * /</code></td><td>【课件】</td><td>算术加、减、乘、除</td><td><details class="source source-inline"><summary>仓库出处</summary><p>`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）</p></details></td></tr><tr><td><code>DIV</code></td><td>【课件】</td><td>整数除法</td><td><details class="source source-inline"><summary>仓库出处</summary><p>`Advanced-Data Manipulation 1.pdf`，第 5 页（完整知识点块）</p></details></td></tr><tr><td><code>MOD / %</code></td><td>【实操】</td><td>取模（求余数）；脚本用 `%` 判断奇偶</td><td><details class="source source-inline"><summary>仓库出处</summary><p>`Advanced-Data Manipulation 1.pdf`，第 5 页（完整知识点块）</p></details></td></tr></tbody></table></div></div>
+
 <div class="card"><h2>受控示例</h2><section class="example"><h3>比较、逻辑和范围条件（补充示例）</h3><pre><code>SELECT student_name, birth_year, score
 FROM student
 WHERE graduation_year = 2026
