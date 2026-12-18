@@ -1,0 +1,628 @@
+\documentclass[11pt,a4paper]{ctexart}
+\usepackage[margin=1.8cm]{geometry}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{listings}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usetikzlibrary{positioning,arrows.meta,shapes.geometric}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue}
+
+\definecolor{codegray}{gray}{0.96}
+\definecolor{jupyterline}{RGB}{226,232,240}
+\definecolor{jupyterbg}{RGB}{248,250,252}
+\definecolor{primary}{RGB}{30,58,138}
+\definecolor{good}{RGB}{21,101,52}
+
+\lstset{
+  basicstyle=\ttfamily\small,
+  breaklines=true,
+  showstringspaces=false,
+  columns=fullflexible,
+  keepspaces=true,
+  backgroundcolor=\color{codegray},
+  frame=none
+}
+\setlist{itemsep=0.5em,parsep=0.15em,leftmargin=2em}
+\linespread{1.38}
+\pgfplotsset{compat=1.18}
+
+\title{MySQL 综合演示 SQL 逐行直译与结果可视化}
+\author{Databases \& SQL 课程讲义}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+本讲义对应仓库中的 \texttt{all-keywords-demo.sql}。翻译规则是：保持 SQL 关键字和子句的原始顺序，先给英文关键字，再给中文对应说法，不把 SQL 语序改成中文写作语序。第二部分用 Jupyter 结果页风格展示库表关系、样例数据和代表性查询输出；这里只显示结果，不显示绘图代码。第三部分是逐行对照。
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+\section{项目主线与库表关系}
+整个脚本围绕“学生选课与成绩管理”展开：先建专业、学生、课程、选课、账户和日志表，再插入样例数据，然后依次演示 DML、DQL、聚合、连接、子查询、函数、事务和权限。
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[font=\small,node distance=2.2cm and 2.4cm,every node/.style={draw,rounded corners,align=center,fill=white}]
+\node (dept) {department\\department\_id PK\\budget, established\_year};
+\node[right=of dept] (student) {student\\student\_id PK\\department\_id, mentor\_id\\score, gpa, tuition};
+\node[right=of student] (enroll) {enrollment\\enrollment\_id PK\\student\_id, course\_code\\score};
+\node[below=of enroll] (course) {course\\course\_code PK\\course\_name, credits, capacity};
+\draw[-{Stealth}] (student) -- node[above] {属于} (dept);
+\draw[-{Stealth}] (enroll) -- node[above] {选择} (student);
+\draw[-{Stealth}] (enroll) -- node[right] {注册} (course);
+\end{tikzpicture}
+\caption{ER 关系：专业与学生为一对多，学生与课程通过选课表形成多对多。}
+\end{figure}
+
+\section{Jupyter 风格结果快照}
+
+\subsection{写入样例数据后的 department 表}
+\begin{center}
+\colorbox{jupyterbg}{\parbox{0.96\textwidth}{\small
+\textbf{Out[1]:} \texttt{department} 表共 2 行。\\[4pt]
+\begin{tabular}{@{}llll@{}}
+\toprule
+department\_id & department\_name & budget & established\_year \\
+\midrule
+1 & Computer Science & 120000.00 & 2018 \\
+2 & Mathematics & 80000.00 & 2015 \\
+\bottomrule
+\end{tabular}
+}}
+\end{center}
+
+\subsection{学生成绩与城市快照}
+\begin{center}
+\colorbox{jupyterbg}{\parbox{0.96\textwidth}{\small
+\textbf{Out[2]:} 执行更新、删除和存储过程调用后的 \texttt{student} 与 \texttt{enrollment} 摘要。\\[4pt]
+\begin{tabular}{@{}lllrrl@{}}
+\toprule
+sid & name & city & score & mentor & course \\
+\midrule
+1 & Alice Chen & Beijing & 88.50 & NULL & CS101 \\
+1 & Alice Chen & Beijing & 88.50 & NULL & MA101 \\
+2 & Bob Wang & Tianjin & 72.00 & 1 & MA101 \\
+3 & Carol Li & Harbin & 95.20 & 1 & CS101 \\
+4 & David Zhao & Beijing & 58.00 & 2 & NULL \\
+\bottomrule
+\end{tabular}
+}}
+\end{center}
+
+\subsection{分数分布与选课人数}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[ybar,width=11.5cm,height=5.5cm,symbolic x coords={Alice,Bob,Carol,David},xtick=data,ylabel=分数,ymin=0,ymax=100,bar width=18pt,nodes near coords]
+\addplot[fill=primary!70] coordinates {(Alice,88.5) (Bob,72.0) (Carol,95.2) (David,58.0)};
+\end{axis}
+\end{tikzpicture}
+
+{\small 图 2：学生分数结果快照；图形只展示最终结果，不展示绘图代码。}
+\end{center}
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[ybar,width=11.5cm,height=5.5cm,symbolic x coords={CS101,MA101},xtick=data,ylabel=选课人数,ymin=0,ymax=4,bar width=24pt,nodes near coords]
+\addplot[fill=good!65] coordinates {(CS101,2) (MA101,2)};
+\end{axis}
+\end{tikzpicture}
+
+{\small 图 3：删除未评分选课记录后，两门课各有 2 条有效选课记录。}
+\end{center}
+
+\subsection{代表性查询结果}
+\begin{center}
+\colorbox{jupyterbg}{\parbox{0.96\textwidth}{\small
+\textbf{Out[3]:} 基础查询同时要求邮箱非空、分数非空、分数在 60 到 100 之间、奖金大于 0、学号为奇数；结果只剩 Alice。\\[4pt]
+\begin{tabular}{@{}llrrrrrr@{}}
+\toprule
+id & name & score & +10 & -10 & ×2 & /10 & MOD \\
+\midrule
+1 & Alice Chen & 88.50 & 98.50 & 78.50 & 177.00 & 8.85 & 1 \\
+\bottomrule
+\end{tabular}
+}}
+\end{center}
+
+\begin{center}
+\colorbox{jupyterbg}{\parbox{0.96\textwidth}{\small
+\textbf{Out[4]:} 按专业和学号奇偶分组后，只有“计算机专业、奇数学号”这一组人数大于 1。\\[4pt]
+\begin{tabular}{@{}rrrrrrrr@{}}
+\toprule
+dept & students & emails & tuition & avg & min & max & parity \\
+\midrule
+1 & 2 & 2 & 10700.00 & 91.85 & 88.50 & 95.20 & 1 \\
+\bottomrule
+\end{tabular}
+}}
+\end{center}
+
+\newpage
+\section{逐行直译对照表}
+\begin{longtable}{@{}p{0.07\textwidth}p{0.43\textwidth}p{0.44\textwidth}@{}}
+\caption{SQL 行号、原始语句与直译对照；直译保持 SQL 语序。}\\
+\toprule
+行号 & SQL 原始语句 & 直译（不调整语序） \\
+\midrule
+001 & \lstinline§/*§ & 多行注释开始：下面说明脚本目标、阅读顺序、MySQL 差异和运行环境；注释内容不参与执行。 \\
+002 & \lstinline§* 课程全部关键字 / 命令 / 函数综合演示脚本§ & 多行注释（保留原文顺序）：课程全部关键字 / 命令 / 函数综合演示脚本 \\
+003 & \lstinline§* 目标：把 MySQL关键字清单.md 里出现过的语法元素放到一条连续的学生选课成绩项目里。§ & 多行注释（保留原文顺序）：目标：把 MySQL关键字清单.md 里出现过的语法元素放到一条连续的学生选课成绩项目里。 \\
+004 & \lstinline§* 说明：§ & 多行注释（保留原文顺序）：说明： \\
+005 & \lstinline§* 1. 脚本按 DDL → 约束 → 样例数据 → DML → DQL → 连接 → 子查询 → 函数 → 事务/权限 的顺序阅读。§ & 多行注释（保留原文顺序）：1. 脚本按 DDL → 约束 → 样例数据 → DML → DQL → 连接 → 子查询 → 函数 → 事务/权限 的顺序阅读。 \\
+006 & \lstinline§* 2. MySQL 不直接支持 FULL OUTER JOIN、MERGE、LOCK TABLE、EXPLAIN PLAN，脚本中保留课程名称注释，并给出 MySQL 等价写法。§ & 多行注释（保留原文顺序）：2. MySQL 不直接支持 FULL OUTER JOIN、MERGE、LOCK TABLE、EXPLAIN PLAN，脚本中保留课程名称注释，并给出 MySQL 等价写法。 \\
+007 & \lstinline§* 3. 本脚本用于课堂讲解和对照检索；部分函数结果会随运行时间、当前用户和数据库环境变化。§ & 多行注释（保留原文顺序）：3. 本脚本用于课堂讲解和对照检索；部分函数结果会随运行时间、当前用户和数据库环境变化。 \\
+008 & \lstinline§*/§ & 多行注释结束。 \\
+010 & \lstinline§-- ============================================================§ & 分隔线注释：只用于章节视觉分隔，不产生 SQL 执行效果。 \\
+011 & \lstinline§-- 1. 数据库、字符集、排序规则、表结构与索引（DDL）§ & SQL 注释（保留原文顺序）：1. 数据库、字符集、排序规则、表结构与索引（DDL） \\
+012 & \lstinline§-- ============================================================§ & 分隔线注释：只用于章节视觉分隔，不产生 SQL 执行效果。 \\
+014 & \lstinline§DROP DATABASE IF EXISTS school_demo;§ & DROP 删除；DATABASE 数据库；IF EXISTS 如果存在；school\_demo 数据库名；分号结束语句。 \\
+016 & \lstinline§CREATE DATABASE school_demo§ & CREATE 创建；DATABASE 数据库；school\_demo 数据库名。 \\
+017 & \lstinline§CHARACTER SET utf8mb4§ & CHARACTER SET 字符集；utf8mb4 字符集名；这一行指定数据库保存中文所用的编码。 \\
+018 & \lstinline§COLLATE utf8mb4_0900_ai_ci;§ & COLLATE 排序规则；utf8mb4\_0900\_ai\_ci 排序规则名；这一行指定字符串比较和排序规则。 \\
+020 & \lstinline§USE school_demo;§ & USE 使用；school\_demo 数据库名；切换后续语句操作的当前数据库。 \\
+022 & \lstinline§DROP TABLE IF EXISTS enrollment;§ & DROP 删除；TABLE 表；IF EXISTS 如果存在；后面是被删除的表名。 \\
+023 & \lstinline§DROP TABLE IF EXISTS course;§ & DROP 删除；TABLE 表；IF EXISTS 如果存在；后面是被删除的表名。 \\
+024 & \lstinline§DROP TABLE IF EXISTS student;§ & DROP 删除；TABLE 表；IF EXISTS 如果存在；后面是被删除的表名。 \\
+025 & \lstinline§DROP TABLE IF EXISTS department;§ & DROP 删除；TABLE 表；IF EXISTS 如果存在；后面是被删除的表名。 \\
+026 & \lstinline§DROP TABLE IF EXISTS account;§ & DROP 删除；TABLE 表；IF EXISTS 如果存在；后面是被删除的表名。 \\
+027 & \lstinline§DROP TABLE IF EXISTS scratch_log;§ & DROP 删除；TABLE 表；IF EXISTS 如果存在；后面是被删除的表名。 \\
+029 & \lstinline§CREATE TABLE department (§ & CREATE 创建；TABLE 表；后面是表名；左括号开始列定义列表。 \\
+030 & \lstinline§department_id INT PRIMARY KEY,§ & `department\_id` 列名；INT 整数类型；后面的约束按原顺序阅读。 \\
+031 & \lstinline§department_name VARCHAR(60) NOT NULL,§ & `department\_name` 列名；VARCHAR 可变长字符串类型；括号内是长度；后面约束按原顺序阅读。 \\
+032 & \lstinline§budget DECIMAL(10, 2),§ & `budget` 列名；DECIMAL 定点小数类型；括号内是总位数和小数位数。 \\
+033 & \lstinline§established_year YEAR,§ & `established\_year` 列名；YEAR 年份类型。 \\
+034 & \lstinline§note TEXT,§ & `note` 列名；TEXT 长文本类型。 \\
+035 & \lstinline§created_at DATETIME DEFAULT CURRENT_TIMESTAMP§ & `created\_at` 列名；DATETIME 日期时间类型；后面的默认值按原顺序阅读。 \\
+036 & \lstinline§);§ & 右括号结束列定义或函数定义；分号结束语句。 \\
+038 & \lstinline§CREATE TABLE student (§ & CREATE 创建；TABLE 表；后面是表名；左括号开始列定义列表。 \\
+039 & \lstinline§student_id INT AUTO_INCREMENT,§ & `student\_id` 列名；INT 整数类型；后面的约束按原顺序阅读。 \\
+040 & \lstinline§student_name VARCHAR(60) CHARACTER SET utf8mb4 NOT NULL,§ & `student\_name` 列名；VARCHAR 可变长字符串类型；括号内是长度；后面约束按原顺序阅读。 \\
+041 & \lstinline§nickname VARCHAR(30),§ & `nickname` 列名；VARCHAR 可变长字符串类型；括号内是长度；后面约束按原顺序阅读。 \\
+042 & \lstinline§student_code CHAR(10),§ & `student\_code` 列名；CHAR 定长字符串类型；括号内是长度。 \\
+043 & \lstinline§email VARCHAR(80) UNIQUE,§ & `email` 列名；VARCHAR 可变长字符串类型；括号内是长度；后面约束按原顺序阅读。 \\
+044 & \lstinline§gender ENUM('F', 'M', 'O'),§ & `gender` 列名；ENUM 枚举类型；括号内是允许取值列表。 \\
+045 & \lstinline§birth_year YEAR,§ & `birth\_year` 列名；YEAR 年份类型。 \\
+046 & \lstinline§score FLOAT,§ & `score` 列名；FLOAT 单精度浮点数类型。 \\
+047 & \lstinline§gpa DOUBLE,§ & `gpa` 列名；DOUBLE 双精度浮点数类型。 \\
+048 & \lstinline§tuition DECIMAL(10, 2) DEFAULT 0.00,§ & `tuition` 列名；DECIMAL 定点小数类型；括号内是总位数和小数位数。 \\
+049 & \lstinline§city VARCHAR(40),§ & `city` 列名；VARCHAR 可变长字符串类型；括号内是长度；后面约束按原顺序阅读。 \\
+050 & \lstinline§phone VARCHAR(20),§ & `phone` 列名；VARCHAR 可变长字符串类型；括号内是长度；后面约束按原顺序阅读。 \\
+051 & \lstinline§mentor_id INT,§ & `mentor\_id` 列名；INT 整数类型；后面的约束按原顺序阅读。 \\
+052 & \lstinline§bonus DECIMAL(10, 2) DEFAULT 0,§ & `bonus` 列名；DECIMAL 定点小数类型；括号内是总位数和小数位数。 \\
+053 & \lstinline§profile TEXT,§ & `profile` 列名；TEXT 长文本类型。 \\
+054 & \lstinline§profile_photo BLOB,§ & `profile\_photo` 列名；BLOB 二进制大对象类型。 \\
+055 & \lstinline§enrollment_date DATE,§ & `enrollment\_date` 列名；DATE 日期类型。 \\
+056 & \lstinline§class_time TIME,§ & `class\_time` 列名；TIME 时间类型。 \\
+057 & \lstinline§last_login TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,§ & `last\_login` 列名；TIMESTAMP 时间戳类型；DEFAULT 和 ON UPDATE 按原顺序阅读。 \\
+058 & \lstinline§department_id INT,§ & `department\_id` 列名；INT 整数类型；后面的约束按原顺序阅读。 \\
+059 & \lstinline§PRIMARY KEY (student_id),§ & PRIMARY KEY 主键；括号内是组成主键的列；主键用来区分每一行。 \\
+060 & \lstinline§CONSTRAINT fk_student_department§ & CONSTRAINT 约束名；后面给约束起名字；本语句按原始顺序声明约束内容。 \\
+061 & \lstinline§FOREIGN KEY (department_id) REFERENCES department(department_id),§ & FOREIGN KEY 外键；括号内是本表外键列；REFERENCES 引用；后面是被引用表和被引用列。 \\
+062 & \lstinline§CONSTRAINT fk_student_mentor§ & CONSTRAINT 约束名；后面给约束起名字；本语句按原始顺序声明约束内容。 \\
+063 & \lstinline§FOREIGN KEY (mentor_id) REFERENCES student(student_id),§ & FOREIGN KEY 外键；括号内是本表外键列；REFERENCES 引用；后面是被引用表和被引用列。 \\
+064 & \lstinline§CONSTRAINT chk_student_score§ & CONSTRAINT 约束名；后面给约束起名字；本语句按原始顺序声明约束内容。 \\
+065 & \lstinline§CHECK (score IS NULL OR score BETWEEN 0 AND 100),§ & CHECK 检查约束；括号内是保存数据时必须满足的条件。 \\
+066 & \lstinline§CONSTRAINT chk_student_tuition§ & CONSTRAINT 约束名；后面给约束起名字；本语句按原始顺序声明约束内容。 \\
+067 & \lstinline§CHECK (tuition IS NULL OR tuition >= 0)§ & CHECK 检查约束；括号内是保存数据时必须满足的条件。 \\
+068 & \lstinline§);§ & 右括号结束列定义或函数定义；分号结束语句。 \\
+070 & \lstinline§CREATE INDEX idx_student_city ON student(city);§ & CREATE INDEX 创建索引；idx\_student\_city 索引名；ON 在 student 表上；括号内是索引列 city。 \\
+072 & \lstinline§ALTER TABLE student§ & ALTER TABLE 修改表；student 是被修改的表名。 \\
+073 & \lstinline§ADD COLUMN nickname_comment_demo VARCHAR(30) NULL COMMENT '学生昵称演示列';§ & ADD COLUMN 添加列；后面是新列名、类型、NULL 空值允许；COMMENT 给列写注释。 \\
+075 & \lstinline§ALTER TABLE student COMMENT = '学生信息表，包含成绩、联系方式、导师和专业信息';§ & ALTER TABLE 修改表；student 是被修改的表名。 \\
+077 & \lstinline§CREATE TABLE course (§ & CREATE 创建；TABLE 表；后面是表名；左括号开始列定义列表。 \\
+078 & \lstinline§course_code CHAR(10) PRIMARY KEY,§ & `course\_code` 列名；CHAR 定长字符串类型；括号内是长度。 \\
+079 & \lstinline§course_name VARCHAR(80) NOT NULL,§ & `course\_name` 列名；VARCHAR 可变长字符串类型；括号内是长度；后面约束按原顺序阅读。 \\
+080 & \lstinline§credits INT,§ & `credits` 列名；INT 整数类型；后面的约束按原顺序阅读。 \\
+081 & \lstinline§capacity INT§ & `capacity` 列名；INT 整数类型；后面的约束按原顺序阅读。 \\
+082 & \lstinline§);§ & 右括号结束列定义或函数定义；分号结束语句。 \\
+084 & \lstinline§CREATE TABLE enrollment (§ & CREATE 创建；TABLE 表；后面是表名；左括号开始列定义列表。 \\
+085 & \lstinline§enrollment_id INT AUTO_INCREMENT PRIMARY KEY,§ & `enrollment\_id` 列名；INT 整数类型；后面的约束按原顺序阅读。 \\
+086 & \lstinline§student_id INT NOT NULL,§ & `student\_id` 列名；INT 整数类型；后面的约束按原顺序阅读。 \\
+087 & \lstinline§course_code CHAR(10) NOT NULL,§ & `course\_code` 列名；CHAR 定长字符串类型；括号内是长度。 \\
+088 & \lstinline§score DECIMAL(5, 2) DEFAULT 0.00,§ & `score` 列名；DECIMAL 定点小数类型；括号内是总位数和小数位数。 \\
+089 & \lstinline§enrolled_at DATETIME,§ & `enrolled\_at` 列名；DATETIME 日期时间类型；后面的默认值按原顺序阅读。 \\
+090 & \lstinline§FOREIGN KEY (student_id) REFERENCES student(student_id),§ & FOREIGN KEY 外键；括号内是本表外键列；REFERENCES 引用；后面是被引用表和被引用列。 \\
+091 & \lstinline§FOREIGN KEY (course_code) REFERENCES course(course_code),§ & FOREIGN KEY 外键；括号内是本表外键列；REFERENCES 引用；后面是被引用表和被引用列。 \\
+092 & \lstinline§UNIQUE (student_id, course_code)§ & `UNIQUE` 是语句中的标识符或表达式；其余关键字和函数名保留英文，按 SQL 原始顺序阅读。 \\
+093 & \lstinline§);§ & 右括号结束列定义或函数定义；分号结束语句。 \\
+095 & \lstinline§CREATE TABLE account (§ & CREATE 创建；TABLE 表；后面是表名；左括号开始列定义列表。 \\
+096 & \lstinline§account_id INT PRIMARY KEY,§ & `account\_id` 列名；INT 整数类型；后面的约束按原顺序阅读。 \\
+097 & \lstinline§balance DECIMAL(10, 2) NOT NULL CHECK (balance >= 0)§ & `balance` 列名；DECIMAL 定点小数类型；括号内是总位数和小数位数。 \\
+098 & \lstinline§);§ & 右括号结束列定义或函数定义；分号结束语句。 \\
+100 & \lstinline§CREATE TABLE scratch_log (§ & CREATE 创建；TABLE 表；后面是表名；左括号开始列定义列表。 \\
+101 & \lstinline§log_id INT,§ & `log\_id` 列名；INT 整数类型；后面的约束按原顺序阅读。 \\
+102 & \lstinline§message VARCHAR(100)§ & `message` 列名；VARCHAR 可变长字符串类型；括号内是长度；后面约束按原顺序阅读。 \\
+103 & \lstinline§);§ & 右括号结束列定义或函数定义；分号结束语句。 \\
+105 & \lstinline§-- ============================================================§ & 分隔线注释：只用于章节视觉分隔，不产生 SQL 执行效果。 \\
+106 & \lstinline§-- 2. 样例数据（INSERT INTO / VALUES / DEFAULT / NULL 字面量）§ & SQL 注释（保留原文顺序）：2. 样例数据（INSERT INTO / VALUES / DEFAULT / NULL 字面量） \\
+107 & \lstinline§-- ============================================================§ & 分隔线注释：只用于章节视觉分隔，不产生 SQL 执行效果。 \\
+109 & \lstinline§INSERT INTO department (department_id, department_name, budget, established_year, note)§ & INSERT INTO 插入到；后面是表名；括号内是本次插入指定的列名。 \\
+110 & \lstinline§VALUES§ & VALUES 值；后面的括号列表按前面列名的顺序给出每行数据。 \\
+111 & \lstinline§(1, 'Computer Science', 120000.00, 2018, 'Engineering and databases'),§ & 插入行：括号内按列顺序给出值；NULL 表示空值；逗号分隔不同行。 \\
+112 & \lstinline§(2, 'Mathematics', 80000.00, 2015, 'Discrete math and statistics');§ & 插入行：括号内按列顺序给出值；NULL 表示空值；逗号分隔不同行。 \\
+114 & \lstinline§INSERT INTO student (§ & INSERT INTO 插入到；后面是表名；括号内是本次插入指定的列名。 \\
+115 & \lstinline§student_id, student_name, nickname, student_code, email, gender, birth_year,§ & `student\_id` 是语句中的标识符或表达式；其余关键字和函数名保留英文，按 SQL 原始顺序阅读。 \\
+116 & \lstinline§score, gpa, tuition, city, phone, mentor_id, bonus, profile,§ & `score` 是语句中的标识符或表达式；其余关键字和函数名保留英文，按 SQL 原始顺序阅读。 \\
+117 & \lstinline§profile_photo, enrollment_date, class_time, department_id§ & `profile\_photo` 是语句中的标识符或表达式；其余关键字和函数名保留英文，按 SQL 原始顺序阅读。 \\
+118 & \lstinline§)§ & 右括号结束列定义或函数定义；分号结束语句。 \\
+119 & \lstinline§VALUES§ & VALUES 值；后面的括号列表按前面列名的顺序给出每行数据。 \\
+120 & \lstinline§(1, 'Alice Chen', 'Ali', 'S001', 'alice@example.com', 'F', 2004,§ & 插入行：括号内按列顺序给出值；NULL 表示空值；逗号分隔不同行。 \\
+121 & \lstinline§88.5, 3.72, 5200.00, 'Beijing', '138-1234-5678', NULL, 500.00, 'Alice likes databases',§ & SQL 语句续行：按原始顺序与上一行连起来阅读，不把子句重排成中文语序。 \\
+122 & \lstinline§NULL, '2025-03-01', '14:30:00', 1),§ & `NULL` 是语句中的标识符或表达式；其余关键字和函数名保留英文，按 SQL 原始顺序阅读。 \\
+123 & \lstinline§(2, 'Bob Wang', 'Bob', 'S002', NULL, 'M', 2003,§ & 插入行：括号内按列顺序给出值；NULL 表示空值；逗号分隔不同行。 \\
+124 & \lstinline§72.0, 3.10, 4800.00, 'Tianjin', '139-9876-5432', 1, 0, 'Bob likes math',§ & SQL 语句续行：按原始顺序与上一行连起来阅读，不把子句重排成中文语序。 \\
+125 & \lstinline§NULL, '2025-03-02', '10:00:00', 2),§ & `NULL` 是语句中的标识符或表达式；其余关键字和函数名保留英文，按 SQL 原始顺序阅读。 \\
+126 & \lstinline§(3, 'Carol Li', 'Caro', 'S003', 'carol@example.com', 'O', 2005,§ & 插入行：括号内按列顺序给出值；NULL 表示空值；逗号分隔不同行。 \\
+127 & \lstinline§95.2, 3.88, 5500.00, 'Harbin', NULL, 1, 0, 'Carol likes algorithms',§ & SQL 语句续行：按原始顺序与上一行连起来阅读，不把子句重排成中文语序。 \\
+128 & \lstinline§NULL, '2025-03-03', '09:30:00', 1),§ & `NULL` 是语句中的标识符或表达式；其余关键字和函数名保留英文，按 SQL 原始顺序阅读。 \\
+129 & \lstinline§(4, 'David Zhao', 'Dave', 'S004', 'david@example.com', 'M', 2004,§ & 插入行：括号内按列顺序给出值；NULL 表示空值；逗号分隔不同行。 \\
+130 & \lstinline§58.0, 2.50, 4600.00, 'Online', '137-1111-2222', 2, NULL, 'David reviews exercises',§ & SQL 语句续行：按原始顺序与上一行连起来阅读，不把子句重排成中文语序。 \\
+131 & \lstinline§NULL, '2025-03-04', '15:00:00', 2);§ & `NULL` 是语句中的标识符或表达式；其余关键字和函数名保留英文，按 SQL 原始顺序阅读。 \\
+133 & \lstinline§INSERT INTO course (course_code, course_name, credits, capacity)§ & INSERT INTO 插入到；后面是表名；括号内是本次插入指定的列名。 \\
+134 & \lstinline§VALUES§ & VALUES 值；后面的括号列表按前面列名的顺序给出每行数据。 \\
+135 & \lstinline§('CS101', 'Database Systems', 3, 40),§ & 插入行：括号内按列顺序给出值；NULL 表示空值；逗号分隔不同行。 \\
+136 & \lstinline§('MA101', 'Discrete Math', 3, 35);§ & 插入行：括号内按列顺序给出值；NULL 表示空值；逗号分隔不同行。 \\
+138 & \lstinline§INSERT INTO enrollment (student_id, course_code, score, enrolled_at)§ & INSERT INTO 插入到；后面是表名；括号内是本次插入指定的列名。 \\
+139 & \lstinline§VALUES§ & VALUES 值；后面的括号列表按前面列名的顺序给出每行数据。 \\
+140 & \lstinline§(1, 'CS101', 90.00, '2025-03-01 14:30:00'),§ & 插入行：括号内按列顺序给出值；NULL 表示空值；逗号分隔不同行。 \\
+141 & \lstinline§(1, 'MA101', 85.00, '2025-03-01 14:35:00'),§ & 插入行：括号内按列顺序给出值；NULL 表示空值；逗号分隔不同行。 \\
+142 & \lstinline§(2, 'MA101', 78.00, '2025-03-02 10:10:00'),§ & 插入行：括号内按列顺序给出值；NULL 表示空值；逗号分隔不同行。 \\
+143 & \lstinline§(3, 'CS101', 96.00, '2025-03-03 09:40:00'),§ & 插入行：括号内按列顺序给出值；NULL 表示空值；逗号分隔不同行。 \\
+144 & \lstinline§(4, 'CS101', NULL, '2025-03-04 15:10:00');§ & 插入行：括号内按列顺序给出值；NULL 表示空值；逗号分隔不同行。 \\
+146 & \lstinline§INSERT INTO account (account_id, balance)§ & INSERT INTO 插入到；后面是表名；括号内是本次插入指定的列名。 \\
+147 & \lstinline§VALUES (1, 100.00), (2, 100.00);§ & VALUES 值；后面的括号列表按前面列名的顺序给出每行数据。 \\
+149 & \lstinline§INSERT INTO scratch_log (log_id, message)§ & INSERT INTO 插入到；后面是表名；括号内是本次插入指定的列名。 \\
+150 & \lstinline§VALUES (1, 'before truncate');§ & VALUES 值；后面的括号列表按前面列名的顺序给出每行数据。 \\
+152 & \lstinline§-- MERGE 是其他数据库中的 UPSERT 写法；MySQL 用 INSERT ... ON DUPLICATE KEY UPDATE 表达“有则更新、无则插入”。§ & SQL 注释（保留原文顺序）：MERGE 是其他数据库中的 UPSERT 写法；MySQL 用 INSERT ... ON DUPLICATE KEY UPDATE 表达“有则更新、无则插入”。 \\
+153 & \lstinline§INSERT INTO student (student_id, student_name, email, department_id)§ & INSERT INTO 插入到；后面是表名；括号内是本次插入指定的列名。 \\
+154 & \lstinline§VALUES (1, 'Alice Chen', 'alice.chen@example.com', 1)§ & VALUES 值；后面的括号列表按前面列名的顺序给出每行数据。 \\
+155 & \lstinline§ON DUPLICATE KEY UPDATE§ & ON DUPLICATE KEY UPDATE 重复键时更新；这是 MySQL 表达“有则更新、无则插入”的写法。 \\
+156 & \lstinline§student_name = VALUES(student_name),§ & 赋值：左边是要更新的列；等号右边是新值；VALUES(列名) 取本次待插入行中该列的值。 \\
+157 & \lstinline§email = VALUES(email);§ & 赋值：左边是要更新的列；等号右边是新值；VALUES(列名) 取本次待插入行中该列的值。 \\
+159 & \lstinline§-- UPDATE / SET：修改已有行；WHERE 定位要修改的行。§ & SQL 注释（保留原文顺序）：UPDATE / SET：修改已有行；WHERE 定位要修改的行。 \\
+160 & \lstinline§UPDATE student§ & UPDATE 更新；后面是要修改的表名。 \\
+161 & \lstinline§SET tuition = tuition + 100,§ & SET 设置；等号左边是列，右边是修改后的新值；逗号分隔多个列修改。 \\
+162 & \lstinline§city = 'Beijing'§ & `city` 是语句中的标识符或表达式；其余关键字和函数名保留英文，按 SQL 原始顺序阅读。 \\
+163 & \lstinline§WHERE student_id = 4 AND city = 'Online';§ & WHERE 条件；只让满足条件的行被修改、删除或查询出来。 \\
+165 & \lstinline§-- DELETE：删除满足条件的行，不是清空整表。§ & SQL 注释（保留原文顺序）：DELETE：删除满足条件的行，不是清空整表。 \\
+166 & \lstinline§DELETE FROM enrollment§ & DELETE FROM 从表中删除；后面是表名；删除范围由 WHERE 条件决定。 \\
+167 & \lstinline§WHERE score IS NULL;§ & WHERE 条件；只让满足条件的行被修改、删除或查询出来。 \\
+169 & \lstinline§-- TRUNCATE：DDL 清空整表记录；RENAME：重命名表。§ & SQL 注释（保留原文顺序）：TRUNCATE：DDL 清空整表记录；RENAME：重命名表。 \\
+170 & \lstinline§TRUNCATE TABLE scratch_log;§ & TRUNCATE TABLE 清空整表记录；它不是只删满足条件的某些行。 \\
+171 & \lstinline§RENAME TABLE scratch_log TO demo_log;§ & RENAME TABLE 重命名表；TO 把旧表名改为新表名。 \\
+173 & \lstinline§-- ============================================================§ & 分隔线注释：只用于章节视觉分隔，不产生 SQL 执行效果。 \\
+174 & \lstinline§-- 3. 存储过程、锁表、执行计划（课程 DML 周边语法）§ & SQL 注释（保留原文顺序）：3. 存储过程、锁表、执行计划（课程 DML 周边语法） \\
+175 & \lstinline§-- ============================================================§ & 分隔线注释：只用于章节视觉分隔，不产生 SQL 执行效果。 \\
+177 & \lstinline§DROP PROCEDURE IF EXISTS update_student_email;§ & DROP PROCEDURE 删除存储过程；IF EXISTS 如果存在；后面是存储过程名。 \\
+179 & \lstinline§DELIMITER //§ & DELIMITER 分隔符设置；这是 MySQL 客户端命令，不是课程 SQL 关键字；临时把语句结束符改成 //。 \\
+181 & \lstinline§CREATE PROCEDURE update_student_email(IN p_student_id INT, IN p_email VARCHAR(80))§ & CREATE PROCEDURE 创建存储过程；括号内是输入参数；IN 表示输入参数；后面是参数名和类型。 \\
+182 & \lstinline§BEGIN§ & BEGIN 开始；标记存储过程体开始。 \\
+183 & \lstinline§UPDATE student§ & UPDATE 更新；后面是要修改的表名。 \\
+184 & \lstinline§SET email = p_email§ & SET 设置；等号左边是列，右边是修改后的新值；逗号分隔多个列修改。 \\
+185 & \lstinline§WHERE student_id = p_student_id;§ & WHERE 条件；只让满足条件的行被修改、删除或查询出来。 \\
+186 & \lstinline§END //§ & END 结束；标记存储过程体结束；后面的 // 是临时语句结束符。 \\
+188 & \lstinline§DELIMITER ;§ & DELIMITER 分隔符设置；这是 MySQL 客户端命令，不是课程 SQL 关键字；临时把语句结束符改成 //。 \\
+190 & \lstinline§-- CALL：调用存储过程并传入参数。§ & SQL 注释（保留原文顺序）：CALL：调用存储过程并传入参数。 \\
+191 & \lstinline§CALL update_student_email(2, 'bob.wang@example.com');§ & CALL 调用；后面是存储过程名；括号内是传入参数。 \\
+193 & \lstinline§-- 课程材料写作 LOCK TABLE；MySQL 实际语法为 LOCK TABLES。§ & SQL 注释（保留原文顺序）：课程材料写作 LOCK TABLE；MySQL 实际语法为 LOCK TABLES。 \\
+194 & \lstinline§LOCK TABLES student READ;§ & LOCK TABLES 锁定表；student 是表名；READ 表示只读锁。 \\
+195 & \lstinline§UNLOCK TABLES;§ & UNLOCK TABLES 解锁表；释放前面加的表锁。 \\
+197 & \lstinline§-- 课程材料写作 EXPLAIN PLAN；MySQL 中用 EXPLAIN SELECT 展示执行计划。§ & SQL 注释（保留原文顺序）：课程材料写作 EXPLAIN PLAN；MySQL 中用 EXPLAIN SELECT 展示执行计划。 \\
+198 & \lstinline§EXPLAIN SELECT student_name§ & EXPLAIN 展示执行计划；后面跟随 SELECT 查询；MySQL 用 EXPLAIN SELECT 演示课程中的 EXPLAIN PLAN。 \\
+199 & \lstinline§FROM student§ & FROM 从；后面是取数来源表。 \\
+200 & \lstinline§WHERE student_id = 1;§ & WHERE 条件；只让满足条件的行被修改、删除或查询出来。 \\
+202 & \lstinline§-- ============================================================§ & 分隔线注释：只用于章节视觉分隔，不产生 SQL 执行效果。 \\
+203 & \lstinline§-- 4. 基础查询、比较/逻辑运算符、排序和行数限制§ & SQL 注释（保留原文顺序）：4. 基础查询、比较/逻辑运算符、排序和行数限制 \\
+204 & \lstinline§-- ============================================================§ & 分隔线注释：只用于章节视觉分隔，不产生 SQL 执行效果。 \\
+206 & \lstinline§SELECT§ & SELECT 选择；后面是最终结果要出现的列或表达式。 \\
+207 & \lstinline§student_id,§ & `student\_id` 是语句中的标识符或表达式；其余关键字和函数名保留英文，按 SQL 原始顺序阅读。 \\
+208 & \lstinline§student_name AS name,§ & `student\_name` 表达式或列；AS 别名；后面是结果列名。 \\
+209 & \lstinline§email,§ & `email` 是语句中的标识符或表达式；其余关键字和函数名保留英文，按 SQL 原始顺序阅读。 \\
+210 & \lstinline§score,§ & `score` 是语句中的标识符或表达式；其余关键字和函数名保留英文，按 SQL 原始顺序阅读。 \\
+211 & \lstinline§city,§ & `city` 是语句中的标识符或表达式；其余关键字和函数名保留英文，按 SQL 原始顺序阅读。 \\
+212 & \lstinline§score + 10 AS score_plus_10,§ & `score` 表达式或列；AS 别名；后面是结果列名。 \\
+213 & \lstinline§score - 10 AS score_minus_10,§ & `score` 表达式或列；AS 别名；后面是结果列名。 \\
+214 & \lstinline§score * 2 AS score_double,§ & `score` 表达式或列；AS 别名；后面是结果列名。 \\
+215 & \lstinline§score / 10 AS score_tenth,§ & `score` 表达式或列；AS 别名；后面是结果列名。 \\
+216 & \lstinline§10 DIV 3 AS integer_division,§ & SQL 语句续行：按原始顺序与上一行连起来阅读，不把子句重排成中文语序。 \\
+217 & \lstinline§MOD(7, 3) AS remainder_mod,§ & `MOD` 表达式或列；AS 别名；后面是结果列名。 \\
+218 & \lstinline§7 % 3 AS remainder_percent§ & SQL 语句续行：按原始顺序与上一行连起来阅读，不把子句重排成中文语序。 \\
+219 & \lstinline§FROM student§ & FROM 从；后面是取数来源表。 \\
+220 & \lstinline§WHERE§ & WHERE 条件；只让满足条件的行被修改、删除或查询出来。 \\
+221 & \lstinline§(city IN ('Beijing', 'Tianjin', 'Harbin')§ & 插入行：括号内按列顺序给出值；NULL 表示空值；逗号分隔不同行。 \\
+222 & \lstinline§OR score BETWEEN 60 AND 100§ & `OR` 是语句中的标识符或表达式；其余关键字和函数名保留英文，按 SQL 原始顺序阅读。 \\
+223 & \lstinline§OR student_name LIKE 'A%'§ & `OR` 是语句中的标识符或表达式；其余关键字和函数名保留英文，按 SQL 原始顺序阅读。 \\
+224 & \lstinline§OR email IS NOT NULL)§ & `OR` 是语句中的标识符或表达式；其余关键字和函数名保留英文，按 SQL 原始顺序阅读。 \\
+225 & \lstinline§AND student_id NOT IN (99)§ & `AND` 是语句中的标识符或表达式；其余关键字和函数名保留英文，按 SQL 原始顺序阅读。 \\
+226 & \lstinline§AND city <> 'Online'§ & `AND` 是语句中的标识符或表达式；其余关键字和函数名保留英文，按 SQL 原始顺序阅读。 \\
+227 & \lstinline§AND city != 'Online'§ & `AND` 是语句中的标识符或表达式；其余关键字和函数名保留英文，按 SQL 原始顺序阅读。 \\
+228 & \lstinline§AND score IS NOT NULL§ & `AND` 是语句中的标识符或表达式；其余关键字和函数名保留英文，按 SQL 原始顺序阅读。 \\
+229 & \lstinline§AND email IS NOT NULL§ & `AND` 是语句中的标识符或表达式；其余关键字和函数名保留英文，按 SQL 原始顺序阅读。 \\
+230 & \lstinline§AND score >= 60§ & `AND` 是语句中的标识符或表达式；其余关键字和函数名保留英文，按 SQL 原始顺序阅读。 \\
+231 & \lstinline§AND score <= 100§ & `AND` 是语句中的标识符或表达式；其余关键字和函数名保留英文，按 SQL 原始顺序阅读。 \\
+232 & \lstinline§AND bonus > 0§ & `AND` 是语句中的标识符或表达式；其余关键字和函数名保留英文，按 SQL 原始顺序阅读。 \\
+233 & \lstinline§AND tuition < 100000§ & `AND` 是语句中的标识符或表达式；其余关键字和函数名保留英文，按 SQL 原始顺序阅读。 \\
+234 & \lstinline§AND student_id MOD 2 = 1§ & `AND` 是语句中的标识符或表达式；其余关键字和函数名保留英文，按 SQL 原始顺序阅读。 \\
+235 & \lstinline§ORDER BY score DESC, student_name ASC§ & ORDER BY 排序；DESC 降序；ASC 升序；逗号分隔多个排序键。 \\
+236 & \lstinline§LIMIT 10;§ & LIMIT 限制返回行数；后面是最多返回的行数。 \\
+238 & \lstinline§-- DISTINCT：对最终结果行去重。§ & SQL 注释（保留原文顺序）：DISTINCT：对最终结果行去重。 \\
+239 & \lstinline§SELECT DISTINCT city§ & SELECT 选择；后面是最终结果要出现的列或表达式。 \\
+240 & \lstinline§FROM student§ & FROM 从；后面是取数来源表。 \\
+241 & \lstinline§WHERE city IS NOT NULL§ & WHERE 条件；只让满足条件的行被修改、删除或查询出来。 \\
+242 & \lstinline§ORDER BY city ASC§ & ORDER BY 排序；DESC 降序；ASC 升序；逗号分隔多个排序键。 \\
+243 & \lstinline§LIMIT 5;§ & LIMIT 限制返回行数；后面是最多返回的行数。 \\
+245 & \lstinline§-- ============================================================§ & 分隔线注释：只用于章节视觉分隔，不产生 SQL 执行效果。 \\
+246 & \lstinline§-- 5. 聚合、分组和分组后筛选§ & SQL 注释（保留原文顺序）：5. 聚合、分组和分组后筛选 \\
+247 & \lstinline§-- ============================================================§ & 分隔线注释：只用于章节视觉分隔，不产生 SQL 执行效果。 \\
+249 & \lstinline§SELECT§ & SELECT 选择；后面是最终结果要出现的列或表达式。 \\
+250 & \lstinline§department_id,§ & `department\_id` 是语句中的标识符或表达式；其余关键字和函数名保留英文，按 SQL 原始顺序阅读。 \\
+251 & \lstinline§COUNT(*) AS student_count,§ & `COUNT` 表达式或列；AS 别名；后面是结果列名。 \\
+252 & \lstinline§COUNT(email) AS email_count,§ & `COUNT` 表达式或列；AS 别名；后面是结果列名。 \\
+253 & \lstinline§SUM(tuition) AS total_tuition,§ & `SUM` 表达式或列；AS 别名；后面是结果列名。 \\
+254 & \lstinline§ROUND(AVG(score), 2) AS avg_score,§ & `ROUND` 表达式或列；AS 别名；后面是结果列名。 \\
+255 & \lstinline§MIN(score) AS min_score,§ & `MIN` 表达式或列；AS 别名；后面是结果列名。 \\
+256 & \lstinline§MAX(score) AS max_score,§ & `MAX` 表达式或列；AS 别名；后面是结果列名。 \\
+257 & \lstinline§MOD(student_id, 2) AS id_parity_remainder§ & `MOD` 表达式或列；AS 别名；后面是结果列名。 \\
+258 & \lstinline§FROM student§ & FROM 从；后面是取数来源表。 \\
+259 & \lstinline§WHERE score IS NOT NULL§ & WHERE 条件；只让满足条件的行被修改、删除或查询出来。 \\
+260 & \lstinline§GROUP BY department_id, MOD(student_id, 2)§ & GROUP BY 按列分组；分组后每一组在结果中只占一行。 \\
+261 & \lstinline§HAVING COUNT(*) > 1§ & HAVING 分组后筛选；它作用在 GROUP BY 之后的组上。 \\
+262 & \lstinline§ORDER BY avg_score DESC;§ & ORDER BY 排序；DESC 降序；ASC 升序；逗号分隔多个排序键。 \\
+264 & \lstinline§-- ============================================================§ & 分隔线注释：只用于章节视觉分隔，不产生 SQL 执行效果。 \\
+265 & \lstinline§-- 6. 表连接、自连接、纵向合并和 FULL OUTER JOIN 的 MySQL 模拟§ & SQL 注释（保留原文顺序）：6. 表连接、自连接、纵向合并和 FULL OUTER JOIN 的 MySQL 模拟 \\
+266 & \lstinline§-- ============================================================§ & 分隔线注释：只用于章节视觉分隔，不产生 SQL 执行效果。 \\
+268 & \lstinline§-- INNER JOIN + 普通 JOIN + ON：只保留两表满足连接条件的行。§ & SQL 注释（保留原文顺序）：INNER JOIN + 普通 JOIN + ON：只保留两表满足连接条件的行。 \\
+269 & \lstinline§SELECT s.student_name, e.course_code, e.score§ & SELECT 选择；后面是最终结果要出现的列或表达式。 \\
+270 & \lstinline§FROM student AS s§ & FROM 从；后面是取数来源表。 \\
+271 & \lstinline§INNER JOIN enrollment AS e§ & 表连接：把当前表和后面的表按连接条件组合；具体连接类型保留原 SQL 顺序。 \\
+272 & \lstinline§ON s.student_id = e.student_id§ & ON 连接条件；等号左边和右边是两表用来匹配的列。 \\
+273 & \lstinline§JOIN course AS c§ & 表连接：把当前表和后面的表按连接条件组合；具体连接类型保留原 SQL 顺序。 \\
+274 & \lstinline§ON e.course_code = c.course_code;§ & ON 连接条件；等号左边和右边是两表用来匹配的列。 \\
+276 & \lstinline§-- LEFT JOIN：保留左表 student 全部行；右表找不到匹配时补 NULL。§ & SQL 注释（保留原文顺序）：LEFT JOIN：保留左表 student 全部行；右表找不到匹配时补 NULL。 \\
+277 & \lstinline§SELECT s.student_name, e.course_code§ & SELECT 选择；后面是最终结果要出现的列或表达式。 \\
+278 & \lstinline§FROM student AS s§ & FROM 从；后面是取数来源表。 \\
+279 & \lstinline§LEFT JOIN enrollment AS e§ & 表连接：把当前表和后面的表按连接条件组合；具体连接类型保留原 SQL 顺序。 \\
+280 & \lstinline§ON s.student_id = e.student_id;§ & ON 连接条件；等号左边和右边是两表用来匹配的列。 \\
+282 & \lstinline§-- RIGHT JOIN：保留右表 enrollment 全部行；左表找不到匹配时补 NULL。§ & SQL 注释（保留原文顺序）：RIGHT JOIN：保留右表 enrollment 全部行；左表找不到匹配时补 NULL。 \\
+283 & \lstinline§SELECT s.student_name, e.course_code§ & SELECT 选择；后面是最终结果要出现的列或表达式。 \\
+284 & \lstinline§FROM student AS s§ & FROM 从；后面是取数来源表。 \\
+285 & \lstinline§RIGHT JOIN enrollment AS e§ & 表连接：把当前表和后面的表按连接条件组合；具体连接类型保留原 SQL 顺序。 \\
+286 & \lstinline§ON s.student_id = e.student_id;§ & ON 连接条件；等号左边和右边是两表用来匹配的列。 \\
+288 & \lstinline§-- CROSS JOIN：左表每一行和右表每一行组合，不写连接条件。§ & SQL 注释（保留原文顺序）：CROSS JOIN：左表每一行和右表每一行组合，不写连接条件。 \\
+289 & \lstinline§SELECT s.student_name, c.course_name§ & SELECT 选择；后面是最终结果要出现的列或表达式。 \\
+290 & \lstinline§FROM student AS s§ & FROM 从；后面是取数来源表。 \\
+291 & \lstinline§CROSS JOIN course AS c§ & 表连接：把当前表和后面的表按连接条件组合；具体连接类型保留原 SQL 顺序。 \\
+292 & \lstinline§LIMIT 10;§ & LIMIT 限制返回行数；后面是最多返回的行数。 \\
+294 & \lstinline§-- NATURAL JOIN：数据库按同名列 department_id 自动连接。§ & SQL 注释（保留原文顺序）：NATURAL JOIN：数据库按同名列 department\_id 自动连接。 \\
+295 & \lstinline§SELECT student_name, department_name§ & SELECT 选择；后面是最终结果要出现的列或表达式。 \\
+296 & \lstinline§FROM student§ & FROM 从；后面是取数来源表。 \\
+297 & \lstinline§NATURAL JOIN department;§ & 表连接：把当前表和后面的表按连接条件组合；具体连接类型保留原 SQL 顺序。 \\
+299 & \lstinline§-- SELF JOIN：同一张 student 表用 e、m 两个别名看成两张副本，查找学生和导师。§ & SQL 注释（保留原文顺序）：SELF JOIN：同一张 student 表用 e、m 两个别名看成两张副本，查找学生和导师。 \\
+300 & \lstinline§SELECT e.student_name AS student_name,§ & SELECT 选择；后面是最终结果要出现的列或表达式。 \\
+301 & \lstinline§m.student_name AS mentor_name§ & `m` 表达式或列；AS 别名；后面是结果列名。 \\
+302 & \lstinline§FROM student AS e§ & FROM 从；后面是取数来源表。 \\
+303 & \lstinline§LEFT JOIN student AS m§ & 表连接：把当前表和后面的表按连接条件组合；具体连接类型保留原 SQL 顺序。 \\
+304 & \lstinline§ON e.mentor_id = m.student_id;§ & ON 连接条件；等号左边和右边是两表用来匹配的列。 \\
+306 & \lstinline§-- USING：两表同名为 student_id 时，简化 ON s.student_id = e.student_id。§ & SQL 注释（保留原文顺序）：USING：两表同名为 student\_id 时，简化 ON s.student\_id = e.student\_id。 \\
+307 & \lstinline§SELECT s.student_name, e.course_code§ & SELECT 选择；后面是最终结果要出现的列或表达式。 \\
+308 & \lstinline§FROM student AS s§ & FROM 从；后面是取数来源表。 \\
+309 & \lstinline§JOIN enrollment AS e§ & 表连接：把当前表和后面的表按连接条件组合；具体连接类型保留原 SQL 顺序。 \\
+310 & \lstinline§USING (student_id);§ & USING 使用同名列连接；括号内是两表同名、用来匹配的列。 \\
+312 & \lstinline§-- UNION：纵向合并两个 SELECT 结果，并去掉重复行。§ & SQL 注释（保留原文顺序）：UNION：纵向合并两个 SELECT 结果，并去掉重复行。 \\
+313 & \lstinline§SELECT student_name AS item_name FROM student§ & SELECT 选择；后面是最终结果要出现的列或表达式。 \\
+314 & \lstinline§UNION§ & UNION 纵向合并两个查询结果；去掉重复行。 \\
+315 & \lstinline§SELECT course_name FROM course;§ & SELECT 选择；后面是最终结果要出现的列或表达式。 \\
+317 & \lstinline§-- UNION ALL：纵向合并两个 SELECT 结果，保留重复行。§ & SQL 注释（保留原文顺序）：UNION ALL：纵向合并两个 SELECT 结果，保留重复行。 \\
+318 & \lstinline§SELECT student_name AS item_name FROM student§ & SELECT 选择；后面是最终结果要出现的列或表达式。 \\
+319 & \lstinline§UNION ALL§ & UNION ALL 纵向合并两个查询结果；保留重复行。 \\
+320 & \lstinline§SELECT course_name FROM course;§ & SELECT 选择；后面是最终结果要出现的列或表达式。 \\
+322 & \lstinline§-- FULL OUTER JOIN 在 MySQL 中不直接支持；用 LEFT JOIN + UNION + RIGHT JOIN 模拟。§ & SQL 注释（保留原文顺序）：FULL OUTER JOIN 在 MySQL 中不直接支持；用 LEFT JOIN + UNION + RIGHT JOIN 模拟。 \\
+323 & \lstinline§SELECT s.student_name, e.course_code§ & SELECT 选择；后面是最终结果要出现的列或表达式。 \\
+324 & \lstinline§FROM student AS s§ & FROM 从；后面是取数来源表。 \\
+325 & \lstinline§LEFT JOIN enrollment AS e ON s.student_id = e.student_id§ & 表连接：把当前表和后面的表按连接条件组合；具体连接类型保留原 SQL 顺序。 \\
+326 & \lstinline§UNION§ & UNION 纵向合并两个查询结果；去掉重复行。 \\
+327 & \lstinline§SELECT s.student_name, e.course_code§ & SELECT 选择；后面是最终结果要出现的列或表达式。 \\
+328 & \lstinline§FROM student AS s§ & FROM 从；后面是取数来源表。 \\
+329 & \lstinline§RIGHT JOIN enrollment AS e ON s.student_id = e.student_id;§ & 表连接：把当前表和后面的表按连接条件组合；具体连接类型保留原 SQL 顺序。 \\
+331 & \lstinline§-- ============================================================§ & 分隔线注释：只用于章节视觉分隔，不产生 SQL 执行效果。 \\
+332 & \lstinline§-- 7. 子查询：单行、多行、相关、非相关、WHERE 子查询、SELECT 列子查询、EXISTS、CTE§ & SQL 注释（保留原文顺序）：7. 子查询：单行、多行、相关、非相关、WHERE 子查询、SELECT 列子查询、EXISTS、CTE \\
+333 & \lstinline§-- ============================================================§ & 分隔线注释：只用于章节视觉分隔，不产生 SQL 执行效果。 \\
+335 & \lstinline§-- 非相关单行子查询：内层先独立算出全体平均分。§ & SQL 注释（保留原文顺序）：非相关单行子查询：内层先独立算出全体平均分。 \\
+336 & \lstinline§SELECT student_name, score§ & SELECT 选择；后面是最终结果要出现的列或表达式。 \\
+337 & \lstinline§FROM student§ & FROM 从；后面是取数来源表。 \\
+338 & \lstinline§WHERE score > (§ & WHERE 条件；只让满足条件的行被修改、删除或查询出来。 \\
+339 & \lstinline§SELECT AVG(score)§ & SELECT 选择；后面是最终结果要出现的列或表达式。 \\
+340 & \lstinline§FROM student§ & FROM 从；后面是取数来源表。 \\
+341 & \lstinline§);§ & 右括号结束列定义或函数定义；分号结束语句。 \\
+343 & \lstinline§-- 多行子查询：内层返回一组 department_id，外层用 IN 匹配。§ & SQL 注释（保留原文顺序）：多行子查询：内层返回一组 department\_id，外层用 IN 匹配。 \\
+344 & \lstinline§SELECT student_name, department_id§ & SELECT 选择；后面是最终结果要出现的列或表达式。 \\
+345 & \lstinline§FROM student§ & FROM 从；后面是取数来源表。 \\
+346 & \lstinline§WHERE department_id IN (§ & WHERE 条件；只让满足条件的行被修改、删除或查询出来。 \\
+347 & \lstinline§SELECT department_id§ & SELECT 选择；后面是最终结果要出现的列或表达式。 \\
+348 & \lstinline§FROM department§ & FROM 从；后面是取数来源表。 \\
+349 & \lstinline§WHERE budget > 70000§ & WHERE 条件；只让满足条件的行被修改、删除或查询出来。 \\
+350 & \lstinline§);§ & 右括号结束列定义或函数定义；分号结束语句。 \\
+352 & \lstinline§-- 相关子查询：内层引用外层 s1.department_id，对外层每行执行一次。§ & SQL 注释（保留原文顺序）：相关子查询：内层引用外层 s1.department\_id，对外层每行执行一次。 \\
+353 & \lstinline§SELECT s1.student_name, s1.score, s1.department_id§ & SELECT 选择；后面是最终结果要出现的列或表达式。 \\
+354 & \lstinline§FROM student AS s1§ & FROM 从；后面是取数来源表。 \\
+355 & \lstinline§WHERE s1.score > (§ & WHERE 条件；只让满足条件的行被修改、删除或查询出来。 \\
+356 & \lstinline§SELECT AVG(s2.score)§ & SELECT 选择；后面是最终结果要出现的列或表达式。 \\
+357 & \lstinline§FROM student AS s2§ & FROM 从；后面是取数来源表。 \\
+358 & \lstinline§WHERE s2.department_id = s1.department_id§ & WHERE 条件；只让满足条件的行被修改、删除或查询出来。 \\
+359 & \lstinline§);§ & 右括号结束列定义或函数定义；分号结束语句。 \\
+361 & \lstinline§-- WHERE 中的非相关子查询：内层先独立得到最小出生年份。§ & SQL 注释（保留原文顺序）：WHERE 中的非相关子查询：内层先独立得到最小出生年份。 \\
+362 & \lstinline§SELECT student_name, birth_year§ & SELECT 选择；后面是最终结果要出现的列或表达式。 \\
+363 & \lstinline§FROM student§ & FROM 从；后面是取数来源表。 \\
+364 & \lstinline§WHERE birth_year = (§ & WHERE 条件；只让满足条件的行被修改、删除或查询出来。 \\
+365 & \lstinline§SELECT MIN(birth_year)§ & SELECT 选择；后面是最终结果要出现的列或表达式。 \\
+366 & \lstinline§FROM student§ & FROM 从；后面是取数来源表。 \\
+367 & \lstinline§);§ & 右括号结束列定义或函数定义；分号结束语句。 \\
+369 & \lstinline§-- SELECT 列中的子查询：为每个学生带出本专业平均分。§ & SQL 注释（保留原文顺序）：SELECT 列中的子查询：为每个学生带出本专业平均分。 \\
+370 & \lstinline§SELECT s1.student_name, s1.score,§ & SELECT 选择；后面是最终结果要出现的列或表达式。 \\
+371 & \lstinline§(§ & 插入行：括号内按列顺序给出值；NULL 表示空值；逗号分隔不同行。 \\
+372 & \lstinline§SELECT ROUND(AVG(s2.score), 2)§ & SELECT 选择；后面是最终结果要出现的列或表达式。 \\
+373 & \lstinline§FROM student AS s2§ & FROM 从；后面是取数来源表。 \\
+374 & \lstinline§WHERE s2.department_id = s1.department_id§ & WHERE 条件；只让满足条件的行被修改、删除或查询出来。 \\
+375 & \lstinline§) AS department_avg_score§ & SQL 语句续行：按原始顺序与上一行连起来阅读，不把子句重排成中文语序。 \\
+376 & \lstinline§FROM student AS s1;§ & FROM 从；后面是取数来源表。 \\
+378 & \lstinline§-- SELECT 1 配合 EXISTS：只判断是否存在满足条件的行，不关心具体取哪一列。§ & SQL 注释（保留原文顺序）：SELECT 1 配合 EXISTS：只判断是否存在满足条件的行，不关心具体取哪一列。 \\
+379 & \lstinline§SELECT d.department_name§ & SELECT 选择；后面是最终结果要出现的列或表达式。 \\
+380 & \lstinline§FROM department AS d§ & FROM 从；后面是取数来源表。 \\
+381 & \lstinline§WHERE EXISTS (§ & WHERE 条件；只让满足条件的行被修改、删除或查询出来。 \\
+382 & \lstinline§SELECT 1§ & SELECT 选择；后面是最终结果要出现的列或表达式。 \\
+383 & \lstinline§FROM student AS s§ & FROM 从；后面是取数来源表。 \\
+384 & \lstinline§WHERE s.department_id = d.department_id§ & WHERE 条件；只让满足条件的行被修改、删除或查询出来。 \\
+385 & \lstinline§AND s.score > 80§ & `AND` 是语句中的标识符或表达式；其余关键字和函数名保留英文，按 SQL 原始顺序阅读。 \\
+386 & \lstinline§);§ & 右括号结束列定义或函数定义；分号结束语句。 \\
+388 & \lstinline§-- ANY：分数比子查询结果集合中的任意一个专业平均分高即可。§ & SQL 注释（保留原文顺序）：ANY：分数比子查询结果集合中的任意一个专业平均分高即可。 \\
+389 & \lstinline§SELECT student_name, score§ & SELECT 选择；后面是最终结果要出现的列或表达式。 \\
+390 & \lstinline§FROM student§ & FROM 从；后面是取数来源表。 \\
+391 & \lstinline§WHERE score > ANY (§ & WHERE 条件；只让满足条件的行被修改、删除或查询出来。 \\
+392 & \lstinline§SELECT AVG(score)§ & SELECT 选择；后面是最终结果要出现的列或表达式。 \\
+393 & \lstinline§FROM student§ & FROM 从；后面是取数来源表。 \\
+394 & \lstinline§GROUP BY department_id§ & GROUP BY 按列分组；分组后每一组在结果中只占一行。 \\
+395 & \lstinline§);§ & 右括号结束列定义或函数定义；分号结束语句。 \\
+397 & \lstinline§-- SOME：SOME 是 ANY 的同义词。§ & SQL 注释（保留原文顺序）：SOME：SOME 是 ANY 的同义词。 \\
+398 & \lstinline§SELECT student_name, score§ & SELECT 选择；后面是最终结果要出现的列或表达式。 \\
+399 & \lstinline§FROM student§ & FROM 从；后面是取数来源表。 \\
+400 & \lstinline§WHERE score > SOME (§ & WHERE 条件；只让满足条件的行被修改、删除或查询出来。 \\
+401 & \lstinline§SELECT AVG(score)§ & SELECT 选择；后面是最终结果要出现的列或表达式。 \\
+402 & \lstinline§FROM student§ & FROM 从；后面是取数来源表。 \\
+403 & \lstinline§GROUP BY department_id§ & GROUP BY 按列分组；分组后每一组在结果中只占一行。 \\
+404 & \lstinline§);§ & 右括号结束列定义或函数定义；分号结束语句。 \\
+406 & \lstinline§-- ALL：分数必须比子查询结果集合中的每一个专业平均分都高。§ & SQL 注释（保留原文顺序）：ALL：分数必须比子查询结果集合中的每一个专业平均分都高。 \\
+407 & \lstinline§SELECT student_name, score§ & SELECT 选择；后面是最终结果要出现的列或表达式。 \\
+408 & \lstinline§FROM student§ & FROM 从；后面是取数来源表。 \\
+409 & \lstinline§WHERE score > ALL (§ & WHERE 条件；只让满足条件的行被修改、删除或查询出来。 \\
+410 & \lstinline§SELECT AVG(score)§ & SELECT 选择；后面是最终结果要出现的列或表达式。 \\
+411 & \lstinline§FROM student§ & FROM 从；后面是取数来源表。 \\
+412 & \lstinline§GROUP BY department_id§ & GROUP BY 按列分组；分组后每一组在结果中只占一行。 \\
+413 & \lstinline§);§ & 右括号结束列定义或函数定义；分号结束语句。 \\
+415 & \lstinline§-- CTE（WITH 子句）：先把高分学生命名为 high_score，主查询再从这个临时结果集取数。§ & SQL 注释（保留原文顺序）：CTE（WITH 子句）：先把高分学生命名为 high\_score，主查询再从这个临时结果集取数。 \\
+416 & \lstinline§WITH high_score AS (§ & WITH 临时结果集；high\_score 是 CTE 名字；AS 后面定义这个临时结果集。 \\
+417 & \lstinline§SELECT student_id, student_name, score, department_id§ & SELECT 选择；后面是最终结果要出现的列或表达式。 \\
+418 & \lstinline§FROM student§ & FROM 从；后面是取数来源表。 \\
+419 & \lstinline§WHERE score > 80§ & WHERE 条件；只让满足条件的行被修改、删除或查询出来。 \\
+420 & \lstinline§)§ & 右括号结束列定义或函数定义；分号结束语句。 \\
+421 & \lstinline§SELECT student_name, score§ & SELECT 选择；后面是最终结果要出现的列或表达式。 \\
+422 & \lstinline§FROM high_score§ & FROM 从；后面是取数来源表。 \\
+423 & \lstinline§ORDER BY score DESC§ & ORDER BY 排序；DESC 降序；ASC 升序；逗号分隔多个排序键。 \\
+424 & \lstinline§LIMIT 5;§ & LIMIT 限制返回行数；后面是最多返回的行数。 \\
+426 & \lstinline§-- ============================================================§ & 分隔线注释：只用于章节视觉分隔，不产生 SQL 执行效果。 \\
+427 & \lstinline§-- 8. 数值函数、字符串函数、日期时间函数、类型转换和 NULL 处理§ & SQL 注释（保留原文顺序）：8. 数值函数、字符串函数、日期时间函数、类型转换和 NULL 处理 \\
+428 & \lstinline§-- ============================================================§ & 分隔线注释：只用于章节视觉分隔，不产生 SQL 执行效果。 \\
+430 & \lstinline§SELECT§ & SELECT 选择；后面是最终结果要出现的列或表达式。 \\
+431 & \lstinline§-- 数值函数§ & SQL 注释（保留原文顺序）：数值函数 \\
+432 & \lstinline§ABS(score - 60) AS distance_from_pass,§ & `ABS` 表达式或列；AS 别名；后面是结果列名。 \\
+433 & \lstinline§SIGN(score - 60) AS score_sign,§ & `SIGN` 表达式或列；AS 别名；后面是结果列名。 \\
+434 & \lstinline§SQRT(100) AS square_root_100,§ & `SQRT` 表达式或列；AS 别名；后面是结果列名。 \\
+435 & \lstinline§GREATEST(score, 60, 0) AS greatest_score,§ & `GREATEST` 表达式或列；AS 别名；后面是结果列名。 \\
+436 & \lstinline§LEAST(score, 100) AS least_score,§ & `LEAST` 表达式或列；AS 别名；后面是结果列名。 \\
+437 & \lstinline§ACOS(0.5) AS acos_half,§ & `ACOS` 表达式或列；AS 别名；后面是结果列名。 \\
+438 & \lstinline§ASIN(0.5) AS asin_half,§ & `ASIN` 表达式或列；AS 别名；后面是结果列名。 \\
+439 & \lstinline§ATAN(1) AS atan_one,§ & `ATAN` 表达式或列；AS 别名；后面是结果列名。 \\
+440 & \lstinline§ATAN2(1, 1) AS atan2_one_one,§ & `ATAN2` 表达式或列；AS 别名；后面是结果列名。 \\
+442 & \lstinline§-- 字符串函数§ & SQL 注释（保留原文顺序）：字符串函数 \\
+443 & \lstinline§UPPER(student_name) AS upper_name,§ & `UPPER` 表达式或列；AS 别名；后面是结果列名。 \\
+444 & \lstinline§UCASE(student_name) AS ucase_name,§ & `UCASE` 表达式或列；AS 别名；后面是结果列名。 \\
+445 & \lstinline§LOWER(IFNULL(email, student_name)) AS lower_name_or_email,§ & `LOWER` 表达式或列；AS 别名；后面是结果列名。 \\
+446 & \lstinline§LCASE(IFNULL(email, student_name)) AS lcase_name_or_email,§ & `LCASE` 表达式或列；AS 别名；后面是结果列名。 \\
+447 & \lstinline§LENGTH(student_name) AS byte_length,§ & `LENGTH` 表达式或列；AS 别名；后面是结果列名。 \\
+448 & \lstinline§CHAR_LENGTH(student_name) AS char_length,§ & `CHAR\_LENGTH` 表达式或列；AS 别名；后面是结果列名。 \\
+449 & \lstinline§LEFT(student_name, 2) AS left_part,§ & `LEFT` 表达式或列；AS 别名；后面是结果列名。 \\
+450 & \lstinline§RIGHT(student_name, 2) AS right_part,§ & `RIGHT` 表达式或列；AS 别名；后面是结果列名。 \\
+451 & \lstinline§TRIM(profile) AS trimmed_profile,§ & `TRIM` 表达式或列；AS 别名；后面是结果列名。 \\
+452 & \lstinline§REPLACE(IFNULL(phone, ''), '-', '') AS cleaned_phone,§ & `REPLACE` 表达式或列；AS 别名；后面是结果列名。 \\
+453 & \lstinline§SUBSTRING(profile, 1, 4) AS profile_substring,§ & `SUBSTRING` 表达式或列；AS 别名；后面是结果列名。 \\
+454 & \lstinline§CONCAT(student_name, ' / ', city) AS name_city,§ & `CONCAT` 表达式或列；AS 别名；后面是结果列名。 \\
+455 & \lstinline§INSTR(profile, 'a') AS instr_position,§ & `INSTR` 表达式或列；AS 别名；后面是结果列名。 \\
+456 & \lstinline§LOCATE('a', profile) AS locate_position,§ & `LOCATE` 表达式或列；AS 别名；后面是结果列名。 \\
+457 & \lstinline§REPEAT('Ab', 3) AS repeated_text,§ & `REPEAT` 表达式或列；AS 别名；后面是结果列名。 \\
+458 & \lstinline§REVERSE(student_name) AS reversed_name,§ & `REVERSE` 表达式或列；AS 别名；后面是结果列名。 \\
+459 & \lstinline§FORMAT(tuition, 2) AS formatted_tuition,§ & `FORMAT` 表达式或列；AS 别名；后面是结果列名。 \\
+460 & \lstinline§ASCII(student_name) AS ascii_first_char,§ & `ASCII` 表达式或列；AS 别名；后面是结果列名。 \\
+461 & \lstinline§INSERT(student_name, 1, 2, 'X') AS inserted_name,§ & `INSERT` 表达式或列；AS 别名；后面是结果列名。 \\
+463 & \lstinline§-- 日期时间函数§ & SQL 注释（保留原文顺序）：日期时间函数 \\
+464 & \lstinline§ADDDATE(enrollment_date, INTERVAL 7 DAY) AS due_date,§ & `ADDDATE` 表达式或列；AS 别名；后面是结果列名。 \\
+465 & \lstinline§ADDTIME(class_time, '01:30:00') AS end_time,§ & `ADDTIME` 表达式或列；AS 别名；后面是结果列名。 \\
+466 & \lstinline§CURDATE() AS current_date,§ & `CURDATE` 表达式或列；AS 别名；后面是结果列名。 \\
+467 & \lstinline§CURRENT_DATE AS current_date_alias,§ & `CURRENT\_DATE` 表达式或列；AS 别名；后面是结果列名。 \\
+468 & \lstinline§CURTIME() AS current_time,§ & `CURTIME` 表达式或列；AS 别名；后面是结果列名。 \\
+469 & \lstinline§CURRENT_TIME AS current_time_alias,§ & `CURRENT\_TIME` 表达式或列；AS 别名；后面是结果列名。 \\
+470 & \lstinline§CURRENT_TIMESTAMP AS current_timestamp,§ & `CURRENT\_TIMESTAMP` 表达式或列；AS 别名；后面是结果列名。 \\
+471 & \lstinline§NOW() AS now_value,§ & `NOW` 表达式或列；AS 别名；后面是结果列名。 \\
+472 & \lstinline§YEAR(enrollment_date) AS year_part,§ & `YEAR` 列名；YEAR 年份类型。 \\
+473 & \lstinline§MONTH(enrollment_date) AS month_part,§ & `MONTH` 表达式或列；AS 别名；后面是结果列名。 \\
+474 & \lstinline§DAY(enrollment_date) AS day_part,§ & `DAY` 表达式或列；AS 别名；后面是结果列名。 \\
+475 & \lstinline§DATE(NOW()) AS today_date,§ & `DATE` 列名；DATE 日期类型。 \\
+477 & \lstinline§-- 分支、NULL 处理和类型转换§ & SQL 注释（保留原文顺序）：分支、NULL 处理和类型转换 \\
+478 & \lstinline§CASE§ & CASE 分支开始；按 WHEN 条件顺序判断。 \\
+479 & \lstinline§WHEN score >= 90 THEN 'A'§ & WHEN 当；THEN 则；条件成立时取对应结果。 \\
+480 & \lstinline§WHEN score >= 80 THEN 'B'§ & WHEN 当；THEN 则；条件成立时取对应结果。 \\
+481 & \lstinline§WHEN score >= 60 THEN 'C'§ & WHEN 当；THEN 则；条件成立时取对应结果。 \\
+482 & \lstinline§ELSE 'F'§ & ELSE 否则；前面条件都不成立时取这里的结果。 \\
+483 & \lstinline§END AS grade,§ & END 结束；标记存储过程体结束；后面的 // 是临时语句结束符。 \\
+484 & \lstinline§IF(score >= 60, 'Pass', 'Fail') AS pass_status,§ & `IF` 表达式或列；AS 别名；后面是结果列名。 \\
+485 & \lstinline§IFNULL(email, 'No email provided') AS safe_email,§ & `IFNULL` 表达式或列；AS 别名；后面是结果列名。 \\
+486 & \lstinline§NULLIF(bonus, 0) AS bonus_or_null,§ & `NULLIF` 表达式或列；AS 别名；后面是结果列名。 \\
+487 & \lstinline§ISNULL(email) AS email_is_null,§ & `ISNULL` 表达式或列；AS 别名；后面是结果列名。 \\
+488 & \lstinline§CAST(score AS CHAR) AS score_as_text,§ & `CAST` 列名；CHAR 定长字符串类型；括号内是长度。 \\
+489 & \lstinline§CONVERT(tuition, DECIMAL(10, 2)) AS tuition_number,§ & `CONVERT` 列名；DECIMAL 定点小数类型；括号内是总位数和小数位数。 \\
+490 & \lstinline§CONVERT('2025-01-31', DATE) AS text_to_date,§ & `CONVERT` 列名；DATE 日期类型。 \\
+491 & \lstinline§REGEXP_REPLACE(IFNULL(phone, ''), '[^0-9]', '') AS digits_only_phone,§ & `REGEXP\_REPLACE` 表达式或列；AS 别名；后面是结果列名。 \\
+493 & \lstinline§-- 数据库会话元信息函数§ & SQL 注释（保留原文顺序）：数据库会话元信息函数 \\
+494 & \lstinline§VERSION() AS mysql_version,§ & `VERSION` 表达式或列；AS 别名；后面是结果列名。 \\
+495 & \lstinline§DATABASE() AS current_database,§ & `DATABASE` 表达式或列；AS 别名；后面是结果列名。 \\
+496 & \lstinline§BIN(student_id) AS binary_id,§ & `BIN` 表达式或列；AS 别名；后面是结果列名。 \\
+497 & \lstinline§CONV(student_id, 10, 2) AS decimal_to_binary,§ & `CONV` 列名；DECIMAL 定点小数类型；括号内是总位数和小数位数。 \\
+498 & \lstinline§CONNECTION_ID() AS connection_id,§ & `CONNECTION\_ID` 表达式或列；AS 别名；后面是结果列名。 \\
+499 & \lstinline§CURRENT_USER AS current_user§ & `CURRENT\_USER` 表达式或列；AS 别名；后面是结果列名。 \\
+500 & \lstinline§FROM student;§ & FROM 从；后面是取数来源表。 \\
+502 & \lstinline§-- BINARY：把字符串按二进制方式比较，区分大小写。§ & SQL 注释（保留原文顺序）：BINARY：把字符串按二进制方式比较，区分大小写。 \\
+503 & \lstinline§SELECT student_name§ & SELECT 选择；后面是最终结果要出现的列或表达式。 \\
+504 & \lstinline§FROM student§ & FROM 从；后面是取数来源表。 \\
+505 & \lstinline§WHERE BINARY student_name = 'Alice Chen';§ & WHERE 条件；只让满足条件的行被修改、删除或查询出来。 \\
+507 & \lstinline§-- ============================================================§ & 分隔线注释：只用于章节视觉分隔，不产生 SQL 执行效果。 \\
+508 & \lstinline§-- 9. 事务、保存点、回滚和权限§ & SQL 注释（保留原文顺序）：9. 事务、保存点、回滚和权限 \\
+509 & \lstinline§-- ============================================================§ & 分隔线注释：只用于章节视觉分隔，不产生 SQL 执行效果。 \\
+511 & \lstinline§SET TRANSACTION READ WRITE;§ & SET 设置；等号左边是列，右边是修改后的新值；逗号分隔多个列修改。 \\
+513 & \lstinline§START TRANSACTION;§ & START TRANSACTION 开始事务；后面的写操作属于同一个事务单元。 \\
+515 & \lstinline§UPDATE account§ & UPDATE 更新；后面是要修改的表名。 \\
+516 & \lstinline§SET balance = balance - 100§ & SET 设置；等号左边是列，右边是修改后的新值；逗号分隔多个列修改。 \\
+517 & \lstinline§WHERE account_id = 1;§ & WHERE 条件；只让满足条件的行被修改、删除或查询出来。 \\
+519 & \lstinline§SAVEPOINT after_debit;§ & SAVEPOINT 保存点；后面给事务内一个位置起名字。 \\
+521 & \lstinline§-- 如果中间出现错误，可以撤销 SAVEPOINT 之后尚未提交的改动；这里演示回滚到保存点。§ & SQL 注释（保留原文顺序）：如果中间出现错误，可以撤销 SAVEPOINT 之后尚未提交的改动；这里演示回滚到保存点。 \\
+522 & \lstinline§ROLLBACK TO SAVEPOINT after_debit;§ & ROLLBACK TO SAVEPOINT 回滚到保存点；撤销保存点之后尚未提交的改动。 \\
+524 & \lstinline§COMMIT;§ & COMMIT 提交；把事务中的改动正式保存到数据库。 \\
+526 & \lstinline§-- GRANT：把 SELECT、INSERT、UPDATE 权限授予指定账号的指定表。§ & SQL 注释（保留原文顺序）：GRANT：把 SELECT、INSERT、UPDATE 权限授予指定账号的指定表。 \\
+527 & \lstinline§-- 实际运行时需要以管理员账号执行；若账号不存在，应先创建账号。§ & SQL 注释（保留原文顺序）：实际运行时需要以管理员账号执行；若账号不存在，应先创建账号。 \\
+528 & \lstinline§GRANT SELECT, INSERT, UPDATE§ & GRANT 授予；SELECT、INSERT、UPDATE 是权限；ON 指定表；TO 指定被授权账号。 \\
+529 & \lstinline§ON school_demo.student§ & ON 连接条件；等号左边和右边是两表用来匹配的列。 \\
+530 & \lstinline§TO 'course_reviewer'@'localhost';§ & `TO` 是语句中的标识符或表达式；其余关键字和函数名保留英文，按 SQL 原始顺序阅读。 \\
+532 & \lstinline§-- ============================================================§ & 分隔线注释：只用于章节视觉分隔，不产生 SQL 执行效果。 \\
+533 & \lstinline§-- 10. 清理演示环境§ & SQL 注释（保留原文顺序）：10. 清理演示环境 \\
+534 & \lstinline§-- ============================================================§ & 分隔线注释：只用于章节视觉分隔，不产生 SQL 执行效果。 \\
+536 & \lstinline§DROP TABLE IF EXISTS enrollment;§ & DROP 删除；TABLE 表；IF EXISTS 如果存在；后面是被删除的表名。 \\
+537 & \lstinline§DROP TABLE IF EXISTS course;§ & DROP 删除；TABLE 表；IF EXISTS 如果存在；后面是被删除的表名。 \\
+538 & \lstinline§DROP TABLE IF EXISTS student;§ & DROP 删除；TABLE 表；IF EXISTS 如果存在；后面是被删除的表名。 \\
+539 & \lstinline§DROP TABLE IF EXISTS department;§ & DROP 删除；TABLE 表；IF EXISTS 如果存在；后面是被删除的表名。 \\
+540 & \lstinline§DROP TABLE IF EXISTS account;§ & DROP 删除；TABLE 表；IF EXISTS 如果存在；后面是被删除的表名。 \\
+541 & \lstinline§DROP TABLE IF EXISTS demo_log;§ & DROP 删除；TABLE 表；IF EXISTS 如果存在；后面是被删除的表名。 \\
+543 & \lstinline§DROP DATABASE IF EXISTS school_demo;§ & DROP 删除；DATABASE 数据库；IF EXISTS 如果存在；school\_demo 数据库名；分号结束语句。 \\
+545 & \lstinline§-- Workbench 提示：执行 DDL 创建库表后，如果 SCHEMAS 面板没有刷新，需要手动刷新 SCHEMAS 面板。§ & SQL 注释（保留原文顺序）：Workbench 提示：执行 DDL 创建库表后，如果 SCHEMAS 面板没有刷新，需要手动刷新 SCHEMAS 面板。 \\
+\bottomrule
+\end{longtable}
+
+\section{原始 SQL 脚本}
+本节保留可直接复制执行的原始脚本；路径相对于本 PDF 源文件。
+\lstinputlisting[caption=all-keywords-demo.sql]{../../all-keywords-demo.sql}
+
+\end{document}
