@@ -22,13 +22,6 @@ header.hero p { margin: 6px 0; opacity: .94; }
 h2 { margin-top: 0; font-size: 22px; } h3 { margin-bottom: 8px; color: #1e3a8a; }
 .muted, .note { color: var(--muted); }
 .boundary { border-left: 4px solid var(--primary-2); background: #ecfdf5; padding: 12px 16px; border-radius: 12px; }
-.beginner-card { border-left: 4px solid var(--primary); }
-.beginner-card summary { cursor: pointer; font-weight: 700; color: var(--primary); }
-.teacher-line { background: #eff6ff; border-radius: 12px; padding: 12px 16px; }
-.glossary-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 14px; }
-.glossary-item { background: #f8fafc; border: 1px solid var(--line); border-radius: 14px; padding: 12px; display: grid; gap: 6px; }
-.glossary-item strong { color: #1e3a8a; }
-.glossary-item span { color: var(--muted); font-size: 14px; }
 .plain-line { font-size: 15px; }
 pre { background: var(--code); color: var(--code-ink); border-radius: 16px; padding: 18px; overflow-x: auto; }
 code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
@@ -74,7 +67,7 @@ button:hover:not(:disabled) { border-color: var(--primary); color: var(--primary
 .example { border-top: 1px solid var(--line); padding-top: 14px; }
 .example:first-of-type { border-top: 0; padding-top: 0; }
 .footer-links { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
-@media (max-width: 760px) { .join-tables, .glossary-grid { grid-template-columns: 1fr; } .wrap { padding: 16px; } }
+@media (max-width: 760px) { .join-tables { grid-template-columns: 1fr; } .wrap { padding: 16px; } }
 </style>
 </head>
 <body><div class="wrap">
@@ -84,14 +77,6 @@ button:hover:not(:disabled) { border-color: var(--primary); color: var(--primary
   <p class="boundary">本章重点是看懂字段类型和样本值；下面的简化建表字段只用于说明类型用法，完整约束、DML 和 DQL 不在本章要求掌握。</p>
 </header>
 <nav class="nav"><a href="01-data-types.html">1. 数据类型</a><a href="02-ddl.html">2. DDL — 数据库对象定义</a><a href="03-constraints.html">3. 表约束 Constraints</a><a href="04-dml.html">4. DML — 数据操纵语言</a><a href="05-dql-basics.html">5. DQL — 查询基础子句</a><a href="06-operators.html">6. 条件、比较与逻辑运算符</a><a href="07-aggregate.html">7. 聚合函数与分组</a><a href="08-joins.html">8. 表连接与结果合并</a><a href="09-subqueries.html">9. 子查询概念与写法</a><a href="10-numeric-functions.html">10. 数值函数</a><a href="11-string-functions.html">11. 字符串函数</a><a href="12-date-time-functions.html">12. 日期与时间函数</a><a href="13-conversion-null.html">13. 高级函数、类型转换与 NULL 处理</a><a href="14-tcl-dcl.html">14. TCL / DCL — 事务与权限</a><a href="15-other-syntax.html">15. 其他语法元素</a><a href="16-integrated-review.html">综合复习</a></nav>
-
-<div class="card beginner-card">
-  <details open>
-    <summary>小白先看：老师可以直接照念的开场</summary>
-    <p class="teacher-line">这一章不用先让学生背命令。我们先弄清楚：现在操作的是一张表、一行记录、一列字段，还是最后查出来的结果。这一章主要解决：类型决定一列能保存什么值、值以什么方式存储，以及数据库可以怎样比较和计算它。本章按“知识点 → 对应示例 → 综合识别代码”的顺序整理；约束、数据写入和查询在后续章节展开。</p>
-    <div class="glossary-grid"><div class="glossary-item"><strong>表</strong><span>像 Excel 里的一张工作表，用来存同一类东西，例如学生表、选课表。</span></div><div class="glossary-item"><strong>行</strong><span>一条记录，例如一个学生、一条选课记录。</span></div><div class="glossary-item"><strong>列</strong><span>一个字段，例如学号、姓名、课程号。</span></div><div class="glossary-item"><strong>NULL</strong><span>空值，表示“现在还不知道或没填”；它不是 0，也不是空字符串。</span></div><div class="glossary-item"><strong>主键</strong><span>这一行的唯一身份编号，像学号或身份证号，用来区分每一行。</span></div><div class="glossary-item"><strong>外键</strong><span>这一行指向另一张表记录的编号，像选课记录里的学号指向学生表。</span></div><div class="glossary-item"><strong>约束</strong><span>数据库提前定好的规矩；不符合规矩的数据，数据库会拒绝保存。</span></div><div class="glossary-item"><strong>查询</strong><span>用 SELECT 把需要的数据从表里找出来。</span></div><div class="glossary-item"><strong>SQL 关键字</strong><span>SQL 句子里的固定词，例如 SELECT、FROM、WHERE；先认位置，再记用法。</span></div></div>
-  </details>
-</div>
 
 <div class="card type-cards"><h2>知识点、示例与综合识别代码</h2><section class="example type-card"><h3><code>DECIMAL(M,D)</code></h3><p class="plain-line"><strong>先用大白话理解：</strong>现实例子：学费是 12500.50 元。<code>DECIMAL(10,2)</code> 里的 <code>10</code> 是总数字位数，<code>2</code> 是小数点后位数；小数点前最多 <code>10 - 2 = 8</code> 位。它是定点小数，金额、价格优先使用 DECIMAL，不用 FLOAT/DOUBLE 存钱。</p><pre><code>tuition DECIMAL(10,2)
 -- 可保存示例：12500.50
