@@ -1,7 +1,10 @@
-# MySQL 关键字真实用法示例（扫描仓库内可见资料）
+# MySQL 关键字真实用法与完整知识点摘录（扫描仓库内可见资料）
 
-> 说明：本文件对 [`MySQL关键字清单.md`](./MySQL关键字清单.md) 中的每个元素，扫描仓库内**可见资料**（练习 SQL 脚本 + 全部课件/练习题提取文本），摘出原文中的真实写法，并注明**出处文件与课件页码**。
-> 标注：`sql` = 练习脚本原文（脚本无页码）；`doc` = 课件/练习题文本，页码为该课件 PDF 的页序；`fallback` = 课件仅概念提及、未给代码。
+> 本文件对 [`MySQL关键字清单.md`](./MySQL关键字清单.md) 中的每个元素，扫描仓库内可见资料并**按块摘录完整内容**：
+> - SQL 脚本：完整语句；
+> - PDF 课件：命中关键字所在页的完整知识点块，注明文件名与页码；
+> - DOCX 练习题：整道题目 + 嵌入的参考答案；期中试卷：题干选项 + 配对正确答案。
+> 排除在外的 141 MB 大 SQL 未参与扫描。
 
 ## 1. DDL — 数据库对象定义
 
@@ -10,24 +13,132 @@
 - 出处：`S7_practice_db.sql`（练习脚本，无页码）
 
 ```sql
-CREATE DATABASE s7_practice CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci
+CREATE DATABASE s7_practice
+ CHARACTER SET utf8mb4
+ COLLATE utf8mb4_0900_ai_ci
 ```
 
-- 出处：`subquery_practise.sql`（练习脚本，无页码）
+- 出处：`Advanced-Data Manipulation 1.pdf`，第 28 页（完整知识点块）
 
-```sql
-create database subquery_examples
-```
+> 28
+Queries:
+Create Database License_project;
+use License_project;
+CREATE TABLE applicant_details (
+citizen_id int(10),
+applicant_name varchar(50),
+phone_number int(10),
+age int(3),
+PRIMARY KEY (citizen_id) );
+CREATE TABLE license_list (
+citizen_id int(10),
+applicant_name varchar(50),
+license_number int(10),
+PRIMARY KEY (license_number),
+FOREIGN KEY (citizen_id)
+REFERENCES applicant_details
+(citizen_id));
+Step 3: Create table using SQL
+applicant_details
+citizen_id
+applicant_name
+phone_number
+age
+license_list
+citizen_id
+applicant_name
+license_numberForeign key
+
+- 出处：`Group Activity 2 – Design to SQL Workshop(1).docx`（练习题文档：场景说明）
+
+> Group Activity 2 – Build the FCI Database (Simple SQL)
+Case: Sino-French International Education Center (FCI), Shanghai
+Chapter: Building Tables with SQL
+Format: Team activity (5 students)
+Time: 45 minutes
+SQL you will use: CREATE DATABASE, USE, CREATE TABLE, ALTER TABLE (only to fix mistakes), INSERT INTO ... VALUES
+Not yet: SELECT, JOIN, UPDATE, DELETE
+Input: Your team's design sheet from the Group Activity 1 exercise (entities, columns, keys)
+Output: teamname_activity2.sql + this sheet filled in
+Rule: You do not see the template file until Part H. Build first, compare later.
+Part A – Review Your Design Sheet
+Open your Group Activity 1 design sheet. As a team, look at it and answer:
+A1. How many tables does your design have? ______
+A2. Read each table aloud. Does every table have:
+A3. Which table is your most important one? (usually Students, Courses, or the enrollment table)
+Part B – Create the Database
+B1. Type and run this:
+sql
+CREATE DATABASE FCI_Institute;
+USE FCI_Institute;
+B2. Did it run without error? ☐ Yes ☐ No — write the error: ______________
+Part C – List Your Tables in Order
+If a table uses an ID from another table, the other table must be created first.
+Write your t …
+
+- 出处：`Question_with_Answers-2025mid_term_SET_A(updated).docx`，第 21 题（题干选项 + 正确答案）
+
+**题目**
+
+> 21. Which SQL command creates a new database?
+A) CREATE DATABASE
+B) MAKE DATABASE
+C) NEW DATABASE
+D) BUILD DATABASE
+
+**正确答案**：A) CREATE DATABASE
 
 ### USE
 
-- 出处：`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）；原文提及：
+- 出处：`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）
 
-> USE movies
+```sql
+USE movies
+```
 
-- 出处：`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）；原文提及：
+- 出处：`Practice 2 - Session 8 Solutions.sql`（脚本注释，无页码）
 
-> USE Chinook
+> Using the ratings table, select the users that gave the maximum rating to the movie with movieId 160
+
+- 出处：`Advanced-Data Manipulation 1.pdf`，第 5 页（完整知识点块）
+
+> Overview of SQL Branches
+Organization 组织
+What is SQL?
+SQL (Structured Query Language) is used to interact with
+relational databases.
+Why SQL?
+SQL is divided into various branches, each with specific
+types of commands:
+• DML (Data Manipulation Language): Used for data
+handling within tables.
+• DQL (Data Query Language): Focuses on querying and
+retrieving data.
+• DDL (Data Definition Language): Deals with defining
+and modifying the structure of database objects.
+
+- 出处：`1. Class excercise nested queries (Q&A).docx`（练习题文档，题目 + 参考答案）
+
+**题目**
+
+> Question 3: Subquery in SELECT Clause
+Task: Show each student's name and how their enrollment date compares to the average enrollment date of all students.
+Expected Output: Student name, their enrollment date, and the average enrollment date of all students.
+
+
+- 该题未在题目块内嵌 SQL，完整参考解答见文档文末 Part 参考答案汇总。
+
+- 出处：`Question_with_Answers-2025mid_term_SET_A(updated).docx`，第 10 题（题干选项 + 正确答案）
+
+**题目**
+
+> 10. Which SQL command is used to remove a table from the database?
+A) DELETE
+B) DROP
+C) REMOVE
+D) ERASE
+
+**正确答案**：B) DROP
 
 ### DROP DATABASE IF EXISTS
 
@@ -42,14 +153,104 @@ DROP DATABASE IF EXISTS s7_practice
 - 出处：`S7_practice_db.sql`（练习脚本，无页码）
 
 ```sql
-CREATE TABLE customers_raw ( customer_id INT PRIMARY KEY, full_name VARCHAR(60), email VARCHAR(80), city VARCHAR(40), phone VARCHAR(25), signup_date VARCHAR(20), -- text! mostly DD/MM/YYYY last_login_unix INT -- Unix timestamp (seconds since 1970-01-01 UTC) )
+CREATE TABLE customers_raw (
+ customer_id INT PRIMARY KEY,
+ full_name VARCHAR(60),
+ email VARCHAR(80),
+ city VARCHAR(40),
+ phone VARCHAR(25),
+ signup_date VARCHAR(20), -- text! mostly DD/MM/YYYY
+ last_login_unix INT -- Unix timestamp (seconds since 1970-01-01 UTC)
+)
 ```
 
-- 出处：`S7_practice_db.sql`（练习脚本，无页码）
+- 出处：`Advanced-Data Manipulation 1.pdf`，第 11 页（完整知识点块）
 
-```sql
-CREATE TABLE orders ( order_id INT PRIMARY KEY, customer_id INT, order_date DATE, amount DECIMAL(10,2), status VARCHAR(12) )
-```
+> sub-queries in SQL
+Organization 组
+织
+Step 1: Create Two Tables
+-- Create Employees table
+CREATE TABLE Employees (
+employee_id INT PRIMARY KEY,
+name VARCHAR(50),
+department_id INT,
+salary DECIMAL(10,2)
+);
+-- Create Departments table
+CREATE TABLE Departments (
+department_id INT PRIMARY KEY,
+department_name VARCHAR(50),
+budget DECIMAL(12,2)
+);
+Step 2: Insert Sample Data
+-- Insert into Departments
+INSERT INTO Departments VALUES
+(1, 'IT', 100000),
+(2, 'Sales', 80000),
+(3, 'HR', 60000);
+-- Insert into Employees
+INSERT INTO Employees VALUES
+(1, 'Alice Johnson', 1, 75000),
+(2, 'Bob Smith', 1, 82000),
+(3, 'Carol Davis', 2, 65000),
+(4, 'David Wilson', 2, 58000),
+(5, 'Eva Brown', 3, 55000),
+(6, 'Frank Miller', 1, 90000);
+Step 3: Subquery Examples
+Example 1: Subquery in WHERE
+clause (Single Value)
+Find employees who earn more than
+the average salary
+SELECT name, salary
+FROM Employees
+WHERE salary > (SELECT AVG(salary)
+FROM Employees);
+Example 2: Subquery with IN operator (Multiple
+Values)
+Find employees in departments with budget over
+$70,000
+SELECT name, department_id
+FROM Employees
+WHERE department_id IN (
+SELECT department_id
+FROM Departments
+WHERE budget > 70000 );
+
+- 出处：`Group Activity 2 – Design to SQL Workshop(1).docx`（练习题文档：场景说明）
+
+> Group Activity 2 – Build the FCI Database (Simple SQL)
+Case: Sino-French International Education Center (FCI), Shanghai
+Chapter: Building Tables with SQL
+Format: Team activity (5 students)
+Time: 45 minutes
+SQL you will use: CREATE DATABASE, USE, CREATE TABLE, ALTER TABLE (only to fix mistakes), INSERT INTO ... VALUES
+Not yet: SELECT, JOIN, UPDATE, DELETE
+Input: Your team's design sheet from the Group Activity 1 exercise (entities, columns, keys)
+Output: teamname_activity2.sql + this sheet filled in
+Rule: You do not see the template file until Part H. Build first, compare later.
+Part A – Review Your Design Sheet
+Open your Group Activity 1 design sheet. As a team, look at it and answer:
+A1. How many tables does your design have? ______
+A2. Read each table aloud. Does every table have:
+A3. Which table is your most important one? (usually Students, Courses, or the enrollment table)
+Part B – Create the Database
+B1. Type and run this:
+sql
+CREATE DATABASE FCI_Institute;
+USE FCI_Institute;
+B2. Did it run without error? ☐ Yes ☐ No — write the error: ______________
+Part C – List Your Tables in Order
+If a table uses an ID from another table, the other table must be created first.
+Write your t …
+
+- 出处：`Question_with_Answers-2025mid_term_SET_B(updated).docx`，第 21 题（题干选项 + 正确答案）
+
+**题目**
+
+> 21. To create a new table in SQL, you use:
+
+**正确答案**：A) CREATE TABLE
 
 ### DROP TABLE IF EXISTS
 
@@ -59,86 +260,308 @@ CREATE TABLE orders ( order_id INT PRIMARY KEY, customer_id INT, order_date DATE
 DROP TABLE IF EXISTS Employees
 ```
 
-- 出处：`subquery_practise.sql`（练习脚本，无页码）
+- 出处：`Question_with_Answers-2025mid_term_SET_A(updated).docx`，第 30 题（题干选项 + 正确答案）
 
-```sql
-DROP TABLE IF EXISTS Departments
-```
+**题目**
+
+> 30. To remove a table and all its data from the database, you use:
+A) DELETE TABLE
+B) DROP TABLE
+C) REMOVE TABLE
+D) ERASE TABLE
+
+**正确答案**：B) DROP TABLE
 
 ### ALTER TABLE
 
-- 出处：`DDL.pdf`，第 26 页；原文提及：
+- 出处：`DDL.pdf`，第 26 页（完整知识点块）
 
 > ALTER TABLE statement
+26
+ALTER is used to alter the structure
+of the database. This change could
+be either to modify the
+characteristics of an existing
+attribute or probably to add a new
+attribute.
+Syntax:
+ALTER TABLE table_name ADD
+column_name COLUMN-definition;
+SQL query:
+ALTER TABLE license_data1
+ADD(gender varchar(50));
 
-- 出处：`DDL.pdf`，第 26 页；原文提及：
+- 出处：`Group Activity 2 – Design to SQL Workshop(1).docx`（练习题文档：场景说明）
 
-> ALTER TABLE table_name ADD
+> Group Activity 2 – Build the FCI Database (Simple SQL)
+Case: Sino-French International Education Center (FCI), Shanghai
+Chapter: Building Tables with SQL
+Format: Team activity (5 students)
+Time: 45 minutes
+SQL you will use: CREATE DATABASE, USE, CREATE TABLE, ALTER TABLE (only to fix mistakes), INSERT INTO ... VALUES
+Not yet: SELECT, JOIN, UPDATE, DELETE
+Input: Your team's design sheet from the Group Activity 1 exercise (entities, columns, keys)
+Output: teamname_activity2.sql + this sheet filled in
+Rule: You do not see the template file until Part H. Build first, compare later.
+Part A – Review Your Design Sheet
+Open your Group Activity 1 design sheet. As a team, look at it and answer:
+A1. How many tables does your design have? ______
+A2. Read each table aloud. Does every table have:
+A3. Which table is your most important one? (usually Students, Courses, or the enrollment table)
+Part B – Create the Database
+B1. Type and run this:
+sql
+CREATE DATABASE FCI_Institute;
+USE FCI_Institute;
+B2. Did it run without error? ☐ Yes ☐ No — write the error: ______________
+Part C – List Your Tables in Order
+If a table uses an ID from another table, the other table must be created first.
+Write your t …
+
+- 出处：`Question_with_Answers-2025mid_term_SET_A(updated).docx`，第 24 题（题干选项 + 正确答案）
+
+**题目**
+
+> 24. The SQL command to add a new column to an existing table is:
+A) ADD COLUMN
+B) MODIFY TABLE
+C) ALTER TABLE
+D) UPDATE TABLE
+
+**正确答案**：C) ALTER TABLE
 
 ### TRUNCATE
 
-- 出处：`DDL.pdf`，第 12 页；原文提及：
+- 出处：`DDL.pdf`，第 12 页（完整知识点块）
 
-> TRUNCATE - remove all records from a table,
+> DDL commands
+12
+DDL is short name of Data Definition Language,
+which deals with database schemas and
+descriptions, of how the data should reside in the
+database.
+• CREATE - to create a database and its objects like
+(table, index, views, store procedure, function,
+and triggers)
+• ALTER - alters the structure of the existing
+database
+• DROP - delete objects from the database
+• TRUNCATE - remove all records from a table,
+including all spaces allocated for the records are
+removed
+• COMMENT - add comments to the data
+dictionary
+• RENAME - rename an object
+DDL commands
+DROP
+ALTER
+CREATE
+TRUNCATE
+COMMENT
+RENAME
 
-- 出处：`DDL.pdf`，第 12 页；原文提及：
+- 出处：`Question_with_Answers-2025mid_term_SET_A(updated).docx`，第 25 题（题干选项 + 正确答案）
 
-> TRUNCATE
+**题目**
+
+> 25. Which command permanently removes all records from a table?
+A) DELETE
+B) REMOVE
+C) DROP
+D) TRUNCATE
+
+**正确答案**：D) TRUNCATE
 
 ### RENAME
 
-- 出处：`DDL.pdf`，第 12 页；原文提及：
+- 出处：`DDL.pdf`，第 12 页（完整知识点块）
 
-> RENAME - rename an object
-
-- 出处：`DDL.pdf`，第 12 页；原文提及：
-
-> RENAME
+> DDL commands
+12
+DDL is short name of Data Definition Language,
+which deals with database schemas and
+descriptions, of how the data should reside in the
+database.
+• CREATE - to create a database and its objects like
+(table, index, views, store procedure, function,
+and triggers)
+• ALTER - alters the structure of the existing
+database
+• DROP - delete objects from the database
+• TRUNCATE - remove all records from a table,
+including all spaces allocated for the records are
+removed
+• COMMENT - add comments to the data
+dictionary
+• RENAME - rename an object
+DDL commands
+DROP
+ALTER
+CREATE
+TRUNCATE
+COMMENT
+RENAME
 
 ### COMMENT
 
-- 出处：`DDL.pdf`，第 12 页；原文提及：
+- 出处：`DDL.pdf`，第 12 页（完整知识点块）
 
-> COMMENT - add comments to the data
-
-- 出处：`DDL.pdf`，第 12 页；原文提及：
-
-> COMMENT
+> DDL commands
+12
+DDL is short name of Data Definition Language,
+which deals with database schemas and
+descriptions, of how the data should reside in the
+database.
+• CREATE - to create a database and its objects like
+(table, index, views, store procedure, function,
+and triggers)
+• ALTER - alters the structure of the existing
+database
+• DROP - delete objects from the database
+• TRUNCATE - remove all records from a table,
+including all spaces allocated for the records are
+removed
+• COMMENT - add comments to the data
+dictionary
+• RENAME - rename an object
+DDL commands
+DROP
+ALTER
+CREATE
+TRUNCATE
+COMMENT
+RENAME
 
 ### INDEX
 
-- 出处：`DDL.pdf`，第 12 页；原文提及：
+- 出处：`Advanced-Data Manipulation 1.pdf`，第 6 页（完整知识点块）
 
-> (table, index, views, store procedure, function,
+> Breakdown of SQL Branches
+Organization 组织
+Common CommandsPurposeBranch
+INSERT, UPDATE, DELETEModify, insert, or delete data
+within a table.DML (Data Manipulation Language)
+SELECTRetrieve data from the
+database.
+DQL (Data Query Language)
+CREATE, ALTER, DROPDefine or modify database
+structures (e.g., tables,
+indexes).
+DDL (Data Definition
+Language)
 
-- 出处：`Question_with_Answers-2025mid_term_SET_A(updated).docx`（练习题文档，无页码）；原文提及：
+- 出处：`Question_with_Answers-2025mid_term_SET_A(updated).docx`，第 8 题（题干选项 + 正确答案）
 
-> B) Index
+**题目**
+
+> 8. Which database feature creates an optimized access path to quickly retrieve specific records from large tables?
+A) View
+B) Index
+C) Stored Procedure
+D) Foreign Key
+
+**正确答案**：B) Index
 
 ### CONSTRAINT
 
-- 出处：`Advanced-Data Manipulation 1.pdf`，第 18 页；原文提及：
+- 出处：`Advanced-Data Manipulation 1.pdf`，第 18 页（完整知识点块）
 
-> The FOREIGN KEY constraint is used to prevent actions
+> Foreign key
+18
+The FOREIGN KEY constraint is used to prevent actions
+that would destroy links between tables. A FOREIGN KEY
+is a field (or collection of fields) in one table, that refers
+to the PRIMARY KEY in another table. The table with the
+foreign key is called the child table, and the table with
+the primary key is called the referenced or parent table.
+Here in the license example, the phone is the foreign
+keys in the Applicant details table which is the primary
+key of Traffic violation.
+Syntax:
+CREATE TABLE license_data (
+ID int(10),
+name_ varchar(50),
+age int(10),
+city varchar(50),
+eligible varchar(30),
+phone int(10),
+PRIMARY KEY (ID),
+FOREIGN KEY (phone) REFERENCES traffic_voilation
+(phone));
+Traffic violation
+name
+ID
+phone
+Applicant details
+ID
+Name
+phone
+board
+destination
+ER diagram
+Applicant
+details
+IDName
+Phone
+number Age
+Traffic violationLicense approval
+IDName
+Phone
+number
 
-- 出处：`DataModeling.pdf`，第 26 页；原文提及：
+- 出处：`Question_with_Answers-2025mid_term_SET_A(updated).docx`，第 23 题（题干选项 + 正确答案）
 
-> A mapping constraint is a
+**题目**
+
+> 23. Which constraint ensures a column cannot have NULL values?
+A) UNIQUE
+B) NOT NULL
+C) PRIMARY KEY
+D) CHECK
+
+**正确答案**：B) NOT NULL
 
 ### CHARACTER SET
 
 - 出处：`S7_practice_db.sql`（练习脚本，无页码）
 
 ```sql
-CREATE DATABASE s7_practice CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci
+CREATE DATABASE s7_practice
+ CHARACTER SET utf8mb4
+ COLLATE utf8mb4_0900_ai_ci
 ```
+
+- 出处：`Data Query Language with SQL.pdf`，第 24 页（完整知识点块）
+
+> Advanced functions
+24
+DescriptionFunction
+Returns a binary representation of a numberBIN
+Converts a value to a binary stringBINARY
+Goes through conditions and return a value when the first condition is metCASE
+Converts a value (of any type) into a specified datatypeCAST
+Returns the unique connection ID for the current connectionCONNECTION_ID
+Converts a number from one numeric base system to anotherCONV
+Converts a value into the specified datatype or character setCONVERT
+Returns the user name and host name for the MySQL account that the server used to authenticate the
+current client
+CURRENT_USER
+Returns the name of the current databaseDATABASE
+Returns a value if a condition is TRUE, or another value if a condition is FALSEIF
+Return a specified value if the expression is NULL, otherwise return the expressionIFNULL
+Returns 1 or 0 depending on whether an expression is NULLISNULL
+Compares two expressions and returns NULL if they are equal. Otherwise, the first expression is
+returned
+NULLIF
 
 ### COLLATE
 
 - 出处：`S7_practice_db.sql`（练习脚本，无页码）
 
 ```sql
-CREATE DATABASE s7_practice CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci
+CREATE DATABASE s7_practice
+ CHARACTER SET utf8mb4
+ COLLATE utf8mb4_0900_ai_ci
 ```
 
 ## 2. 表约束（Constraints）
@@ -148,84 +571,706 @@ CREATE DATABASE s7_practice CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci
 - 出处：`S7_practice_db.sql`（练习脚本，无页码）
 
 ```sql
-CREATE TABLE customers_raw ( customer_id INT PRIMARY KEY, full_name VARCHAR(60), email VARCHAR(80), city VARCHAR(40), phone VARCHAR(25), signup_date VARCHAR(20), -- text! mostly DD/MM/YYYY last_login_unix INT -- Unix timestamp (seconds since 1970-01-01 UTC) )
+CREATE TABLE customers_raw (
+ customer_id INT PRIMARY KEY,
+ full_name VARCHAR(60),
+ email VARCHAR(80),
+ city VARCHAR(40),
+ phone VARCHAR(25),
+ signup_date VARCHAR(20), -- text! mostly DD/MM/YYYY
+ last_login_unix INT -- Unix timestamp (seconds since 1970-01-01 UTC)
+)
 ```
 
-- 出处：`S7_practice_db.sql`（练习脚本，无页码）
+- 出处：`Advanced-Data Manipulation 1.pdf`，第 11 页（完整知识点块）
+
+> sub-queries in SQL
+Organization 组
+织
+Step 1: Create Two Tables
+-- Create Employees table
+CREATE TABLE Employees (
+employee_id INT PRIMARY KEY,
+name VARCHAR(50),
+department_id INT,
+salary DECIMAL(10,2)
+);
+-- Create Departments table
+CREATE TABLE Departments (
+department_id INT PRIMARY KEY,
+department_name VARCHAR(50),
+budget DECIMAL(12,2)
+);
+Step 2: Insert Sample Data
+-- Insert into Departments
+INSERT INTO Departments VALUES
+(1, 'IT', 100000),
+(2, 'Sales', 80000),
+(3, 'HR', 60000);
+-- Insert into Employees
+INSERT INTO Employees VALUES
+(1, 'Alice Johnson', 1, 75000),
+(2, 'Bob Smith', 1, 82000),
+(3, 'Carol Davis', 2, 65000),
+(4, 'David Wilson', 2, 58000),
+(5, 'Eva Brown', 3, 55000),
+(6, 'Frank Miller', 1, 90000);
+Step 3: Subquery Examples
+Example 1: Subquery in WHERE
+clause (Single Value)
+Find employees who earn more than
+the average salary
+SELECT name, salary
+FROM Employees
+WHERE salary > (SELECT AVG(salary)
+FROM Employees);
+Example 2: Subquery with IN operator (Multiple
+Values)
+Find employees in departments with budget over
+$70,000
+SELECT name, department_id
+FROM Employees
+WHERE department_id IN (
+SELECT department_id
+FROM Departments
+WHERE budget > 70000 );
+
+- 出处：`1. Class excercise question DML.docx`（练习题文档，题目 + 参考答案）
+
+**题目**
+
+> 10. Create a new B2 level course:
+Course Code: FR-B2-01
+Course Name: French Upper Intermediate
+Level: B2
+Capacity: 12 students
+Status: Active
+
+**参考答案**
 
 ```sql
-CREATE TABLE orders ( order_id INT PRIMARY KEY, customer_id INT, order_date DATE, amount DECIMAL(10,2), status VARCHAR(12) )
+UPDATE Statements (10 Questions)
+Update a student's level:
+Change Chen Wei's level from A2 to B1
+Use student ID in WHERE clause
+Increase a course fee:
+Add 10% to course ID 3's fee
+Update only this specific course
+Give an instructor a raise:
+Increase salary by 2000 RMB for instructor ID 3
+Update only this instructor
+Correct a student's phone number:
+Change phone number for student ID 8 to '+86-139-1234-5678'
+Update only this student
+Extend a course end date:
+Change end date for course ID 1 to 2024-07-15
+Update only this course
+Update student attendance:
+Set attendance to 95% for assignment ID 1
+Update only this assignment record
+Activate a course:
+Set is_active to TRUE for course ID 2
+Update only this course
+Change instructor specialization:
+Update instructor ID 3's specialization to "Business French"
+Update only this instructor
+Update a student's level:
+Change student ID 6's level from A1 to A2
+Update only this student
+Update instructor email:
+Change email domain from @fci.edu.cn to @fci-institute.cn for instructor ID 1
+Update only this instructor
+DELETE Statements (10 Questions)
+Remove a specific student:
+Delete student ID 6 from the database
+Use primary key in WHERE clause
+Delete …
 ```
+
+- 出处：`Question_with_Answers-2025mid_term_SET_A(updated).docx`，第 17 题（题干选项 + 正确答案）
+
+**题目**
+
+> 17. Which key uniquely identifies each record in a table?
+A) Foreign key
+B) Primary key
+C) Candidate key
+D) Alternate key
+
+**正确答案**：B) Primary key
 
 ### FOREIGN KEY
 
-- 出处：`1. Class excercise nested queries (Q&A).docx`（练习题文档，无页码）；原文提及：
+- 出处：`Advanced-Data Manipulation 1.pdf`，第 18 页（完整知识点块）
 
-> FOREIGN KEY (course_id) REFERENCES Courses(course_id),
+> Foreign key
+18
+The FOREIGN KEY constraint is used to prevent actions
+that would destroy links between tables. A FOREIGN KEY
+is a field (or collection of fields) in one table, that refers
+to the PRIMARY KEY in another table. The table with the
+foreign key is called the child table, and the table with
+the primary key is called the referenced or parent table.
+Here in the license example, the phone is the foreign
+keys in the Applicant details table which is the primary
+key of Traffic violation.
+Syntax:
+CREATE TABLE license_data (
+ID int(10),
+name_ varchar(50),
+age int(10),
+city varchar(50),
+eligible varchar(30),
+phone int(10),
+PRIMARY KEY (ID),
+FOREIGN KEY (phone) REFERENCES traffic_voilation
+(phone));
+Traffic violation
+name
+ID
+phone
+Applicant details
+ID
+Name
+phone
+board
+destination
+ER diagram
+Applicant
+details
+IDName
+Phone
+number Age
+Traffic violationLicense approval
+IDName
+Phone
+number
 
-- 出处：`1. Class excercise nested queries (Q&A).docx`（练习题文档，无页码）；原文提及：
+- 出处：`1. Class excercise nested queries (Q&A).docx`（练习题文档：参考答案汇总 / 建表脚本）
 
-> FOREIGN KEY (instructor_id) REFERENCES Instructors(instructor_id),
+
+**参考答案 / 脚本**
+
+```sql
+SQL Script copy:
+-- Create Database
+CREATE DATABASE FCI_Institute;
+USE FCI_Institute;
+-- Table 1: Students information
+CREATE TABLE Students (
+student_id INT PRIMARY KEY AUTO_INCREMENT,
+student_code VARCHAR(20) UNIQUE NOT NULL,
+full_name VARCHAR(100) NOT NULL,
+gender ENUM('Male', 'Female'),
+date_of_birth DATE,
+nationality VARCHAR(50),
+id_number VARCHAR(18) UNIQUE,
+wechat_id VARCHAR(50),
+phone_number VARCHAR(20),
+enrollment_date DATE,
+current_level ENUM('A1', 'A2', 'B1', 'B2', 'C1')
+);
+-- Table 2: Courses information
+CREATE TABLE Courses (
+course_id INT PRIMARY KEY AUTO_INCREMENT,
+course_code VARCHAR(20) UNIQUE NOT NULL,
+course_name VARCHAR(100) NOT NULL,
+language_level ENUM('A1', 'A2', 'B1', 'B2', 'C1'),
+course_hours INT,
+fee_amount DECIMAL(10,2),
+start_date DATE,
+end_date DATE,
+schedule_info VARCHAR(100),
+max_capacity INT,
+is_active BOOLEAN DEFAULT TRUE
+);
+-- Table 3: Instructors information
+CREATE TABLE Instructors (
+instructor_id INT PRIMARY KEY AUTO_INCREMENT,
+employee_code VARCHAR(20) UNIQUE NOT NULL,
+full_name VARCHAR(100) NOT NULL,
+nationality VARCHAR(50),
+specialization VARCHAR(100),
+hire_date DATE,
+phone_number VARCHAR(20),
+email VARCHAR(100),
+monthly_salary DECIMAL(10,2), …
+```
+
+- 出处：`Question_with_Answers-2025mid_term_SET_A(updated).docx`，第 8 题（题干选项 + 正确答案）
+
+**题目**
+
+> 8. Which database feature creates an optimized access path to quickly retrieve specific records from large tables?
+A) View
+B) Index
+C) Stored Procedure
+D) Foreign Key
+
+**正确答案**：B) Index
 
 ### REFERENCES
 
-- 出处：`1. Class excercise nested queries (Q&A).docx`（练习题文档，无页码）；原文提及：
+- 出处：`Advanced-Data Manipulation 1.pdf`，第 13 页（完整知识点块）
 
-> FOREIGN KEY (course_id) REFERENCES Courses(course_id),
+> Best practices for sub-queries in SQL
+Organization 组
+织
+1. Use JOINs when possible - they're often more efficient
+2. Limit subquery results - use WHERE clauses to restrict data
+3. Test subqueries separately - ensure they work before nesting
+4. Consider performance - correlated subqueries can be slow on large datasets
+Key Points About Subqueries:
+1.Single-value subqueries: Use with =, >, <, >=, <= when subquery returns one value
+2.Multi-value subqueries: Use with IN, NOT IN when subquery returns multiple values
+3.Correlated subqueries: Subquery references the outer query - runs once for each row
+4.Non-correlated subqueries: Independent of outer query - runs once
+5.EXISTS/NOT EXISTS: Check if subquery returns any rows
 
-- 出处：`1. Class excercise nested queries (Q&A).docx`（练习题文档，无页码）；原文提及：
+- 出处：`1. Class excercise nested queries (Q&A).docx`（练习题文档：参考答案汇总 / 建表脚本）
 
-> FOREIGN KEY (instructor_id) REFERENCES Instructors(instructor_id),
+
+**参考答案 / 脚本**
+
+```sql
+SQL Script copy:
+-- Create Database
+CREATE DATABASE FCI_Institute;
+USE FCI_Institute;
+-- Table 1: Students information
+CREATE TABLE Students (
+student_id INT PRIMARY KEY AUTO_INCREMENT,
+student_code VARCHAR(20) UNIQUE NOT NULL,
+full_name VARCHAR(100) NOT NULL,
+gender ENUM('Male', 'Female'),
+date_of_birth DATE,
+nationality VARCHAR(50),
+id_number VARCHAR(18) UNIQUE,
+wechat_id VARCHAR(50),
+phone_number VARCHAR(20),
+enrollment_date DATE,
+current_level ENUM('A1', 'A2', 'B1', 'B2', 'C1')
+);
+-- Table 2: Courses information
+CREATE TABLE Courses (
+course_id INT PRIMARY KEY AUTO_INCREMENT,
+course_code VARCHAR(20) UNIQUE NOT NULL,
+course_name VARCHAR(100) NOT NULL,
+language_level ENUM('A1', 'A2', 'B1', 'B2', 'C1'),
+course_hours INT,
+fee_amount DECIMAL(10,2),
+start_date DATE,
+end_date DATE,
+schedule_info VARCHAR(100),
+max_capacity INT,
+is_active BOOLEAN DEFAULT TRUE
+);
+-- Table 3: Instructors information
+CREATE TABLE Instructors (
+instructor_id INT PRIMARY KEY AUTO_INCREMENT,
+employee_code VARCHAR(20) UNIQUE NOT NULL,
+full_name VARCHAR(100) NOT NULL,
+nationality VARCHAR(50),
+specialization VARCHAR(100),
+hire_date DATE,
+phone_number VARCHAR(20),
+email VARCHAR(100),
+monthly_salary DECIMAL(10,2), …
+```
+
+- 出处：`Question_with_Answers-2025mid_term_SET_A(updated).docx`，第 18 题（题干选项 + 正确答案）
+
+**题目**
+
+> 18. A key that references the primary key of another table is called:
+A) Super key
+B) Foreign key
+C) Composite key
+D) Unique key
+
+**正确答案**：B) Foreign key
 
 ### UNIQUE
 
-- 出处：`1. Class excercise nested queries (Q&A).docx`（练习题文档，无页码）；原文提及：
+- 出处：`DDL.pdf`，第 22 页（完整知识点块）
 
-> student_code VARCHAR(20) UNIQUE NOT NULL,
+> 22
+DBMS Keys
+• Keys play an important role in the
+relational database.
+• It is used to uniquely identify any
+record or row of data from the
+table. It is also used to establish
+and identify relationships between
+tables.
+• For example: In Passenger_details
+table, ID is used as a key because it
+is unique for each student. In the
+table, phone_number is key since
+they are unique for each person.
+Passenger_details
+ID
+name
+phone_number
+board
+destination
+key
+key
 
-- 出处：`1. Class excercise nested queries (Q&A).docx`（练习题文档，无页码）；原文提及：
+- 出处：`1. Class excercise question DML.docx`（练习题文档，题目 + 参考答案）
 
-> id_number VARCHAR(18) UNIQUE,
+**题目**
+
+> 10. Create a new B2 level course:
+Course Code: FR-B2-01
+Course Name: French Upper Intermediate
+Level: B2
+Capacity: 12 students
+Status: Active
+
+**参考答案**
+
+```sql
+UPDATE Statements (10 Questions)
+Update a student's level:
+Change Chen Wei's level from A2 to B1
+Use student ID in WHERE clause
+Increase a course fee:
+Add 10% to course ID 3's fee
+Update only this specific course
+Give an instructor a raise:
+Increase salary by 2000 RMB for instructor ID 3
+Update only this instructor
+Correct a student's phone number:
+Change phone number for student ID 8 to '+86-139-1234-5678'
+Update only this student
+Extend a course end date:
+Change end date for course ID 1 to 2024-07-15
+Update only this course
+Update student attendance:
+Set attendance to 95% for assignment ID 1
+Update only this assignment record
+Activate a course:
+Set is_active to TRUE for course ID 2
+Update only this course
+Change instructor specialization:
+Update instructor ID 3's specialization to "Business French"
+Update only this instructor
+Update a student's level:
+Change student ID 6's level from A1 to A2
+Update only this student
+Update instructor email:
+Change email domain from @fci.edu.cn to @fci-institute.cn for instructor ID 1
+Update only this instructor
+DELETE Statements (10 Questions)
+Remove a specific student:
+Delete student ID 6 from the database
+Use primary key in WHERE clause
+Delete …
+```
+
+- 出处：`Question_with_Answers-2025mid_term_SET_A(updated).docx`，第 17 题（题干选项 + 正确答案）
+
+**题目**
+
+> 17. Which key uniquely identifies each record in a table?
+A) Foreign key
+B) Primary key
+C) Candidate key
+D) Alternate key
+
+**正确答案**：B) Primary key
 
 ### NOT NULL
 
-- 出处：`1. Class excercise nested queries (Q&A).docx`（练习题文档，无页码）；原文提及：
+- 出处：`1. Class excercise nested queries (Q&A).docx`（练习题文档：参考答案汇总 / 建表脚本）
 
-> WHERE instructor_id NOT IN (SELECT DISTINCT instructor_id FROM Course_Assignments WHERE instructor_id IS NOT NULL);
 
-- 出处：`1. Class excercise nested queries (Q&A).docx`（练习题文档，无页码）；原文提及：
+**参考答案 / 脚本**
 
-> student_code VARCHAR(20) UNIQUE NOT NULL,
+```sql
+Part 1:
+-- Q1 Solution
+SELECT student_code, full_name, enrollment_date
+FROM Students
+WHERE enrollment_date > (SELECT MIN(enrollment_date) FROM Students);
+-- Q2 Solution
+SELECT course_code, course_name
+FROM Courses
+WHERE course_id IN (SELECT DISTINCT course_id FROM Course_Assignments);
+-- Q3 Solution
+SELECT
+full_name,
+enrollment_date,
+(SELECT AVG(enrollment_date) FROM Students) as avg_enrollment_date
+FROM Students;
+-- Q4 Solution
+SELECT DISTINCT s.full_name, ca.attendance_rate
+FROM Students s, Course_Assignments ca
+WHERE s.student_id = ca.student_id
+AND ca.attendance_rate > (SELECT AVG(attendance_rate) FROM Course_Assignments);
+-- Q5 Solution
+SELECT employee_code, full_name
+FROM Instructors
+WHERE instructor_id NOT IN (SELECT DISTINCT instructor_id FROM Course_Assignments WHERE instructor_id IS NOT NULL);
+-- Q6 Solution
+SELECT student_code, full_name
+FROM Students s
+WHERE EXISTS (
+SELECT 1
+FROM Course_Assignments ca
+WHERE ca.student_id = s.student_id
+AND ca.final_grade > 85
+);
+-- Q7 Solution
+SELECT course_code, course_name, fee_amount
+FROM Courses
+WHERE fee_amount = (SELECT MAX(fee_amount) FROM Courses);
+-- Q8 Solution
+SELECT full_name
+FROM Students
+WHERE student_id IN (
+SELECT stude …
+```
+
+- 出处：`Question_with_Answers-2025mid_term_SET_A(updated).docx`，第 23 题（题干选项 + 正确答案）
+
+**题目**
+
+> 23. Which constraint ensures a column cannot have NULL values?
+A) UNIQUE
+B) NOT NULL
+C) PRIMARY KEY
+D) CHECK
+
+**正确答案**：B) NOT NULL
 
 ### CHECK
 
-- 出处：`S7_practice_db.sql`（脚本注释，无页码）；原文提及：
+- 出处：`S7_practice_db.sql`（脚本注释，无页码）
 
 > Check your version with: SELECT VERSION();
 
-- 出处：`1. Class excercise question DML.docx`（练习题文档，无页码）；原文提及：
+- 出处：`Advanced-Data Manipulation 1.pdf`，第 10 页（完整知识点块）
 
-> Use both ID and status check
+> Introduction to sub-queries in SQL
+Organization 组
+织
+Subquery Operators
+IN: Checks if a value matches any value in a list
+EXISTS: Tests for the existence of rows
+ANY/SOME: Compares a value to any value in a list
+ALL: Compares a value to all values in a list
+
+- 出处：`1. Class excercise question DML.docx`（练习题文档，题目 + 参考答案）
+
+**题目**
+
+> 10. Create a new B2 level course:
+Course Code: FR-B2-01
+Course Name: French Upper Intermediate
+Level: B2
+Capacity: 12 students
+Status: Active
+
+**参考答案**
+
+```sql
+UPDATE Statements (10 Questions)
+Update a student's level:
+Change Chen Wei's level from A2 to B1
+Use student ID in WHERE clause
+Increase a course fee:
+Add 10% to course ID 3's fee
+Update only this specific course
+Give an instructor a raise:
+Increase salary by 2000 RMB for instructor ID 3
+Update only this instructor
+Correct a student's phone number:
+Change phone number for student ID 8 to '+86-139-1234-5678'
+Update only this student
+Extend a course end date:
+Change end date for course ID 1 to 2024-07-15
+Update only this course
+Update student attendance:
+Set attendance to 95% for assignment ID 1
+Update only this assignment record
+Activate a course:
+Set is_active to TRUE for course ID 2
+Update only this course
+Change instructor specialization:
+Update instructor ID 3's specialization to "Business French"
+Update only this instructor
+Update a student's level:
+Change student ID 6's level from A1 to A2
+Update only this student
+Update instructor email:
+Change email domain from @fci.edu.cn to @fci-institute.cn for instructor ID 1
+Update only this instructor
+DELETE Statements (10 Questions)
+Remove a specific student:
+Delete student ID 6 from the database
+Use primary key in WHERE clause
+Delete …
+```
+
+- 出处：`Question_with_Answers-2025mid_term_SET_A(updated).docx`，第 23 题（题干选项 + 正确答案）
+
+**题目**
+
+> 23. Which constraint ensures a column cannot have NULL values?
+A) UNIQUE
+B) NOT NULL
+C) PRIMARY KEY
+D) CHECK
+
+**正确答案**：B) NOT NULL
 
 ### DEFAULT
 
-- 出处：`1. Class excercise nested queries (Q&A).docx`（练习题文档，无页码）；原文提及：
+- 出处：`DDL.pdf`，第 2 页（完整知识点块）
 
-> is_active BOOLEAN DEFAULT TRUE
+> Contents
+Organization 组织
+1. Understanding different branches of SQL:
+DML, DQL, and DDL
+2. SQL query structure and its key elements
+3. Creating, deleting, and inserting tables
+4. Exploring an RDBMS schema
+Activity: Practical Exercise with MySQL Workbench
+Reference: Friedrichsen, L., Ruffolo, L., Monk, E., Starks, J.L., Pratt,
+P.J., Last, M.Z., 2021. Concepts of Database Management | 10th
+Edition. Cengage Learning.
+Purchase 购买：
+https://www.cengageasia.com/title/default/detail?isbn=9780357422083
 
-- 出处：`DDL.pdf`，第 2 页；原文提及：
+- 出处：`1. Class excercise nested queries (Q&A).docx`（练习题文档：参考答案汇总 / 建表脚本）
 
-> https://www.cengageasia.com/title/default/detail?isbn=9780357422083
+
+**参考答案 / 脚本**
+
+```sql
+SQL Script copy:
+-- Create Database
+CREATE DATABASE FCI_Institute;
+USE FCI_Institute;
+-- Table 1: Students information
+CREATE TABLE Students (
+student_id INT PRIMARY KEY AUTO_INCREMENT,
+student_code VARCHAR(20) UNIQUE NOT NULL,
+full_name VARCHAR(100) NOT NULL,
+gender ENUM('Male', 'Female'),
+date_of_birth DATE,
+nationality VARCHAR(50),
+id_number VARCHAR(18) UNIQUE,
+wechat_id VARCHAR(50),
+phone_number VARCHAR(20),
+enrollment_date DATE,
+current_level ENUM('A1', 'A2', 'B1', 'B2', 'C1')
+);
+-- Table 2: Courses information
+CREATE TABLE Courses (
+course_id INT PRIMARY KEY AUTO_INCREMENT,
+course_code VARCHAR(20) UNIQUE NOT NULL,
+course_name VARCHAR(100) NOT NULL,
+language_level ENUM('A1', 'A2', 'B1', 'B2', 'C1'),
+course_hours INT,
+fee_amount DECIMAL(10,2),
+start_date DATE,
+end_date DATE,
+schedule_info VARCHAR(100),
+max_capacity INT,
+is_active BOOLEAN DEFAULT TRUE
+);
+-- Table 3: Instructors information
+CREATE TABLE Instructors (
+instructor_id INT PRIMARY KEY AUTO_INCREMENT,
+employee_code VARCHAR(20) UNIQUE NOT NULL,
+full_name VARCHAR(100) NOT NULL,
+nationality VARCHAR(50),
+specialization VARCHAR(100),
+hire_date DATE,
+phone_number VARCHAR(20),
+email VARCHAR(100),
+monthly_salary DECIMAL(10,2), …
+```
+
+- 出处：`Question_with_Answers-2025mid_term_SET_A(updated).docx`，第 28 题（题干选项 + 正确答案）
+
+**题目**
+
+> 28. What is the purpose of the UNIQUE constraint?
+A) Prevents NULL values
+B) Ensures all values are different
+C) Links to another table
+D) Sets default values
+
+**正确答案**：B) Ensures all values are different
 
 ### AUTO_INCREMENT
 
-- 出处：`1. Class excercise nested queries (Q&A).docx`（练习题文档，无页码）；原文提及：
+- 出处：`1. Class excercise nested queries (Q&A).docx`（练习题文档：参考答案汇总 / 建表脚本）
 
-> student_id INT PRIMARY KEY AUTO_INCREMENT,
 
-- 出处：`1. Class excercise nested queries (Q&A).docx`（练习题文档，无页码）；原文提及：
+**参考答案 / 脚本**
 
-> course_id INT PRIMARY KEY AUTO_INCREMENT,
+```sql
+SQL Script copy:
+-- Create Database
+CREATE DATABASE FCI_Institute;
+USE FCI_Institute;
+-- Table 1: Students information
+CREATE TABLE Students (
+student_id INT PRIMARY KEY AUTO_INCREMENT,
+student_code VARCHAR(20) UNIQUE NOT NULL,
+full_name VARCHAR(100) NOT NULL,
+gender ENUM('Male', 'Female'),
+date_of_birth DATE,
+nationality VARCHAR(50),
+id_number VARCHAR(18) UNIQUE,
+wechat_id VARCHAR(50),
+phone_number VARCHAR(20),
+enrollment_date DATE,
+current_level ENUM('A1', 'A2', 'B1', 'B2', 'C1')
+);
+-- Table 2: Courses information
+CREATE TABLE Courses (
+course_id INT PRIMARY KEY AUTO_INCREMENT,
+course_code VARCHAR(20) UNIQUE NOT NULL,
+course_name VARCHAR(100) NOT NULL,
+language_level ENUM('A1', 'A2', 'B1', 'B2', 'C1'),
+course_hours INT,
+fee_amount DECIMAL(10,2),
+start_date DATE,
+end_date DATE,
+schedule_info VARCHAR(100),
+max_capacity INT,
+is_active BOOLEAN DEFAULT TRUE
+);
+-- Table 3: Instructors information
+CREATE TABLE Instructors (
+instructor_id INT PRIMARY KEY AUTO_INCREMENT,
+employee_code VARCHAR(20) UNIQUE NOT NULL,
+full_name VARCHAR(100) NOT NULL,
+nationality VARCHAR(50),
+specialization VARCHAR(100),
+hire_date DATE,
+phone_number VARCHAR(20),
+email VARCHAR(100),
+monthly_salary DECIMAL(10,2), …
+```
+
+- 出处：`Question_with_Answers-2025mid_term_SET_A(updated).docx`，第 26 题（题干选项 + 正确答案）
+
+**题目**
+
+> 26. What does AUTO_INCREMENT do in MySQL?
+A) Automatically deletes old records
+B) Automatically generates unique numbers
+C) Automatically backs up data
+D) Automatically creates indexes
+
+**正确答案**：B) Automatically generates unique numbers
 
 ## 3. DML — 数据操纵
 
@@ -234,13 +1279,91 @@ CREATE TABLE orders ( order_id INT PRIMARY KEY, customer_id INT, order_date DATE
 - 出处：`S7_practice_db.sql`（练习脚本，无页码）
 
 ```sql
-INSERT INTO customers_raw VALUES (101, ' Li Wei', 'li.wei@hit.edu.cn', 'Harbin', '+86 138 0000 1111', '05/01/2024', 1734686100), (102, 'MARIE DUPONT', 'marie.dupont@em-lyon.com', 'Lyon', '06-12-34-56-78', '17/02/2024', 1730572800), (103, 'zhang min', 'Zhang.Min@Example.com', 'harbin ', '13900002222', '29/02/2024', 1735596300), (104, 'Tom Baker', 'tom.baker@example.com', NULL, NULL, '11/03/2024', NULL), (105, 'Anna Schmidt', 'anna.schmidt@example.de', 'N/A', '+49 30 1234567', '02/04/2024', 1720944000), (106, 'Marie Dupont', 'MARIE.DUPONT@em-lyon.com ', 'Lyon', '0612345678', '20/04/2024', 172864
+INSERT INTO customers_raw VALUES
+(101, ' Li Wei', 'li.wei@hit.edu.cn', 'Harbin', '+86 138 0000 1111', '05/01/2024', 1734686100),
+(102, 'MARIE DUPONT', 'marie.dupont@em-lyon.com', 'Lyon', '06-12-34-56-78', '17/02/2024', 1730572800),
+(103, 'zhang min', 'Zhang.Min@Example.com', 'harbin ', '13900002222', '29/02/2024', 1735596300),
+(104, 'Tom Baker', 'tom.baker@example.com', NULL, NULL, '11/03/2024', NULL),
+(105, 'Anna Schmidt', 'anna.schmidt@example.de', 'N/A', '+49 30 1234567', '02/04/2024', 1720944000),
+(106, 'Marie Dupont', 'MARIE.DUPONT@em-lyon.com ', 'Lyon', '0612345678', '20/04/2024', 1728649800),
+(107, 'Chen Jie', 'chen.jie@hit.edu.cn', '', '138-0000-3333', '08/05/2024', 1733384700),
+(108, 'Omar Haddad', NULL, 'Paris', '+33 6 98 76 54 32', '30/05/2024', 1725207600),
+(109, 'zhang min', 'zhang.min@example.com', 'Harbin', '139 0000 2222', '2024-06-14', 1735380000),
+(110, 'Sofia Rossi', 'sofia.rossi@example.it', 'Milan', 'N/A', '01/07/2024', 1724076600),
+(111, 'Li Wei', 'li.wei@hit.edu.cn', 'Harbin', '+86 138 0000 1111', '05/01/2024', 1717413060),
+(112, 'Lucas Martin', 'lucas.martin@example.fr', 'NULL', '0700000000', '13/07/2024', 1735687800)
 ```
 
-- 出处：`S7_practice_db.sql`（练习脚本，无页码）
+- 出处：`Advanced-Data Manipulation 1.pdf`，第 11 页（完整知识点块）
+
+> sub-queries in SQL
+Organization 组
+织
+Step 1: Create Two Tables
+-- Create Employees table
+CREATE TABLE Employees (
+employee_id INT PRIMARY KEY,
+name VARCHAR(50),
+department_id INT,
+salary DECIMAL(10,2)
+);
+-- Create Departments table
+CREATE TABLE Departments (
+department_id INT PRIMARY KEY,
+department_name VARCHAR(50),
+budget DECIMAL(12,2)
+);
+Step 2: Insert Sample Data
+-- Insert into Departments
+INSERT INTO Departments VALUES
+(1, 'IT', 100000),
+(2, 'Sales', 80000),
+(3, 'HR', 60000);
+-- Insert into Employees
+INSERT INTO Employees VALUES
+(1, 'Alice Johnson', 1, 75000),
+(2, 'Bob Smith', 1, 82000),
+(3, 'Carol Davis', 2, 65000),
+(4, 'David Wilson', 2, 58000),
+(5, 'Eva Brown', 3, 55000),
+(6, 'Frank Miller', 1, 90000);
+Step 3: Subquery Examples
+Example 1: Subquery in WHERE
+clause (Single Value)
+Find employees who earn more than
+the average salary
+SELECT name, salary
+FROM Employees
+WHERE salary > (SELECT AVG(salary)
+FROM Employees);
+Example 2: Subquery with IN operator (Multiple
+Values)
+Find employees in departments with budget over
+$70,000
+SELECT name, department_id
+FROM Employees
+WHERE department_id IN (
+SELECT department_id
+FROM Departments
+WHERE budget > 70000 );
+
+- 出处：`1. Class excercise question DML.docx`（练习题文档，题目 + 参考答案）
+
+**题目**
+
+> 1. Insert a new student:
+Student Code: STU2024004
+Name: Chen Wei
+Gender: Male
+Nationality: Chinese
+Level: A2
+
+**参考答案**
 
 ```sql
-INSERT INTO orders VALUES ( 1, 101, '2025-01-05', 250.00, 'completed'), ( 2, 102, '2025-01-12', 1200.00, 'completed'), ( 3, 103, '2025-01-20', 80.00, 'cancelled'), ( 4, 104, '2025-02-03', 450.00, 'completed'), ( 5, 102, '2025-02-14', 800.00, 'completed'), ( 6, 105, '2025-02-21', 300.00, 'completed'), ( 7, 107, '2025-03-02', 620.00, 'completed'), ( 8, 101, '2025-03-09', 150.00, 'refunded'), ( 9, 108, '2025-03-15', 900.00, 'completed'), (10, 110, '2025-03-28', 75.50, 'completed'), (11, 103, '2025-04-04', 410.00, 'completed'), (12, 112, '2025-04-18', 95.00, 'completed'), (13, 104, '2025-04-25', 3
+Date of Birth: 2001-07-15
+INSERT INTO Students (student_code, full_name, gender, date_of_birth, nationality, current_level)
+VALUES ('STU2024004', 'Chen Wei', 'Male', '2001-07-15', 'Chinese', 'A2');
 ```
 
 ### VALUES
@@ -248,153 +1371,735 @@ INSERT INTO orders VALUES ( 1, 101, '2025-01-05', 250.00, 'completed'), ( 2, 102
 - 出处：`S7_practice_db.sql`（练习脚本，无页码）
 
 ```sql
-INSERT INTO customers_raw VALUES (101, ' Li Wei', 'li.wei@hit.edu.cn', 'Harbin', '+86 138 0000 1111', '05/01/2024', 1734686100), (102, 'MARIE DUPONT', 'marie.dupont@em-lyon.com', 'Lyon', '06-12-34-56-78', '17/02/2024', 1730572800), (103, 'zhang min', 'Zhang.Min@Example.com', 'harbin ', '13900002222', '29/02/2024', 1735596300), (104, 'Tom Baker', 'tom.baker@example.com', NULL, NULL, '11/03/2024', NULL), (105, 'Anna Schmidt', 'anna.schmidt@example.de', 'N/A', '+49 30 1234567', '02/04/2024', 1720944000), (106, 'Marie Dupont', 'MARIE.DUPONT@em-lyon.com ', 'Lyon', '0612345678', '20/04/2024', 172864
+INSERT INTO customers_raw VALUES
+(101, ' Li Wei', 'li.wei@hit.edu.cn', 'Harbin', '+86 138 0000 1111', '05/01/2024', 1734686100),
+(102, 'MARIE DUPONT', 'marie.dupont@em-lyon.com', 'Lyon', '06-12-34-56-78', '17/02/2024', 1730572800),
+(103, 'zhang min', 'Zhang.Min@Example.com', 'harbin ', '13900002222', '29/02/2024', 1735596300),
+(104, 'Tom Baker', 'tom.baker@example.com', NULL, NULL, '11/03/2024', NULL),
+(105, 'Anna Schmidt', 'anna.schmidt@example.de', 'N/A', '+49 30 1234567', '02/04/2024', 1720944000),
+(106, 'Marie Dupont', 'MARIE.DUPONT@em-lyon.com ', 'Lyon', '0612345678', '20/04/2024', 1728649800),
+(107, 'Chen Jie', 'chen.jie@hit.edu.cn', '', '138-0000-3333', '08/05/2024', 1733384700),
+(108, 'Omar Haddad', NULL, 'Paris', '+33 6 98 76 54 32', '30/05/2024', 1725207600),
+(109, 'zhang min', 'zhang.min@example.com', 'Harbin', '139 0000 2222', '2024-06-14', 1735380000),
+(110, 'Sofia Rossi', 'sofia.rossi@example.it', 'Milan', 'N/A', '01/07/2024', 1724076600),
+(111, 'Li Wei', 'li.wei@hit.edu.cn', 'Harbin', '+86 138 0000 1111', '05/01/2024', 1717413060),
+(112, 'Lucas Martin', 'lucas.martin@example.fr', 'NULL', '0700000000', '13/07/2024', 1735687800)
 ```
 
-- 出处：`S7_practice_db.sql`（练习脚本，无页码）
+- 出处：`Advanced-Data Manipulation 1.pdf`，第 10 页（完整知识点块）
+
+> Introduction to sub-queries in SQL
+Organization 组
+织
+Subquery Operators
+IN: Checks if a value matches any value in a list
+EXISTS: Tests for the existence of rows
+ANY/SOME: Compares a value to any value in a list
+ALL: Compares a value to all values in a list
+
+- 出处：`1. Class excercise question DML.docx`（练习题文档，题目 + 参考答案）
+
+**题目**
+
+> 1. Insert a new student:
+Student Code: STU2024004
+Name: Chen Wei
+Gender: Male
+Nationality: Chinese
+Level: A2
+
+**参考答案**
 
 ```sql
-INSERT INTO orders VALUES ( 1, 101, '2025-01-05', 250.00, 'completed'), ( 2, 102, '2025-01-12', 1200.00, 'completed'), ( 3, 103, '2025-01-20', 80.00, 'cancelled'), ( 4, 104, '2025-02-03', 450.00, 'completed'), ( 5, 102, '2025-02-14', 800.00, 'completed'), ( 6, 105, '2025-02-21', 300.00, 'completed'), ( 7, 107, '2025-03-02', 620.00, 'completed'), ( 8, 101, '2025-03-09', 150.00, 'refunded'), ( 9, 108, '2025-03-15', 900.00, 'completed'), (10, 110, '2025-03-28', 75.50, 'completed'), (11, 103, '2025-04-04', 410.00, 'completed'), (12, 112, '2025-04-18', 95.00, 'completed'), (13, 104, '2025-04-25', 3
+Date of Birth: 2001-07-15
+INSERT INTO Students (student_code, full_name, gender, date_of_birth, nationality, current_level)
+VALUES ('STU2024004', 'Chen Wei', 'Male', '2001-07-15', 'Chinese', 'A2');
 ```
+
+- 出处：`Question_with_Answers-2025mid_term_SET_A(updated).docx`，第 23 题（题干选项 + 正确答案）
+
+**题目**
+
+> 23. Which constraint ensures a column cannot have NULL values?
+A) UNIQUE
+B) NOT NULL
+C) PRIMARY KEY
+D) CHECK
+
+**正确答案**：B) NOT NULL
 
 ### UPDATE
 
-- 出处：`1. Class excercise question DML.docx`（练习题文档，无页码）；原文提及：
+- 出处：`Advanced-Data Manipulation 1.pdf`，第 6 页（完整知识点块）
 
-> UPDATE Statements (10 Questions)
+> Breakdown of SQL Branches
+Organization 组织
+Common CommandsPurposeBranch
+INSERT, UPDATE, DELETEModify, insert, or delete data
+within a table.DML (Data Manipulation Language)
+SELECTRetrieve data from the
+database.
+DQL (Data Query Language)
+CREATE, ALTER, DROPDefine or modify database
+structures (e.g., tables,
+indexes).
+DDL (Data Definition
+Language)
 
-- 出处：`1. Class excercise question DML.docx`（练习题文档，无页码）；原文提及：
+- 出处：`1. Class excercise question DML.docx`（练习题文档，题目 + 参考答案）
 
-> Update a student's level:
+**题目**
+
+> 10. Create a new B2 level course:
+Course Code: FR-B2-01
+Course Name: French Upper Intermediate
+Level: B2
+Capacity: 12 students
+Status: Active
+
+**参考答案**
+
+```sql
+UPDATE Statements (10 Questions)
+Update a student's level:
+Change Chen Wei's level from A2 to B1
+Use student ID in WHERE clause
+Increase a course fee:
+Add 10% to course ID 3's fee
+Update only this specific course
+Give an instructor a raise:
+Increase salary by 2000 RMB for instructor ID 3
+Update only this instructor
+Correct a student's phone number:
+Change phone number for student ID 8 to '+86-139-1234-5678'
+Update only this student
+Extend a course end date:
+Change end date for course ID 1 to 2024-07-15
+Update only this course
+Update student attendance:
+Set attendance to 95% for assignment ID 1
+Update only this assignment record
+Activate a course:
+Set is_active to TRUE for course ID 2
+Update only this course
+Change instructor specialization:
+Update instructor ID 3's specialization to "Business French"
+Update only this instructor
+Update a student's level:
+Change student ID 6's level from A1 to A2
+Update only this student
+Update instructor email:
+Change email domain from @fci.edu.cn to @fci-institute.cn for instructor ID 1
+Update only this instructor
+DELETE Statements (10 Questions)
+Remove a specific student:
+Delete student ID 6 from the database
+Use primary key in WHERE clause
+Delete …
+```
+
+- 出处：`Question_with_Answers-2025mid_term_SET_A(updated).docx`，第 24 题（题干选项 + 正确答案）
+
+**题目**
+
+> 24. The SQL command to add a new column to an existing table is:
+A) ADD COLUMN
+B) MODIFY TABLE
+C) ALTER TABLE
+D) UPDATE TABLE
+
+**正确答案**：C) ALTER TABLE
 
 ### SET
 
 - 出处：`S7_practice_db.sql`（练习脚本，无页码）
 
 ```sql
-CREATE DATABASE s7_practice CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci
+CREATE DATABASE s7_practice
+ CHARACTER SET utf8mb4
+ COLLATE utf8mb4_0900_ai_ci
 ```
 
-- 出处：`1. Class excercise question DML.docx`（练习题文档，无页码）；原文提及：
+- 出处：`Advanced-Data Manipulation 1.pdf`，第 13 页（完整知识点块）
 
-> Set attendance to 95% for assignment ID 1
+> Best practices for sub-queries in SQL
+Organization 组
+织
+1. Use JOINs when possible - they're often more efficient
+2. Limit subquery results - use WHERE clauses to restrict data
+3. Test subqueries separately - ensure they work before nesting
+4. Consider performance - correlated subqueries can be slow on large datasets
+Key Points About Subqueries:
+1.Single-value subqueries: Use with =, >, <, >=, <= when subquery returns one value
+2.Multi-value subqueries: Use with IN, NOT IN when subquery returns multiple values
+3.Correlated subqueries: Subquery references the outer query - runs once for each row
+4.Non-correlated subqueries: Independent of outer query - runs once
+5.EXISTS/NOT EXISTS: Check if subquery returns any rows
+
+- 出处：`1. Class excercise question DML.docx`（练习题文档，题目 + 参考答案）
+
+**题目**
+
+> 10. Create a new B2 level course:
+Course Code: FR-B2-01
+Course Name: French Upper Intermediate
+Level: B2
+Capacity: 12 students
+Status: Active
+
+**参考答案**
+
+```sql
+UPDATE Statements (10 Questions)
+Update a student's level:
+Change Chen Wei's level from A2 to B1
+Use student ID in WHERE clause
+Increase a course fee:
+Add 10% to course ID 3's fee
+Update only this specific course
+Give an instructor a raise:
+Increase salary by 2000 RMB for instructor ID 3
+Update only this instructor
+Correct a student's phone number:
+Change phone number for student ID 8 to '+86-139-1234-5678'
+Update only this student
+Extend a course end date:
+Change end date for course ID 1 to 2024-07-15
+Update only this course
+Update student attendance:
+Set attendance to 95% for assignment ID 1
+Update only this assignment record
+Activate a course:
+Set is_active to TRUE for course ID 2
+Update only this course
+Change instructor specialization:
+Update instructor ID 3's specialization to "Business French"
+Update only this instructor
+Update a student's level:
+Change student ID 6's level from A1 to A2
+Update only this student
+Update instructor email:
+Change email domain from @fci.edu.cn to @fci-institute.cn for instructor ID 1
+Update only this instructor
+DELETE Statements (10 Questions)
+Remove a specific student:
+Delete student ID 6 from the database
+Use primary key in WHERE clause
+Delete …
+```
+
+- 出处：`Question_with_Answers-2025mid_term_SET_A(updated).docx`，第 28 题（题干选项 + 正确答案）
+
+**题目**
+
+> 28. What is the purpose of the UNIQUE constraint?
+A) Prevents NULL values
+B) Ensures all values are different
+C) Links to another table
+D) Sets default values
+
+**正确答案**：B) Ensures all values are different
 
 ### DELETE
 
-- 出处：`1. Class excercise question DML.docx`（练习题文档，无页码）；原文提及：
+- 出处：`Advanced-Data Manipulation 1.pdf`，第 6 页（完整知识点块）
 
-> DELETE Statements (10 Questions)
+> Breakdown of SQL Branches
+Organization 组织
+Common CommandsPurposeBranch
+INSERT, UPDATE, DELETEModify, insert, or delete data
+within a table.DML (Data Manipulation Language)
+SELECTRetrieve data from the
+database.
+DQL (Data Query Language)
+CREATE, ALTER, DROPDefine or modify database
+structures (e.g., tables,
+indexes).
+DDL (Data Definition
+Language)
 
-- 出处：`1. Class excercise question DML.docx`（练习题文档，无页码）；原文提及：
+- 出处：`1. Class excercise question DML.docx`（练习题文档，题目 + 参考答案）
 
-> Delete student ID 6 from the database
+**题目**
+
+> 10. Create a new B2 level course:
+Course Code: FR-B2-01
+Course Name: French Upper Intermediate
+Level: B2
+Capacity: 12 students
+Status: Active
+
+**参考答案**
+
+```sql
+UPDATE Statements (10 Questions)
+Update a student's level:
+Change Chen Wei's level from A2 to B1
+Use student ID in WHERE clause
+Increase a course fee:
+Add 10% to course ID 3's fee
+Update only this specific course
+Give an instructor a raise:
+Increase salary by 2000 RMB for instructor ID 3
+Update only this instructor
+Correct a student's phone number:
+Change phone number for student ID 8 to '+86-139-1234-5678'
+Update only this student
+Extend a course end date:
+Change end date for course ID 1 to 2024-07-15
+Update only this course
+Update student attendance:
+Set attendance to 95% for assignment ID 1
+Update only this assignment record
+Activate a course:
+Set is_active to TRUE for course ID 2
+Update only this course
+Change instructor specialization:
+Update instructor ID 3's specialization to "Business French"
+Update only this instructor
+Update a student's level:
+Change student ID 6's level from A1 to A2
+Update only this student
+Update instructor email:
+Change email domain from @fci.edu.cn to @fci-institute.cn for instructor ID 1
+Update only this instructor
+DELETE Statements (10 Questions)
+Remove a specific student:
+Delete student ID 6 from the database
+Use primary key in WHERE clause
+Delete …
+```
+
+- 出处：`Question_with_Answers-2025mid_term_SET_A(updated).docx`，第 10 题（题干选项 + 正确答案）
+
+**题目**
+
+> 10. Which SQL command is used to remove a table from the database?
+A) DELETE
+B) DROP
+C) REMOVE
+D) ERASE
+
+**正确答案**：B) DROP
 
 ### MERGE
 
-- 出处：`Data Manipulation Language.pdf`，第 8 页；原文提及：
+- 出处：`Data Manipulation Language.pdf`，第 8 页（完整知识点块）
 
-> MERGE - UPSERT operation (insert or update)
-
-- 出处：`Data Manipulation Language.pdf`，第 8 页；原文提及：
-
-> MERGE
+> DML - Data Manipulation Language
+8
+DML is short name of Data Manipulation Language
+which deals with data manipulation and includes
+most common SQL statements such INSERT,
+UPDATE, DELETE, etc., and it is used to store,
+modify, retrieve, delete and update data in a
+database.
+• INSERT - insert data into a table
+• UPDATE - updates existing data within a table
+• DELETE - Delete all records from a database table
+• MERGE - UPSERT operation (insert or update)
+• CALL - call a PL/SQL or Java subprogram
+• EXPLAIN PLAN - interpretation of the data access
+path
+• LOCK TABLE - concurrency Control
+DML commands
+UPDATE
+INSERT
+DELETE
+MERGE
+CALL
+EXPLAIN PLAN
+LOCK TABLE
 
 ### CALL
 
-- 出处：`Data Manipulation Language.pdf`，第 8 页；原文提及：
+- 出处：`Advanced-Data Manipulation 1.pdf`，第 9 页（完整知识点块）
 
-> CALL - call a PL/SQL or Java subprogram
+> Introduction to sub-queries in SQL
+Organization 组
+织
+Introduction to SQL Subqueries
+A subquery (also called an inner query or nested query) is a SQL query nested inside another SQL
+query. Subqueries allow you to perform complex operations by breaking them down into smaller, more
+manageable parts.
+Basic Types of Subqueries
+1. Single-Row Subqueries
+SELECT * FROM Students
+WHERE age = (SELECT MAX(age) FROM Students);
+Return only one row of results
+2. Multiple-Row Subqueries
+SELECT * FROM Courses
+WHERE course_id IN (SELECT course_id FROM Course_Assignments WHERE final_grade > 90);
+Return multiple rows of results
 
-- 出处：`Data Manipulation Language.pdf`，第 8 页；原文提及：
+- 出处：`Question_with_Answers-2025mid_term_SET_A(updated).docx`，第 2 题（题干选项 + 正确答案）
 
-> CALL
+**题目**
+
+> 2. The process of transforming raw facts into meaningful information is called:
+A) Data processing
+B) Information cycle
+C) Knowledge conversion
+D) Data mining
+
+**正确答案**：A) Data processing
 
 ### LOCK TABLE
 
-- 出处：`Data Manipulation Language.pdf`，第 8 页；原文提及：
+- 出处：`Data Manipulation Language.pdf`，第 8 页（完整知识点块）
 
-> LOCK TABLE - concurrency Control
-
-- 出处：`Data Manipulation Language.pdf`，第 8 页；原文提及：
-
-> LOCK TABLE
+> DML - Data Manipulation Language
+8
+DML is short name of Data Manipulation Language
+which deals with data manipulation and includes
+most common SQL statements such INSERT,
+UPDATE, DELETE, etc., and it is used to store,
+modify, retrieve, delete and update data in a
+database.
+• INSERT - insert data into a table
+• UPDATE - updates existing data within a table
+• DELETE - Delete all records from a database table
+• MERGE - UPSERT operation (insert or update)
+• CALL - call a PL/SQL or Java subprogram
+• EXPLAIN PLAN - interpretation of the data access
+path
+• LOCK TABLE - concurrency Control
+DML commands
+UPDATE
+INSERT
+DELETE
+MERGE
+CALL
+EXPLAIN PLAN
+LOCK TABLE
 
 ### EXPLAIN PLAN
 
-- 出处：`Data Manipulation Language.pdf`，第 8 页；原文提及：
+- 出处：`Data Manipulation Language.pdf`，第 8 页（完整知识点块）
 
-> EXPLAIN PLAN - interpretation of the data access
-
-- 出处：`Data Manipulation Language.pdf`，第 8 页；原文提及：
-
-> EXPLAIN PLAN
+> DML - Data Manipulation Language
+8
+DML is short name of Data Manipulation Language
+which deals with data manipulation and includes
+most common SQL statements such INSERT,
+UPDATE, DELETE, etc., and it is used to store,
+modify, retrieve, delete and update data in a
+database.
+• INSERT - insert data into a table
+• UPDATE - updates existing data within a table
+• DELETE - Delete all records from a database table
+• MERGE - UPSERT operation (insert or update)
+• CALL - call a PL/SQL or Java subprogram
+• EXPLAIN PLAN - interpretation of the data access
+path
+• LOCK TABLE - concurrency Control
+DML commands
+UPDATE
+INSERT
+DELETE
+MERGE
+CALL
+EXPLAIN PLAN
+LOCK TABLE
 
 ## 4. DQL — 查询子句结构
 
 ### SELECT
 
-- 出处：`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）；原文提及：
-
-> SELECT * FROM Chinook.PlaylistTrack
-
 - 出处：`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）
 
 ```sql
-SELECT PT.TrackId, PT.PlaylistId, TR.Name, TR.Composer FROM PlaylistTrack PT LEFT JOIN Track TR ON PT.TrackId = TR.TrackId
+SELECT *
+FROM Chinook.PlaylistTrack
 ```
+
+- 出处：`Practice 2 - Session 8 Solutions.sql`（脚本注释，无页码）
+
+> Using the ratings table, select the users that gave the maximum rating to the movie with movieId 160
+
+- 出处：`Advanced-Data Manipulation 1.pdf`，第 4 页（完整知识点块）
+
+> SELECT statement revision
+
+- 出处：`1. Class excercise nested queries (Q&A).docx`（练习题文档，题目 + 参考答案）
+
+**题目**
+
+> Question 1: Single-Value Subquery
+Task: Find students who enrolled after the earliest enrollment date in the system.
+Expected Output: Student codes, names, and enrollment dates of students who enrolled after the very first student.
+
+**参考答案**
+
+```sql
+SELECT student_code, full_name, enrollment_date
+FROM Students
+WHERE enrollment_date > (SELECT MIN(enrollment_date) FROM Students);
+```
+
+- 出处：`Question_with_Answers-2025mid_term_SET_A(updated).docx`，第 31 题（题干选项 + 正确答案）
+
+**题目**
+
+> 31. Given: Students (id, name, age). Which query finds students aged 18-25?
+A) SELECT * FROM Students WHERE age = 18 AND age = 25
+B) SELECT * FROM Students WHERE age BETWEEN 18 AND 25
+C) SELECT * FROM Students WHERE age >= 18 OR age <= 25
+D) SELECT * FROM Students WHERE age IN (18, 25)
+
+**正确答案**：B) SELECT * FROM Students WHERE age BETWEEN 18 AND 25
 
 ### FROM
 
-- 出处：`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）；原文提及：
-
-> SELECT * FROM Chinook.PlaylistTrack
-
 - 出处：`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）
 
 ```sql
-SELECT PT.TrackId, PT.PlaylistId, TR.Name, TR.Composer FROM PlaylistTrack PT LEFT JOIN Track TR ON PT.TrackId = TR.TrackId
+SELECT *
+FROM Chinook.PlaylistTrack
 ```
+
+- 出处：`Advanced-Data Manipulation 1.pdf`，第 6 页（完整知识点块）
+
+> Breakdown of SQL Branches
+Organization 组织
+Common CommandsPurposeBranch
+INSERT, UPDATE, DELETEModify, insert, or delete data
+within a table.DML (Data Manipulation Language)
+SELECTRetrieve data from the
+database.
+DQL (Data Query Language)
+CREATE, ALTER, DROPDefine or modify database
+structures (e.g., tables,
+indexes).
+DDL (Data Definition
+Language)
+
+- 出处：`1. Class excercise nested queries (Q&A).docx`（练习题文档，题目 + 参考答案）
+
+**题目**
+
+> Question 1: Single-Value Subquery
+Task: Find students who enrolled after the earliest enrollment date in the system.
+Expected Output: Student codes, names, and enrollment dates of students who enrolled after the very first student.
+
+**参考答案**
+
+```sql
+SELECT student_code, full_name, enrollment_date
+FROM Students
+WHERE enrollment_date > (SELECT MIN(enrollment_date) FROM Students);
+```
+
+- 出处：`Question_with_Answers-2025mid_term_SET_A(updated).docx`，第 8 题（题干选项 + 正确答案）
+
+**题目**
+
+> 8. Which database feature creates an optimized access path to quickly retrieve specific records from large tables?
+A) View
+B) Index
+C) Stored Procedure
+D) Foreign Key
+
+**正确答案**：B) Index
 
 ### WHERE
 
 - 出处：`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）
 
 ```sql
-SELECT PlaylistId, COUNT(TrackId) AS Nb_Tracks FROM PlaylistTrack WHERE PlaylistId %2 != 0 GROUP BY PlaylistId HAVING Nb_Tracks < 50 ORDER BY Nb_Tracks DESC
+SELECT PlaylistId, COUNT(TrackId) AS Nb_Tracks
+FROM PlaylistTrack
+WHERE PlaylistId %2 != 0
+GROUP BY PlaylistId
+HAVING Nb_Tracks < 50
+ORDER BY Nb_Tracks DESC
 ```
 
-- 出处：`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）
+- 出处：`Advanced-Data Manipulation 1.pdf`，第 7 页（完整知识点块）
+
+> DQL (Data Query Language)
+Organization 组
+织
+Example: (SQL)
+SELECT * FROM Employees WHERE age > 30;
+Used for querying and retrieving data.
+SELECT: Retrieves data based on conditions.
+
+- 出处：`1. Class excercise nested queries (Q&A).docx`（练习题文档，题目 + 参考答案）
+
+**题目**
+
+> Question 1: Single-Value Subquery
+Task: Find students who enrolled after the earliest enrollment date in the system.
+Expected Output: Student codes, names, and enrollment dates of students who enrolled after the very first student.
+
+**参考答案**
 
 ```sql
-SELECT Playlist.Name, Playlist.PlaylistId, PlaylistTrack.TrackId FROM Playlist LEFT JOIN PlaylistTrack ON Playlist.PlaylistId = PlaylistTrack.PlaylistId WHERE PlaylistTrack.TrackId IS NULL
+SELECT student_code, full_name, enrollment_date
+FROM Students
+WHERE enrollment_date > (SELECT MIN(enrollment_date) FROM Students);
 ```
+
+- 出处：`Question_with_Answers-2025mid_term_SET_A(updated).docx`，第 31 题（题干选项 + 正确答案）
+
+**题目**
+
+> 31. Given: Students (id, name, age). Which query finds students aged 18-25?
+A) SELECT * FROM Students WHERE age = 18 AND age = 25
+B) SELECT * FROM Students WHERE age BETWEEN 18 AND 25
+C) SELECT * FROM Students WHERE age >= 18 OR age <= 25
+D) SELECT * FROM Students WHERE age IN (18, 25)
+
+**正确答案**：B) SELECT * FROM Students WHERE age BETWEEN 18 AND 25
 
 ### GROUP BY
 
 - 出处：`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）
 
 ```sql
-SELECT PlaylistId, COUNT(TrackId) AS Nb_Track FROM PlaylistTrack GROUP BY PlaylistId ORDER BY Nb_Track DESC
+SELECT PlaylistId, COUNT(TrackId) AS Nb_Track
+FROM PlaylistTrack
+GROUP BY PlaylistId
+ORDER BY Nb_Track DESC
 ```
 
-- 出处：`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）
+- 出处：`Session 7 with Solutions.pdf`，第 20 页（完整知识点块）
+
+> Operations with SQL:
+WHERE
+and
+ HAVING
+clauses
+When working with SQL queries that involve
+grouping data using the GROUP BY clause, it's
+important to understand the difference between
+the WHERE and HAVING clauses.
+WHERE Clause:
+The WHERE clause is used to filter individual
+rows in a table before the grouping
+HAVING Clause:
+The HAVING clause is used to filter the results
+after the GROUP BY clause has grouped the
+data. It filters the grouped results based on
+aggregate functions like SUM, COUNT, AVG,
+etc.
+Use HAVING instead of
+WHERE after GROUP BY
+
+- 出处：`1. Class excercise nested queries (Q&A).docx`（练习题文档：参考答案汇总 / 建表脚本）
+
+
+**参考答案 / 脚本**
 
 ```sql
-SELECT PlaylistId, COUNT(TrackId) as Nb_Playlist FROM PlaylistTrack GROUP BY PlaylistId HAVING Nb_Playlist >213 ORDER BY Nb_Playlist DESC
+Part 2:
+-- Problem 1 Solution
+SELECT student_code, full_name, final_grade
+FROM Students s, Course_Assignments ca
+WHERE s.student_id = ca.student_id
+AND final_grade > (SELECT AVG(final_grade) FROM Course_Assignments);
+-- Problem 2 Solution
+SELECT course_code, course_name
+FROM Courses
+WHERE course_id NOT IN (SELECT DISTINCT course_id FROM Course_Assignments);
+-- Problem 3 Solution
+SELECT employee_code, full_name, monthly_salary
+FROM Instructors
+WHERE monthly_salary > (SELECT AVG(monthly_salary) FROM Instructors);
+-- Problem 4 Solution
+SELECT current_level, COUNT(*) as student_count
+FROM Students
+GROUP BY current_level
+HAVING COUNT(*) > (SELECT AVG(level_count) FROM
+(SELECT COUNT(*) as level_count FROM Students GROUP BY current_level) as levels);
+-- Problem 5 Solution
+SELECT s.full_name, ca.attendance_rate
+FROM Students s, Course_Assignments ca
+WHERE s.student_id = ca.student_id
+AND ca.attendance_rate < (SELECT AVG(attendance_rate) FROM Course_Assignments);
+-- Problem 6 Solution
+SELECT DISTINCT s.full_name
+FROM Students s, Course_Assignments ca
+WHERE s.student_id = ca.student_id
+AND ca.course_id IN (
+SELECT course_id FROM Courses
+WHERE fee_amount > (SELECT AVG(fee_amount) FROM Courses …
 ```
+
+- 出处：`Question_with_Answers-2025mid_term_SET_A(updated).docx`，第 27 题（题干选项 + 正确答案）
+
+**题目**
+
+> 27. Which SQL clause is used to sort query results?
+A) GROUP BY
+B) ORDER BY
+C) SORT BY
+D) ARRANGE BY
+
+**正确答案**：B) ORDER BY
 
 ### HAVING
 
 - 出处：`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）
 
 ```sql
-SELECT PlaylistId, COUNT(TrackId) as Nb_Playlist FROM PlaylistTrack GROUP BY PlaylistId HAVING Nb_Playlist >213 ORDER BY Nb_Playlist DESC
+SELECT PlaylistId, COUNT(TrackId) as Nb_Playlist
+FROM PlaylistTrack
+GROUP BY PlaylistId
+HAVING Nb_Playlist >213
+ORDER BY Nb_Playlist DESC
 ```
 
-- 出处：`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）
+- 出处：`Session 11  Practice Guide.pdf`，第 51 页（完整知识点块）
+
+> Heatmaps
+▪ A heatmap is a graphical representation of data where the individual
+values contained in a matrix are represented as colors.
+▪ It is a bit like looking at a data table but instead of having numerical
+values, these are represented with colored shapes – with the size of
+the shape and intensity of the color drawing emphasis.
+▪ It is really useful to display a global view of numerical data.
+▪ Can help identify patterns and generate questions for further inquiry
+
+- 出处：`1. Class excercise nested queries (Q&A).docx`（练习题文档：参考答案汇总 / 建表脚本）
+
+
+**参考答案 / 脚本**
 
 ```sql
-SELECT PlaylistId, COUNT(TrackId) AS Nb_Tracks FROM PlaylistTrack WHERE PlaylistId %2 != 0 GROUP BY PlaylistId HAVING Nb_Tracks < 50 ORDER BY Nb_Tracks DESC
+Part 2:
+-- Problem 1 Solution
+SELECT student_code, full_name, final_grade
+FROM Students s, Course_Assignments ca
+WHERE s.student_id = ca.student_id
+AND final_grade > (SELECT AVG(final_grade) FROM Course_Assignments);
+-- Problem 2 Solution
+SELECT course_code, course_name
+FROM Courses
+WHERE course_id NOT IN (SELECT DISTINCT course_id FROM Course_Assignments);
+-- Problem 3 Solution
+SELECT employee_code, full_name, monthly_salary
+FROM Instructors
+WHERE monthly_salary > (SELECT AVG(monthly_salary) FROM Instructors);
+-- Problem 4 Solution
+SELECT current_level, COUNT(*) as student_count
+FROM Students
+GROUP BY current_level
+HAVING COUNT(*) > (SELECT AVG(level_count) FROM
+(SELECT COUNT(*) as level_count FROM Students GROUP BY current_level) as levels);
+-- Problem 5 Solution
+SELECT s.full_name, ca.attendance_rate
+FROM Students s, Course_Assignments ca
+WHERE s.student_id = ca.student_id
+AND ca.attendance_rate < (SELECT AVG(attendance_rate) FROM Course_Assignments);
+-- Problem 6 Solution
+SELECT DISTINCT s.full_name
+FROM Students s, Course_Assignments ca
+WHERE s.student_id = ca.student_id
+AND ca.course_id IN (
+SELECT course_id FROM Courses
+WHERE fee_amount > (SELECT AVG(fee_amount) FROM Courses …
 ```
 
 ### ORDER BY
@@ -402,79 +2107,279 @@ SELECT PlaylistId, COUNT(TrackId) AS Nb_Tracks FROM PlaylistTrack WHERE Playlist
 - 出处：`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）
 
 ```sql
-SELECT PlaylistId, COUNT(TrackId) AS Nb_Track FROM PlaylistTrack GROUP BY PlaylistId ORDER BY Nb_Track DESC
+SELECT PlaylistId, COUNT(TrackId) AS Nb_Track
+FROM PlaylistTrack
+GROUP BY PlaylistId
+ORDER BY Nb_Track DESC
 ```
 
-- 出处：`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）
+- 出处：`Session 7 with Solutions.pdf`，第 21 页（完整知识点块）
 
-```sql
-SELECT PlaylistId, COUNT(TrackId) as Nb_Playlist FROM PlaylistTrack GROUP BY PlaylistId HAVING Nb_Playlist >213 ORDER BY Nb_Playlist DESC
-```
+> Worked Example: WHERE vs. HAVING
+Example: Using the s7_Practise Db.
+Find the total spent per customer - completed orders only, big spenders only
+SELECT customer_id,
+COUNT(*) AS nb_orders,
+SUM(amount) AS total_spent
+FROM orders
+WHERE status = 'completed' -- filters ROWS (before grouping)
+GROUP BY customer_id
+HAVING SUM(amount) > 500 -- filters GROUPS (after grouping)
+ORDER BY total_spent DESC;
+Result
+customer_id nb_orders total_spent
+102 2 2000.00
+108 1 900.00
+104 2 830.00
+107 1 620.00
+▪ WHERE runs first cancelled and refunded orders are removed before
+any grouping.
+▪ GROUP BY builds one row per customer; COUNT and SUM are
+computed per group.
+▪ HAVING then keeps only the groups whose total is above 500.
+▪ If you move SUM(amount) > 500 into the WHERE clause – MySQL
+refuses with Error 1111 “Invalid use of group function”.
+
+- 出处：`Question_with_Answers-2025mid_term_SET_A(updated).docx`，第 27 题（题干选项 + 正确答案）
+
+**题目**
+
+> 27. Which SQL clause is used to sort query results?
+A) GROUP BY
+B) ORDER BY
+C) SORT BY
+D) ARRANGE BY
+
+**正确答案**：B) ORDER BY
 
 ### ASC
 
-- 出处：`Data Query Language with SQL.pdf`，第 21 页；原文提及：
+- 出处：`Data Query Language with SQL.pdf`，第 21 页（完整知识点块）
 
-> Returns the ASCII value for the specific characterASCII
-
-- 出处：`Weekend Homework -MySQL Workbench Setup.pdf`，第 28 页；原文提及：
-
-> If you encounter an error message containing the term “ASCII,”
+> String functions
+21
+DescriptionFunction
+Returns the ASCII value for the specific characterASCII
+Returns the length of a string (in characters)CHAR_LENGTH
+Formats a number to a format like "#,###,###.##", rounded to a specified number of decimal placesFORMAT
+Inserts a string within a string at the specified position and for a certain number of charactersINSERT
+Returns the position of the first occurrence of a string in another stringINSTR
+Converts a string to lower-caseLCASE
+Extracts a number of characters from a string (starting from left)LEFT
+Returns the length of a string (in bytes)LENGTH
+Returns the position of the first occurrence of a substring in a stringLOCATE
+Converts a string to lower-caseLOWER
+Repeats a string as many times as specifiedREPEAT
+Replaces all occurrences of a substring within a string, with a new substringREPLACE
+Reverses a string and returns the resultREVERSE
+Extracts a number of characters from a string (starting from right)RIGHT
+Removes leading and trailing spaces from a stringTRIM
+Converts a string to upper-caseUCASE
+Converts a string to upper-caseUPPER
 
 ### DESC
 
 - 出处：`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）
 
 ```sql
-SELECT PlaylistId, COUNT(TrackId) AS Nb_Track FROM PlaylistTrack GROUP BY PlaylistId ORDER BY Nb_Track DESC
+SELECT PlaylistId, COUNT(TrackId) AS Nb_Track
+FROM PlaylistTrack
+GROUP BY PlaylistId
+ORDER BY Nb_Track DESC
 ```
 
-- 出处：`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）
+- 出处：`DDL.pdf`，第 12 页（完整知识点块）
 
-```sql
-SELECT PlaylistId, COUNT(TrackId) as Nb_Playlist FROM PlaylistTrack GROUP BY PlaylistId HAVING Nb_Playlist >213 ORDER BY Nb_Playlist DESC
-```
+> DDL commands
+12
+DDL is short name of Data Definition Language,
+which deals with database schemas and
+descriptions, of how the data should reside in the
+database.
+• CREATE - to create a database and its objects like
+(table, index, views, store procedure, function,
+and triggers)
+• ALTER - alters the structure of the existing
+database
+• DROP - delete objects from the database
+• TRUNCATE - remove all records from a table,
+including all spaces allocated for the records are
+removed
+• COMMENT - add comments to the data
+dictionary
+• RENAME - rename an object
+DDL commands
+DROP
+ALTER
+CREATE
+TRUNCATE
+COMMENT
+RENAME
 
 ### LIMIT
 
 - 出处：`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）
 
 ```sql
-SELECT movieId, COUNT(rating) AS Nb_ratings FROM ratings GROUP BY movieId ORDER BY Nb_ratings DESC LIMIT 5
+SELECT movieId, COUNT(rating) AS Nb_ratings
+FROM ratings
+GROUP BY movieId
+ORDER BY Nb_ratings DESC LIMIT 5
 ```
 
-- 出处：`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）
+- 出处：`Advanced-Data Manipulation 1.pdf`，第 13 页（完整知识点块）
 
-```sql
-SELECT movieId FROM ratings GROUP BY movieId ORDER BY COUNT(rating) DESC LIMIT 5
-```
+> Best practices for sub-queries in SQL
+Organization 组
+织
+1. Use JOINs when possible - they're often more efficient
+2. Limit subquery results - use WHERE clauses to restrict data
+3. Test subqueries separately - ensure they work before nesting
+4. Consider performance - correlated subqueries can be slow on large datasets
+Key Points About Subqueries:
+1.Single-value subqueries: Use with =, >, <, >=, <= when subquery returns one value
+2.Multi-value subqueries: Use with IN, NOT IN when subquery returns multiple values
+3.Correlated subqueries: Subquery references the outer query - runs once for each row
+4.Non-correlated subqueries: Independent of outer query - runs once
+5.EXISTS/NOT EXISTS: Check if subquery returns any rows
 
 ### AS
 
 - 出处：`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）
 
 ```sql
-SELECT PlaylistId, COUNT(TrackId) AS Nb_Track FROM PlaylistTrack GROUP BY PlaylistId ORDER BY Nb_Track DESC
+SELECT PlaylistId, COUNT(TrackId) AS Nb_Track
+FROM PlaylistTrack
+GROUP BY PlaylistId
+ORDER BY Nb_Track DESC
 ```
 
-- 出处：`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）
+- 出处：`Advanced-Data Manipulation 1.pdf`，第 2 页（完整知识点块）
+
+> Contents
+Organization 组织
+1. Combining and casting data
+2. Subqueries
+3. Introduction to JOINS
+4. Step-by-step approach to writing advanced
+subqueries
+Lab work 2
+Reference: Harrington, J.L. 2016. Relational Database Design
+and Implementation. 4th Edition.
+Purchase 购买：https://shop.elsevier.com/books/relational-
+database-design-and-implementation/harrington/978-0-12-
+804399-8
+
+- 出处：`1. Class excercise nested queries (Q&A).docx`（练习题文档，题目 + 参考答案）
+
+**题目**
+
+> Question 1: Single-Value Subquery
+Task: Find students who enrolled after the earliest enrollment date in the system.
+Expected Output: Student codes, names, and enrollment dates of students who enrolled after the very first student.
+
+**参考答案**
 
 ```sql
-SELECT PlaylistId, COUNT(TrackId) as Nb_Playlist FROM PlaylistTrack GROUP BY PlaylistId HAVING Nb_Playlist >213 ORDER BY Nb_Playlist DESC
+SELECT student_code, full_name, enrollment_date
+FROM Students
+WHERE enrollment_date > (SELECT MIN(enrollment_date) FROM Students);
 ```
+
+- 出处：`Question_with_Answers-2025mid_term_SET_A(updated).docx`，第 1 题（题干选项 + 正确答案）
+
+**题目**
+
+> 1. What does DBMS stand for?
+A) Data Basic Management System
+B) Database Management Systems
+C) Digital Business Management System
+D) Data Batch Management Service
+
+**正确答案**：B) Database Management Systems
 
 ### DISTINCT
 
 - 出处：`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）
 
 ```sql
-SELECT Track.GenreId, COUNT(DISTINCT AlbumId) AS NbAlbum FROM Track GROUP BY GenreId ORDER BY NbAlbum DESC
+SELECT Track.GenreId, COUNT(DISTINCT AlbumId) AS NbAlbum
+FROM Track
+GROUP BY GenreId
+ORDER BY NbAlbum DESC
 ```
 
-- 出处：`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）
+- 出处：`Final Project Assignment Instructions.pdf`，第 3 页（完整知识点块）
+
+> 3 of 4
+Insight Discovery through Visualization:
+Uncover and communicate critical insights by creating a minimum of five (5) distinct,
+high-quality visualizations. Each visualization must address one or more of your
+defined business questions. Visualizations should be clearly titled, properly labeled,
+and visually effective. Use appropriate chart types that best represent the underlying
+data and insight.
+Interactive Dashboard Development:
+Build one or more interactive dashboards that integrate your visualizations. The
+dashboard(s) must include interactive filters (e.g., date range, category, region, etc.)
+that dynamically update all relevant charts. They should have cross-filtering
+functionality, such that selecting data in one visualization filters the others (as
+demonstrated in-class).
+Overall, ensure your analysis, insights, and dashboards are professional, actionable,
+and clearly linked to the business questions you defined. Include brief narrative
+explanations to interpret each key finding.
+Submission Requirements:
+You are expected to submit the following files:
+1. A Tableau Prep Flow (make sure the extension of the file is .tflx and not just
+.tfl. The .tlfx extension will embe …
+
+- 出处：`1. Class excercise nested queries (Q&A).docx`（练习题文档：参考答案汇总 / 建表脚本）
+
+
+**参考答案 / 脚本**
 
 ```sql
-SELECT Track.GenreId, COUNT(DISTINCT AlbumId) AS NbAlbum, Genre.Name FROM Track INNER JOIN Genre ON Track.GenreId = Genre.GenreId GROUP BY Track.GenreId ORDER BY NbAlbum DESC
+Part 1:
+-- Q1 Solution
+SELECT student_code, full_name, enrollment_date
+FROM Students
+WHERE enrollment_date > (SELECT MIN(enrollment_date) FROM Students);
+-- Q2 Solution
+SELECT course_code, course_name
+FROM Courses
+WHERE course_id IN (SELECT DISTINCT course_id FROM Course_Assignments);
+-- Q3 Solution
+SELECT
+full_name,
+enrollment_date,
+(SELECT AVG(enrollment_date) FROM Students) as avg_enrollment_date
+FROM Students;
+-- Q4 Solution
+SELECT DISTINCT s.full_name, ca.attendance_rate
+FROM Students s, Course_Assignments ca
+WHERE s.student_id = ca.student_id
+AND ca.attendance_rate > (SELECT AVG(attendance_rate) FROM Course_Assignments);
+-- Q5 Solution
+SELECT employee_code, full_name
+FROM Instructors
+WHERE instructor_id NOT IN (SELECT DISTINCT instructor_id FROM Course_Assignments WHERE instructor_id IS NOT NULL);
+-- Q6 Solution
+SELECT student_code, full_name
+FROM Students s
+WHERE EXISTS (
+SELECT 1
+FROM Course_Assignments ca
+WHERE ca.student_id = s.student_id
+AND ca.final_grade > 85
+);
+-- Q7 Solution
+SELECT course_code, course_name, fee_amount
+FROM Courses
+WHERE fee_amount = (SELECT MAX(fee_amount) FROM Courses);
+-- Q8 Solution
+SELECT full_name
+FROM Students
+WHERE student_id IN (
+SELECT stude …
 ```
 
 ### WITH（CTE）
@@ -482,26 +2387,105 @@ SELECT Track.GenreId, COUNT(DISTINCT AlbumId) AS NbAlbum, Genre.Name FROM Track 
 - 出处：`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）
 
 ```sql
-/*The last question: Show the country of origin for each Director and their Gross earnings rounded to 0 used to answer this question, even without needing to use a SELF JOIN - for example by grouping the data */ USE movies
+/*The last question: Show the country of origin for each Director and their Gross earnings rounded to 0
+used to answer this question, even without needing to use a SELF JOIN - for example by grouping the data */
+USE movies
 ```
 
-- 出处：`Practice 2 - Session 8 Solutions.sql`（脚本注释，无页码）；原文提及：
+- 出处：`Practice 2 - Session 8 Solutions.sql`（脚本注释，无页码）
 
 > Using the ratings table, select the users that gave the maximum rating to the movie with movieId 160
+
+- 出处：`Advanced-Data Manipulation 1.pdf`，第 5 页（完整知识点块）
+
+> Overview of SQL Branches
+Organization 组织
+What is SQL?
+SQL (Structured Query Language) is used to interact with
+relational databases.
+Why SQL?
+SQL is divided into various branches, each with specific
+types of commands:
+• DML (Data Manipulation Language): Used for data
+handling within tables.
+• DQL (Data Query Language): Focuses on querying and
+retrieving data.
+• DDL (Data Definition Language): Deals with defining
+and modifying the structure of database objects.
+
+- 出处：`1. Class excercise nested queries (Q&A).docx`（练习题文档，题目 + 参考答案）
+
+**题目**
+
+> Question 6: EXISTS Subquery
+Task: Find students who have at least one course assignment with a final grade above 85.
+Expected Output: Student codes and names of students who have high grades.
+
+
+- 该题未在题目块内嵌 SQL，完整参考解答见文档文末 Part 参考答案汇总。
+
+- 出处：`Question_with_Answers-2025mid_term_SET_A(updated).docx`，第 35 题（题干选项 + 正确答案）
+
+**题目**
+
+> 35. Which query finds names starting with 'A'?
+A) SELECT * FROM Students WHERE name = 'A%'
+B) SELECT * FROM Students WHERE name LIKE 'A%'
+C) SELECT * FROM Students WHERE name START WITH 'A'
+D) SELECT * FROM Students WHERE name CONTAINS 'A'
+
+**正确答案**：B) SELECT * FROM Students WHERE name LIKE 'A%'
 
 ### ON
 
 - 出处：`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）
 
 ```sql
-SELECT PT.TrackId, PT.PlaylistId, TR.Name, TR.Composer FROM PlaylistTrack PT LEFT JOIN Track TR ON PT.TrackId = TR.TrackId
+SELECT PT.TrackId, PT.PlaylistId, TR.Name, TR.Composer
+FROM PlaylistTrack PT LEFT JOIN Track TR ON PT.TrackId = TR.TrackId
 ```
 
-- 出处：`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）
+- 出处：`S7_practice_db.sql`（脚本注释，无页码）
+
+> Requires MySQL 8.0 or later (CTEs, window functions, REGEXP_REPLACE).
+
+- 出处：`Advanced-Data Manipulation 1.pdf`，第 1 页（完整知识点块）
+
+> Introduction to
+Advanced-
+Data
+Manipulation 1
+Professors (Visiting):
+Dr. Hareesh (何玄)
+Zhong WeiBing (仲伟冰)
+
+- 出处：`1. Class excercise nested queries (Q&A).docx`（练习题文档，题目 + 参考答案）
+
+**题目**
+
+> Question 1: Single-Value Subquery
+Task: Find students who enrolled after the earliest enrollment date in the system.
+Expected Output: Student codes, names, and enrollment dates of students who enrolled after the very first student.
+
+**参考答案**
 
 ```sql
-SELECT * FROM PlaylistTrack INNER JOIN Playlist ON PlaylistTrack.PlaylistId = Playlist.PlaylistId
+SELECT student_code, full_name, enrollment_date
+FROM Students
+WHERE enrollment_date > (SELECT MIN(enrollment_date) FROM Students);
 ```
+
+- 出处：`Question_with_Answers-2025mid_term_SET_A(updated).docx`，第 2 题（题干选项 + 正确答案）
+
+**题目**
+
+> 2. The process of transforming raw facts into meaningful information is called:
+A) Data processing
+B) Information cycle
+C) Knowledge conversion
+D) Data mining
+
+**正确答案**：A) Data processing
 
 ## 5. 表连接与结果合并
 
@@ -510,132 +2494,319 @@ SELECT * FROM PlaylistTrack INNER JOIN Playlist ON PlaylistTrack.PlaylistId = Pl
 - 出处：`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）
 
 ```sql
-SELECT * FROM PlaylistTrack INNER JOIN Playlist ON PlaylistTrack.PlaylistId = Playlist.PlaylistId
+SELECT *
+FROM PlaylistTrack
+ INNER JOIN Playlist ON PlaylistTrack.PlaylistId = Playlist.PlaylistId
 ```
 
-- 出处：`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）
+- 出处：`Advanced-Data Manipulation 1.pdf`，第 17 页（完整知识点块）
 
-```sql
-SELECT PlaylistTrack.PlaylistId, TrackId, Name FROM PlaylistTrack INNER JOIN Playlist ON PlaylistTrack.PlaylistId = Playlist.PlaylistId
-```
+> DML - Data Manipulation Language
+17
+MySQL JOINS are used with SELECT
+statement. It is used to retrieve data from
+multiple tables. It is performed whenever
+you need to fetch records from two or more
+tables.
+There are three types of MySQL
+joins:
+1. MySQL INNER JOIN (or sometimes called
+simple join)
+2. MySQL LEFT OUTER JOIN (or sometimes
+called LEFT JOIN)
+3. MySQL RIGHT OUTER JOIN (or
+sometimes called RIGHT JOIN)
+MySQL
+joins
+MySQL RIGHT OUTER JOIN
+MySQL LEFT OUTER JOIN
+MySQL INNER JOIN
 
 ### LEFT JOIN
 
 - 出处：`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）
 
 ```sql
-SELECT PT.TrackId, PT.PlaylistId, TR.Name, TR.Composer FROM PlaylistTrack PT LEFT JOIN Track TR ON PT.TrackId = TR.TrackId
+SELECT PT.TrackId, PT.PlaylistId, TR.Name, TR.Composer
+FROM PlaylistTrack PT LEFT JOIN Track TR ON PT.TrackId = TR.TrackId
 ```
 
-- 出处：`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）
+- 出处：`Advanced-Data Manipulation 1.pdf`，第 17 页（完整知识点块）
 
-```sql
-SELECT * FROM Playlist LEFT JOIN (SELECT PlaylistId, COUNT(TrackId) AS Nb_Track FROM PlaylistTrack GROUP BY PlaylistId ORDER BY Nb_Track DESC) AS Q2 ON Playlist.PlaylistId = Q2.PlaylistId
-```
+> DML - Data Manipulation Language
+17
+MySQL JOINS are used with SELECT
+statement. It is used to retrieve data from
+multiple tables. It is performed whenever
+you need to fetch records from two or more
+tables.
+There are three types of MySQL
+joins:
+1. MySQL INNER JOIN (or sometimes called
+simple join)
+2. MySQL LEFT OUTER JOIN (or sometimes
+called LEFT JOIN)
+3. MySQL RIGHT OUTER JOIN (or
+sometimes called RIGHT JOIN)
+MySQL
+joins
+MySQL RIGHT OUTER JOIN
+MySQL LEFT OUTER JOIN
+MySQL INNER JOIN
 
 ### RIGHT JOIN
 
 - 出处：`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）
 
 ```sql
-SELECT rt.movieId, rating, userId, genres FROM movies AS mv RIGHT JOIN ratings AS rt ON mv.movieId = rt.movieId
+SELECT rt.movieId, rating, userId, genres
+ FROM movies AS mv RIGHT JOIN ratings AS rt
+ ON mv.movieId = rt.movieId
 ```
 
-- 出处：`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）
+- 出处：`Advanced-Data Manipulation 1.pdf`，第 17 页（完整知识点块）
 
-```sql
-SELECT rt.movieId, rating, userId, genres FROM movies AS mv RIGHT JOIN ratings AS rt ON mv.movieId = rt.movieId WHERE genres IS NULL
-```
+> DML - Data Manipulation Language
+17
+MySQL JOINS are used with SELECT
+statement. It is used to retrieve data from
+multiple tables. It is performed whenever
+you need to fetch records from two or more
+tables.
+There are three types of MySQL
+joins:
+1. MySQL INNER JOIN (or sometimes called
+simple join)
+2. MySQL LEFT OUTER JOIN (or sometimes
+called LEFT JOIN)
+3. MySQL RIGHT OUTER JOIN (or
+sometimes called RIGHT JOIN)
+MySQL
+joins
+MySQL RIGHT OUTER JOIN
+MySQL LEFT OUTER JOIN
+MySQL INNER JOIN
 
 ### FULL OUTER JOIN
 
-- 出处：`Session 8.pdf`，第 29 页；原文提及：
+- 出处：`Session 8.pdf`，第 7 页（完整知识点块）
 
-> A FULL JOIN (or FULL OUTER JOIN) combines the results of a LEFT
-
-- 出处：`Session 8.pdf`，第 30 页；原文提及：
-
-> FULL OUTER JOIN
+> SQL JOINs using
+mySQL
+▪ Inner Joins (the most common)
+▪ Outer Joins (Left/Right) and their variations
+▪ Full Joins / Full Outer Joins (simulated in mySQL)
+▪ Cross Joins (No referential integrity)
+▪ Self Joins
+▪ Natural Joins (no guaranteed referential integrity)
+…
 
 ### CROSS JOIN
 
 - 出处：`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）
 
 ```sql
-SELECT c.CustomerId, c.FirstName, c.LastName, g.name FROM Customer c CROSS JOIN Genre g
+SELECT c.CustomerId, c.FirstName, c.LastName, g.name
+FROM Customer c
+CROSS JOIN Genre g
 ```
 
-- 出处：`Session 8.pdf`，第 39 页；原文提及：
+- 出处：`Session 8.pdf`，第 7 页（完整知识点块）
 
-> CROSS JOIN
+> SQL JOINs using
+mySQL
+▪ Inner Joins (the most common)
+▪ Outer Joins (Left/Right) and their variations
+▪ Full Joins / Full Outer Joins (simulated in mySQL)
+▪ Cross Joins (No referential integrity)
+▪ Self Joins
+▪ Natural Joins (no guaranteed referential integrity)
+…
 
 ### NATURAL JOIN
 
-- 出处：`Session 8.pdf`，第 7 页；原文提及：
+- 出处：`Fundamentals of Information Systems.pdf`，第 29 页（完整知识点块）
 
-> ▪ Natural Joins (no guaranteed referential integrity)
+> Data: dispelling myths
+Data can help to fight
+against misconceptions /
+preconceived ideas,
+human errors and biases
+(Humans / people are
+naturally driven by
+intuition, personal
+experiences,…!)
 
 ### SELF JOIN
 
 - 出处：`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）
 
 ```sql
-/*The last question: Show the country of origin for each Director and their Gross earnings rounded to 0 used to answer this question, even without needing to use a SELF JOIN - for example by grouping the data */ USE movies
+/*The last question: Show the country of origin for each Director and their Gross earnings rounded to 0
+used to answer this question, even without needing to use a SELF JOIN - for example by grouping the data */
+USE movies
 ```
 
-- 出处：`Session 8.pdf`，第 45 页；原文提及：
+- 出处：`Session 8.pdf`，第 7 页（完整知识点块）
 
-> SELF JOIN
+> SQL JOINs using
+mySQL
+▪ Inner Joins (the most common)
+▪ Outer Joins (Left/Right) and their variations
+▪ Full Joins / Full Outer Joins (simulated in mySQL)
+▪ Cross Joins (No referential integrity)
+▪ Self Joins
+▪ Natural Joins (no guaranteed referential integrity)
+…
 
 ### JOIN
 
 - 出处：`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）
 
 ```sql
-SELECT PT.TrackId, PT.PlaylistId, TR.Name, TR.Composer FROM PlaylistTrack PT LEFT JOIN Track TR ON PT.TrackId = TR.TrackId
+SELECT PT.TrackId, PT.PlaylistId, TR.Name, TR.Composer
+FROM PlaylistTrack PT LEFT JOIN Track TR ON PT.TrackId = TR.TrackId
 ```
 
-- 出处：`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）
+- 出处：`Advanced-Data Manipulation 1.pdf`，第 2 页（完整知识点块）
 
-```sql
-SELECT * FROM PlaylistTrack INNER JOIN Playlist ON PlaylistTrack.PlaylistId = Playlist.PlaylistId
-```
+> Contents
+Organization 组织
+1. Combining and casting data
+2. Subqueries
+3. Introduction to JOINS
+4. Step-by-step approach to writing advanced
+subqueries
+Lab work 2
+Reference: Harrington, J.L. 2016. Relational Database Design
+and Implementation. 4th Edition.
+Purchase 购买：https://shop.elsevier.com/books/relational-
+database-design-and-implementation/harrington/978-0-12-
+804399-8
+
+- 出处：`1. Class excercise nested queries (Q&A).docx`（练习题文档：场景说明）
+
+> Problem Statement: Sino-French International Education Center
+Scenario:
+The Franco-Chinese Institute for Academic Exchange (FCI) in Shanghai manages student enrollments, French language courses, and instructor assignments. They need a relational database to replace their Excel files. The system must track students, courses, and which instructor teaches which course.
+Table creation and sample data insert SQL script is here:
+Subquery practice questions (to be solved without using JOINs):
 
 ### USING
 
 - 出处：`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）
 
 ```sql
-/*Again here, your query first performs a JOIN to form a table then retrieves the data you have asked for in the SELECT clause Did you notice that you can shortern the query by using aliases?*/ SELECT * FROM Playlist
+/*Again here, your query first performs a JOIN to form a table
+then retrieves the data you have asked for in the SELECT clause
+Did you notice that you can shortern the query by using aliases?*/
+SELECT * FROM Playlist
 ```
 
-- 出处：`Practice 2 - Session 8 Solutions.sql`（脚本注释，无页码）；原文提及：
+- 出处：`Practice 2 - Session 8 Solutions.sql`（脚本注释，无页码）
 
 > Using the ratings table, select the users that gave the maximum rating to the movie with movieId 160
+
+- 出处：`Advanced-Data Manipulation 1.pdf`，第 28 页（完整知识点块）
+
+> 28
+Queries:
+Create Database License_project;
+use License_project;
+CREATE TABLE applicant_details (
+citizen_id int(10),
+applicant_name varchar(50),
+phone_number int(10),
+age int(3),
+PRIMARY KEY (citizen_id) );
+CREATE TABLE license_list (
+citizen_id int(10),
+applicant_name varchar(50),
+license_number int(10),
+PRIMARY KEY (license_number),
+FOREIGN KEY (citizen_id)
+REFERENCES applicant_details
+(citizen_id));
+Step 3: Create table using SQL
+applicant_details
+citizen_id
+applicant_name
+phone_number
+age
+license_list
+citizen_id
+applicant_name
+license_numberForeign key
+
+- 出处：`1. Class excercise nested queries (Q&A).docx`（练习题文档：场景说明）
+
+> Problem Statement: Sino-French International Education Center
+Scenario:
+The Franco-Chinese Institute for Academic Exchange (FCI) in Shanghai manages student enrollments, French language courses, and instructor assignments. They need a relational database to replace their Excel files. The system must track students, courses, and which instructor teaches which course.
+Table creation and sample data insert SQL script is here:
+Subquery practice questions (to be solved without using JOINs):
+
+- 出处：`Question_with_Answers-2025mid_term_SET_B(updated).docx`，第 6 题（题干选项 + 正确答案）
+
+**题目**
+
+> 6. The ETL process is primarily used for:
+
+**正确答案**：B) Data warehousing
 
 ### UNION
 
 - 出处：`S7_practice_db.sql`（练习脚本，无页码）
 
 ```sql
-SELECT 'customers_raw' AS table_name, COUNT(*) AS nb_rows FROM customers_raw UNION ALL SELECT 'orders', COUNT(*) FROM orders UNION ALL SELECT 'employees', COUNT(*) FROM employees UNION ALL SELECT 'products_raw', COUNT(*) FROM products_raw
+SELECT 'customers_raw' AS table_name, COUNT(*) AS nb_rows FROM customers_raw
+UNION ALL SELECT 'orders', COUNT(*) FROM orders
+UNION ALL SELECT 'employees', COUNT(*) FROM employees
+UNION ALL SELECT 'products_raw', COUNT(*) FROM products_raw
 ```
 
-- 出处：`Advanced-Data Manipulation 1.pdf`，第 16 页；原文提及：
+- 出处：`Advanced-Data Manipulation 1.pdf`，第 16 页（完整知识点块）
 
-> UNION and UNION ALL: Combine results from two or
+> Introduction to Combining Data in SQL
+Organization 组
+织
+What is Combining Data?
+Definition: Combining data refers to the process of
+retrieving and merging data from multiple tables or
+sources within a relational database.
+Key Operations:
+Joins: Connect rows from two or more tables based on
+a related column. Common types include:
+UNION and UNION ALL: Combine results from two or
+more SELECT statements, where UNION removes
+duplicates and UNION ALL retains them.
 
 ### UNION ALL
 
 - 出处：`S7_practice_db.sql`（练习脚本，无页码）
 
 ```sql
-SELECT 'customers_raw' AS table_name, COUNT(*) AS nb_rows FROM customers_raw UNION ALL SELECT 'orders', COUNT(*) FROM orders UNION ALL SELECT 'employees', COUNT(*) FROM employees UNION ALL SELECT 'products_raw', COUNT(*) FROM products_raw
+SELECT 'customers_raw' AS table_name, COUNT(*) AS nb_rows FROM customers_raw
+UNION ALL SELECT 'orders', COUNT(*) FROM orders
+UNION ALL SELECT 'employees', COUNT(*) FROM employees
+UNION ALL SELECT 'products_raw', COUNT(*) FROM products_raw
 ```
 
-- 出处：`Advanced-Data Manipulation 1.pdf`，第 16 页；原文提及：
+- 出处：`Advanced-Data Manipulation 1.pdf`，第 16 页（完整知识点块）
 
-> UNION and UNION ALL: Combine results from two or
+> Introduction to Combining Data in SQL
+Organization 组
+织
+What is Combining Data?
+Definition: Combining data refers to the process of
+retrieving and merging data from multiple tables or
+sources within a relational database.
+Key Operations:
+Joins: Connect rows from two or more tables based on
+a related column. Common types include:
+UNION and UNION ALL: Combine results from two or
+more SELECT statements, where UNION removes
+duplicates and UNION ALL retains them.
 
 ## 6. 条件、比较与逻辑运算符
 
@@ -644,132 +2815,621 @@ SELECT 'customers_raw' AS table_name, COUNT(*) AS nb_rows FROM customers_raw UNI
 - 出处：`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）
 
 ```sql
-SELECT PT.TrackId, PT.PlaylistId, TR.Name, TR.Composer FROM PlaylistTrack PT LEFT JOIN Track TR ON PT.TrackId = TR.TrackId
+SELECT PT.TrackId, PT.PlaylistId, TR.Name, TR.Composer
+FROM PlaylistTrack PT LEFT JOIN Track TR ON PT.TrackId = TR.TrackId
 ```
 
-- 出处：`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）
+- 出处：`Advanced-Data Manipulation 1.pdf`，第 9 页（完整知识点块）
+
+> Introduction to sub-queries in SQL
+Organization 组
+织
+Introduction to SQL Subqueries
+A subquery (also called an inner query or nested query) is a SQL query nested inside another SQL
+query. Subqueries allow you to perform complex operations by breaking them down into smaller, more
+manageable parts.
+Basic Types of Subqueries
+1. Single-Row Subqueries
+SELECT * FROM Students
+WHERE age = (SELECT MAX(age) FROM Students);
+Return only one row of results
+2. Multiple-Row Subqueries
+SELECT * FROM Courses
+WHERE course_id IN (SELECT course_id FROM Course_Assignments WHERE final_grade > 90);
+Return multiple rows of results
+
+- 出处：`1. Class excercise nested queries (Q&A).docx`（练习题文档，题目 + 参考答案）
+
+**题目**
+
+> Question 10: Triple Nested Subquery
+Task: Find the student who achieved the highest final grade across all courses.
+Expected Output: Student name and their highest grade.
+
+**参考答案**
 
 ```sql
-SELECT PlaylistId, COUNT(TrackId) AS Nb_Tracks FROM PlaylistTrack WHERE PlaylistId %2 != 0 GROUP BY PlaylistId HAVING Nb_Tracks < 50 ORDER BY Nb_Tracks DESC
+SELECT full_name
+FROM Students
+WHERE student_id = (
+SELECT student_id
+FROM Course_Assignments
+WHERE final_grade = (SELECT MAX(final_grade) FROM Course_Assignments)
+);
+10 business problems that require problem decomposition first and then nested subqueries
 ```
+
+- 出处：`Question_with_Answers-2025mid_term_SET_A(updated).docx`，第 31 题（题干选项 + 正确答案）
+
+**题目**
+
+> 31. Given: Students (id, name, age). Which query finds students aged 18-25?
+A) SELECT * FROM Students WHERE age = 18 AND age = 25
+B) SELECT * FROM Students WHERE age BETWEEN 18 AND 25
+C) SELECT * FROM Students WHERE age >= 18 OR age <= 25
+D) SELECT * FROM Students WHERE age IN (18, 25)
+
+**正确答案**：B) SELECT * FROM Students WHERE age BETWEEN 18 AND 25
 
 ### <> / != 不等于
 
 - 出处：`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）
 
 ```sql
-SELECT PlaylistId, COUNT(TrackId) AS Nb_Tracks FROM PlaylistTrack WHERE PlaylistId %2 != 0 GROUP BY PlaylistId HAVING Nb_Tracks < 50 ORDER BY Nb_Tracks DESC
+SELECT PlaylistId, COUNT(TrackId) AS Nb_Tracks
+FROM PlaylistTrack
+WHERE PlaylistId %2 != 0
+GROUP BY PlaylistId
+HAVING Nb_Tracks < 50
+ORDER BY Nb_Tracks DESC
 ```
 
-- 出处：`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）
+- 出处：`Data Query Language with SQL.pdf`，第 12 页（完整知识点块）
 
-```sql
-SELECT PlaylistId, COUNT(TrackId) AS Nb_Tracks FROM PlaylistTrack GROUP BY PlaylistId HAVING PlaylistId %2 != 0 AND Nb_Tracks < 50 ORDER BY Nb_Tracks DESC
-```
+> SELECT statement (with WHERE clause )
+12
+DescriptionOperator
+Equal=
+Greater than>
+Less than<
+Greater than or equal>=
+Less than or equal<=
+Not equal. Note: In some versions of SQL this operator may be
+written as !=
+<>
+Between a certain rangeBETWEEN
+Search for a patternLIKE
+To specify multiple possible values for a columnIN
+
+- 出处：`Question_with_Answers-2025mid_term_SET_A(updated).docx`，第 39 题（题干选项 + 正确答案）
+
+**题目**
+
+> 39. Which operator checks for NULL values?
+A) =
+B) !=
+C) IS NULL
+D) <>
+
+**正确答案**：C) IS NULL
 
 ### AND
 
 - 出处：`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）
 
 ```sql
-SELECT PlaylistId, COUNT(TrackId) AS Nb_Tracks FROM PlaylistTrack GROUP BY PlaylistId HAVING PlaylistId %2 != 0 AND Nb_Tracks < 50 ORDER BY Nb_Tracks DESC
+SELECT PlaylistId, COUNT(TrackId) AS Nb_Tracks
+FROM PlaylistTrack
+GROUP BY PlaylistId
+HAVING PlaylistId %2 != 0 AND Nb_Tracks < 50
+ORDER BY Nb_Tracks DESC
 ```
 
-- 出处：`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）
+- 出处：`Advanced-Data Manipulation 1.pdf`，第 2 页（完整知识点块）
+
+> Contents
+Organization 组织
+1. Combining and casting data
+2. Subqueries
+3. Introduction to JOINS
+4. Step-by-step approach to writing advanced
+subqueries
+Lab work 2
+Reference: Harrington, J.L. 2016. Relational Database Design
+and Implementation. 4th Edition.
+Purchase 购买：https://shop.elsevier.com/books/relational-
+database-design-and-implementation/harrington/978-0-12-
+804399-8
+
+- 出处：`1. Class excercise nested queries (Q&A).docx`（练习题文档，题目 + 参考答案）
+
+**题目**
+
+> Question 1: Single-Value Subquery
+Task: Find students who enrolled after the earliest enrollment date in the system.
+Expected Output: Student codes, names, and enrollment dates of students who enrolled after the very first student.
+
+**参考答案**
 
 ```sql
-/*The last question: Show the country of origin for each Director and their Gross earnings rounded to 0 used to answer this question, even without needing to use a SELF JOIN - for example by grouping the data */ USE movies
+SELECT student_code, full_name, enrollment_date
+FROM Students
+WHERE enrollment_date > (SELECT MIN(enrollment_date) FROM Students);
 ```
+
+- 出处：`Question_with_Answers-2025mid_term_SET_A(updated).docx`，第 1 题（题干选项 + 正确答案）
+
+**题目**
+
+> 1. What does DBMS stand for?
+A) Data Basic Management System
+B) Database Management Systems
+C) Digital Business Management System
+D) Data Batch Management Service
+
+**正确答案**：B) Database Management Systems
 
 ### OR
 
 - 出处：`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）
 
 ```sql
-SELECT PlaylistId, COUNT(TrackId) AS Nb_Track FROM PlaylistTrack GROUP BY PlaylistId ORDER BY Nb_Track DESC
+SELECT PlaylistId, COUNT(TrackId) AS Nb_Track
+FROM PlaylistTrack
+GROUP BY PlaylistId
+ORDER BY Nb_Track DESC
 ```
 
-- 出处：`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）
+- 出处：`S7_practice_db.sql`（脚本注释，无页码）
 
-```sql
-SELECT PlaylistId, COUNT(TrackId) as Nb_Playlist FROM PlaylistTrack GROUP BY PlaylistId HAVING Nb_Playlist >213 ORDER BY Nb_Playlist DESC
-```
+> Requires MySQL 8.0 or later (CTEs, window functions, REGEXP_REPLACE).
+
+- 出处：`Advanced-Data Manipulation 1.pdf`，第 1 页（完整知识点块）
+
+> Introduction to
+Advanced-
+Data
+Manipulation 1
+Professors (Visiting):
+Dr. Hareesh (何玄)
+Zhong WeiBing (仲伟冰)
+
+- 出处：`1. Class excercise nested queries (Q&A).docx`（练习题文档，题目 + 参考答案）
+
+**题目**
+
+> Question 4: Correlated Subquery
+Task: Find students who have above-average attendance rates in their courses.
+Expected Output: Student names and their attendance rates that are higher than the average attendance rate.
+
+
+- 该题未在题目块内嵌 SQL，完整参考解答见文档文末 Part 参考答案汇总。
+
+- 出处：`Question_with_Answers-2025mid_term_SET_A(updated).docx`，第 1 题（题干选项 + 正确答案）
+
+**题目**
+
+> 1. What does DBMS stand for?
+A) Data Basic Management System
+B) Database Management Systems
+C) Digital Business Management System
+D) Data Batch Management Service
+
+**正确答案**：B) Database Management Systems
 
 ### NOT
 
 - 出处：`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）
 
 ```sql
-/*Again here, your query first performs a JOIN to form a table then retrieves the data you have asked for in the SELECT clause Did you notice that you can shortern the query by using aliases?*/ SELECT * FROM Playlist
+/*Again here, your query first performs a JOIN to form a table
+then retrieves the data you have asked for in the SELECT clause
+Did you notice that you can shortern the query by using aliases?*/
+SELECT * FROM Playlist
 ```
 
-- 出处：`S7_practice_db.sql`（练习脚本，无页码）
+- 出处：`Advanced-Data Manipulation 1.pdf`，第 9 页（完整知识点块）
 
-```sql
-INSERT INTO products_raw VALUES ('P-001', 'Wireless Mouse', 'Electronics|Accessories|Mice', '$24.99', 120, 0.0856), ('P-002', 'Noise-Cancelling Headphones', 'Electronics|Audio|Headphones', '$1,299.00', 15, 0.2540), ('P-003', 'Desk Lamp', 'Home|Lighting', ' 45.5 ', -8, 1.2049), ('P-004', 'Notebook A5', 'Office|Paper', '3.20', 500, 0.3000), ('P-005', 'USB-C Cable 2m', 'Electronics|Accessories|Cables', 'N/A', -30, 0.0451), ('P-006', 'Office Chair', 'Home|Furniture|Chairs', '$189.00', 7, 12.6781), ('P-007', 'Water Bottle', 'Home|Kitchen', '$12', 0, 0.3549), ('P-008', 'Monitor 27 inch', 'Electronic
-```
+> Introduction to sub-queries in SQL
+Organization 组
+织
+Introduction to SQL Subqueries
+A subquery (also called an inner query or nested query) is a SQL query nested inside another SQL
+query. Subqueries allow you to perform complex operations by breaking them down into smaller, more
+manageable parts.
+Basic Types of Subqueries
+1. Single-Row Subqueries
+SELECT * FROM Students
+WHERE age = (SELECT MAX(age) FROM Students);
+Return only one row of results
+2. Multiple-Row Subqueries
+SELECT * FROM Courses
+WHERE course_id IN (SELECT course_id FROM Course_Assignments WHERE final_grade > 90);
+Return multiple rows of results
+
+- 出处：`1. Class excercise nested queries (Q&A).docx`（练习题文档，题目 + 参考答案）
+
+**题目**
+
+> Question 5: NOT IN Subquery
+Task: Find instructors who are not currently assigned to teach any courses.
+Expected Output: Instructor names and employee codes who have no course assignments.
+
+
+- 该题未在题目块内嵌 SQL，完整参考解答见文档文末 Part 参考答案汇总。
+
+- 出处：`Question_with_Answers-2025mid_term_SET_A(updated).docx`，第 3 题（题干选项 + 正确答案）
+
+**题目**
+
+> 3. Which of the following is NOT a disadvantage of file-based systems?
+A) Data redundancy
+B) Data inconsistency
+C) Easy data sharing
+D) Data isolation
+
+**正确答案**：C) Easy data sharing
 
 ### IN
-
-- 出处：`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）；原文提及：
-
-> SELECT * FROM Chinook.PlaylistTrack
 
 - 出处：`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）
 
 ```sql
-SELECT PT.TrackId, PT.PlaylistId, TR.Name, TR.Composer FROM PlaylistTrack PT LEFT JOIN Track TR ON PT.TrackId = TR.TrackId
+SELECT *
+FROM Chinook.PlaylistTrack
 ```
+
+- 出处：`Practice 2 - Session 8 Solutions.sql`（脚本注释，无页码）
+
+> Using the ratings table, select the users that gave the maximum rating to the movie with movieId 160
+
+- 出处：`Advanced-Data Manipulation 1.pdf`，第 1 页（完整知识点块）
+
+> Introduction to
+Advanced-
+Data
+Manipulation 1
+Professors (Visiting):
+Dr. Hareesh (何玄)
+Zhong WeiBing (仲伟冰)
+
+- 出处：`1. Class excercise nested queries (Q&A).docx`（练习题文档，题目 + 参考答案）
+
+**题目**
+
+> Question 1: Single-Value Subquery
+Task: Find students who enrolled after the earliest enrollment date in the system.
+Expected Output: Student codes, names, and enrollment dates of students who enrolled after the very first student.
+
+**参考答案**
+
+```sql
+SELECT student_code, full_name, enrollment_date
+FROM Students
+WHERE enrollment_date > (SELECT MIN(enrollment_date) FROM Students);
+```
+
+- 出处：`Question_with_Answers-2025mid_term_SET_A(updated).docx`，第 1 题（题干选项 + 正确答案）
+
+**题目**
+
+> 1. What does DBMS stand for?
+A) Data Basic Management System
+B) Database Management Systems
+C) Digital Business Management System
+D) Data Batch Management Service
+
+**正确答案**：B) Database Management Systems
 
 ### NOT IN
 
-- 出处：`1. Class excercise nested queries (Q&A).docx`（练习题文档，无页码）；原文提及：
+- 出处：`Advanced-Data Manipulation 1.pdf`，第 13 页（完整知识点块）
+
+> Best practices for sub-queries in SQL
+Organization 组
+织
+1. Use JOINs when possible - they're often more efficient
+2. Limit subquery results - use WHERE clauses to restrict data
+3. Test subqueries separately - ensure they work before nesting
+4. Consider performance - correlated subqueries can be slow on large datasets
+Key Points About Subqueries:
+1.Single-value subqueries: Use with =, >, <, >=, <= when subquery returns one value
+2.Multi-value subqueries: Use with IN, NOT IN when subquery returns multiple values
+3.Correlated subqueries: Subquery references the outer query - runs once for each row
+4.Non-correlated subqueries: Independent of outer query - runs once
+5.EXISTS/NOT EXISTS: Check if subquery returns any rows
+
+- 出处：`1. Class excercise nested queries (Q&A).docx`（练习题文档，题目 + 参考答案）
+
+**题目**
 
 > Question 5: NOT IN Subquery
+Task: Find instructors who are not currently assigned to teach any courses.
+Expected Output: Instructor names and employee codes who have no course assignments.
 
-- 出处：`1. Class excercise nested queries (Q&A).docx`（练习题文档，无页码）；原文提及：
 
-> Which courses are NOT in that list?
+- 该题未在题目块内嵌 SQL，完整参考解答见文档文末 Part 参考答案汇总。
 
 ### BETWEEN
 
-- 出处：`1. Class excercise question SELECT with WHERE.docx`（练习题文档，无页码）；原文提及：
+- 出处：`Advanced-Data Manipulation 1.pdf`，第 18 页（完整知识点块）
 
-> WHERE enrollment_date BETWEEN '2024-03-01' AND '2024-03-31';
+> Foreign key
+18
+The FOREIGN KEY constraint is used to prevent actions
+that would destroy links between tables. A FOREIGN KEY
+is a field (or collection of fields) in one table, that refers
+to the PRIMARY KEY in another table. The table with the
+foreign key is called the child table, and the table with
+the primary key is called the referenced or parent table.
+Here in the license example, the phone is the foreign
+keys in the Applicant details table which is the primary
+key of Traffic violation.
+Syntax:
+CREATE TABLE license_data (
+ID int(10),
+name_ varchar(50),
+age int(10),
+city varchar(50),
+eligible varchar(30),
+phone int(10),
+PRIMARY KEY (ID),
+FOREIGN KEY (phone) REFERENCES traffic_voilation
+(phone));
+Traffic violation
+name
+ID
+phone
+Applicant details
+ID
+Name
+phone
+board
+destination
+ER diagram
+Applicant
+details
+IDName
+Phone
+number Age
+Traffic violationLicense approval
+IDName
+Phone
+number
 
-- 出处：`1. Class excercise question SELECT with WHERE.docx`（练习题文档，无页码）；原文提及：
+- 出处：`1. Class excercise question SELECT with WHERE.docx`（练习题文档，题目 + 参考答案）
 
-> Find courses with capacity between 10 and 20 students
+**题目**
+
+> 5. Find students enrolled in March 2024
+16. Find students who are NOT Chinese nationals
+17. Show courses with exactly 60 course hours
+18. List instructors whose names contain 'Wang'
+19. Find students born in the 1990s
+20. Show courses that cost between 2500 and 4000 RMB
+21. Find students with missing WeChat ID (NULL values)
+22. List instructors with salary not equal to 25000
+23. Show students enrolled on weekends (Saturday or Sunday)
+24. Find courses with 'Intermediate' in the name AND B1 level
+25. List students who are either French OR at C1 level
+Advanced Questions (26-35)
+26. Find students with Chinese nationality born in May
+27. Show courses starting in March with capacity over 15 students
+28. List instructors hired in the last quarter of 2023
+29. Find students whose phone numbers start with '+86-138'
+30. Show courses that are A1 level AND active AND cost less than 3000
+31. Find students born on weekdays (Monday to Friday)
+32. Show courses with odd-numbered capacity
+33. List instructors with salary ending in '000'
+34. Find students with ID numbers exactly 18 characters long
+35. Show courses that don't have 'Beginner' in the name
+
+**参考答案**
+
+```sql
+SELECT full_name, enrollment_date
+FROM Students
+WHERE enrollment_date BETWEEN '2024-03-01' AND '2024-03-31';
+DIY Questions
+SQL SELECT & WHERE Practice Questions
+Basic Questions (1-15)
+Find all Chinese students
+Show names and contact info of female students
+Find courses with fees more than 3000 RMB
+List French instructors with salary above 20000
+Find students enrolled in March 2024
+Find all active courses starting in March 2024
+Show students at B1 level or higher
+List instructors hired in 2023
+Find courses with capacity between 10 and 20 students
+Show Chinese students born after 2000
+Find students whose names start with 'Li'
+List courses that are either A1 level or have fees less than 3000
+Show inactive instructors or those with salary below 20000
+Find students with WeChat ID containing '88'
+List courses ending before July 2024
+Intermediate Questions (16-25)
+```
+
+- 出处：`Question_with_Answers-2025mid_term_SET_A(updated).docx`，第 31 题（题干选项 + 正确答案）
+
+**题目**
+
+> 31. Given: Students (id, name, age). Which query finds students aged 18-25?
+A) SELECT * FROM Students WHERE age = 18 AND age = 25
+B) SELECT * FROM Students WHERE age BETWEEN 18 AND 25
+C) SELECT * FROM Students WHERE age >= 18 OR age <= 25
+D) SELECT * FROM Students WHERE age IN (18, 25)
+
+**正确答案**：B) SELECT * FROM Students WHERE age BETWEEN 18 AND 25
 
 ### LIKE
 
-- 出处：`DDL.pdf`，第 12 页；原文提及：
+- 出处：`DDL.pdf`，第 12 页（完整知识点块）
 
-> CREATE - to create a database and its objects like
+> DDL commands
+12
+DDL is short name of Data Definition Language,
+which deals with database schemas and
+descriptions, of how the data should reside in the
+database.
+• CREATE - to create a database and its objects like
+(table, index, views, store procedure, function,
+and triggers)
+• ALTER - alters the structure of the existing
+database
+• DROP - delete objects from the database
+• TRUNCATE - remove all records from a table,
+including all spaces allocated for the records are
+removed
+• COMMENT - add comments to the data
+dictionary
+• RENAME - rename an object
+DDL commands
+DROP
+ALTER
+CREATE
+TRUNCATE
+COMMENT
+RENAME
 
-- 出处：`DDL.pdf`，第 19 页；原文提及：
+- 出处：`Group Activity 2 – Design to SQL Workshop(1).docx`（练习题文档：场景说明）
 
-> sometime in 2037. This looks like the previous DATETIME format, only
+> Group Activity 2 – Build the FCI Database (Simple SQL)
+Case: Sino-French International Education Center (FCI), Shanghai
+Chapter: Building Tables with SQL
+Format: Team activity (5 students)
+Time: 45 minutes
+SQL you will use: CREATE DATABASE, USE, CREATE TABLE, ALTER TABLE (only to fix mistakes), INSERT INTO ... VALUES
+Not yet: SELECT, JOIN, UPDATE, DELETE
+Input: Your team's design sheet from the Group Activity 1 exercise (entities, columns, keys)
+Output: teamname_activity2.sql + this sheet filled in
+Rule: You do not see the template file until Part H. Build first, compare later.
+Part A – Review Your Design Sheet
+Open your Group Activity 1 design sheet. As a team, look at it and answer:
+A1. How many tables does your design have? ______
+A2. Read each table aloud. Does every table have:
+A3. Which table is your most important one? (usually Students, Courses, or the enrollment table)
+Part B – Create the Database
+B1. Type and run this:
+sql
+CREATE DATABASE FCI_Institute;
+USE FCI_Institute;
+B2. Did it run without error? ☐ Yes ☐ No — write the error: ______________
+Part C – List Your Tables in Order
+If a table uses an ID from another table, the other table must be created first.
+Write your t …
+
+- 出处：`Question_with_Answers-2025mid_term_SET_A(updated).docx`，第 35 题（题干选项 + 正确答案）
+
+**题目**
+
+> 35. Which query finds names starting with 'A'?
+A) SELECT * FROM Students WHERE name = 'A%'
+B) SELECT * FROM Students WHERE name LIKE 'A%'
+C) SELECT * FROM Students WHERE name START WITH 'A'
+D) SELECT * FROM Students WHERE name CONTAINS 'A'
+
+**正确答案**：B) SELECT * FROM Students WHERE name LIKE 'A%'
 
 ### IS NULL
 
 - 出处：`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）
 
 ```sql
-SELECT Playlist.Name, Playlist.PlaylistId, PlaylistTrack.TrackId FROM Playlist LEFT JOIN PlaylistTrack ON Playlist.PlaylistId = PlaylistTrack.PlaylistId WHERE PlaylistTrack.TrackId IS NULL
+SELECT Playlist.Name, Playlist.PlaylistId, PlaylistTrack.TrackId
+FROM Playlist
+LEFT JOIN PlaylistTrack
+ON Playlist.PlaylistId = PlaylistTrack.PlaylistId
+WHERE PlaylistTrack.TrackId IS NULL
 ```
 
-- 出处：`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）
+- 出处：`Data Query Language with SQL.pdf`，第 24 页（完整知识点块）
 
-```sql
-SELECT rt.movieId, rating, userId, genres FROM movies AS mv RIGHT JOIN ratings AS rt ON mv.movieId = rt.movieId WHERE genres IS NULL
-```
+> Advanced functions
+24
+DescriptionFunction
+Returns a binary representation of a numberBIN
+Converts a value to a binary stringBINARY
+Goes through conditions and return a value when the first condition is metCASE
+Converts a value (of any type) into a specified datatypeCAST
+Returns the unique connection ID for the current connectionCONNECTION_ID
+Converts a number from one numeric base system to anotherCONV
+Converts a value into the specified datatype or character setCONVERT
+Returns the user name and host name for the MySQL account that the server used to authenticate the
+current client
+CURRENT_USER
+Returns the name of the current databaseDATABASE
+Returns a value if a condition is TRUE, or another value if a condition is FALSEIF
+Return a specified value if the expression is NULL, otherwise return the expressionIFNULL
+Returns 1 or 0 depending on whether an expression is NULLISNULL
+Compares two expressions and returns NULL if they are equal. Otherwise, the first expression is
+returned
+NULLIF
+
+- 出处：`Question_with_Answers-2025mid_term_SET_A(updated).docx`，第 39 题（题干选项 + 正确答案）
+
+**题目**
+
+> 39. Which operator checks for NULL values?
+A) =
+B) !=
+C) IS NULL
+D) <>
+
+**正确答案**：C) IS NULL
 
 ### IS NOT NULL
 
-- 出处：`1. Class excercise nested queries (Q&A).docx`（练习题文档，无页码）；原文提及：
+- 出处：`1. Class excercise nested queries (Q&A).docx`（练习题文档：参考答案汇总 / 建表脚本）
 
-> WHERE instructor_id NOT IN (SELECT DISTINCT instructor_id FROM Course_Assignments WHERE instructor_id IS NOT NULL);
+
+**参考答案 / 脚本**
+
+```sql
+Part 1:
+-- Q1 Solution
+SELECT student_code, full_name, enrollment_date
+FROM Students
+WHERE enrollment_date > (SELECT MIN(enrollment_date) FROM Students);
+-- Q2 Solution
+SELECT course_code, course_name
+FROM Courses
+WHERE course_id IN (SELECT DISTINCT course_id FROM Course_Assignments);
+-- Q3 Solution
+SELECT
+full_name,
+enrollment_date,
+(SELECT AVG(enrollment_date) FROM Students) as avg_enrollment_date
+FROM Students;
+-- Q4 Solution
+SELECT DISTINCT s.full_name, ca.attendance_rate
+FROM Students s, Course_Assignments ca
+WHERE s.student_id = ca.student_id
+AND ca.attendance_rate > (SELECT AVG(attendance_rate) FROM Course_Assignments);
+-- Q5 Solution
+SELECT employee_code, full_name
+FROM Instructors
+WHERE instructor_id NOT IN (SELECT DISTINCT instructor_id FROM Course_Assignments WHERE instructor_id IS NOT NULL);
+-- Q6 Solution
+SELECT student_code, full_name
+FROM Students s
+WHERE EXISTS (
+SELECT 1
+FROM Course_Assignments ca
+WHERE ca.student_id = s.student_id
+AND ca.final_grade > 85
+);
+-- Q7 Solution
+SELECT course_code, course_name, fee_amount
+FROM Courses
+WHERE fee_amount = (SELECT MAX(fee_amount) FROM Courses);
+-- Q8 Solution
+SELECT full_name
+FROM Students
+WHERE student_id IN (
+SELECT stude …
+```
 
 ### EXISTS
 
@@ -779,63 +3439,234 @@ SELECT rt.movieId, rating, userId, genres FROM movies AS mv RIGHT JOIN ratings A
 DROP DATABASE IF EXISTS s7_practice
 ```
 
-- 出处：`subquery_practise.sql`（练习脚本，无页码）
+- 出处：`Advanced-Data Manipulation 1.pdf`，第 10 页（完整知识点块）
 
-```sql
-DROP TABLE IF EXISTS Employees
-```
+> Introduction to sub-queries in SQL
+Organization 组
+织
+Subquery Operators
+IN: Checks if a value matches any value in a list
+EXISTS: Tests for the existence of rows
+ANY/SOME: Compares a value to any value in a list
+ALL: Compares a value to all values in a list
+
+- 出处：`1. Class excercise nested queries (Q&A).docx`（练习题文档，题目 + 参考答案）
+
+**题目**
+
+> Question 6: EXISTS Subquery
+Task: Find students who have at least one course assignment with a final grade above 85.
+Expected Output: Student codes and names of students who have high grades.
+
+
+- 该题未在题目块内嵌 SQL，完整参考解答见文档文末 Part 参考答案汇总。
 
 ### ANY
 
-- 出处：`1. Class excercise nested queries (Q&A).docx`（练习题文档，无页码）；原文提及：
+- 出处：`Advanced-Data Manipulation 1.pdf`，第 10 页（完整知识点块）
 
-> Task: Find instructors who are not currently assigned to teach any courses.
+> Introduction to sub-queries in SQL
+Organization 组
+织
+Subquery Operators
+IN: Checks if a value matches any value in a list
+EXISTS: Tests for the existence of rows
+ANY/SOME: Compares a value to any value in a list
+ALL: Compares a value to all values in a list
 
-- 出处：`1. Class excercise nested queries (Q&A).docx`（练习题文档，无页码）；原文提及：
+- 出处：`1. Class excercise nested queries (Q&A).docx`（练习题文档，题目 + 参考答案）
 
-> Scenario: The academic director needs to find instructors who haven't been assigned to any courses yet.
+**题目**
+
+> Question 5: NOT IN Subquery
+Task: Find instructors who are not currently assigned to teach any courses.
+Expected Output: Instructor names and employee codes who have no course assignments.
+
+
+- 该题未在题目块内嵌 SQL，完整参考解答见文档文末 Part 参考答案汇总。
+
+- 出处：`Question_with_Answers-2025mid_term_SET_A(updated).docx`，第 15 题（题干选项 + 正确答案）
+
+**题目**
+
+> 15. Which relationship indicates one record in Table A relates to many records in Table B?
+A) 1:1
+B) 1:M
+C) M:1
+D) M:M
+
+**正确答案**：B) 1:M
 
 ### SOME
 
-- 出处：`Advanced-Data Manipulation 1.pdf`，第 10 页；原文提及：
+- 出处：`Advanced-Data Manipulation 1.pdf`，第 10 页（完整知识点块）
 
-> ANY/SOME: Compares a value to any value in a list
-
-- 出处：`Data Query Language with SQL.pdf`，第 12 页；原文提及：
-
-> Not equal. Note: In some versions of SQL this operator may be
+> Introduction to sub-queries in SQL
+Organization 组
+织
+Subquery Operators
+IN: Checks if a value matches any value in a list
+EXISTS: Tests for the existence of rows
+ANY/SOME: Compares a value to any value in a list
+ALL: Compares a value to all values in a list
 
 ### ALL
 
 - 出处：`S7_practice_db.sql`（练习脚本，无页码）
 
 ```sql
-SELECT 'customers_raw' AS table_name, COUNT(*) AS nb_rows FROM customers_raw UNION ALL SELECT 'orders', COUNT(*) FROM orders UNION ALL SELECT 'employees', COUNT(*) FROM employees UNION ALL SELECT 'products_raw', COUNT(*) FROM products_raw
+SELECT 'customers_raw' AS table_name, COUNT(*) AS nb_rows FROM customers_raw
+UNION ALL SELECT 'orders', COUNT(*) FROM orders
+UNION ALL SELECT 'employees', COUNT(*) FROM employees
+UNION ALL SELECT 'products_raw', COUNT(*) FROM products_raw
 ```
 
-- 出处：`1. Class excercise nested queries (Q&A).docx`（练习题文档，无页码）；原文提及：
+- 出处：`Advanced-Data Manipulation 1.pdf`，第 3 页（完整知识点块）
 
-> Task: Find all courses that have students enrolled in them.
+> Technology stack (major)
+3
+MySQL Database platform
+For Relational database management
+MySQL 8.0.25
+ MySQL Workbench 8.0.26
+Step 1 & 2: Installations of
+MySQL & MySQL Workbench
+
+- 出处：`1. Class excercise nested queries (Q&A).docx`（练习题文档，题目 + 参考答案）
+
+**题目**
+
+> Question 2: IN Subquery
+Task: Find all courses that have students enrolled in them.
+Expected Output: Course codes and names of courses that have at least one student assignment.
+
+
+- 该题未在题目块内嵌 SQL，完整参考解答见文档文末 Part 参考答案汇总。
+
+- 出处：`Question_with_Answers-2025mid_term_SET_A(updated).docx`，第 2 题（题干选项 + 正确答案）
+
+**题目**
+
+> 2. The process of transforming raw facts into meaningful information is called:
+A) Data processing
+B) Information cycle
+C) Knowledge conversion
+D) Data mining
+
+**正确答案**：A) Data processing
 
 ### DIV
 
-- 出处：`Data Query Language with SQL.pdf`，第 17 页；原文提及：
+- 出处：`Advanced-Data Manipulation 1.pdf`，第 5 页（完整知识点块）
 
-> Integer divisionDIV
+> Overview of SQL Branches
+Organization 组织
+What is SQL?
+SQL (Structured Query Language) is used to interact with
+relational databases.
+Why SQL?
+SQL is divided into various branches, each with specific
+types of commands:
+• DML (Data Manipulation Language): Used for data
+handling within tables.
+• DQL (Data Query Language): Focuses on querying and
+retrieving data.
+• DDL (Data Definition Language): Deals with defining
+and modifying the structure of database objects.
 
 ### MOD / %
 
 - 出处：`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）
 
 ```sql
-SELECT PlaylistId, COUNT(TrackId) AS Nb_Tracks FROM PlaylistTrack WHERE PlaylistId %2 != 0 GROUP BY PlaylistId HAVING Nb_Tracks < 50 ORDER BY Nb_Tracks DESC
+SELECT PlaylistId, COUNT(TrackId) AS Nb_Tracks
+FROM PlaylistTrack
+WHERE PlaylistId %2 != 0
+GROUP BY PlaylistId
+HAVING Nb_Tracks < 50
+ORDER BY Nb_Tracks DESC
 ```
 
-- 出处：`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）
+- 出处：`Advanced-Data Manipulation 1.pdf`，第 5 页（完整知识点块）
+
+> Overview of SQL Branches
+Organization 组织
+What is SQL?
+SQL (Structured Query Language) is used to interact with
+relational databases.
+Why SQL?
+SQL is divided into various branches, each with specific
+types of commands:
+• DML (Data Manipulation Language): Used for data
+handling within tables.
+• DQL (Data Query Language): Focuses on querying and
+retrieving data.
+• DDL (Data Definition Language): Deals with defining
+and modifying the structure of database objects.
+
+- 出处：`1. Class excercise question DML.docx`（练习题文档，题目 + 参考答案）
+
+**题目**
+
+> 10. Create a new B2 level course:
+Course Code: FR-B2-01
+Course Name: French Upper Intermediate
+Level: B2
+Capacity: 12 students
+Status: Active
+
+**参考答案**
 
 ```sql
-SELECT PlaylistId, COUNT(TrackId) AS Nb_Tracks FROM PlaylistTrack GROUP BY PlaylistId HAVING PlaylistId %2 != 0 AND Nb_Tracks < 50 ORDER BY Nb_Tracks DESC
+UPDATE Statements (10 Questions)
+Update a student's level:
+Change Chen Wei's level from A2 to B1
+Use student ID in WHERE clause
+Increase a course fee:
+Add 10% to course ID 3's fee
+Update only this specific course
+Give an instructor a raise:
+Increase salary by 2000 RMB for instructor ID 3
+Update only this instructor
+Correct a student's phone number:
+Change phone number for student ID 8 to '+86-139-1234-5678'
+Update only this student
+Extend a course end date:
+Change end date for course ID 1 to 2024-07-15
+Update only this course
+Update student attendance:
+Set attendance to 95% for assignment ID 1
+Update only this assignment record
+Activate a course:
+Set is_active to TRUE for course ID 2
+Update only this course
+Change instructor specialization:
+Update instructor ID 3's specialization to "Business French"
+Update only this instructor
+Update a student's level:
+Change student ID 6's level from A1 to A2
+Update only this student
+Update instructor email:
+Change email domain from @fci.edu.cn to @fci-institute.cn for instructor ID 1
+Update only this instructor
+DELETE Statements (10 Questions)
+Remove a specific student:
+Delete student ID 6 from the database
+Use primary key in WHERE clause
+Delete …
 ```
+
+- 出处：`Question_with_Answers-2025mid_term_SET_A(updated).docx`，第 24 题（题干选项 + 正确答案）
+
+**题目**
+
+> 24. The SQL command to add a new column to an existing table is:
+A) ADD COLUMN
+B) MODIFY TABLE
+C) ALTER TABLE
+D) UPDATE TABLE
+
+**正确答案**：C) ALTER TABLE
 
 ## 7. 子查询概念与写法
 
@@ -844,100 +3675,491 @@ SELECT PlaylistId, COUNT(TrackId) AS Nb_Tracks FROM PlaylistTrack GROUP BY Playl
 - 出处：`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）
 
 ```sql
-SELECT MAX(rating) AS Max_Rating FROM ratings WHERE movieId = 160
+SELECT MAX(rating) AS Max_Rating
+ FROM ratings
+ WHERE movieId = 160
 ```
 
-- 出处：`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）
+- 出处：`Advanced-Data Manipulation 1.pdf`，第 9 页（完整知识点块）
+
+> Introduction to sub-queries in SQL
+Organization 组
+织
+Introduction to SQL Subqueries
+A subquery (also called an inner query or nested query) is a SQL query nested inside another SQL
+query. Subqueries allow you to perform complex operations by breaking them down into smaller, more
+manageable parts.
+Basic Types of Subqueries
+1. Single-Row Subqueries
+SELECT * FROM Students
+WHERE age = (SELECT MAX(age) FROM Students);
+Return only one row of results
+2. Multiple-Row Subqueries
+SELECT * FROM Courses
+WHERE course_id IN (SELECT course_id FROM Course_Assignments WHERE final_grade > 90);
+Return multiple rows of results
+
+- 出处：`1. Class excercise nested queries (Q&A).docx`（练习题文档，题目 + 参考答案）
+
+**题目**
+
+> Question 10: Triple Nested Subquery
+Task: Find the student who achieved the highest final grade across all courses.
+Expected Output: Student name and their highest grade.
+
+**参考答案**
 
 ```sql
-SELECT userId, rating FROM ratings WHERE movieId = 160 AND rating = (SELECT MAX(rating) AS Max_Rating FROM ratings WHERE movieId = 160)
+SELECT full_name
+FROM Students
+WHERE student_id = (
+SELECT student_id
+FROM Course_Assignments
+WHERE final_grade = (SELECT MAX(final_grade) FROM Course_Assignments)
+);
+10 business problems that require problem decomposition first and then nested subqueries
 ```
+
+- 出处：`Question_with_Answers-2025mid_term_SET_A(updated).docx`，第 37 题（题干选项 + 正确答案）
+
+**题目**
+
+> 37. Which query calculates the average fee from Courses table?
+A) SELECT SUM(fee) FROM Courses
+B) SELECT AVG(fee) FROM Courses
+C) SELECT MEAN(fee) FROM Courses
+D) SELECT AVERAGE(fee) FROM Courses
+
+**正确答案**：B) SELECT AVG(fee) FROM Courses
 
 ### 多行子查询
 
-- 出处：`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）；原文提及：
-
-> SELECT * FROM Chinook.PlaylistTrack
-
 - 出处：`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）
 
 ```sql
-SELECT PT.TrackId, PT.PlaylistId, TR.Name, TR.Composer FROM PlaylistTrack PT LEFT JOIN Track TR ON PT.TrackId = TR.TrackId
+SELECT *
+FROM Chinook.PlaylistTrack
 ```
+
+- 出处：`Practice 2 - Session 8 Solutions.sql`（脚本注释，无页码）
+
+> Using the ratings table, select the users that gave the maximum rating to the movie with movieId 160
+
+- 出处：`Advanced-Data Manipulation 1.pdf`，第 1 页（完整知识点块）
+
+> Introduction to
+Advanced-
+Data
+Manipulation 1
+Professors (Visiting):
+Dr. Hareesh (何玄)
+Zhong WeiBing (仲伟冰)
+
+- 出处：`1. Class excercise nested queries (Q&A).docx`（练习题文档，题目 + 参考答案）
+
+**题目**
+
+> Question 1: Single-Value Subquery
+Task: Find students who enrolled after the earliest enrollment date in the system.
+Expected Output: Student codes, names, and enrollment dates of students who enrolled after the very first student.
+
+**参考答案**
+
+```sql
+SELECT student_code, full_name, enrollment_date
+FROM Students
+WHERE enrollment_date > (SELECT MIN(enrollment_date) FROM Students);
+```
+
+- 出处：`Question_with_Answers-2025mid_term_SET_A(updated).docx`，第 1 题（题干选项 + 正确答案）
+
+**题目**
+
+> 1. What does DBMS stand for?
+A) Data Basic Management System
+B) Database Management Systems
+C) Digital Business Management System
+D) Data Batch Management Service
+
+**正确答案**：B) Database Management Systems
 
 ### 相关子查询
 
 - 出处：`subquery_practise.sql`（练习脚本，无页码）
 
 ```sql
-SELECT e1.name, e1.salary, e1.department_id FROM Employees e1 WHERE e1.salary > ( SELECT AVG(e2.salary) FROM Employees e2 WHERE e2.department_id = e1.department_id )
+SELECT e1.name, e1.salary, e1.department_id
+FROM Employees e1
+WHERE e1.salary > (
+ SELECT AVG(e2.salary)
+ FROM Employees e2
+ WHERE e2.department_id = e1.department_id
+)
 ```
 
-- 出处：`subquery_practise.sql`（练习脚本，无页码）
+- 出处：`Advanced-Data Manipulation 1.pdf`，第 12 页（完整知识点块）
 
-```sql
-SELECT name, salary, department_id, (SELECT AVG(salary) FROM Employees e2 WHERE e2.department_id = e1.department_id) as dept_avg_salary FROM Employees e1
-```
+> sub-queries in SQL
+Organization 组
+织
+Example 3: Correlated Subquery
+Find employees who earn more than the average in their
+department
+SELECT e1.name, e1.salary, e1.department_id
+FROM Employees e1
+WHERE e1.salary > (
+SELECT AVG(e2.salary)
+FROM Employees e2
+WHERE e2.department_id = e1.department_id);
+Example 4: Subquery in SELECT clause
+Show each employee's salary and how it compares to department
+average
+SELECT
+name,
+salary,
+(SELECT AVG(salary) FROM Employees e2 WHERE e2.department_id =
+e1.department_id) as dept_avg_salary
+FROM Employees e1;
+Example 5: Subquery with EXISTS
+Find departments that have at least one employee earning over $80,000
+SELECT department_name
+FROM Departments d
+WHERE EXISTS (
+SELECT 1
+FROM Employees e
+WHERE e.department_id = d.department_id
+AND e.salary > 80000 );
+
+- 出处：`Group Activity 2 – Design to SQL Workshop(1).docx`（练习题文档：场景说明）
+
+> Group Activity 2 – Build the FCI Database (Simple SQL)
+Case: Sino-French International Education Center (FCI), Shanghai
+Chapter: Building Tables with SQL
+Format: Team activity (5 students)
+Time: 45 minutes
+SQL you will use: CREATE DATABASE, USE, CREATE TABLE, ALTER TABLE (only to fix mistakes), INSERT INTO ... VALUES
+Not yet: SELECT, JOIN, UPDATE, DELETE
+Input: Your team's design sheet from the Group Activity 1 exercise (entities, columns, keys)
+Output: teamname_activity2.sql + this sheet filled in
+Rule: You do not see the template file until Part H. Build first, compare later.
+Part A – Review Your Design Sheet
+Open your Group Activity 1 design sheet. As a team, look at it and answer:
+A1. How many tables does your design have? ______
+A2. Read each table aloud. Does every table have:
+A3. Which table is your most important one? (usually Students, Courses, or the enrollment table)
+Part B – Create the Database
+B1. Type and run this:
+sql
+CREATE DATABASE FCI_Institute;
+USE FCI_Institute;
+B2. Did it run without error? ☐ Yes ☐ No — write the error: ______________
+Part C – List Your Tables in Order
+If a table uses an ID from another table, the other table must be created first.
+Write your t …
 
 ### 非相关子查询
 
 - 出处：`subquery_practise.sql`（练习脚本，无页码）
 
 ```sql
-SELECT name, salary FROM Employees WHERE salary > (SELECT AVG(salary) FROM Employees)
+SELECT name, salary
+FROM Employees
+WHERE salary > (SELECT AVG(salary) FROM Employees)
 ```
 
-- 出处：`subquery_practise.sql`（练习脚本，无页码）
+- 出处：`Advanced-Data Manipulation 1.pdf`，第 12 页（完整知识点块）
 
-```sql
-SELECT name, salary, department_id, (SELECT AVG(salary) FROM Employees e2 WHERE e2.department_id = e1.department_id) as dept_avg_salary FROM Employees e1
-```
+> sub-queries in SQL
+Organization 组
+织
+Example 3: Correlated Subquery
+Find employees who earn more than the average in their
+department
+SELECT e1.name, e1.salary, e1.department_id
+FROM Employees e1
+WHERE e1.salary > (
+SELECT AVG(e2.salary)
+FROM Employees e2
+WHERE e2.department_id = e1.department_id);
+Example 4: Subquery in SELECT clause
+Show each employee's salary and how it compares to department
+average
+SELECT
+name,
+salary,
+(SELECT AVG(salary) FROM Employees e2 WHERE e2.department_id =
+e1.department_id) as dept_avg_salary
+FROM Employees e1;
+Example 5: Subquery with EXISTS
+Find departments that have at least one employee earning over $80,000
+SELECT department_name
+FROM Departments d
+WHERE EXISTS (
+SELECT 1
+FROM Employees e
+WHERE e.department_id = d.department_id
+AND e.salary > 80000 );
 
 ### WHERE 中的子查询
 
 - 出处：`subquery_practise.sql`（练习脚本，无页码）
 
 ```sql
-SELECT name, salary FROM Employees WHERE salary > (SELECT AVG(salary) FROM Employees)
+SELECT name, salary
+FROM Employees
+WHERE salary > (SELECT AVG(salary) FROM Employees)
 ```
 
-- 出处：`subquery_practise.sql`（练习脚本，无页码）
+- 出处：`Advanced-Data Manipulation 1.pdf`，第 11 页（完整知识点块）
 
-```sql
-SELECT department_name, budget FROM Departments WHERE budget = (SELECT MAX(budget) FROM Departments)
-```
+> sub-queries in SQL
+Organization 组
+织
+Step 1: Create Two Tables
+-- Create Employees table
+CREATE TABLE Employees (
+employee_id INT PRIMARY KEY,
+name VARCHAR(50),
+department_id INT,
+salary DECIMAL(10,2)
+);
+-- Create Departments table
+CREATE TABLE Departments (
+department_id INT PRIMARY KEY,
+department_name VARCHAR(50),
+budget DECIMAL(12,2)
+);
+Step 2: Insert Sample Data
+-- Insert into Departments
+INSERT INTO Departments VALUES
+(1, 'IT', 100000),
+(2, 'Sales', 80000),
+(3, 'HR', 60000);
+-- Insert into Employees
+INSERT INTO Employees VALUES
+(1, 'Alice Johnson', 1, 75000),
+(2, 'Bob Smith', 1, 82000),
+(3, 'Carol Davis', 2, 65000),
+(4, 'David Wilson', 2, 58000),
+(5, 'Eva Brown', 3, 55000),
+(6, 'Frank Miller', 1, 90000);
+Step 3: Subquery Examples
+Example 1: Subquery in WHERE
+clause (Single Value)
+Find employees who earn more than
+the average salary
+SELECT name, salary
+FROM Employees
+WHERE salary > (SELECT AVG(salary)
+FROM Employees);
+Example 2: Subquery with IN operator (Multiple
+Values)
+Find employees in departments with budget over
+$70,000
+SELECT name, department_id
+FROM Employees
+WHERE department_id IN (
+SELECT department_id
+FROM Departments
+WHERE budget > 70000 );
 
 ### SELECT 列中的子查询
 
 - 出处：`subquery_practise.sql`（练习脚本，无页码）
 
 ```sql
-SELECT name, salary, department_id, (SELECT AVG(salary) FROM Employees e2 WHERE e2.department_id = e1.department_id) as dept_avg_salary FROM Employees e1
+SELECT
+ name,
+ salary,
+ department_id,
+ (SELECT AVG(salary) FROM Employees e2 WHERE e2.department_id = e1.department_id) as dept_avg_salary
+FROM Employees e1
 ```
+
+- 出处：`Advanced-Data Manipulation 1.pdf`，第 12 页（完整知识点块）
+
+> sub-queries in SQL
+Organization 组
+织
+Example 3: Correlated Subquery
+Find employees who earn more than the average in their
+department
+SELECT e1.name, e1.salary, e1.department_id
+FROM Employees e1
+WHERE e1.salary > (
+SELECT AVG(e2.salary)
+FROM Employees e2
+WHERE e2.department_id = e1.department_id);
+Example 4: Subquery in SELECT clause
+Show each employee's salary and how it compares to department
+average
+SELECT
+name,
+salary,
+(SELECT AVG(salary) FROM Employees e2 WHERE e2.department_id =
+e1.department_id) as dept_avg_salary
+FROM Employees e1;
+Example 5: Subquery with EXISTS
+Find departments that have at least one employee earning over $80,000
+SELECT department_name
+FROM Departments d
+WHERE EXISTS (
+SELECT 1
+FROM Employees e
+WHERE e.department_id = d.department_id
+AND e.salary > 80000 );
 
 ### EXISTS + SELECT 1
 
 - 出处：`subquery_practise.sql`（练习脚本，无页码）
 
 ```sql
-SELECT department_name FROM Departments d WHERE EXISTS ( SELECT 1 FROM Employees e WHERE e.department_id = d.department_id AND e.salary > 80000 )
+SELECT department_name
+FROM Departments d
+WHERE EXISTS (
+ SELECT 1
+ FROM Employees e
+ WHERE e.department_id = d.department_id
+ AND e.salary > 80000
+)
 ```
 
-- 出处：`1. Class excercise nested queries (Q&A).docx`（练习题文档，无页码）；原文提及：
+- 出处：`Advanced-Data Manipulation 1.pdf`，第 12 页（完整知识点块）
 
-> SELECT 1
+> sub-queries in SQL
+Organization 组
+织
+Example 3: Correlated Subquery
+Find employees who earn more than the average in their
+department
+SELECT e1.name, e1.salary, e1.department_id
+FROM Employees e1
+WHERE e1.salary > (
+SELECT AVG(e2.salary)
+FROM Employees e2
+WHERE e2.department_id = e1.department_id);
+Example 4: Subquery in SELECT clause
+Show each employee's salary and how it compares to department
+average
+SELECT
+name,
+salary,
+(SELECT AVG(salary) FROM Employees e2 WHERE e2.department_id =
+e1.department_id) as dept_avg_salary
+FROM Employees e1;
+Example 5: Subquery with EXISTS
+Find departments that have at least one employee earning over $80,000
+SELECT department_name
+FROM Departments d
+WHERE EXISTS (
+SELECT 1
+FROM Employees e
+WHERE e.department_id = d.department_id
+AND e.salary > 80000 );
+
+- 出处：`1. Class excercise nested queries (Q&A).docx`（练习题文档：参考答案汇总 / 建表脚本）
+
+
+**参考答案 / 脚本**
+
+```sql
+Part 1:
+-- Q1 Solution
+SELECT student_code, full_name, enrollment_date
+FROM Students
+WHERE enrollment_date > (SELECT MIN(enrollment_date) FROM Students);
+-- Q2 Solution
+SELECT course_code, course_name
+FROM Courses
+WHERE course_id IN (SELECT DISTINCT course_id FROM Course_Assignments);
+-- Q3 Solution
+SELECT
+full_name,
+enrollment_date,
+(SELECT AVG(enrollment_date) FROM Students) as avg_enrollment_date
+FROM Students;
+-- Q4 Solution
+SELECT DISTINCT s.full_name, ca.attendance_rate
+FROM Students s, Course_Assignments ca
+WHERE s.student_id = ca.student_id
+AND ca.attendance_rate > (SELECT AVG(attendance_rate) FROM Course_Assignments);
+-- Q5 Solution
+SELECT employee_code, full_name
+FROM Instructors
+WHERE instructor_id NOT IN (SELECT DISTINCT instructor_id FROM Course_Assignments WHERE instructor_id IS NOT NULL);
+-- Q6 Solution
+SELECT student_code, full_name
+FROM Students s
+WHERE EXISTS (
+SELECT 1
+FROM Course_Assignments ca
+WHERE ca.student_id = s.student_id
+AND ca.final_grade > 85
+);
+-- Q7 Solution
+SELECT course_code, course_name, fee_amount
+FROM Courses
+WHERE fee_amount = (SELECT MAX(fee_amount) FROM Courses);
+-- Q8 Solution
+SELECT full_name
+FROM Students
+WHERE student_id IN (
+SELECT stude …
+```
 
 ### CTE（WITH 子句）
 
 - 出处：`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）
 
 ```sql
-/*The last question: Show the country of origin for each Director and their Gross earnings rounded to 0 used to answer this question, even without needing to use a SELF JOIN - for example by grouping the data */ USE movies
+/*The last question: Show the country of origin for each Director and their Gross earnings rounded to 0
+used to answer this question, even without needing to use a SELF JOIN - for example by grouping the data */
+USE movies
 ```
 
-- 出处：`Practice 2 - Session 8 Solutions.sql`（脚本注释，无页码）；原文提及：
+- 出处：`Practice 2 - Session 8 Solutions.sql`（脚本注释，无页码）
 
 > Using the ratings table, select the users that gave the maximum rating to the movie with movieId 160
+
+- 出处：`Advanced-Data Manipulation 1.pdf`，第 5 页（完整知识点块）
+
+> Overview of SQL Branches
+Organization 组织
+What is SQL?
+SQL (Structured Query Language) is used to interact with
+relational databases.
+Why SQL?
+SQL is divided into various branches, each with specific
+types of commands:
+• DML (Data Manipulation Language): Used for data
+handling within tables.
+• DQL (Data Query Language): Focuses on querying and
+retrieving data.
+• DDL (Data Definition Language): Deals with defining
+and modifying the structure of database objects.
+
+- 出处：`1. Class excercise nested queries (Q&A).docx`（练习题文档，题目 + 参考答案）
+
+**题目**
+
+> Question 6: EXISTS Subquery
+Task: Find students who have at least one course assignment with a final grade above 85.
+Expected Output: Student codes and names of students who have high grades.
+
+
+- 该题未在题目块内嵌 SQL，完整参考解答见文档文末 Part 参考答案汇总。
+
+- 出处：`Question_with_Answers-2025mid_term_SET_A(updated).docx`，第 35 题（题干选项 + 正确答案）
+
+**题目**
+
+> 35. Which query finds names starting with 'A'?
+A) SELECT * FROM Students WHERE name = 'A%'
+B) SELECT * FROM Students WHERE name LIKE 'A%'
+C) SELECT * FROM Students WHERE name START WITH 'A'
+D) SELECT * FROM Students WHERE name CONTAINS 'A'
+
+**正确答案**：B) SELECT * FROM Students WHERE name LIKE 'A%'
 
 ## 8. 聚合函数
 
@@ -946,422 +4168,1759 @@ SELECT department_name FROM Departments d WHERE EXISTS ( SELECT 1 FROM Employees
 - 出处：`S7_practice_db.sql`（练习脚本，无页码）
 
 ```sql
-SELECT 'customers_raw' AS table_name, COUNT(*) AS nb_rows FROM customers_raw UNION ALL SELECT 'orders', COUNT(*) FROM orders UNION ALL SELECT 'employees', COUNT(*) FROM employees UNION ALL SELECT 'products_raw', COUNT(*) FROM products_raw
+SELECT 'customers_raw' AS table_name, COUNT(*) AS nb_rows FROM customers_raw
+UNION ALL SELECT 'orders', COUNT(*) FROM orders
+UNION ALL SELECT 'employees', COUNT(*) FROM employees
+UNION ALL SELECT 'products_raw', COUNT(*) FROM products_raw
 ```
 
-- 出处：`1. Class excercise nested queries (Q&A).docx`（练习题文档，无页码）；原文提及：
+- 出处：`Session 7 with Solutions.pdf`，第 6 页（完整知识点块）
 
-> SELECT current_level, COUNT(*) as student_count
+> Before we start: today’s practice database
+1 Open the script
+In MySQL Workbench: File › Open SQL Script… and select
+S7_practice_db.sql (shared with today’s slides).
+2 Run it
+Click the lightning icon (Execute all) or press Ctrl+Shift+Enter. It
+creates the schema s7_practice with 4 small, deliberately messy
+tables.
+3 Refresh and check
+Refresh the SCHEMAS panel, then run the check query on the
+right. You should get 12 / 14 / 8 / 8 rows.
+4 Keep the HIT SQL Db for now
+We will use this one later
+USE s7_practice;
+SELECT 'customers_raw' AS table_name, COUNT(*) AS nb_rows
+FROM customers_raw
+UNION ALL SELECT 'orders', COUNT(*) FROM orders
+UNION ALL SELECT 'employees', COUNT(*) FROM employees
+UNION ALL SELECT 'products_raw', COUNT(*) FROM products_raw;
+Result
+table_name nb_rows
+customers_raw 12
+orders 14
+employees 8
+products_raw 8
+
+- 出处：`1. Class excercise nested queries (Q&A).docx`（练习题文档：参考答案汇总 / 建表脚本）
+
+
+**参考答案 / 脚本**
+
+```sql
+Part 2:
+-- Problem 1 Solution
+SELECT student_code, full_name, final_grade
+FROM Students s, Course_Assignments ca
+WHERE s.student_id = ca.student_id
+AND final_grade > (SELECT AVG(final_grade) FROM Course_Assignments);
+-- Problem 2 Solution
+SELECT course_code, course_name
+FROM Courses
+WHERE course_id NOT IN (SELECT DISTINCT course_id FROM Course_Assignments);
+-- Problem 3 Solution
+SELECT employee_code, full_name, monthly_salary
+FROM Instructors
+WHERE monthly_salary > (SELECT AVG(monthly_salary) FROM Instructors);
+-- Problem 4 Solution
+SELECT current_level, COUNT(*) as student_count
+FROM Students
+GROUP BY current_level
+HAVING COUNT(*) > (SELECT AVG(level_count) FROM
+(SELECT COUNT(*) as level_count FROM Students GROUP BY current_level) as levels);
+-- Problem 5 Solution
+SELECT s.full_name, ca.attendance_rate
+FROM Students s, Course_Assignments ca
+WHERE s.student_id = ca.student_id
+AND ca.attendance_rate < (SELECT AVG(attendance_rate) FROM Course_Assignments);
+-- Problem 6 Solution
+SELECT DISTINCT s.full_name
+FROM Students s, Course_Assignments ca
+WHERE s.student_id = ca.student_id
+AND ca.course_id IN (
+SELECT course_id FROM Courses
+WHERE fee_amount > (SELECT AVG(fee_amount) FROM Courses …
+```
+
+- 出处：`Question_with_Answers-2025mid_term_SET_B(updated).docx`，第 37 题（题干选项 + 正确答案）
+
+**题目**
+
+> 37. Which query counts total students in Students table?
+
+**正确答案**：B) SELECT COUNT(*) FROM Students
 
 ### COUNT(列)
 
 - 出处：`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）
 
 ```sql
-SELECT PlaylistId, COUNT(TrackId) AS Nb_Track FROM PlaylistTrack GROUP BY PlaylistId ORDER BY Nb_Track DESC
+SELECT PlaylistId, COUNT(TrackId) AS Nb_Track
+FROM PlaylistTrack
+GROUP BY PlaylistId
+ORDER BY Nb_Track DESC
 ```
 
-- 出处：`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）
+- 出处：`Data Query Language with SQL.pdf`，第 18 页（完整知识点块）
+
+> Numeric functions
+18
+DescriptionFunction
+Returns the absolute value of a numberABS
+Returns the arc cosine of a numberACOS
+Returns the arc sine of a numberASIN
+Returns the arc tangent of one or two numbersATAN
+Returns the arc tangent of two numbersATAN2
+Returns the average value of an expressionAVG
+Returns the number of records returned by a select queryCOUNT
+Returns the greatest value of the list of argumentsGREATEST
+Returns the smallest value of the list of argumentsLEAST
+Returns the maximum value in a set of valuesMAX
+Returns the minimum value in a set of valuesMIN
+Returns the remainder of a number divided by another numberMOD
+Returns the sign of a numberSIGN
+Returns the square root of a numberSQRT
+Calculates the sum of a set of valuesSUM
+
+- 出处：`1. Class excercise nested queries (Q&A).docx`（练习题文档：参考答案汇总 / 建表脚本）
+
+
+**参考答案 / 脚本**
 
 ```sql
-SELECT PlaylistId, COUNT(TrackId) as Nb_Playlist FROM PlaylistTrack GROUP BY PlaylistId HAVING Nb_Playlist >213 ORDER BY Nb_Playlist DESC
+Part 2:
+-- Problem 1 Solution
+SELECT student_code, full_name, final_grade
+FROM Students s, Course_Assignments ca
+WHERE s.student_id = ca.student_id
+AND final_grade > (SELECT AVG(final_grade) FROM Course_Assignments);
+-- Problem 2 Solution
+SELECT course_code, course_name
+FROM Courses
+WHERE course_id NOT IN (SELECT DISTINCT course_id FROM Course_Assignments);
+-- Problem 3 Solution
+SELECT employee_code, full_name, monthly_salary
+FROM Instructors
+WHERE monthly_salary > (SELECT AVG(monthly_salary) FROM Instructors);
+-- Problem 4 Solution
+SELECT current_level, COUNT(*) as student_count
+FROM Students
+GROUP BY current_level
+HAVING COUNT(*) > (SELECT AVG(level_count) FROM
+(SELECT COUNT(*) as level_count FROM Students GROUP BY current_level) as levels);
+-- Problem 5 Solution
+SELECT s.full_name, ca.attendance_rate
+FROM Students s, Course_Assignments ca
+WHERE s.student_id = ca.student_id
+AND ca.attendance_rate < (SELECT AVG(attendance_rate) FROM Course_Assignments);
+-- Problem 6 Solution
+SELECT DISTINCT s.full_name
+FROM Students s, Course_Assignments ca
+WHERE s.student_id = ca.student_id
+AND ca.course_id IN (
+SELECT course_id FROM Courses
+WHERE fee_amount > (SELECT AVG(fee_amount) FROM Courses …
 ```
+
+- 出处：`Question_with_Answers-2025mid_term_SET_A(updated).docx`，第 33 题（题干选项 + 正确答案）
+
+**题目**
+
+> 33. Which function calculates the number of characters in a string?
+A) COUNT()
+B) LENGTH()
+C) SIZE()
+D) CHAR_COUNT()
+
+**正确答案**：B) LENGTH()
 
 ### SUM(列)
 
 - 出处：`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）
 
 ```sql
-SELECT m1.country, m1.director_name, ROUND(SUM(m2.gross),0) AS total_gross FROM metadata m1 -- m1 for metadata 1 (alias table 1) JOIN metadata m2 -- m2 for metadata 1 (alias table 2) ON m1.director_name = m2.director_name GROUP BY m1.director_name, m1.country ORDER BY m1.country
+SELECT
+ m1.country,
+ m1.director_name,
+ ROUND(SUM(m2.gross),0) AS total_gross
+FROM metadata m1 -- m1 for metadata 1 (alias table 1)
+JOIN metadata m2 -- m2 for metadata 1 (alias table 2)
+ ON m1.director_name = m2.director_name
+GROUP BY
+ m1.director_name,
+ m1.country
+ORDER BY
+ m1.country
 ```
 
-- 出处：`Data Query Language with SQL.pdf`，第 18 页；原文提及：
+- 出处：`Data Query Language with SQL.pdf`，第 18 页（完整知识点块）
 
-> Calculates the sum of a set of valuesSUM
+> Numeric functions
+18
+DescriptionFunction
+Returns the absolute value of a numberABS
+Returns the arc cosine of a numberACOS
+Returns the arc sine of a numberASIN
+Returns the arc tangent of one or two numbersATAN
+Returns the arc tangent of two numbersATAN2
+Returns the average value of an expressionAVG
+Returns the number of records returned by a select queryCOUNT
+Returns the greatest value of the list of argumentsGREATEST
+Returns the smallest value of the list of argumentsLEAST
+Returns the maximum value in a set of valuesMAX
+Returns the minimum value in a set of valuesMIN
+Returns the remainder of a number divided by another numberMOD
+Returns the sign of a numberSIGN
+Returns the square root of a numberSQRT
+Calculates the sum of a set of valuesSUM
+
+- 出处：`Question_with_Answers-2025mid_term_SET_A(updated).docx`，第 37 题（题干选项 + 正确答案）
+
+**题目**
+
+> 37. Which query calculates the average fee from Courses table?
+A) SELECT SUM(fee) FROM Courses
+B) SELECT AVG(fee) FROM Courses
+C) SELECT MEAN(fee) FROM Courses
+D) SELECT AVERAGE(fee) FROM Courses
+
+**正确答案**：B) SELECT AVG(fee) FROM Courses
 
 ### AVG(列)
 
 - 出处：`subquery_practise.sql`（练习脚本，无页码）
 
 ```sql
-SELECT name, salary FROM Employees WHERE salary > (SELECT AVG(salary) FROM Employees)
+SELECT name, salary
+FROM Employees
+WHERE salary > (SELECT AVG(salary) FROM Employees)
 ```
 
-- 出处：`subquery_practise.sql`（练习脚本，无页码）
+- 出处：`Advanced-Data Manipulation 1.pdf`，第 11 页（完整知识点块）
+
+> sub-queries in SQL
+Organization 组
+织
+Step 1: Create Two Tables
+-- Create Employees table
+CREATE TABLE Employees (
+employee_id INT PRIMARY KEY,
+name VARCHAR(50),
+department_id INT,
+salary DECIMAL(10,2)
+);
+-- Create Departments table
+CREATE TABLE Departments (
+department_id INT PRIMARY KEY,
+department_name VARCHAR(50),
+budget DECIMAL(12,2)
+);
+Step 2: Insert Sample Data
+-- Insert into Departments
+INSERT INTO Departments VALUES
+(1, 'IT', 100000),
+(2, 'Sales', 80000),
+(3, 'HR', 60000);
+-- Insert into Employees
+INSERT INTO Employees VALUES
+(1, 'Alice Johnson', 1, 75000),
+(2, 'Bob Smith', 1, 82000),
+(3, 'Carol Davis', 2, 65000),
+(4, 'David Wilson', 2, 58000),
+(5, 'Eva Brown', 3, 55000),
+(6, 'Frank Miller', 1, 90000);
+Step 3: Subquery Examples
+Example 1: Subquery in WHERE
+clause (Single Value)
+Find employees who earn more than
+the average salary
+SELECT name, salary
+FROM Employees
+WHERE salary > (SELECT AVG(salary)
+FROM Employees);
+Example 2: Subquery with IN operator (Multiple
+Values)
+Find employees in departments with budget over
+$70,000
+SELECT name, department_id
+FROM Employees
+WHERE department_id IN (
+SELECT department_id
+FROM Departments
+WHERE budget > 70000 );
+
+- 出处：`1. Class excercise nested queries (Q&A).docx`（练习题文档，题目 + 参考答案）
+
+**题目**
+
+> Business Problem 1: High-Performing Students
+Scenario: The institute wants to identify students who are performing above average to offer them advanced courses.
+Decomposition Steps:
+What's the average final grade across all students?
+Which students have grades higher than this average?
+Write the SQL:
+
+**参考答案**
 
 ```sql
-SELECT e1.name, e1.salary, e1.department_id FROM Employees e1 WHERE e1.salary > ( SELECT AVG(e2.salary) FROM Employees e2 WHERE e2.department_id = e1.department_id )
+SELECT student_code, full_name, final_grade
+FROM Students s, Course_Assignments ca
+WHERE s.student_id = ca.student_id
+AND final_grade > (SELECT AVG(final_grade) FROM Course_Assignments);
 ```
+
+- 出处：`Question_with_Answers-2025mid_term_SET_A(updated).docx`，第 37 题（题干选项 + 正确答案）
+
+**题目**
+
+> 37. Which query calculates the average fee from Courses table?
+A) SELECT SUM(fee) FROM Courses
+B) SELECT AVG(fee) FROM Courses
+C) SELECT MEAN(fee) FROM Courses
+D) SELECT AVERAGE(fee) FROM Courses
+
+**正确答案**：B) SELECT AVG(fee) FROM Courses
 
 ### MIN(列)
 
 - 出处：`S7_practice_db.sql`（练习脚本，无页码）
 
 ```sql
-INSERT INTO customers_raw VALUES (101, ' Li Wei', 'li.wei@hit.edu.cn', 'Harbin', '+86 138 0000 1111', '05/01/2024', 1734686100), (102, 'MARIE DUPONT', 'marie.dupont@em-lyon.com', 'Lyon', '06-12-34-56-78', '17/02/2024', 1730572800), (103, 'zhang min', 'Zhang.Min@Example.com', 'harbin ', '13900002222', '29/02/2024', 1735596300), (104, 'Tom Baker', 'tom.baker@example.com', NULL, NULL, '11/03/2024', NULL), (105, 'Anna Schmidt', 'anna.schmidt@example.de', 'N/A', '+49 30 1234567', '02/04/2024', 1720944000), (106, 'Marie Dupont', 'MARIE.DUPONT@em-lyon.com ', 'Lyon', '0612345678', '20/04/2024', 172864
+INSERT INTO customers_raw VALUES
+(101, ' Li Wei', 'li.wei@hit.edu.cn', 'Harbin', '+86 138 0000 1111', '05/01/2024', 1734686100),
+(102, 'MARIE DUPONT', 'marie.dupont@em-lyon.com', 'Lyon', '06-12-34-56-78', '17/02/2024', 1730572800),
+(103, 'zhang min', 'Zhang.Min@Example.com', 'harbin ', '13900002222', '29/02/2024', 1735596300),
+(104, 'Tom Baker', 'tom.baker@example.com', NULL, NULL, '11/03/2024', NULL),
+(105, 'Anna Schmidt', 'anna.schmidt@example.de', 'N/A', '+49 30 1234567', '02/04/2024', 1720944000),
+(106, 'Marie Dupont', 'MARIE.DUPONT@em-lyon.com ', 'Lyon', '0612345678', '20/04/2024', 1728649800),
+(107, 'Chen Jie', 'chen.jie@hit.edu.cn', '', '138-0000-3333', '08/05/2024', 1733384700),
+(108, 'Omar Haddad', NULL, 'Paris', '+33 6 98 76 54 32', '30/05/2024', 1725207600),
+(109, 'zhang min', 'zhang.min@example.com', 'Harbin', '139 0000 2222', '2024-06-14', 1735380000),
+(110, 'Sofia Rossi', 'sofia.rossi@example.it', 'Milan', 'N/A', '01/07/2024', 1724076600),
+(111, 'Li Wei', 'li.wei@hit.edu.cn', 'Harbin', '+86 138 0000 1111', '05/01/2024', 1717413060),
+(112, 'Lucas Martin', 'lucas.martin@example.fr', 'NULL', '0700000000', '13/07/2024', 1735687800)
 ```
 
-- 出处：`1. Class excercise nested queries (Q&A).docx`（练习题文档，无页码）；原文提及：
+- 出处：`Advanced-Data Manipulation 1.pdf`，第 27 页（完整知识点块）
 
-> WHERE enrollment_date > (SELECT MIN(enrollment_date) FROM Students);
+> 27
+Applicant MySQL Workbench
+Applicant details
+Admin
+View details
+License list
+Store data Retrieve data
+MySQL database
+Primary key
+Candidate key
+Applicant details
+RelationshipsEntities Attributes
+License approvalApplicant detailsname
+License listID
+phone_number
+age
+license_number
+O- level DFD
+Step 2: Make the 0-level DFD and attribute, entity, relationship
+table
+
+- 出处：`1. Class excercise nested queries (Q&A).docx`（练习题文档，题目 + 参考答案）
+
+**题目**
+
+> Question 1: Single-Value Subquery
+Task: Find students who enrolled after the earliest enrollment date in the system.
+Expected Output: Student codes, names, and enrollment dates of students who enrolled after the very first student.
+
+**参考答案**
+
+```sql
+SELECT student_code, full_name, enrollment_date
+FROM Students
+WHERE enrollment_date > (SELECT MIN(enrollment_date) FROM Students);
+```
+
+- 出处：`Question_with_Answers-2025mid_term_SET_A(updated).docx`，第 2 题（题干选项 + 正确答案）
+
+**题目**
+
+> 2. The process of transforming raw facts into meaningful information is called:
+A) Data processing
+B) Information cycle
+C) Knowledge conversion
+D) Data mining
+
+**正确答案**：A) Data processing
 
 ### MAX(列)
 
 - 出处：`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）
 
 ```sql
-SELECT MAX(rating) AS Max_Rating FROM ratings WHERE movieId = 160
+SELECT MAX(rating) AS Max_Rating
+ FROM ratings
+ WHERE movieId = 160
 ```
 
-- 出处：`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）
+- 出处：`Practice 2 - Session 8 Solutions.sql`（脚本注释，无页码）
+
+> Using the ratings table, select the users that gave the maximum rating to the movie with movieId 160
+
+- 出处：`Advanced-Data Manipulation 1.pdf`，第 9 页（完整知识点块）
+
+> Introduction to sub-queries in SQL
+Organization 组
+织
+Introduction to SQL Subqueries
+A subquery (also called an inner query or nested query) is a SQL query nested inside another SQL
+query. Subqueries allow you to perform complex operations by breaking them down into smaller, more
+manageable parts.
+Basic Types of Subqueries
+1. Single-Row Subqueries
+SELECT * FROM Students
+WHERE age = (SELECT MAX(age) FROM Students);
+Return only one row of results
+2. Multiple-Row Subqueries
+SELECT * FROM Courses
+WHERE course_id IN (SELECT course_id FROM Course_Assignments WHERE final_grade > 90);
+Return multiple rows of results
+
+- 出处：`1. Class excercise nested queries (Q&A).docx`（练习题文档，题目 + 参考答案）
+
+**题目**
+
+> Question 10: Triple Nested Subquery
+Task: Find the student who achieved the highest final grade across all courses.
+Expected Output: Student name and their highest grade.
+
+**参考答案**
 
 ```sql
-SELECT userId, rating FROM ratings WHERE movieId = 160 AND rating = (SELECT MAX(rating) AS Max_Rating FROM ratings WHERE movieId = 160)
+SELECT full_name
+FROM Students
+WHERE student_id = (
+SELECT student_id
+FROM Course_Assignments
+WHERE final_grade = (SELECT MAX(final_grade) FROM Course_Assignments)
+);
+10 business problems that require problem decomposition first and then nested subqueries
 ```
+
+- 出处：`Question_with_Answers-2025mid_term_SET_A(updated).docx`，第 40 题（题干选项 + 正确答案）
+
+**题目**
+
+> 40. Given: Products (id, name, price). Which query finds the most expensive product?
+A) SELECT MAX(price) FROM Products
+B) SELECT TOP(price) FROM Products
+C) SELECT HIGHEST(price) FROM Products
+D) SELECT FIRST(price) FROM Products
+
+**正确答案**：A) SELECT MAX(price) FROM Products
 
 ### ROUND(数值, 位数)
 
 - 出处：`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）
 
 ```sql
-/*The last question: Show the country of origin for each Director and their Gross earnings rounded to 0 used to answer this question, even without needing to use a SELF JOIN - for example by grouping the data */ USE movies
+/*The last question: Show the country of origin for each Director and their Gross earnings rounded to 0
+used to answer this question, even without needing to use a SELF JOIN - for example by grouping the data */
+USE movies
 ```
 
-- 出处：`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）
+- 出处：`Data Query Language with SQL.pdf`，第 21 页（完整知识点块）
 
-```sql
-SELECT m1.country, m1.director_name, ROUND(SUM(m2.gross),0) AS total_gross FROM metadata m1 -- m1 for metadata 1 (alias table 1) JOIN metadata m2 -- m2 for metadata 1 (alias table 2) ON m1.director_name = m2.director_name GROUP BY m1.director_name, m1.country ORDER BY m1.country
-```
+> String functions
+21
+DescriptionFunction
+Returns the ASCII value for the specific characterASCII
+Returns the length of a string (in characters)CHAR_LENGTH
+Formats a number to a format like "#,###,###.##", rounded to a specified number of decimal placesFORMAT
+Inserts a string within a string at the specified position and for a certain number of charactersINSERT
+Returns the position of the first occurrence of a string in another stringINSTR
+Converts a string to lower-caseLCASE
+Extracts a number of characters from a string (starting from left)LEFT
+Returns the length of a string (in bytes)LENGTH
+Returns the position of the first occurrence of a substring in a stringLOCATE
+Converts a string to lower-caseLOWER
+Repeats a string as many times as specifiedREPEAT
+Replaces all occurrences of a substring within a string, with a new substringREPLACE
+Reverses a string and returns the resultREVERSE
+Extracts a number of characters from a string (starting from right)RIGHT
+Removes leading and trailing spaces from a stringTRIM
+Converts a string to upper-caseUCASE
+Converts a string to upper-caseUPPER
+
+- 出处：`Question_with_Answers-2025mid_term_SET_A(updated).docx`，第 34 题（题干选项 + 正确答案）
+
+**题目**
+
+> 34. What does: SELECT ROUND(15.75, 1) return?
+A) 15
+B) 15.7
+C) 15.8
+D) 16
+
+**正确答案**：C) 15.8
 
 ### MOD
 
-- 出处：`Data Query Language with SQL.pdf`，第 17 页；原文提及：
+- 出处：`Advanced-Data Manipulation 1.pdf`，第 5 页（完整知识点块）
 
-> Modulus% or MOD
+> Overview of SQL Branches
+Organization 组织
+What is SQL?
+SQL (Structured Query Language) is used to interact with
+relational databases.
+Why SQL?
+SQL is divided into various branches, each with specific
+types of commands:
+• DML (Data Manipulation Language): Used for data
+handling within tables.
+• DQL (Data Query Language): Focuses on querying and
+retrieving data.
+• DDL (Data Definition Language): Deals with defining
+and modifying the structure of database objects.
 
-- 出处：`Data Query Language with SQL.pdf`，第 18 页；原文提及：
+- 出处：`Question_with_Answers-2025mid_term_SET_A(updated).docx`，第 24 题（题干选项 + 正确答案）
 
-> Returns the remainder of a number divided by another numberMOD
+**题目**
+
+> 24. The SQL command to add a new column to an existing table is:
+A) ADD COLUMN
+B) MODIFY TABLE
+C) ALTER TABLE
+D) UPDATE TABLE
+
+**正确答案**：C) ALTER TABLE
 
 ## 9. 数值函数
 
 ### ABS(x)
 
-- 出处：`Data Query Language with SQL.pdf`，第 18 页；原文提及：
+- 出处：`Data Query Language with SQL.pdf`，第 18 页（完整知识点块）
 
-> Returns the absolute value of a numberABS
-
-- 出处：`Session 7 with Solutions.pdf`，第 28 页；原文提及：
-
-> ROUND() ; TRUNCATE() ; ABS()
+> Numeric functions
+18
+DescriptionFunction
+Returns the absolute value of a numberABS
+Returns the arc cosine of a numberACOS
+Returns the arc sine of a numberASIN
+Returns the arc tangent of one or two numbersATAN
+Returns the arc tangent of two numbersATAN2
+Returns the average value of an expressionAVG
+Returns the number of records returned by a select queryCOUNT
+Returns the greatest value of the list of argumentsGREATEST
+Returns the smallest value of the list of argumentsLEAST
+Returns the maximum value in a set of valuesMAX
+Returns the minimum value in a set of valuesMIN
+Returns the remainder of a number divided by another numberMOD
+Returns the sign of a numberSIGN
+Returns the square root of a numberSQRT
+Calculates the sum of a set of valuesSUM
 
 ### SIGN(x)
 
 - 出处：`S7_practice_db.sql`（练习脚本，无页码）
 
 ```sql
-CREATE TABLE customers_raw ( customer_id INT PRIMARY KEY, full_name VARCHAR(60), email VARCHAR(80), city VARCHAR(40), phone VARCHAR(25), signup_date VARCHAR(20), -- text! mostly DD/MM/YYYY last_login_unix INT -- Unix timestamp (seconds since 1970-01-01 UTC) )
+CREATE TABLE customers_raw (
+ customer_id INT PRIMARY KEY,
+ full_name VARCHAR(60),
+ email VARCHAR(80),
+ city VARCHAR(40),
+ phone VARCHAR(25),
+ signup_date VARCHAR(20), -- text! mostly DD/MM/YYYY
+ last_login_unix INT -- Unix timestamp (seconds since 1970-01-01 UTC)
+)
 ```
 
-- 出处：`Data Query Language with SQL.pdf`，第 18 页；原文提及：
+- 出处：`Advanced-Data Manipulation 1.pdf`，第 2 页（完整知识点块）
 
-> Returns the sign of a numberSIGN
+> Contents
+Organization 组织
+1. Combining and casting data
+2. Subqueries
+3. Introduction to JOINS
+4. Step-by-step approach to writing advanced
+subqueries
+Lab work 2
+Reference: Harrington, J.L. 2016. Relational Database Design
+and Implementation. 4th Edition.
+Purchase 购买：https://shop.elsevier.com/books/relational-
+database-design-and-implementation/harrington/978-0-12-
+804399-8
+
+- 出处：`1. Class excercise nested queries (Q&A).docx`（练习题文档，题目 + 参考答案）
+
+**题目**
+
+> Question 2: IN Subquery
+Task: Find all courses that have students enrolled in them.
+Expected Output: Course codes and names of courses that have at least one student assignment.
+
+
+- 该题未在题目块内嵌 SQL，完整参考解答见文档文末 Part 参考答案汇总。
+
+- 出处：`Question_with_Answers-2025mid_term_SET_A(updated).docx`，第 19 题（题干选项 + 正确答案）
+
+**题目**
+
+> 19. What is the purpose of normalization in database design?
+A) To make databases faster
+B) To reduce data redundancy
+C) To increase security
+D) To improve backup
+
+**正确答案**：B) To reduce data redundancy
 
 ### SQRT(x)
 
-- 出处：`Data Query Language with SQL.pdf`，第 18 页；原文提及：
+- 出处：`Data Query Language with SQL.pdf`，第 18 页（完整知识点块）
 
-> Returns the square root of a numberSQRT
+> Numeric functions
+18
+DescriptionFunction
+Returns the absolute value of a numberABS
+Returns the arc cosine of a numberACOS
+Returns the arc sine of a numberASIN
+Returns the arc tangent of one or two numbersATAN
+Returns the arc tangent of two numbersATAN2
+Returns the average value of an expressionAVG
+Returns the number of records returned by a select queryCOUNT
+Returns the greatest value of the list of argumentsGREATEST
+Returns the smallest value of the list of argumentsLEAST
+Returns the maximum value in a set of valuesMAX
+Returns the minimum value in a set of valuesMIN
+Returns the remainder of a number divided by another numberMOD
+Returns the sign of a numberSIGN
+Returns the square root of a numberSQRT
+Calculates the sum of a set of valuesSUM
 
 ### GREATEST(...)
 
-- 出处：`Data Query Language with SQL.pdf`，第 18 页；原文提及：
+- 出处：`Data Query Language with SQL.pdf`，第 18 页（完整知识点块）
 
-> Returns the greatest value of the list of argumentsGREATEST
+> Numeric functions
+18
+DescriptionFunction
+Returns the absolute value of a numberABS
+Returns the arc cosine of a numberACOS
+Returns the arc sine of a numberASIN
+Returns the arc tangent of one or two numbersATAN
+Returns the arc tangent of two numbersATAN2
+Returns the average value of an expressionAVG
+Returns the number of records returned by a select queryCOUNT
+Returns the greatest value of the list of argumentsGREATEST
+Returns the smallest value of the list of argumentsLEAST
+Returns the maximum value in a set of valuesMAX
+Returns the minimum value in a set of valuesMIN
+Returns the remainder of a number divided by another numberMOD
+Returns the sign of a numberSIGN
+Returns the square root of a numberSQRT
+Calculates the sum of a set of valuesSUM
 
 ### LEAST(...)
 
-- 出处：`1. Class excercise nested queries (Q&A).docx`（练习题文档，无页码）；原文提及：
+- 出处：`Advanced-Data Manipulation 1.pdf`，第 12 页（完整知识点块）
 
-> Expected Output: Course codes and names of courses that have at least one student assignment.
+> sub-queries in SQL
+Organization 组
+织
+Example 3: Correlated Subquery
+Find employees who earn more than the average in their
+department
+SELECT e1.name, e1.salary, e1.department_id
+FROM Employees e1
+WHERE e1.salary > (
+SELECT AVG(e2.salary)
+FROM Employees e2
+WHERE e2.department_id = e1.department_id);
+Example 4: Subquery in SELECT clause
+Show each employee's salary and how it compares to department
+average
+SELECT
+name,
+salary,
+(SELECT AVG(salary) FROM Employees e2 WHERE e2.department_id =
+e1.department_id) as dept_avg_salary
+FROM Employees e1;
+Example 5: Subquery with EXISTS
+Find departments that have at least one employee earning over $80,000
+SELECT department_name
+FROM Departments d
+WHERE EXISTS (
+SELECT 1
+FROM Employees e
+WHERE e.department_id = d.department_id
+AND e.salary > 80000 );
 
-- 出处：`1. Class excercise nested queries (Q&A).docx`（练习题文档，无页码）；原文提及：
+- 出处：`1. Class excercise nested queries (Q&A).docx`（练习题文档，题目 + 参考答案）
 
-> Task: Find students who have at least one course assignment with a final grade above 85.
+**题目**
+
+> Question 2: IN Subquery
+Task: Find all courses that have students enrolled in them.
+Expected Output: Course codes and names of courses that have at least one student assignment.
+
+
+- 该题未在题目块内嵌 SQL，完整参考解答见文档文末 Part 参考答案汇总。
 
 ### ACOS
 
-- 出处：`Data Query Language with SQL.pdf`，第 18 页；原文提及：
+- 出处：`Data Query Language with SQL.pdf`，第 18 页（完整知识点块）
 
-> Returns the arc cosine of a numberACOS
+> Numeric functions
+18
+DescriptionFunction
+Returns the absolute value of a numberABS
+Returns the arc cosine of a numberACOS
+Returns the arc sine of a numberASIN
+Returns the arc tangent of one or two numbersATAN
+Returns the arc tangent of two numbersATAN2
+Returns the average value of an expressionAVG
+Returns the number of records returned by a select queryCOUNT
+Returns the greatest value of the list of argumentsGREATEST
+Returns the smallest value of the list of argumentsLEAST
+Returns the maximum value in a set of valuesMAX
+Returns the minimum value in a set of valuesMIN
+Returns the remainder of a number divided by another numberMOD
+Returns the sign of a numberSIGN
+Returns the square root of a numberSQRT
+Calculates the sum of a set of valuesSUM
 
 ### ASIN
 
-- 出处：`Data Query Language with SQL.pdf`，第 18 页；原文提及：
+- 出处：`Data Query Language with SQL.pdf`，第 18 页（完整知识点块）
 
-> Returns the arc sine of a numberASIN
+> Numeric functions
+18
+DescriptionFunction
+Returns the absolute value of a numberABS
+Returns the arc cosine of a numberACOS
+Returns the arc sine of a numberASIN
+Returns the arc tangent of one or two numbersATAN
+Returns the arc tangent of two numbersATAN2
+Returns the average value of an expressionAVG
+Returns the number of records returned by a select queryCOUNT
+Returns the greatest value of the list of argumentsGREATEST
+Returns the smallest value of the list of argumentsLEAST
+Returns the maximum value in a set of valuesMAX
+Returns the minimum value in a set of valuesMIN
+Returns the remainder of a number divided by another numberMOD
+Returns the sign of a numberSIGN
+Returns the square root of a numberSQRT
+Calculates the sum of a set of valuesSUM
 
 ### ATAN / ATAN2
 
-- 出处：`Data Query Language with SQL.pdf`，第 18 页；原文提及：
+- 出处：`Data Query Language with SQL.pdf`，第 18 页（完整知识点块）
 
-> Returns the arc tangent of one or two numbersATAN
-
-- 出处：`Data Query Language with SQL.pdf`，第 18 页；原文提及：
-
-> Returns the arc tangent of two numbersATAN2
+> Numeric functions
+18
+DescriptionFunction
+Returns the absolute value of a numberABS
+Returns the arc cosine of a numberACOS
+Returns the arc sine of a numberASIN
+Returns the arc tangent of one or two numbersATAN
+Returns the arc tangent of two numbersATAN2
+Returns the average value of an expressionAVG
+Returns the number of records returned by a select queryCOUNT
+Returns the greatest value of the list of argumentsGREATEST
+Returns the smallest value of the list of argumentsLEAST
+Returns the maximum value in a set of valuesMAX
+Returns the minimum value in a set of valuesMIN
+Returns the remainder of a number divided by another numberMOD
+Returns the sign of a numberSIGN
+Returns the square root of a numberSQRT
+Calculates the sum of a set of valuesSUM
 
 ## 10. 字符串函数
 
 ### UPPER / UCASE
 
-- 出处：`1. Class excercise question DML.docx`（练习题文档，无页码）；原文提及：
+- 出处：`Data Query Language with SQL.pdf`，第 20 页（完整知识点块）
 
-> Course Name: French Upper Intermediate
+> String functions
+20
+String functions
+We will look at a practical example that uses
+them. In our movies table, the movie titles
+are stored using combinations of lower- and
+upper-case letters. Suppose we want to get
+a query list that returns the movie titles in
+upper case letters. We can use the “UCASE”
+function to do that. It takes a string as a
+parameter and converts all the letters to
+upper case. The script shown below
+demonstrates the use of the “UCASE”
+function.
+UCASE(text)
+HERE
+•UCASE(`title`) is the built-in function that takes the title as
+a parameter and returns it in upper case letters with the
+alias name `upper_case_title`.
+Syntax
+Queries:
+SELECT UCASE(emp_name) from employee;
 
-- 出处：`Data Query Language with SQL.pdf`，第 20 页；原文提及：
+- 出处：`1. Class excercise question DML.docx`（练习题文档，题目 + 参考答案）
 
-> upper-case letters. Suppose we want to get
+**题目**
+
+> 10. Create a new B2 level course:
+Course Code: FR-B2-01
+Course Name: French Upper Intermediate
+Level: B2
+Capacity: 12 students
+Status: Active
+
+**参考答案**
+
+```sql
+UPDATE Statements (10 Questions)
+Update a student's level:
+Change Chen Wei's level from A2 to B1
+Use student ID in WHERE clause
+Increase a course fee:
+Add 10% to course ID 3's fee
+Update only this specific course
+Give an instructor a raise:
+Increase salary by 2000 RMB for instructor ID 3
+Update only this instructor
+Correct a student's phone number:
+Change phone number for student ID 8 to '+86-139-1234-5678'
+Update only this student
+Extend a course end date:
+Change end date for course ID 1 to 2024-07-15
+Update only this course
+Update student attendance:
+Set attendance to 95% for assignment ID 1
+Update only this assignment record
+Activate a course:
+Set is_active to TRUE for course ID 2
+Update only this course
+Change instructor specialization:
+Update instructor ID 3's specialization to "Business French"
+Update only this instructor
+Update a student's level:
+Change student ID 6's level from A1 to A2
+Update only this student
+Update instructor email:
+Change email domain from @fci.edu.cn to @fci-institute.cn for instructor ID 1
+Update only this instructor
+DELETE Statements (10 Questions)
+Remove a specific student:
+Delete student ID 6 from the database
+Use primary key in WHERE clause
+Delete …
+```
+
+- 出处：`Question_with_Answers-2025mid_term_SET_A(updated).docx`，第 32 题（题干选项 + 正确答案）
+
+**题目**
+
+> 32. What will: SELECT UPPER('hello') return?
+A) HELLO
+B) Hello
+C) hello
+D) Error
+
+**正确答案**：A) HELLO
 
 ### LOWER / LCASE
 
-- 出处：`Data Query Language with SQL.pdf`，第 20 页；原文提及：
+- 出处：`Data Query Language with SQL.pdf`，第 20 页（完整知识点块）
 
-> are stored using combinations of lower- and
+> String functions
+20
+String functions
+We will look at a practical example that uses
+them. In our movies table, the movie titles
+are stored using combinations of lower- and
+upper-case letters. Suppose we want to get
+a query list that returns the movie titles in
+upper case letters. We can use the “UCASE”
+function to do that. It takes a string as a
+parameter and converts all the letters to
+upper case. The script shown below
+demonstrates the use of the “UCASE”
+function.
+UCASE(text)
+HERE
+•UCASE(`title`) is the built-in function that takes the title as
+a parameter and returns it in upper case letters with the
+alias name `upper_case_title`.
+Syntax
+Queries:
+SELECT UCASE(emp_name) from employee;
 
-- 出处：`Data Query Language with SQL.pdf`，第 21 页；原文提及：
+- 出处：`Question_with_Answers-2025mid_term_SET_B(updated).docx`，第 32 题（题干选项 + 正确答案）
 
-> Converts a string to lower-caseLCASE
+**题目**
+
+> 32. What will: SELECT LOWER('DATABASE') return?
+
+**正确答案**：B) database
 
 ### LENGTH
 
-- 出处：`DDL.pdf`，第 16 页；原文提及：
+- 出处：`DDL.pdf`，第 16 页（完整知识点块）
 
-> corresponds to one byte. Defining the display length (M) and the
+> Common Numeric Data Types
+16
+INT − A normal-sized integer that can be signed or unsigned. If
+signed, the allowable range is from -2147483648 to 2147483647.
+FLOAT − A floating-point number that cannot be unsigned.
+Decimal precision can go to 24 places for a FLOAT.
+DOUBLE − A double precision ﬂoaƟng-point number that cannot
+be unsigned. Decimal precision can go to 53 places for a DOUBLE.
+REAL is a synonym for DOUBLE.
+DECIMAL(M,D) − An unpacked floating-point number that cannot
+be unsigned. In the unpacked decimals, each decimal
+corresponds to one byte. Defining the display length (M) and the
+number of decimals (D) is required. NUMERIC is a synonym for
+DECIMAL.
+Common Numeric
+Data Types
+DOUBLE
+FLOAT
+INT
+DECIMAL
 
-- 出处：`DDL.pdf`，第 17 页；原文提及：
+- 出处：`Question_with_Answers-2025mid_term_SET_A(updated).docx`，第 33 题（题干选项 + 正确答案）
 
-> CHAR(M) − A ﬁxed-length string between 1 and 255 characters in
+**题目**
+
+> 33. Which function calculates the number of characters in a string?
+A) COUNT()
+B) LENGTH()
+C) SIZE()
+D) CHAR_COUNT()
+
+**正确答案**：B) LENGTH()
 
 ### CHAR_LENGTH
 
-- 出处：`Data Query Language with SQL.pdf`，第 21 页；原文提及：
+- 出处：`Data Query Language with SQL.pdf`，第 21 页（完整知识点块）
 
-> Returns the length of a string (in characters)CHAR_LENGTH
-
-- 出处：`Session 7.pdf`，第 29 页；原文提及：
-
-> ▪ CHAR_LENGTH() reveals invisible spaces that
+> String functions
+21
+DescriptionFunction
+Returns the ASCII value for the specific characterASCII
+Returns the length of a string (in characters)CHAR_LENGTH
+Formats a number to a format like "#,###,###.##", rounded to a specified number of decimal placesFORMAT
+Inserts a string within a string at the specified position and for a certain number of charactersINSERT
+Returns the position of the first occurrence of a string in another stringINSTR
+Converts a string to lower-caseLCASE
+Extracts a number of characters from a string (starting from left)LEFT
+Returns the length of a string (in bytes)LENGTH
+Returns the position of the first occurrence of a substring in a stringLOCATE
+Converts a string to lower-caseLOWER
+Repeats a string as many times as specifiedREPEAT
+Replaces all occurrences of a substring within a string, with a new substringREPLACE
+Reverses a string and returns the resultREVERSE
+Extracts a number of characters from a string (starting from right)RIGHT
+Removes leading and trailing spaces from a stringTRIM
+Converts a string to upper-caseUCASE
+Converts a string to upper-caseUPPER
 
 ### LEFT(串, n)
 
 - 出处：`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）
 
 ```sql
-SELECT PT.TrackId, PT.PlaylistId, TR.Name, TR.Composer FROM PlaylistTrack PT LEFT JOIN Track TR ON PT.TrackId = TR.TrackId
+SELECT PT.TrackId, PT.PlaylistId, TR.Name, TR.Composer
+FROM PlaylistTrack PT LEFT JOIN Track TR ON PT.TrackId = TR.TrackId
 ```
 
-- 出处：`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）
+- 出处：`Advanced-Data Manipulation 1.pdf`，第 17 页（完整知识点块）
 
-```sql
-SELECT * FROM Playlist LEFT JOIN (SELECT PlaylistId, COUNT(TrackId) AS Nb_Track FROM PlaylistTrack GROUP BY PlaylistId ORDER BY Nb_Track DESC) AS Q2 ON Playlist.PlaylistId = Q2.PlaylistId
-```
+> DML - Data Manipulation Language
+17
+MySQL JOINS are used with SELECT
+statement. It is used to retrieve data from
+multiple tables. It is performed whenever
+you need to fetch records from two or more
+tables.
+There are three types of MySQL
+joins:
+1. MySQL INNER JOIN (or sometimes called
+simple join)
+2. MySQL LEFT OUTER JOIN (or sometimes
+called LEFT JOIN)
+3. MySQL RIGHT OUTER JOIN (or
+sometimes called RIGHT JOIN)
+MySQL
+joins
+MySQL RIGHT OUTER JOIN
+MySQL LEFT OUTER JOIN
+MySQL INNER JOIN
 
 ### RIGHT(串, n)
 
 - 出处：`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）
 
 ```sql
-SELECT rt.movieId, rating, userId, genres FROM movies AS mv RIGHT JOIN ratings AS rt ON mv.movieId = rt.movieId
+SELECT rt.movieId, rating, userId, genres
+ FROM movies AS mv RIGHT JOIN ratings AS rt
+ ON mv.movieId = rt.movieId
 ```
 
-- 出处：`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）
+- 出处：`Advanced-Data Manipulation 1.pdf`，第 17 页（完整知识点块）
 
-```sql
-SELECT rt.movieId, rating, userId, genres FROM movies AS mv RIGHT JOIN ratings AS rt ON mv.movieId = rt.movieId WHERE genres IS NULL
-```
+> DML - Data Manipulation Language
+17
+MySQL JOINS are used with SELECT
+statement. It is used to retrieve data from
+multiple tables. It is performed whenever
+you need to fetch records from two or more
+tables.
+There are three types of MySQL
+joins:
+1. MySQL INNER JOIN (or sometimes called
+simple join)
+2. MySQL LEFT OUTER JOIN (or sometimes
+called LEFT JOIN)
+3. MySQL RIGHT OUTER JOIN (or
+sometimes called RIGHT JOIN)
+MySQL
+joins
+MySQL RIGHT OUTER JOIN
+MySQL LEFT OUTER JOIN
+MySQL INNER JOIN
 
 ### TRIM(串)
 
-- 出处：`Data Query Language with SQL.pdf`，第 21 页；原文提及：
+- 出处：`Data Query Language with SQL.pdf`，第 21 页（完整知识点块）
 
-> Removes leading and trailing spaces from a stringTRIM
-
-- 出处：`Session 10.pdf`，第 7 页；原文提及：
-
-> ▪ JOIN, UNION, STR(), TRIM(), SPLIT(), DATEDIFF(), REPLACE(), …
+> String functions
+21
+DescriptionFunction
+Returns the ASCII value for the specific characterASCII
+Returns the length of a string (in characters)CHAR_LENGTH
+Formats a number to a format like "#,###,###.##", rounded to a specified number of decimal placesFORMAT
+Inserts a string within a string at the specified position and for a certain number of charactersINSERT
+Returns the position of the first occurrence of a string in another stringINSTR
+Converts a string to lower-caseLCASE
+Extracts a number of characters from a string (starting from left)LEFT
+Returns the length of a string (in bytes)LENGTH
+Returns the position of the first occurrence of a substring in a stringLOCATE
+Converts a string to lower-caseLOWER
+Repeats a string as many times as specifiedREPEAT
+Replaces all occurrences of a substring within a string, with a new substringREPLACE
+Reverses a string and returns the resultREVERSE
+Extracts a number of characters from a string (starting from right)RIGHT
+Removes leading and trailing spaces from a stringTRIM
+Converts a string to upper-caseUCASE
+Converts a string to upper-caseUPPER
 
 ### REPLACE(串, 旧, 新)
 
-- 出处：`S7_practice_db.sql`（脚本注释，无页码）；原文提及：
+- 出处：`S7_practice_db.sql`（脚本注释，无页码）
 
 > Requires MySQL 8.0 or later (CTEs, window functions, REGEXP_REPLACE).
 
-- 出处：`1. Class excercise nested queries (Q&A).docx`（练习题文档，无页码）；原文提及：
+- 出处：`Data Query Language with SQL.pdf`，第 21 页（完整知识点块）
 
-> The Franco-Chinese Institute for Academic Exchange (FCI) in Shanghai manages student enrollments, French language courses, and instructor assignments. They need a relational database to replace their Excel files. The system must track students, courses, and which instructor teaches which course.
+> String functions
+21
+DescriptionFunction
+Returns the ASCII value for the specific characterASCII
+Returns the length of a string (in characters)CHAR_LENGTH
+Formats a number to a format like "#,###,###.##", rounded to a specified number of decimal placesFORMAT
+Inserts a string within a string at the specified position and for a certain number of charactersINSERT
+Returns the position of the first occurrence of a string in another stringINSTR
+Converts a string to lower-caseLCASE
+Extracts a number of characters from a string (starting from left)LEFT
+Returns the length of a string (in bytes)LENGTH
+Returns the position of the first occurrence of a substring in a stringLOCATE
+Converts a string to lower-caseLOWER
+Repeats a string as many times as specifiedREPEAT
+Replaces all occurrences of a substring within a string, with a new substringREPLACE
+Reverses a string and returns the resultREVERSE
+Extracts a number of characters from a string (starting from right)RIGHT
+Removes leading and trailing spaces from a stringTRIM
+Converts a string to upper-caseUCASE
+Converts a string to upper-caseUPPER
+
+- 出处：`1. Class excercise nested queries (Q&A).docx`（练习题文档：场景说明）
+
+> Problem Statement: Sino-French International Education Center
+Scenario:
+The Franco-Chinese Institute for Academic Exchange (FCI) in Shanghai manages student enrollments, French language courses, and instructor assignments. They need a relational database to replace their Excel files. The system must track students, courses, and which instructor teaches which course.
+Table creation and sample data insert SQL script is here:
+Subquery practice questions (to be solved without using JOINs):
 
 ### SUBSTRING(串, 位置, 长度)
 
-- 出处：`Data Query Language with SQL.pdf`，第 21 页；原文提及：
+- 出处：`Data Query Language with SQL.pdf`，第 21 页（完整知识点块）
 
-> Returns the position of the first occurrence of a substring in a stringLOCATE
-
-- 出处：`Data Query Language with SQL.pdf`，第 21 页；原文提及：
-
-> Replaces all occurrences of a substring within a string, with a new substringREPLACE
+> String functions
+21
+DescriptionFunction
+Returns the ASCII value for the specific characterASCII
+Returns the length of a string (in characters)CHAR_LENGTH
+Formats a number to a format like "#,###,###.##", rounded to a specified number of decimal placesFORMAT
+Inserts a string within a string at the specified position and for a certain number of charactersINSERT
+Returns the position of the first occurrence of a string in another stringINSTR
+Converts a string to lower-caseLCASE
+Extracts a number of characters from a string (starting from left)LEFT
+Returns the length of a string (in bytes)LENGTH
+Returns the position of the first occurrence of a substring in a stringLOCATE
+Converts a string to lower-caseLOWER
+Repeats a string as many times as specifiedREPEAT
+Replaces all occurrences of a substring within a string, with a new substringREPLACE
+Reverses a string and returns the resultREVERSE
+Extracts a number of characters from a string (starting from right)RIGHT
+Removes leading and trailing spaces from a stringTRIM
+Converts a string to upper-caseUCASE
+Converts a string to upper-caseUPPER
 
 ### CONCAT(...)
 
-- 出处：`Session 7 with Solutions.pdf`，第 28 页；原文提及：
+- 出处：`Final Project Assignment Instructions.pdf`，第 2 页（完整知识点块）
 
-> CONCAT() ; CONCAT_WS()
+> 2 of 4
+Instructions for Data Cleaning, Enrichment, and Pipeline Building
+Exploring and Understanding the Data:
+• First, familiarize yourselves with the structure, dimensions, and formats of the
+provided customer datasets across multiple files.
+• In this activity, list down all the irregularities, errors/problems you identify from
+the data. Pay close attention to variables, values, units, and data types as
+covered in this course.
+• Discuss and match each of the issues you found with solutions you can apply
+using Tableau Prep Builder. This includes concepts covered in this course,
+such as SQL JOINS, UNIONS, and many functions (e.g., Concatenation,
+Substrings, Trimming, Replacing, Splitting, etc.,), as well as logical
+expressions (i.e., IF, THEN, ELSE IF, ELSE, END). You also need to decide
+how you will handle NULLS, empty strings, outliers, and similar problems.
+• NB: Not all data prep issues are solved by functions and logical expressions.
+If some fields do not load appropriately, you may need to check and adjust the
+file formats from the data source. Always opt for open standard formats rather
+than proprietary standard formats as they parse data easily in Tableau Prep
+Builder (and  …
 
 ### INSTR / LOCATE
 
-- 出处：`Data Query Language with SQL.pdf`，第 21 页；原文提及：
+- 出处：`DDL.pdf`，第 12 页（完整知识点块）
 
-> Returns the position of the first occurrence of a string in another stringINSTR
+> DDL commands
+12
+DDL is short name of Data Definition Language,
+which deals with database schemas and
+descriptions, of how the data should reside in the
+database.
+• CREATE - to create a database and its objects like
+(table, index, views, store procedure, function,
+and triggers)
+• ALTER - alters the structure of the existing
+database
+• DROP - delete objects from the database
+• TRUNCATE - remove all records from a table,
+including all spaces allocated for the records are
+removed
+• COMMENT - add comments to the data
+dictionary
+• RENAME - rename an object
+DDL commands
+DROP
+ALTER
+CREATE
+TRUNCATE
+COMMENT
+RENAME
 
-- 出处：`Data Query Language with SQL.pdf`，第 21 页；原文提及：
+- 出处：`1. Class excercise nested queries (Q&A).docx`（练习题文档，题目 + 参考答案）
 
-> Returns the position of the first occurrence of a substring in a stringLOCATE
+**题目**
+
+> Question 5: NOT IN Subquery
+Task: Find instructors who are not currently assigned to teach any courses.
+Expected Output: Instructor names and employee codes who have no course assignments.
+
+
+- 该题未在题目块内嵌 SQL，完整参考解答见文档文末 Part 参考答案汇总。
 
 ### REPEAT(串, n)
 
-- 出处：`Data Query Language with SQL.pdf`，第 21 页；原文提及：
+- 出处：`Data Query Language with SQL.pdf`，第 21 页（完整知识点块）
 
-> Repeats a string as many times as specifiedREPEAT
-
-- 出处：`Session 9 Advanced Databse Modelling.pdf`，第 18 页；原文提及：
-
-> ▪ If you have to repeat the same data in every row of data, it's better to keep
+> String functions
+21
+DescriptionFunction
+Returns the ASCII value for the specific characterASCII
+Returns the length of a string (in characters)CHAR_LENGTH
+Formats a number to a format like "#,###,###.##", rounded to a specified number of decimal placesFORMAT
+Inserts a string within a string at the specified position and for a certain number of charactersINSERT
+Returns the position of the first occurrence of a string in another stringINSTR
+Converts a string to lower-caseLCASE
+Extracts a number of characters from a string (starting from left)LEFT
+Returns the length of a string (in bytes)LENGTH
+Returns the position of the first occurrence of a substring in a stringLOCATE
+Converts a string to lower-caseLOWER
+Repeats a string as many times as specifiedREPEAT
+Replaces all occurrences of a substring within a string, with a new substringREPLACE
+Reverses a string and returns the resultREVERSE
+Extracts a number of characters from a string (starting from right)RIGHT
+Removes leading and trailing spaces from a stringTRIM
+Converts a string to upper-caseUCASE
+Converts a string to upper-caseUPPER
 
 ### REVERSE(串)
 
-- 出处：`Data Query Language with SQL.pdf`，第 21 页；原文提及：
+- 出处：`Data Query Language with SQL.pdf`，第 21 页（完整知识点块）
 
-> Reverses a string and returns the resultREVERSE
+> String functions
+21
+DescriptionFunction
+Returns the ASCII value for the specific characterASCII
+Returns the length of a string (in characters)CHAR_LENGTH
+Formats a number to a format like "#,###,###.##", rounded to a specified number of decimal placesFORMAT
+Inserts a string within a string at the specified position and for a certain number of charactersINSERT
+Returns the position of the first occurrence of a string in another stringINSTR
+Converts a string to lower-caseLCASE
+Extracts a number of characters from a string (starting from left)LEFT
+Returns the length of a string (in bytes)LENGTH
+Returns the position of the first occurrence of a substring in a stringLOCATE
+Converts a string to lower-caseLOWER
+Repeats a string as many times as specifiedREPEAT
+Replaces all occurrences of a substring within a string, with a new substringREPLACE
+Reverses a string and returns the resultREVERSE
+Extracts a number of characters from a string (starting from right)RIGHT
+Removes leading and trailing spaces from a stringTRIM
+Converts a string to upper-caseUCASE
+Converts a string to upper-caseUPPER
 
 ### FORMAT(x, 位数)
 
-- 出处：`DDL.pdf`，第 19 页；原文提及：
+- 出处：`Advanced-Data Manipulation 1.pdf`，第 26 页（完整知识点块）
 
-> DATE − A date in YYYY-MM-DD format, between 1000-01-01 and 9999-
+> 26
+Problem statement
+When a Harbin resident reaches the age of 18, he or she can apply for a driver's license. Many applicants apply for a
+driver's license, and their data must be stored and managed systematically. To solve this issue, create a database to
+store the information of a driver’s license applicant. As input, the database will collect the user’s name, citizen ID,
+phone number, and age. Extend the DFD diagram, either an ER diagram or Relationship Database Design (RDD), and
+build a Microsoft PowerApps application.
+Breakdown 1 Breakdown 2
+Aggregate (Datapoint)NounVerb
+nameNamethe database will collect
+IDCitizen IDthe database will collect
+phone_numberPhone numberthe database will collect
+ageAgethe database will collect
+eligibleEligibilityreaches the age of 18, he or she can apply for a
+driver's license.
+Input
+Store
+Process
+License application
+Details of
+candidate
+Above 18
+Below 18
+Equal to 18
+Store applicant’s
+information
+Step 1: Breakdown the information to aggregate datapoints
 
-- 出处：`DDL.pdf`，第 19 页；原文提及：
+- 出处：`1. Class excercise question DML.docx`（练习题文档，题目 + 参考答案）
 
-> format, between 1000-01-01 00:00:00 and 9999-12-31 23:59:59. For
+**题目**
+
+> 8. Add instructor with minimal information:
+Employee Code: EMP-FR003
+Name: Antoine Moreau
+Nationality: French
+Leave other fields as NULL
+
+
+- 该题未在题目块内嵌 SQL，完整参考解答见文档文末 Part 参考答案汇总。
+
+- 出处：`Question_with_Answers-2025mid_term_SET_A(updated).docx`，第 2 题（题干选项 + 正确答案）
+
+**题目**
+
+> 2. The process of transforming raw facts into meaningful information is called:
+A) Data processing
+B) Information cycle
+C) Knowledge conversion
+D) Data mining
+
+**正确答案**：A) Data processing
 
 ### ASCII(字符)
 
-- 出处：`Data Query Language with SQL.pdf`，第 21 页；原文提及：
+- 出处：`Data Query Language with SQL.pdf`，第 21 页（完整知识点块）
 
-> Returns the ASCII value for the specific characterASCII
-
-- 出处：`Weekend Homework -MySQL Workbench Setup.pdf`，第 28 页；原文提及：
-
-> If you encounter an error message containing the term “ASCII,”
+> String functions
+21
+DescriptionFunction
+Returns the ASCII value for the specific characterASCII
+Returns the length of a string (in characters)CHAR_LENGTH
+Formats a number to a format like "#,###,###.##", rounded to a specified number of decimal placesFORMAT
+Inserts a string within a string at the specified position and for a certain number of charactersINSERT
+Returns the position of the first occurrence of a string in another stringINSTR
+Converts a string to lower-caseLCASE
+Extracts a number of characters from a string (starting from left)LEFT
+Returns the length of a string (in bytes)LENGTH
+Returns the position of the first occurrence of a substring in a stringLOCATE
+Converts a string to lower-caseLOWER
+Repeats a string as many times as specifiedREPEAT
+Replaces all occurrences of a substring within a string, with a new substringREPLACE
+Reverses a string and returns the resultREVERSE
+Extracts a number of characters from a string (starting from right)RIGHT
+Removes leading and trailing spaces from a stringTRIM
+Converts a string to upper-caseUCASE
+Converts a string to upper-caseUPPER
 
 ### INSERT(串, 位置, 长度, 新串)
 
 - 出处：`S7_practice_db.sql`（练习脚本，无页码）
 
 ```sql
-INSERT INTO customers_raw VALUES (101, ' Li Wei', 'li.wei@hit.edu.cn', 'Harbin', '+86 138 0000 1111', '05/01/2024', 1734686100), (102, 'MARIE DUPONT', 'marie.dupont@em-lyon.com', 'Lyon', '06-12-34-56-78', '17/02/2024', 1730572800), (103, 'zhang min', 'Zhang.Min@Example.com', 'harbin ', '13900002222', '29/02/2024', 1735596300), (104, 'Tom Baker', 'tom.baker@example.com', NULL, NULL, '11/03/2024', NULL), (105, 'Anna Schmidt', 'anna.schmidt@example.de', 'N/A', '+49 30 1234567', '02/04/2024', 1720944000), (106, 'Marie Dupont', 'MARIE.DUPONT@em-lyon.com ', 'Lyon', '0612345678', '20/04/2024', 172864
+INSERT INTO customers_raw VALUES
+(101, ' Li Wei', 'li.wei@hit.edu.cn', 'Harbin', '+86 138 0000 1111', '05/01/2024', 1734686100),
+(102, 'MARIE DUPONT', 'marie.dupont@em-lyon.com', 'Lyon', '06-12-34-56-78', '17/02/2024', 1730572800),
+(103, 'zhang min', 'Zhang.Min@Example.com', 'harbin ', '13900002222', '29/02/2024', 1735596300),
+(104, 'Tom Baker', 'tom.baker@example.com', NULL, NULL, '11/03/2024', NULL),
+(105, 'Anna Schmidt', 'anna.schmidt@example.de', 'N/A', '+49 30 1234567', '02/04/2024', 1720944000),
+(106, 'Marie Dupont', 'MARIE.DUPONT@em-lyon.com ', 'Lyon', '0612345678', '20/04/2024', 1728649800),
+(107, 'Chen Jie', 'chen.jie@hit.edu.cn', '', '138-0000-3333', '08/05/2024', 1733384700),
+(108, 'Omar Haddad', NULL, 'Paris', '+33 6 98 76 54 32', '30/05/2024', 1725207600),
+(109, 'zhang min', 'zhang.min@example.com', 'Harbin', '139 0000 2222', '2024-06-14', 1735380000),
+(110, 'Sofia Rossi', 'sofia.rossi@example.it', 'Milan', 'N/A', '01/07/2024', 1724076600),
+(111, 'Li Wei', 'li.wei@hit.edu.cn', 'Harbin', '+86 138 0000 1111', '05/01/2024', 1717413060),
+(112, 'Lucas Martin', 'lucas.martin@example.fr', 'NULL', '0700000000', '13/07/2024', 1735687800)
 ```
 
-- 出处：`S7_practice_db.sql`（练习脚本，无页码）
+- 出处：`Advanced-Data Manipulation 1.pdf`，第 6 页（完整知识点块）
+
+> Breakdown of SQL Branches
+Organization 组织
+Common CommandsPurposeBranch
+INSERT, UPDATE, DELETEModify, insert, or delete data
+within a table.DML (Data Manipulation Language)
+SELECTRetrieve data from the
+database.
+DQL (Data Query Language)
+CREATE, ALTER, DROPDefine or modify database
+structures (e.g., tables,
+indexes).
+DDL (Data Definition
+Language)
+
+- 出处：`1. Class excercise question DML.docx`（练习题文档，题目 + 参考答案）
+
+**题目**
+
+> 1. Insert a new student:
+Student Code: STU2024004
+Name: Chen Wei
+Gender: Male
+Nationality: Chinese
+Level: A2
+
+**参考答案**
 
 ```sql
-INSERT INTO orders VALUES ( 1, 101, '2025-01-05', 250.00, 'completed'), ( 2, 102, '2025-01-12', 1200.00, 'completed'), ( 3, 103, '2025-01-20', 80.00, 'cancelled'), ( 4, 104, '2025-02-03', 450.00, 'completed'), ( 5, 102, '2025-02-14', 800.00, 'completed'), ( 6, 105, '2025-02-21', 300.00, 'completed'), ( 7, 107, '2025-03-02', 620.00, 'completed'), ( 8, 101, '2025-03-09', 150.00, 'refunded'), ( 9, 108, '2025-03-15', 900.00, 'completed'), (10, 110, '2025-03-28', 75.50, 'completed'), (11, 103, '2025-04-04', 410.00, 'completed'), (12, 112, '2025-04-18', 95.00, 'completed'), (13, 104, '2025-04-25', 3
+Date of Birth: 2001-07-15
+INSERT INTO Students (student_code, full_name, gender, date_of_birth, nationality, current_level)
+VALUES ('STU2024004', 'Chen Wei', 'Male', '2001-07-15', 'Chinese', 'A2');
 ```
 
 ## 11. 日期与时间函数
 
 ### ADDDATE
 
-- 出处：`Data Query Language with SQL.pdf`，第 22 页；原文提及：
+- 出处：`Data Query Language with SQL.pdf`，第 22 页（完整知识点块）
 
-> ADDDATE
+> Date functions
+22
+DescriptionFunction
+Adds a time/date interval to a date and
+then returns the date
+ADDDATE
+Adds a time interval to a time/datetime
+and then returns the time/datetime
+ADDTIME
+Returns the current dateCURDATE
+Returns the current dateCURRENT
+_DATE
+Returns the current timeCURRENT
+_TIME
+Returns the current date and timeCURRENT
+_TIMESTA
+MP
+Returns the current timeCURTIME
+Queries:
+SELECT CURRENT_TIMESTAMP();
+Date functions
+MySQL provides a set of functions using
+which you can manipulate date and time
+values.
 
 ### ADDTIME
 
-- 出处：`Data Query Language with SQL.pdf`，第 22 页；原文提及：
+- 出处：`Data Query Language with SQL.pdf`，第 22 页（完整知识点块）
 
-> ADDTIME
+> Date functions
+22
+DescriptionFunction
+Adds a time/date interval to a date and
+then returns the date
+ADDDATE
+Adds a time interval to a time/datetime
+and then returns the time/datetime
+ADDTIME
+Returns the current dateCURDATE
+Returns the current dateCURRENT
+_DATE
+Returns the current timeCURRENT
+_TIME
+Returns the current date and timeCURRENT
+_TIMESTA
+MP
+Returns the current timeCURTIME
+Queries:
+SELECT CURRENT_TIMESTAMP();
+Date functions
+MySQL provides a set of functions using
+which you can manipulate date and time
+values.
 
 ### CURDATE / CURRENT_DATE
 
-- 出处：`1. Class excercise question DML.docx`（练习题文档，无页码）；原文提及：
+- 出处：`Data Query Language with SQL.pdf`，第 22 页（完整知识点块）
 
-> VALUES (2, 1, 1, CURDATE());
+> Date functions
+22
+DescriptionFunction
+Adds a time/date interval to a date and
+then returns the date
+ADDDATE
+Adds a time interval to a time/datetime
+and then returns the time/datetime
+ADDTIME
+Returns the current dateCURDATE
+Returns the current dateCURRENT
+_DATE
+Returns the current timeCURRENT
+_TIME
+Returns the current date and timeCURRENT
+_TIMESTA
+MP
+Returns the current timeCURTIME
+Queries:
+SELECT CURRENT_TIMESTAMP();
+Date functions
+MySQL provides a set of functions using
+which you can manipulate date and time
+values.
 
-- 出处：`Data Query Language with SQL.pdf`，第 22 页；原文提及：
+- 出处：`1. Class excercise question DML.docx`（练习题文档，题目 + 参考答案）
 
-> Returns the current dateCURDATE
+**题目**
+
+> 5. Enroll a student in a course:
+Student ID: 1
+Course ID: 2
+Instructor ID: 1
+Enrollment Date: Today's date
+
+**参考答案**
+
+```sql
+INSERT INTO Course_Assignments (course_id, instructor_id, student_id, enrollment_date)
+VALUES (2, 1, 1, CURDATE());
+DIY Questions
+```
+
+- 出处：`Question_with_Answers-2025mid_term_SET_A(updated).docx`，第 36 题（题干选项 + 正确答案）
+
+**题目**
+
+> 36. What will: SELECT CURDATE() return?
+A) Current time
+B) Current date
+C) Current timestamp
+D) Current year
+
+**正确答案**：B) Current date
 
 ### CURRENT_TIME / CURTIME
 
-- 出处：`Data Query Language with SQL.pdf`，第 22 页；原文提及：
+- 出处：`Data Query Language with SQL.pdf`，第 22 页（完整知识点块）
 
-> Returns the current timeCURTIME
-
-- 出处：`Data Query Language with SQL.pdf`，第 22 页；原文提及：
-
-> SELECT CURRENT_TIMESTAMP();
+> Date functions
+22
+DescriptionFunction
+Adds a time/date interval to a date and
+then returns the date
+ADDDATE
+Adds a time interval to a time/datetime
+and then returns the time/datetime
+ADDTIME
+Returns the current dateCURDATE
+Returns the current dateCURRENT
+_DATE
+Returns the current timeCURRENT
+_TIME
+Returns the current date and timeCURRENT
+_TIMESTA
+MP
+Returns the current timeCURTIME
+Queries:
+SELECT CURRENT_TIMESTAMP();
+Date functions
+MySQL provides a set of functions using
+which you can manipulate date and time
+values.
 
 ### CURRENT_TIMESTAMP
 
-- 出处：`Data Query Language with SQL.pdf`，第 22 页；原文提及：
+- 出处：`Data Query Language with SQL.pdf`，第 22 页（完整知识点块）
 
-> SELECT CURRENT_TIMESTAMP();
+> Date functions
+22
+DescriptionFunction
+Adds a time/date interval to a date and
+then returns the date
+ADDDATE
+Adds a time interval to a time/datetime
+and then returns the time/datetime
+ADDTIME
+Returns the current dateCURDATE
+Returns the current dateCURRENT
+_DATE
+Returns the current timeCURRENT
+_TIME
+Returns the current date and timeCURRENT
+_TIMESTA
+MP
+Returns the current timeCURTIME
+Queries:
+SELECT CURRENT_TIMESTAMP();
+Date functions
+MySQL provides a set of functions using
+which you can manipulate date and time
+values.
 
 ### NOW()
 
-- 出处：`Final Project Assignment Instructions.pdf`，第 2 页；原文提及：
+- 出处：`DDL.pdf`，第 15 页（完整知识点块）
 
-> Now that you understand the data, and have prepared your work plan, Use Tableau
+> Data Types
+15
+Properly defining the fields in a table is important to
+the overall optimization of your database. You
+should use only the type and size of field you really
+need to use. For example, do not define a field 10
+characters wide, if you know you are only going to
+use 2 characters. These type of fields (or columns)
+are also referred to as data types, after the type of
+data you will be storing in those fields.
+MySQL uses many different data types broken into
+three categories −
+1. Numeric
+2. Date and Time
+3. String Types.
+Data Types
+Date and Time
+String Types.
+Numeric
 
-- 出处：`Fundamentals of Information Systems.pdf`，第 33 页；原文提及：
+- 出处：`1. Class excercise nested queries (Q&A).docx`（练习题文档，题目 + 参考答案）
 
-> ▪ Step 3: What KNOWLEDGE do we gain?
+**题目**
+
+> Business Problem 4: Popular Course Levels
+Scenario: The marketing team wants to know which language levels are most popular among students.
+Decomposition Steps:
+What are the current levels of enrolled students?
+Which levels have above-average enrollment?
+
+
+- 该题未在题目块内嵌 SQL，完整参考解答见文档文末 Part 参考答案汇总。
+
+- 出处：`Question_with_Answers-2025mid_term_SET_A(updated).docx`，第 2 题（题干选项 + 正确答案）
+
+**题目**
+
+> 2. The process of transforming raw facts into meaningful information is called:
+A) Data processing
+B) Information cycle
+C) Knowledge conversion
+D) Data mining
+
+**正确答案**：A) Data processing
 
 ### YEAR() / MONTH() / DAY()
 
-- 出处：`DDL.pdf`，第 19 页；原文提及：
+- 出处：`DDL.pdf`，第 19 页（完整知识点块）
 
-> YEAR(M)
+> Common Date and Time Types
+19
+DATE − A date in YYYY-MM-DD format, between 1000-01-01 and 9999-
+12-31. For example, December 30th, 1973 would be stored as 1973-12-
+30.
+DATETIME − A date and Ɵme combinaƟon in YYYY-MM-DD HH:MM:SS
+format, between 1000-01-01 00:00:00 and 9999-12-31 23:59:59. For
+example, 3:30 in the afternoon on December 30th, 1973 would be
+stored as 1973-12-30 15:30:00.
+TIMESTAMP − A Ɵmestamp between midnight, January 1st, 1970 and
+sometime in 2037. This looks like the previous DATETIME format, only
+without the hyphens between numbers; 3:30 in the afternoon on
+December 30th, 1973, would be stored as 19731230153000 (
+YYYYMMDDHHMMSS ).
+Common Date
+and Time Types TIMESTAMP
+DATETIME
+DATE
+TIME
+YEAR(M)
 
-- 出处：`DDL.pdf`，第 20 页；原文提及：
+- 出处：`1. Class excercise nested queries (Q&A).docx`（练习题文档，题目 + 参考答案）
 
-> YEAR(M) − Stores a year in a 2-digit or a 4-digit format. If the length is
+**题目**
+
+> Business Problem 3: Salary Benchmarking
+Scenario: HR needs to find instructors who earn more than the company's average salary for budget analysis.
+Decomposition Steps:
+What's the average monthly salary of all instructors?
+Which instructors have salaries above this average?
+Write the SQL:
+
+
+- 该题未在题目块内嵌 SQL，完整参考解答见文档文末 Part 参考答案汇总。
+
+- 出处：`Question_with_Answers-2025mid_term_SET_A(updated).docx`，第 36 题（题干选项 + 正确答案）
+
+**题目**
+
+> 36. What will: SELECT CURDATE() return?
+A) Current time
+B) Current date
+C) Current timestamp
+D) Current year
+
+**正确答案**：B) Current date
 
 ### DATE
 
 - 出处：`S7_practice_db.sql`（练习脚本，无页码）
 
 ```sql
-CREATE TABLE customers_raw ( customer_id INT PRIMARY KEY, full_name VARCHAR(60), email VARCHAR(80), city VARCHAR(40), phone VARCHAR(25), signup_date VARCHAR(20), -- text! mostly DD/MM/YYYY last_login_unix INT -- Unix timestamp (seconds since 1970-01-01 UTC) )
+CREATE TABLE customers_raw (
+ customer_id INT PRIMARY KEY,
+ full_name VARCHAR(60),
+ email VARCHAR(80),
+ city VARCHAR(40),
+ phone VARCHAR(25),
+ signup_date VARCHAR(20), -- text! mostly DD/MM/YYYY
+ last_login_unix INT -- Unix timestamp (seconds since 1970-01-01 UTC)
+)
 ```
 
-- 出处：`S7_practice_db.sql`（练习脚本，无页码）
+- 出处：`Advanced-Data Manipulation 1.pdf`，第 6 页（完整知识点块）
+
+> Breakdown of SQL Branches
+Organization 组织
+Common CommandsPurposeBranch
+INSERT, UPDATE, DELETEModify, insert, or delete data
+within a table.DML (Data Manipulation Language)
+SELECTRetrieve data from the
+database.
+DQL (Data Query Language)
+CREATE, ALTER, DROPDefine or modify database
+structures (e.g., tables,
+indexes).
+DDL (Data Definition
+Language)
+
+- 出处：`1. Class excercise nested queries (Q&A).docx`（练习题文档，题目 + 参考答案）
+
+**题目**
+
+> Question 1: Single-Value Subquery
+Task: Find students who enrolled after the earliest enrollment date in the system.
+Expected Output: Student codes, names, and enrollment dates of students who enrolled after the very first student.
+
+**参考答案**
 
 ```sql
-CREATE TABLE orders ( order_id INT PRIMARY KEY, customer_id INT, order_date DATE, amount DECIMAL(10,2), status VARCHAR(12) )
+SELECT student_code, full_name, enrollment_date
+FROM Students
+WHERE enrollment_date > (SELECT MIN(enrollment_date) FROM Students);
 ```
+
+- 出处：`Question_with_Answers-2025mid_term_SET_A(updated).docx`，第 17 题（题干选项 + 正确答案）
+
+**题目**
+
+> 17. Which key uniquely identifies each record in a table?
+A) Foreign key
+B) Primary key
+C) Candidate key
+D) Alternate key
+
+**正确答案**：B) Primary key
 
 ## 12. 高级函数、类型转换与 NULL
 
 ### CASE
 
-- 出处：`DDL.pdf`，第 17 页；原文提及：
+- 出处：`DDL.pdf`，第 17 页（完整知识点块）
 
-> is that the sorts and comparisons on the stored data are case sensitive
+> Common String Types
+17
+CHAR(M) − A ﬁxed-length string between 1 and 255 characters in
+length (for example CHAR(5)), right-padded with spaces to the specified
+length when stored. Defining a length is not required, but the default is
+1.
+VARCHAR(M) − A variable-length string between 1 and 255 characters
+in length. For example, VARCHAR(25). You must define a length when
+creating a VARCHAR field.
+BLOB or TEXT − A ﬁeld with a maximum length of 65535 characters.
+BLOBs are "Binary Large Objects" and are used to store large amounts
+of binary data, such as images or other types of files. Fields defined as
+TEXT also hold large amounts of data. The difference between the two
+is that the sorts and comparisons on the stored data are case sensitive
+on BLOBs and are not case sensitive in TEXT fields. You do not specify a
+length with BLOB or TEXT.
+Common String
+Types
+BLOB or TEXT
+VARCHAR(M)
+CHAR(M)
+ENUM
 
-- 出处：`DDL.pdf`，第 17 页；原文提及：
+- 出处：`Group Activity 2 – Design to SQL Workshop(1).docx`（练习题文档：场景说明）
 
-> on BLOBs and are not case sensitive in TEXT fields. You do not specify a
+> Group Activity 2 – Build the FCI Database (Simple SQL)
+Case: Sino-French International Education Center (FCI), Shanghai
+Chapter: Building Tables with SQL
+Format: Team activity (5 students)
+Time: 45 minutes
+SQL you will use: CREATE DATABASE, USE, CREATE TABLE, ALTER TABLE (only to fix mistakes), INSERT INTO ... VALUES
+Not yet: SELECT, JOIN, UPDATE, DELETE
+Input: Your team's design sheet from the Group Activity 1 exercise (entities, columns, keys)
+Output: teamname_activity2.sql + this sheet filled in
+Rule: You do not see the template file until Part H. Build first, compare later.
+Part A – Review Your Design Sheet
+Open your Group Activity 1 design sheet. As a team, look at it and answer:
+A1. How many tables does your design have? ______
+A2. Read each table aloud. Does every table have:
+A3. Which table is your most important one? (usually Students, Courses, or the enrollment table)
+Part B – Create the Database
+B1. Type and run this:
+sql
+CREATE DATABASE FCI_Institute;
+USE FCI_Institute;
+B2. Did it run without error? ☐ Yes ☐ No — write the error: ______________
+Part C – List Your Tables in Order
+If a table uses an ID from another table, the other table must be created first.
+Write your t …
 
 ### IF(条件, 真值, 假值)
 
@@ -1371,69 +5930,237 @@ CREATE TABLE orders ( order_id INT PRIMARY KEY, customer_id INT, order_date DATE
 DROP DATABASE IF EXISTS s7_practice
 ```
 
-- 出处：`subquery_practise.sql`（练习脚本，无页码）
+- 出处：`Advanced-Data Manipulation 1.pdf`，第 5 页（完整知识点块）
+
+> Overview of SQL Branches
+Organization 组织
+What is SQL?
+SQL (Structured Query Language) is used to interact with
+relational databases.
+Why SQL?
+SQL is divided into various branches, each with specific
+types of commands:
+• DML (Data Manipulation Language): Used for data
+handling within tables.
+• DQL (Data Query Language): Focuses on querying and
+retrieving data.
+• DDL (Data Definition Language): Deals with defining
+and modifying the structure of database objects.
+
+- 出处：`1. Class excercise nested queries (Q&A).docx`（练习题文档，题目 + 参考答案）
+
+**题目**
+
+> Business Problem 1: High-Performing Students
+Scenario: The institute wants to identify students who are performing above average to offer them advanced courses.
+Decomposition Steps:
+What's the average final grade across all students?
+Which students have grades higher than this average?
+Write the SQL:
+
+**参考答案**
 
 ```sql
-DROP TABLE IF EXISTS Employees
+SELECT student_code, full_name, final_grade
+FROM Students s, Course_Assignments ca
+WHERE s.student_id = ca.student_id
+AND final_grade > (SELECT AVG(final_grade) FROM Course_Assignments);
 ```
+
+- 出处：`Question_with_Answers-2025mid_term_SET_A(updated).docx`，第 8 题（题干选项 + 正确答案）
+
+**题目**
+
+> 8. Which database feature creates an optimized access path to quickly retrieve specific records from large tables?
+A) View
+B) Index
+C) Stored Procedure
+D) Foreign Key
+
+**正确答案**：B) Index
 
 ### IFNULL(表达式, 替换值)
 
-- 出处：`Data Query Language with SQL.pdf`，第 24 页；原文提及：
+- 出处：`Data Query Language with SQL.pdf`，第 24 页（完整知识点块）
 
-> Return a specified value if the expression is NULL, otherwise return the expressionIFNULL
+> Advanced functions
+24
+DescriptionFunction
+Returns a binary representation of a numberBIN
+Converts a value to a binary stringBINARY
+Goes through conditions and return a value when the first condition is metCASE
+Converts a value (of any type) into a specified datatypeCAST
+Returns the unique connection ID for the current connectionCONNECTION_ID
+Converts a number from one numeric base system to anotherCONV
+Converts a value into the specified datatype or character setCONVERT
+Returns the user name and host name for the MySQL account that the server used to authenticate the
+current client
+CURRENT_USER
+Returns the name of the current databaseDATABASE
+Returns a value if a condition is TRUE, or another value if a condition is FALSEIF
+Return a specified value if the expression is NULL, otherwise return the expressionIFNULL
+Returns 1 or 0 depending on whether an expression is NULLISNULL
+Compares two expressions and returns NULL if they are equal. Otherwise, the first expression is
+returned
+NULLIF
 
 ### NULLIF(a, b)
 
-- 出处：`Data Query Language with SQL.pdf`，第 24 页；原文提及：
+- 出处：`Data Query Language with SQL.pdf`，第 24 页（完整知识点块）
 
-> NULLIF
-
-- 出处：`Session 7 with Solutions.pdf`，第 28 页；原文提及：
-
-> COALESCE() ; NULLIF() ; ROW_NUMBER() ; JOIN ; WITH (CTEs)
+> Advanced functions
+24
+DescriptionFunction
+Returns a binary representation of a numberBIN
+Converts a value to a binary stringBINARY
+Goes through conditions and return a value when the first condition is metCASE
+Converts a value (of any type) into a specified datatypeCAST
+Returns the unique connection ID for the current connectionCONNECTION_ID
+Converts a number from one numeric base system to anotherCONV
+Converts a value into the specified datatype or character setCONVERT
+Returns the user name and host name for the MySQL account that the server used to authenticate the
+current client
+CURRENT_USER
+Returns the name of the current databaseDATABASE
+Returns a value if a condition is TRUE, or another value if a condition is FALSEIF
+Return a specified value if the expression is NULL, otherwise return the expressionIFNULL
+Returns 1 or 0 depending on whether an expression is NULLISNULL
+Compares two expressions and returns NULL if they are equal. Otherwise, the first expression is
+returned
+NULLIF
 
 ### ISNULL
 
-- 出处：`Data Query Language with SQL.pdf`，第 24 页；原文提及：
+- 出处：`Data Query Language with SQL.pdf`，第 24 页（完整知识点块）
 
-> Returns 1 or 0 depending on whether an expression is NULLISNULL
+> Advanced functions
+24
+DescriptionFunction
+Returns a binary representation of a numberBIN
+Converts a value to a binary stringBINARY
+Goes through conditions and return a value when the first condition is metCASE
+Converts a value (of any type) into a specified datatypeCAST
+Returns the unique connection ID for the current connectionCONNECTION_ID
+Converts a number from one numeric base system to anotherCONV
+Converts a value into the specified datatype or character setCONVERT
+Returns the user name and host name for the MySQL account that the server used to authenticate the
+current client
+CURRENT_USER
+Returns the name of the current databaseDATABASE
+Returns a value if a condition is TRUE, or another value if a condition is FALSEIF
+Return a specified value if the expression is NULL, otherwise return the expressionIFNULL
+Returns 1 or 0 depending on whether an expression is NULLISNULL
+Compares two expressions and returns NULL if they are equal. Otherwise, the first expression is
+returned
+NULLIF
 
 ### CAST(表达式 AS 类型)
 
-- 出处：`Data Query Language with SQL.pdf`，第 24 页；原文提及：
+- 出处：`Advanced-Data Manipulation 1.pdf`，第 2 页（完整知识点块）
 
-> Converts a value (of any type) into a specified datatypeCAST
-
-- 出处：`Session 7 with Solutions.pdf`，第 28 页；原文提及：
-
-> CAST() ; STR_TO_DATE() ; DATE_FORMAT()
+> Contents
+Organization 组织
+1. Combining and casting data
+2. Subqueries
+3. Introduction to JOINS
+4. Step-by-step approach to writing advanced
+subqueries
+Lab work 2
+Reference: Harrington, J.L. 2016. Relational Database Design
+and Implementation. 4th Edition.
+Purchase 购买：https://shop.elsevier.com/books/relational-
+database-design-and-implementation/harrington/978-0-12-
+804399-8
 
 ### CONVERT(...)
 
-- 出处：`DDL.pdf`，第 32 页；原文提及：
+- 出处：`DDL.pdf`，第 32 页（完整知识点块）
 
-> Step 4: Convert ER diagram OR RDD
+> 32
+Applicant
+details
+IDName
+Phone
+number Age
+License listLicense approval
+IDName
+License
+number
+applicant_details
+citizen_id
+applicant_name
+phone_number
+age
+Step 4: Convert ER diagram OR RDD
+to columns for table
 
-- 出处：`Data Query Language with SQL.pdf`，第 24 页；原文提及：
+- 出处：`Group Activity 2 – Design to SQL Workshop(1).docx`（练习题文档：场景说明）
 
-> Converts a value into the specified datatype or character setCONVERT
+> Group Activity 2 – Build the FCI Database (Simple SQL)
+Case: Sino-French International Education Center (FCI), Shanghai
+Chapter: Building Tables with SQL
+Format: Team activity (5 students)
+Time: 45 minutes
+SQL you will use: CREATE DATABASE, USE, CREATE TABLE, ALTER TABLE (only to fix mistakes), INSERT INTO ... VALUES
+Not yet: SELECT, JOIN, UPDATE, DELETE
+Input: Your team's design sheet from the Group Activity 1 exercise (entities, columns, keys)
+Output: teamname_activity2.sql + this sheet filled in
+Rule: You do not see the template file until Part H. Build first, compare later.
+Part A – Review Your Design Sheet
+Open your Group Activity 1 design sheet. As a team, look at it and answer:
+A1. How many tables does your design have? ______
+A2. Read each table aloud. Does every table have:
+A3. Which table is your most important one? (usually Students, Courses, or the enrollment table)
+Part B – Create the Database
+B1. Type and run this:
+sql
+CREATE DATABASE FCI_Institute;
+USE FCI_Institute;
+B2. Did it run without error? ☐ Yes ☐ No — write the error: ______________
+Part C – List Your Tables in Order
+If a table uses an ID from another table, the other table must be created first.
+Write your t …
 
 ### REGEXP_REPLACE
 
-- 出处：`S7_practice_db.sql`（脚本注释，无页码）；原文提及：
+- 出处：`S7_practice_db.sql`（脚本注释，无页码）
 
 > Requires MySQL 8.0 or later (CTEs, window functions, REGEXP_REPLACE).
 
 ### VERSION()
 
-- 出处：`S7_practice_db.sql`（脚本注释，无页码）；原文提及：
+- 出处：`S7_practice_db.sql`（脚本注释，无页码）
 
 > Check your version with: SELECT VERSION();
 
-- 出处：`Session 10 - Tableau Prep Practicals.pdf`，第 6 页；原文提及：
+- 出处：`Data Query Language with SQL.pdf`，第 12 页（完整知识点块）
 
-> 2. Click the plus icon and add a cleaning step. Depending on your version,
+> SELECT statement (with WHERE clause )
+12
+DescriptionOperator
+Equal=
+Greater than>
+Less than<
+Greater than or equal>=
+Less than or equal<=
+Not equal. Note: In some versions of SQL this operator may be
+written as !=
+<>
+Between a certain rangeBETWEEN
+Search for a patternLIKE
+To specify multiple possible values for a columnIN
+
+- 出处：`Question_with_Answers-2025mid_term_SET_A(updated).docx`，第 2 题（题干选项 + 正确答案）
+
+**题目**
+
+> 2. The process of transforming raw facts into meaningful information is called:
+A) Data processing
+B) Information cycle
+C) Knowledge conversion
+D) Data mining
+
+**正确答案**：A) Data processing
 
 ### DATABASE()
 
@@ -1443,95 +6170,441 @@ DROP TABLE IF EXISTS Employees
 DROP DATABASE IF EXISTS s7_practice
 ```
 
-- 出处：`S7_practice_db.sql`（练习脚本，无页码）
+- 出处：`Advanced-Data Manipulation 1.pdf`，第 2 页（完整知识点块）
+
+> Contents
+Organization 组织
+1. Combining and casting data
+2. Subqueries
+3. Introduction to JOINS
+4. Step-by-step approach to writing advanced
+subqueries
+Lab work 2
+Reference: Harrington, J.L. 2016. Relational Database Design
+and Implementation. 4th Edition.
+Purchase 购买：https://shop.elsevier.com/books/relational-
+database-design-and-implementation/harrington/978-0-12-
+804399-8
+
+- 出处：`1. Class excercise question DML.docx`（练习题文档，题目 + 参考答案）
+
+**题目**
+
+> 10. Create a new B2 level course:
+Course Code: FR-B2-01
+Course Name: French Upper Intermediate
+Level: B2
+Capacity: 12 students
+Status: Active
+
+**参考答案**
 
 ```sql
-CREATE DATABASE s7_practice CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci
+UPDATE Statements (10 Questions)
+Update a student's level:
+Change Chen Wei's level from A2 to B1
+Use student ID in WHERE clause
+Increase a course fee:
+Add 10% to course ID 3's fee
+Update only this specific course
+Give an instructor a raise:
+Increase salary by 2000 RMB for instructor ID 3
+Update only this instructor
+Correct a student's phone number:
+Change phone number for student ID 8 to '+86-139-1234-5678'
+Update only this student
+Extend a course end date:
+Change end date for course ID 1 to 2024-07-15
+Update only this course
+Update student attendance:
+Set attendance to 95% for assignment ID 1
+Update only this assignment record
+Activate a course:
+Set is_active to TRUE for course ID 2
+Update only this course
+Change instructor specialization:
+Update instructor ID 3's specialization to "Business French"
+Update only this instructor
+Update a student's level:
+Change student ID 6's level from A1 to A2
+Update only this student
+Update instructor email:
+Change email domain from @fci.edu.cn to @fci-institute.cn for instructor ID 1
+Update only this instructor
+DELETE Statements (10 Questions)
+Remove a specific student:
+Delete student ID 6 from the database
+Use primary key in WHERE clause
+Delete …
 ```
+
+- 出处：`Question_with_Answers-2025mid_term_SET_A(updated).docx`，第 1 题（题干选项 + 正确答案）
+
+**题目**
+
+> 1. What does DBMS stand for?
+A) Data Basic Management System
+B) Database Management Systems
+C) Digital Business Management System
+D) Data Batch Management Service
+
+**正确答案**：B) Database Management Systems
 
 ### BIN
 
 - 出处：`S7_practice_db.sql`（练习脚本，无页码）
 
 ```sql
-INSERT INTO customers_raw VALUES (101, ' Li Wei', 'li.wei@hit.edu.cn', 'Harbin', '+86 138 0000 1111', '05/01/2024', 1734686100), (102, 'MARIE DUPONT', 'marie.dupont@em-lyon.com', 'Lyon', '06-12-34-56-78', '17/02/2024', 1730572800), (103, 'zhang min', 'Zhang.Min@Example.com', 'harbin ', '13900002222', '29/02/2024', 1735596300), (104, 'Tom Baker', 'tom.baker@example.com', NULL, NULL, '11/03/2024', NULL), (105, 'Anna Schmidt', 'anna.schmidt@example.de', 'N/A', '+49 30 1234567', '02/04/2024', 1720944000), (106, 'Marie Dupont', 'MARIE.DUPONT@em-lyon.com ', 'Lyon', '0612345678', '20/04/2024', 172864
+INSERT INTO customers_raw VALUES
+(101, ' Li Wei', 'li.wei@hit.edu.cn', 'Harbin', '+86 138 0000 1111', '05/01/2024', 1734686100),
+(102, 'MARIE DUPONT', 'marie.dupont@em-lyon.com', 'Lyon', '06-12-34-56-78', '17/02/2024', 1730572800),
+(103, 'zhang min', 'Zhang.Min@Example.com', 'harbin ', '13900002222', '29/02/2024', 1735596300),
+(104, 'Tom Baker', 'tom.baker@example.com', NULL, NULL, '11/03/2024', NULL),
+(105, 'Anna Schmidt', 'anna.schmidt@example.de', 'N/A', '+49 30 1234567', '02/04/2024', 1720944000),
+(106, 'Marie Dupont', 'MARIE.DUPONT@em-lyon.com ', 'Lyon', '0612345678', '20/04/2024', 1728649800),
+(107, 'Chen Jie', 'chen.jie@hit.edu.cn', '', '138-0000-3333', '08/05/2024', 1733384700),
+(108, 'Omar Haddad', NULL, 'Paris', '+33 6 98 76 54 32', '30/05/2024', 1725207600),
+(109, 'zhang min', 'zhang.min@example.com', 'Harbin', '139 0000 2222', '2024-06-14', 1735380000),
+(110, 'Sofia Rossi', 'sofia.rossi@example.it', 'Milan', 'N/A', '01/07/2024', 1724076600),
+(111, 'Li Wei', 'li.wei@hit.edu.cn', 'Harbin', '+86 138 0000 1111', '05/01/2024', 1717413060),
+(112, 'Lucas Martin', 'lucas.martin@example.fr', 'NULL', '0700000000', '13/07/2024', 1735687800)
 ```
 
-- 出处：`Data Query Language with SQL.pdf`，第 24 页；原文提及：
+- 出处：`Advanced-Data Manipulation 1.pdf`，第 1 页（完整知识点块）
 
-> Returns a binary representation of a numberBIN
+> Introduction to
+Advanced-
+Data
+Manipulation 1
+Professors (Visiting):
+Dr. Hareesh (何玄)
+Zhong WeiBing (仲伟冰)
+
+- 出处：`Question_with_Answers-2025mid_term_SET_B(updated).docx`，第 39 题（题干选项 + 正确答案）
+
+**题目**
+
+> 39. Which operator is used to combine multiple conditions?
+
+**正确答案**：A) AND
 
 ### BINARY
 
-- 出处：`DDL.pdf`，第 17 页；原文提及：
+- 出处：`DDL.pdf`，第 17 页（完整知识点块）
 
-> BLOBs are "Binary Large Objects" and are used to store large amounts
-
-- 出处：`DDL.pdf`，第 17 页；原文提及：
-
-> of binary data, such as images or other types of files. Fields defined as
+> Common String Types
+17
+CHAR(M) − A ﬁxed-length string between 1 and 255 characters in
+length (for example CHAR(5)), right-padded with spaces to the specified
+length when stored. Defining a length is not required, but the default is
+1.
+VARCHAR(M) − A variable-length string between 1 and 255 characters
+in length. For example, VARCHAR(25). You must define a length when
+creating a VARCHAR field.
+BLOB or TEXT − A ﬁeld with a maximum length of 65535 characters.
+BLOBs are "Binary Large Objects" and are used to store large amounts
+of binary data, such as images or other types of files. Fields defined as
+TEXT also hold large amounts of data. The difference between the two
+is that the sorts and comparisons on the stored data are case sensitive
+on BLOBs and are not case sensitive in TEXT fields. You do not specify a
+length with BLOB or TEXT.
+Common String
+Types
+BLOB or TEXT
+VARCHAR(M)
+CHAR(M)
+ENUM
 
 ### CONV
 
-- 出处：`1. Class excercise question DML.docx`（练习题文档，无页码）；原文提及：
+- 出处：`DDL.pdf`，第 32 页（完整知识点块）
 
-> Course Code: FR-CONV-01
+> 32
+Applicant
+details
+IDName
+Phone
+number Age
+License listLicense approval
+IDName
+License
+number
+applicant_details
+citizen_id
+applicant_name
+phone_number
+age
+Step 4: Convert ER diagram OR RDD
+to columns for table
 
-- 出处：`Data Query Language with SQL.pdf`，第 24 页；原文提及：
+- 出处：`1. Class excercise question DML.docx`（练习题文档，题目 + 参考答案）
 
-> Converts a number from one numeric base system to anotherCONV
+**题目**
+
+> 6. Add a conversation course:
+Course Code: FR-CONV-01
+Course Name: French Conversation Advanced
+Level: C1
+Hours: 40
+Fee: 2200.00 RMB
+Schedule: Tue/Thu 18:00-20:00
+
+
+- 该题未在题目块内嵌 SQL，完整参考解答见文档文末 Part 参考答案汇总。
+
+- 出处：`Question_with_Answers-2025mid_term_SET_A(updated).docx`，第 2 题（题干选项 + 正确答案）
+
+**题目**
+
+> 2. The process of transforming raw facts into meaningful information is called:
+A) Data processing
+B) Information cycle
+C) Knowledge conversion
+D) Data mining
+
+**正确答案**：A) Data processing
 
 ### CONNECTION_ID
 
-- 出处：`Data Query Language with SQL.pdf`，第 24 页；原文提及：
+- 出处：`Data Query Language with SQL.pdf`，第 24 页（完整知识点块）
 
-> Returns the unique connection ID for the current connectionCONNECTION_ID
+> Advanced functions
+24
+DescriptionFunction
+Returns a binary representation of a numberBIN
+Converts a value to a binary stringBINARY
+Goes through conditions and return a value when the first condition is metCASE
+Converts a value (of any type) into a specified datatypeCAST
+Returns the unique connection ID for the current connectionCONNECTION_ID
+Converts a number from one numeric base system to anotherCONV
+Converts a value into the specified datatype or character setCONVERT
+Returns the user name and host name for the MySQL account that the server used to authenticate the
+current client
+CURRENT_USER
+Returns the name of the current databaseDATABASE
+Returns a value if a condition is TRUE, or another value if a condition is FALSEIF
+Return a specified value if the expression is NULL, otherwise return the expressionIFNULL
+Returns 1 or 0 depending on whether an expression is NULLISNULL
+Compares two expressions and returns NULL if they are equal. Otherwise, the first expression is
+returned
+NULLIF
 
 ### CURRENT_USER
 
-- 出处：`Data Query Language with SQL.pdf`，第 24 页；原文提及：
+- 出处：`Data Query Language with SQL.pdf`，第 24 页（完整知识点块）
 
-> CURRENT_USER
+> Advanced functions
+24
+DescriptionFunction
+Returns a binary representation of a numberBIN
+Converts a value to a binary stringBINARY
+Goes through conditions and return a value when the first condition is metCASE
+Converts a value (of any type) into a specified datatypeCAST
+Returns the unique connection ID for the current connectionCONNECTION_ID
+Converts a number from one numeric base system to anotherCONV
+Converts a value into the specified datatype or character setCONVERT
+Returns the user name and host name for the MySQL account that the server used to authenticate the
+current client
+CURRENT_USER
+Returns the name of the current databaseDATABASE
+Returns a value if a condition is TRUE, or another value if a condition is FALSEIF
+Return a specified value if the expression is NULL, otherwise return the expressionIFNULL
+Returns 1 or 0 depending on whether an expression is NULLISNULL
+Compares two expressions and returns NULL if they are equal. Otherwise, the first expression is
+returned
+NULLIF
 
 ## 13. 事务控制（TCL）与权限控制（DCL）
 
 ### COMMIT
 
-- 出处：`Session 10.pdf`，第 15 页；原文提及：
+- 出处：`Session 10.pdf`，第 15 页（完整知识点块）
 
-> to commit the changes
-
-- 出处：`Session 7 with Solutions.pdf`，第 10 页；原文提及：
-
-> COMMIT
+> Step 1: Back up the data
+Save the original file you have
+received and work with a copy
+Most RDBMS will allow you to only
+SELECT (or read) the data you
+need to clean without editing the
+original dataset until you are ready
+to commit the changes
 
 ### ROLLBACK
 
-- 出处：`Session 7 with Solutions.pdf`，第 10 页；原文提及：
+- 出处：`Session 7 with Solutions.pdf`，第 10 页（完整知识点块）
 
-> ROLLBACK
+> Different Branches of SQL
+DDL
+Data definition
+language for creating
+and modifying the
+database structure
+DROP
+CREATE
+TRUNCATE
+ALTER
+DML
+Data manipulation
+language for adding,
+updating, or deleting
+data in the database
+UPDATE
+INSERT
+CALL
+DELETE
+LOCK
+EXPLAIN
+TCL
+Transaction Control
+Language: for grouping
+a set of tasks into a
+single execution unit.
+SAVEPOINT
+COMMIT
+SET
+Transaction
+ROLLBACK
+SET
+Constrain
+DQL
+Data query language
+(DQL) for reading and
+querying data from the
+database
+SELECT
+DCL
+Data Control
+Language for granting,
+revoking, and controlling
+access to the data
+GRANT
+SQL Commands
 
 ### SAVEPOINT
 
-- 出处：`Session 7 with Solutions.pdf`，第 10 页；原文提及：
+- 出处：`Session 7 with Solutions.pdf`，第 10 页（完整知识点块）
 
-> SAVEPOINT
+> Different Branches of SQL
+DDL
+Data definition
+language for creating
+and modifying the
+database structure
+DROP
+CREATE
+TRUNCATE
+ALTER
+DML
+Data manipulation
+language for adding,
+updating, or deleting
+data in the database
+UPDATE
+INSERT
+CALL
+DELETE
+LOCK
+EXPLAIN
+TCL
+Transaction Control
+Language: for grouping
+a set of tasks into a
+single execution unit.
+SAVEPOINT
+COMMIT
+SET
+Transaction
+ROLLBACK
+SET
+Constrain
+DQL
+Data query language
+(DQL) for reading and
+querying data from the
+database
+SELECT
+DCL
+Data Control
+Language for granting,
+revoking, and controlling
+access to the data
+GRANT
+SQL Commands
 
 ### TRANSACTION
 
-- 出处：`DataModeling.pdf`，第 23 页；原文提及：
+- 出处：`DataModeling.pdf`，第 23 页（完整知识点块）
 
-> ________________ - The transaction when something is bought
+> Step 1: Find the NOUNS (Entities)
+From the problem statement, the main things we need to track are:
+________________ - The items sold (like coffee and pastries)
+________________ - The people who make purchases
+________________ - The transaction when something is bought
+________________ - The stock of items available
+________________ - The staff who work at the cafe
 
-- 出处：`Foundations of Databases.pdf`，第 20 页；原文提及：
+- 出处：`Question_with_Answers-2025mid_term_SET_A(updated).docx`，第 5 题（题干选项 + 正确答案）
 
-> Order Transaction
+**题目**
+
+> 5. In relational databases, which component ensures data persistence and manages physical storage operations?
+A) Query Optimizer
+B) Storage Manager
+C) Transaction Coordinator
+D) Data Dictionary
+
+**正确答案**：B) Storage Manager
 
 ### GRANT
 
-- 出处：`Session 7 with Solutions.pdf`，第 10 页；原文提及：
+- 出处：`Session 7 with Solutions.pdf`，第 10 页（完整知识点块）
 
-> GRANT
+> Different Branches of SQL
+DDL
+Data definition
+language for creating
+and modifying the
+database structure
+DROP
+CREATE
+TRUNCATE
+ALTER
+DML
+Data manipulation
+language for adding,
+updating, or deleting
+data in the database
+UPDATE
+INSERT
+CALL
+DELETE
+LOCK
+EXPLAIN
+TCL
+Transaction Control
+Language: for grouping
+a set of tasks into a
+single execution unit.
+SAVEPOINT
+COMMIT
+SET
+Transaction
+ROLLBACK
+SET
+Constrain
+DQL
+Data query language
+(DQL) for reading and
+querying data from the
+database
+SELECT
+DCL
+Data Control
+Language for granting,
+revoking, and controlling
+access to the data
+GRANT
+SQL Commands
 
 ## 14. 数据类型
 
@@ -1540,172 +6613,865 @@ INSERT INTO customers_raw VALUES (101, ' Li Wei', 'li.wei@hit.edu.cn', 'Harbin',
 - 出处：`S7_practice_db.sql`（练习脚本，无页码）
 
 ```sql
-CREATE TABLE customers_raw ( customer_id INT PRIMARY KEY, full_name VARCHAR(60), email VARCHAR(80), city VARCHAR(40), phone VARCHAR(25), signup_date VARCHAR(20), -- text! mostly DD/MM/YYYY last_login_unix INT -- Unix timestamp (seconds since 1970-01-01 UTC) )
+CREATE TABLE customers_raw (
+ customer_id INT PRIMARY KEY,
+ full_name VARCHAR(60),
+ email VARCHAR(80),
+ city VARCHAR(40),
+ phone VARCHAR(25),
+ signup_date VARCHAR(20), -- text! mostly DD/MM/YYYY
+ last_login_unix INT -- Unix timestamp (seconds since 1970-01-01 UTC)
+)
 ```
 
-- 出处：`S7_practice_db.sql`（练习脚本，无页码）
+- 出处：`Advanced-Data Manipulation 1.pdf`，第 1 页（完整知识点块）
 
-```sql
-INSERT INTO customers_raw VALUES (101, ' Li Wei', 'li.wei@hit.edu.cn', 'Harbin', '+86 138 0000 1111', '05/01/2024', 1734686100), (102, 'MARIE DUPONT', 'marie.dupont@em-lyon.com', 'Lyon', '06-12-34-56-78', '17/02/2024', 1730572800), (103, 'zhang min', 'Zhang.Min@Example.com', 'harbin ', '13900002222', '29/02/2024', 1735596300), (104, 'Tom Baker', 'tom.baker@example.com', NULL, NULL, '11/03/2024', NULL), (105, 'Anna Schmidt', 'anna.schmidt@example.de', 'N/A', '+49 30 1234567', '02/04/2024', 1720944000), (106, 'Marie Dupont', 'MARIE.DUPONT@em-lyon.com ', 'Lyon', '0612345678', '20/04/2024', 172864
-```
+> Introduction to
+Advanced-
+Data
+Manipulation 1
+Professors (Visiting):
+Dr. Hareesh (何玄)
+Zhong WeiBing (仲伟冰)
+
+- 出处：`1. Class excercise nested queries (Q&A).docx`（练习题文档，题目 + 参考答案）
+
+**题目**
+
+> Business Problem 5: Attendance Issues
+Scenario: Student services needs to identify students with below-average attendance for intervention.
+Decomposition Steps:
+What's the average attendance rate across all course assignments?
+Which students have attendance below this average?
+Write the SQL:
+
+
+- 该题未在题目块内嵌 SQL，完整参考解答见文档文末 Part 参考答案汇总。
+
+- 出处：`Question_with_Answers-2025mid_term_SET_A(updated).docx`，第 2 题（题干选项 + 正确答案）
+
+**题目**
+
+> 2. The process of transforming raw facts into meaningful information is called:
+A) Data processing
+B) Information cycle
+C) Knowledge conversion
+D) Data mining
+
+**正确答案**：A) Data processing
 
 ### FLOAT
 
-- 出处：`DDL.pdf`，第 16 页；原文提及：
+- 出处：`DDL.pdf`，第 16 页（完整知识点块）
 
-> FLOAT − A floating-point number that cannot be unsigned.
-
-- 出处：`DDL.pdf`，第 16 页；原文提及：
-
-> Decimal precision can go to 24 places for a FLOAT.
+> Common Numeric Data Types
+16
+INT − A normal-sized integer that can be signed or unsigned. If
+signed, the allowable range is from -2147483648 to 2147483647.
+FLOAT − A floating-point number that cannot be unsigned.
+Decimal precision can go to 24 places for a FLOAT.
+DOUBLE − A double precision ﬂoaƟng-point number that cannot
+be unsigned. Decimal precision can go to 53 places for a DOUBLE.
+REAL is a synonym for DOUBLE.
+DECIMAL(M,D) − An unpacked floating-point number that cannot
+be unsigned. In the unpacked decimals, each decimal
+corresponds to one byte. Defining the display length (M) and the
+number of decimals (D) is required. NUMERIC is a synonym for
+DECIMAL.
+Common Numeric
+Data Types
+DOUBLE
+FLOAT
+INT
+DECIMAL
 
 ### DOUBLE
 
-- 出处：`1. Class excercise nested queries (Q&A).docx`（练习题文档，无页码）；原文提及：
+- 出处：`DDL.pdf`，第 16 页（完整知识点块）
+
+> Common Numeric Data Types
+16
+INT − A normal-sized integer that can be signed or unsigned. If
+signed, the allowable range is from -2147483648 to 2147483647.
+FLOAT − A floating-point number that cannot be unsigned.
+Decimal precision can go to 24 places for a FLOAT.
+DOUBLE − A double precision ﬂoaƟng-point number that cannot
+be unsigned. Decimal precision can go to 53 places for a DOUBLE.
+REAL is a synonym for DOUBLE.
+DECIMAL(M,D) − An unpacked floating-point number that cannot
+be unsigned. In the unpacked decimals, each decimal
+corresponds to one byte. Defining the display length (M) and the
+number of decimals (D) is required. NUMERIC is a synonym for
+DECIMAL.
+Common Numeric
+Data Types
+DOUBLE
+FLOAT
+INT
+DECIMAL
+
+- 出处：`1. Class excercise nested queries (Q&A).docx`（练习题文档，题目 + 参考答案）
+
+**题目**
 
 > Question 7: Double Nested Subquery
+Task: Find the course with the highest fee amount in the institute.
+Expected Output: Course code, name, and fee amount of the most expensive course.
 
-- 出处：`DDL.pdf`，第 16 页；原文提及：
 
-> DOUBLE − A double precision ﬂoaƟng-point number that cannot
+- 该题未在题目块内嵌 SQL，完整参考解答见文档文末 Part 参考答案汇总。
 
 ### DECIMAL(M,D)
 
 - 出处：`S7_practice_db.sql`（练习脚本，无页码）
 
 ```sql
-CREATE TABLE orders ( order_id INT PRIMARY KEY, customer_id INT, order_date DATE, amount DECIMAL(10,2), status VARCHAR(12) )
+CREATE TABLE orders (
+ order_id INT PRIMARY KEY,
+ customer_id INT,
+ order_date DATE,
+ amount DECIMAL(10,2),
+ status VARCHAR(12)
+)
 ```
 
-- 出处：`S7_practice_db.sql`（练习脚本，无页码）
+- 出处：`Advanced-Data Manipulation 1.pdf`，第 11 页（完整知识点块）
+
+> sub-queries in SQL
+Organization 组
+织
+Step 1: Create Two Tables
+-- Create Employees table
+CREATE TABLE Employees (
+employee_id INT PRIMARY KEY,
+name VARCHAR(50),
+department_id INT,
+salary DECIMAL(10,2)
+);
+-- Create Departments table
+CREATE TABLE Departments (
+department_id INT PRIMARY KEY,
+department_name VARCHAR(50),
+budget DECIMAL(12,2)
+);
+Step 2: Insert Sample Data
+-- Insert into Departments
+INSERT INTO Departments VALUES
+(1, 'IT', 100000),
+(2, 'Sales', 80000),
+(3, 'HR', 60000);
+-- Insert into Employees
+INSERT INTO Employees VALUES
+(1, 'Alice Johnson', 1, 75000),
+(2, 'Bob Smith', 1, 82000),
+(3, 'Carol Davis', 2, 65000),
+(4, 'David Wilson', 2, 58000),
+(5, 'Eva Brown', 3, 55000),
+(6, 'Frank Miller', 1, 90000);
+Step 3: Subquery Examples
+Example 1: Subquery in WHERE
+clause (Single Value)
+Find employees who earn more than
+the average salary
+SELECT name, salary
+FROM Employees
+WHERE salary > (SELECT AVG(salary)
+FROM Employees);
+Example 2: Subquery with IN operator (Multiple
+Values)
+Find employees in departments with budget over
+$70,000
+SELECT name, department_id
+FROM Employees
+WHERE department_id IN (
+SELECT department_id
+FROM Departments
+WHERE budget > 70000 );
+
+- 出处：`1. Class excercise nested queries (Q&A).docx`（练习题文档：参考答案汇总 / 建表脚本）
+
+
+**参考答案 / 脚本**
 
 ```sql
-CREATE TABLE products_raw ( product_code VARCHAR(10) PRIMARY KEY, product_name VARCHAR(50), category_path VARCHAR(60), -- levels separated by | price_text VARCHAR(15), -- text! '$1,299.00', ' 45.5 ', 'N/A' ... stock_qty INT, -- negative values = data-entry errors weight_kg DECIMAL(8,4) )
+SQL Script copy:
+-- Create Database
+CREATE DATABASE FCI_Institute;
+USE FCI_Institute;
+-- Table 1: Students information
+CREATE TABLE Students (
+student_id INT PRIMARY KEY AUTO_INCREMENT,
+student_code VARCHAR(20) UNIQUE NOT NULL,
+full_name VARCHAR(100) NOT NULL,
+gender ENUM('Male', 'Female'),
+date_of_birth DATE,
+nationality VARCHAR(50),
+id_number VARCHAR(18) UNIQUE,
+wechat_id VARCHAR(50),
+phone_number VARCHAR(20),
+enrollment_date DATE,
+current_level ENUM('A1', 'A2', 'B1', 'B2', 'C1')
+);
+-- Table 2: Courses information
+CREATE TABLE Courses (
+course_id INT PRIMARY KEY AUTO_INCREMENT,
+course_code VARCHAR(20) UNIQUE NOT NULL,
+course_name VARCHAR(100) NOT NULL,
+language_level ENUM('A1', 'A2', 'B1', 'B2', 'C1'),
+course_hours INT,
+fee_amount DECIMAL(10,2),
+start_date DATE,
+end_date DATE,
+schedule_info VARCHAR(100),
+max_capacity INT,
+is_active BOOLEAN DEFAULT TRUE
+);
+-- Table 3: Instructors information
+CREATE TABLE Instructors (
+instructor_id INT PRIMARY KEY AUTO_INCREMENT,
+employee_code VARCHAR(20) UNIQUE NOT NULL,
+full_name VARCHAR(100) NOT NULL,
+nationality VARCHAR(50),
+specialization VARCHAR(100),
+hire_date DATE,
+phone_number VARCHAR(20),
+email VARCHAR(100),
+monthly_salary DECIMAL(10,2), …
 ```
+
+- 出处：`Question_with_Answers-2025mid_term_SET_B(updated).docx`，第 22 题（题干选项 + 正确答案）
+
+**题目**
+
+> 22. Which data type is suitable for storing monetary values?
+
+**正确答案**：C) DECIMAL
 
 ### CHAR(M)
 
 - 出处：`S7_practice_db.sql`（练习脚本，无页码）
 
 ```sql
-CREATE DATABASE s7_practice CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci
+CREATE DATABASE s7_practice
+ CHARACTER SET utf8mb4
+ COLLATE utf8mb4_0900_ai_ci
 ```
 
-- 出处：`S7_practice_db.sql`（练习脚本，无页码）
+- 出处：`Advanced-Data Manipulation 1.pdf`，第 11 页（完整知识点块）
+
+> sub-queries in SQL
+Organization 组
+织
+Step 1: Create Two Tables
+-- Create Employees table
+CREATE TABLE Employees (
+employee_id INT PRIMARY KEY,
+name VARCHAR(50),
+department_id INT,
+salary DECIMAL(10,2)
+);
+-- Create Departments table
+CREATE TABLE Departments (
+department_id INT PRIMARY KEY,
+department_name VARCHAR(50),
+budget DECIMAL(12,2)
+);
+Step 2: Insert Sample Data
+-- Insert into Departments
+INSERT INTO Departments VALUES
+(1, 'IT', 100000),
+(2, 'Sales', 80000),
+(3, 'HR', 60000);
+-- Insert into Employees
+INSERT INTO Employees VALUES
+(1, 'Alice Johnson', 1, 75000),
+(2, 'Bob Smith', 1, 82000),
+(3, 'Carol Davis', 2, 65000),
+(4, 'David Wilson', 2, 58000),
+(5, 'Eva Brown', 3, 55000),
+(6, 'Frank Miller', 1, 90000);
+Step 3: Subquery Examples
+Example 1: Subquery in WHERE
+clause (Single Value)
+Find employees who earn more than
+the average salary
+SELECT name, salary
+FROM Employees
+WHERE salary > (SELECT AVG(salary)
+FROM Employees);
+Example 2: Subquery with IN operator (Multiple
+Values)
+Find employees in departments with budget over
+$70,000
+SELECT name, department_id
+FROM Employees
+WHERE department_id IN (
+SELECT department_id
+FROM Departments
+WHERE budget > 70000 );
+
+- 出处：`1. Class excercise question SELECT with WHERE.docx`（练习题文档，题目 + 参考答案）
+
+**题目**
+
+> 5. Find students enrolled in March 2024
+16. Find students who are NOT Chinese nationals
+17. Show courses with exactly 60 course hours
+18. List instructors whose names contain 'Wang'
+19. Find students born in the 1990s
+20. Show courses that cost between 2500 and 4000 RMB
+21. Find students with missing WeChat ID (NULL values)
+22. List instructors with salary not equal to 25000
+23. Show students enrolled on weekends (Saturday or Sunday)
+24. Find courses with 'Intermediate' in the name AND B1 level
+25. List students who are either French OR at C1 level
+Advanced Questions (26-35)
+26. Find students with Chinese nationality born in May
+27. Show courses starting in March with capacity over 15 students
+28. List instructors hired in the last quarter of 2023
+29. Find students whose phone numbers start with '+86-138'
+30. Show courses that are A1 level AND active AND cost less than 3000
+31. Find students born on weekdays (Monday to Friday)
+32. Show courses with odd-numbered capacity
+33. List instructors with salary ending in '000'
+34. Find students with ID numbers exactly 18 characters long
+35. Show courses that don't have 'Beginner' in the name
+
+**参考答案**
 
 ```sql
-CREATE TABLE customers_raw ( customer_id INT PRIMARY KEY, full_name VARCHAR(60), email VARCHAR(80), city VARCHAR(40), phone VARCHAR(25), signup_date VARCHAR(20), -- text! mostly DD/MM/YYYY last_login_unix INT -- Unix timestamp (seconds since 1970-01-01 UTC) )
+SELECT full_name, enrollment_date
+FROM Students
+WHERE enrollment_date BETWEEN '2024-03-01' AND '2024-03-31';
+DIY Questions
+SQL SELECT & WHERE Practice Questions
+Basic Questions (1-15)
+Find all Chinese students
+Show names and contact info of female students
+Find courses with fees more than 3000 RMB
+List French instructors with salary above 20000
+Find students enrolled in March 2024
+Find all active courses starting in March 2024
+Show students at B1 level or higher
+List instructors hired in 2023
+Find courses with capacity between 10 and 20 students
+Show Chinese students born after 2000
+Find students whose names start with 'Li'
+List courses that are either A1 level or have fees less than 3000
+Show inactive instructors or those with salary below 20000
+Find students with WeChat ID containing '88'
+List courses ending before July 2024
+Intermediate Questions (16-25)
 ```
+
+- 出处：`Question_with_Answers-2025mid_term_SET_A(updated).docx`，第 22 题（题干选项 + 正确答案）
+
+**题目**
+
+> 22. What data type would be most appropriate for storing student names?
+A) INT
+B) VARCHAR
+C) DATE
+D) BOOLEAN
+
+**正确答案**：B) VARCHAR
 
 ### VARCHAR(M)
 
 - 出处：`S7_practice_db.sql`（练习脚本，无页码）
 
 ```sql
-CREATE TABLE customers_raw ( customer_id INT PRIMARY KEY, full_name VARCHAR(60), email VARCHAR(80), city VARCHAR(40), phone VARCHAR(25), signup_date VARCHAR(20), -- text! mostly DD/MM/YYYY last_login_unix INT -- Unix timestamp (seconds since 1970-01-01 UTC) )
+CREATE TABLE customers_raw (
+ customer_id INT PRIMARY KEY,
+ full_name VARCHAR(60),
+ email VARCHAR(80),
+ city VARCHAR(40),
+ phone VARCHAR(25),
+ signup_date VARCHAR(20), -- text! mostly DD/MM/YYYY
+ last_login_unix INT -- Unix timestamp (seconds since 1970-01-01 UTC)
+)
 ```
 
-- 出处：`S7_practice_db.sql`（练习脚本，无页码）
+- 出处：`Advanced-Data Manipulation 1.pdf`，第 11 页（完整知识点块）
 
-```sql
-CREATE TABLE orders ( order_id INT PRIMARY KEY, customer_id INT, order_date DATE, amount DECIMAL(10,2), status VARCHAR(12) )
-```
+> sub-queries in SQL
+Organization 组
+织
+Step 1: Create Two Tables
+-- Create Employees table
+CREATE TABLE Employees (
+employee_id INT PRIMARY KEY,
+name VARCHAR(50),
+department_id INT,
+salary DECIMAL(10,2)
+);
+-- Create Departments table
+CREATE TABLE Departments (
+department_id INT PRIMARY KEY,
+department_name VARCHAR(50),
+budget DECIMAL(12,2)
+);
+Step 2: Insert Sample Data
+-- Insert into Departments
+INSERT INTO Departments VALUES
+(1, 'IT', 100000),
+(2, 'Sales', 80000),
+(3, 'HR', 60000);
+-- Insert into Employees
+INSERT INTO Employees VALUES
+(1, 'Alice Johnson', 1, 75000),
+(2, 'Bob Smith', 1, 82000),
+(3, 'Carol Davis', 2, 65000),
+(4, 'David Wilson', 2, 58000),
+(5, 'Eva Brown', 3, 55000),
+(6, 'Frank Miller', 1, 90000);
+Step 3: Subquery Examples
+Example 1: Subquery in WHERE
+clause (Single Value)
+Find employees who earn more than
+the average salary
+SELECT name, salary
+FROM Employees
+WHERE salary > (SELECT AVG(salary)
+FROM Employees);
+Example 2: Subquery with IN operator (Multiple
+Values)
+Find employees in departments with budget over
+$70,000
+SELECT name, department_id
+FROM Employees
+WHERE department_id IN (
+SELECT department_id
+FROM Departments
+WHERE budget > 70000 );
+
+- 出处：`Group Activity 2 – Design to SQL Workshop(1).docx`（练习题文档：场景说明）
+
+> Group Activity 2 – Build the FCI Database (Simple SQL)
+Case: Sino-French International Education Center (FCI), Shanghai
+Chapter: Building Tables with SQL
+Format: Team activity (5 students)
+Time: 45 minutes
+SQL you will use: CREATE DATABASE, USE, CREATE TABLE, ALTER TABLE (only to fix mistakes), INSERT INTO ... VALUES
+Not yet: SELECT, JOIN, UPDATE, DELETE
+Input: Your team's design sheet from the Group Activity 1 exercise (entities, columns, keys)
+Output: teamname_activity2.sql + this sheet filled in
+Rule: You do not see the template file until Part H. Build first, compare later.
+Part A – Review Your Design Sheet
+Open your Group Activity 1 design sheet. As a team, look at it and answer:
+A1. How many tables does your design have? ______
+A2. Read each table aloud. Does every table have:
+A3. Which table is your most important one? (usually Students, Courses, or the enrollment table)
+Part B – Create the Database
+B1. Type and run this:
+sql
+CREATE DATABASE FCI_Institute;
+USE FCI_Institute;
+B2. Did it run without error? ☐ Yes ☐ No — write the error: ______________
+Part C – List Your Tables in Order
+If a table uses an ID from another table, the other table must be created first.
+Write your t …
+
+- 出处：`Question_with_Answers-2025mid_term_SET_A(updated).docx`，第 22 题（题干选项 + 正确答案）
+
+**题目**
+
+> 22. What data type would be most appropriate for storing student names?
+A) INT
+B) VARCHAR
+C) DATE
+D) BOOLEAN
+
+**正确答案**：B) VARCHAR
 
 ### BLOB
 
-- 出处：`DDL.pdf`，第 17 页；原文提及：
+- 出处：`DDL.pdf`，第 17 页（完整知识点块）
 
-> BLOB or TEXT − A ﬁeld with a maximum length of 65535 characters.
-
-- 出处：`DDL.pdf`，第 17 页；原文提及：
-
-> BLOBs are "Binary Large Objects" and are used to store large amounts
+> Common String Types
+17
+CHAR(M) − A ﬁxed-length string between 1 and 255 characters in
+length (for example CHAR(5)), right-padded with spaces to the specified
+length when stored. Defining a length is not required, but the default is
+1.
+VARCHAR(M) − A variable-length string between 1 and 255 characters
+in length. For example, VARCHAR(25). You must define a length when
+creating a VARCHAR field.
+BLOB or TEXT − A ﬁeld with a maximum length of 65535 characters.
+BLOBs are "Binary Large Objects" and are used to store large amounts
+of binary data, such as images or other types of files. Fields defined as
+TEXT also hold large amounts of data. The difference between the two
+is that the sorts and comparisons on the stored data are case sensitive
+on BLOBs and are not case sensitive in TEXT fields. You do not specify a
+length with BLOB or TEXT.
+Common String
+Types
+BLOB or TEXT
+VARCHAR(M)
+CHAR(M)
+ENUM
 
 ### TEXT
 
 - 出处：`S7_practice_db.sql`（练习脚本，无页码）
 
 ```sql
-CREATE TABLE customers_raw ( customer_id INT PRIMARY KEY, full_name VARCHAR(60), email VARCHAR(80), city VARCHAR(40), phone VARCHAR(25), signup_date VARCHAR(20), -- text! mostly DD/MM/YYYY last_login_unix INT -- Unix timestamp (seconds since 1970-01-01 UTC) )
+CREATE TABLE customers_raw (
+ customer_id INT PRIMARY KEY,
+ full_name VARCHAR(60),
+ email VARCHAR(80),
+ city VARCHAR(40),
+ phone VARCHAR(25),
+ signup_date VARCHAR(20), -- text! mostly DD/MM/YYYY
+ last_login_unix INT -- Unix timestamp (seconds since 1970-01-01 UTC)
+)
 ```
 
-- 出处：`S7_practice_db.sql`（练习脚本，无页码）
+- 出处：`DDL.pdf`，第 17 页（完整知识点块）
 
-```sql
-CREATE TABLE products_raw ( product_code VARCHAR(10) PRIMARY KEY, product_name VARCHAR(50), category_path VARCHAR(60), -- levels separated by | price_text VARCHAR(15), -- text! '$1,299.00', ' 45.5 ', 'N/A' ... stock_qty INT, -- negative values = data-entry errors weight_kg DECIMAL(8,4) )
-```
+> Common String Types
+17
+CHAR(M) − A ﬁxed-length string between 1 and 255 characters in
+length (for example CHAR(5)), right-padded with spaces to the specified
+length when stored. Defining a length is not required, but the default is
+1.
+VARCHAR(M) − A variable-length string between 1 and 255 characters
+in length. For example, VARCHAR(25). You must define a length when
+creating a VARCHAR field.
+BLOB or TEXT − A ﬁeld with a maximum length of 65535 characters.
+BLOBs are "Binary Large Objects" and are used to store large amounts
+of binary data, such as images or other types of files. Fields defined as
+TEXT also hold large amounts of data. The difference between the two
+is that the sorts and comparisons on the stored data are case sensitive
+on BLOBs and are not case sensitive in TEXT fields. You do not specify a
+length with BLOB or TEXT.
+Common String
+Types
+BLOB or TEXT
+VARCHAR(M)
+CHAR(M)
+ENUM
 
 ### ENUM('a','b',...)
 
-- 出处：`1. Class excercise nested queries (Q&A).docx`（练习题文档，无页码）；原文提及：
+- 出处：`DDL.pdf`，第 17 页（完整知识点块）
 
-> gender ENUM('Male', 'Female'),
+> Common String Types
+17
+CHAR(M) − A ﬁxed-length string between 1 and 255 characters in
+length (for example CHAR(5)), right-padded with spaces to the specified
+length when stored. Defining a length is not required, but the default is
+1.
+VARCHAR(M) − A variable-length string between 1 and 255 characters
+in length. For example, VARCHAR(25). You must define a length when
+creating a VARCHAR field.
+BLOB or TEXT − A ﬁeld with a maximum length of 65535 characters.
+BLOBs are "Binary Large Objects" and are used to store large amounts
+of binary data, such as images or other types of files. Fields defined as
+TEXT also hold large amounts of data. The difference between the two
+is that the sorts and comparisons on the stored data are case sensitive
+on BLOBs and are not case sensitive in TEXT fields. You do not specify a
+length with BLOB or TEXT.
+Common String
+Types
+BLOB or TEXT
+VARCHAR(M)
+CHAR(M)
+ENUM
 
-- 出处：`1. Class excercise nested queries (Q&A).docx`（练习题文档，无页码）；原文提及：
+- 出处：`1. Class excercise nested queries (Q&A).docx`（练习题文档：参考答案汇总 / 建表脚本）
 
-> current_level ENUM('A1', 'A2', 'B1', 'B2', 'C1')
+
+**参考答案 / 脚本**
+
+```sql
+SQL Script copy:
+-- Create Database
+CREATE DATABASE FCI_Institute;
+USE FCI_Institute;
+-- Table 1: Students information
+CREATE TABLE Students (
+student_id INT PRIMARY KEY AUTO_INCREMENT,
+student_code VARCHAR(20) UNIQUE NOT NULL,
+full_name VARCHAR(100) NOT NULL,
+gender ENUM('Male', 'Female'),
+date_of_birth DATE,
+nationality VARCHAR(50),
+id_number VARCHAR(18) UNIQUE,
+wechat_id VARCHAR(50),
+phone_number VARCHAR(20),
+enrollment_date DATE,
+current_level ENUM('A1', 'A2', 'B1', 'B2', 'C1')
+);
+-- Table 2: Courses information
+CREATE TABLE Courses (
+course_id INT PRIMARY KEY AUTO_INCREMENT,
+course_code VARCHAR(20) UNIQUE NOT NULL,
+course_name VARCHAR(100) NOT NULL,
+language_level ENUM('A1', 'A2', 'B1', 'B2', 'C1'),
+course_hours INT,
+fee_amount DECIMAL(10,2),
+start_date DATE,
+end_date DATE,
+schedule_info VARCHAR(100),
+max_capacity INT,
+is_active BOOLEAN DEFAULT TRUE
+);
+-- Table 3: Instructors information
+CREATE TABLE Instructors (
+instructor_id INT PRIMARY KEY AUTO_INCREMENT,
+employee_code VARCHAR(20) UNIQUE NOT NULL,
+full_name VARCHAR(100) NOT NULL,
+nationality VARCHAR(50),
+specialization VARCHAR(100),
+hire_date DATE,
+phone_number VARCHAR(20),
+email VARCHAR(100),
+monthly_salary DECIMAL(10,2), …
+```
 
 ### DATE
 
 - 出处：`S7_practice_db.sql`（练习脚本，无页码）
 
 ```sql
-CREATE TABLE customers_raw ( customer_id INT PRIMARY KEY, full_name VARCHAR(60), email VARCHAR(80), city VARCHAR(40), phone VARCHAR(25), signup_date VARCHAR(20), -- text! mostly DD/MM/YYYY last_login_unix INT -- Unix timestamp (seconds since 1970-01-01 UTC) )
+CREATE TABLE customers_raw (
+ customer_id INT PRIMARY KEY,
+ full_name VARCHAR(60),
+ email VARCHAR(80),
+ city VARCHAR(40),
+ phone VARCHAR(25),
+ signup_date VARCHAR(20), -- text! mostly DD/MM/YYYY
+ last_login_unix INT -- Unix timestamp (seconds since 1970-01-01 UTC)
+)
 ```
 
-- 出处：`S7_practice_db.sql`（练习脚本，无页码）
+- 出处：`Advanced-Data Manipulation 1.pdf`，第 6 页（完整知识点块）
+
+> Breakdown of SQL Branches
+Organization 组织
+Common CommandsPurposeBranch
+INSERT, UPDATE, DELETEModify, insert, or delete data
+within a table.DML (Data Manipulation Language)
+SELECTRetrieve data from the
+database.
+DQL (Data Query Language)
+CREATE, ALTER, DROPDefine or modify database
+structures (e.g., tables,
+indexes).
+DDL (Data Definition
+Language)
+
+- 出处：`1. Class excercise nested queries (Q&A).docx`（练习题文档，题目 + 参考答案）
+
+**题目**
+
+> Question 1: Single-Value Subquery
+Task: Find students who enrolled after the earliest enrollment date in the system.
+Expected Output: Student codes, names, and enrollment dates of students who enrolled after the very first student.
+
+**参考答案**
 
 ```sql
-CREATE TABLE orders ( order_id INT PRIMARY KEY, customer_id INT, order_date DATE, amount DECIMAL(10,2), status VARCHAR(12) )
+SELECT student_code, full_name, enrollment_date
+FROM Students
+WHERE enrollment_date > (SELECT MIN(enrollment_date) FROM Students);
 ```
+
+- 出处：`Question_with_Answers-2025mid_term_SET_A(updated).docx`，第 17 题（题干选项 + 正确答案）
+
+**题目**
+
+> 17. Which key uniquely identifies each record in a table?
+A) Foreign key
+B) Primary key
+C) Candidate key
+D) Alternate key
+
+**正确答案**：B) Primary key
 
 ### DATETIME
 
-- 出处：`DDL.pdf`，第 19 页；原文提及：
+- 出处：`DDL.pdf`，第 19 页（完整知识点块）
 
-> DATETIME − A date and Ɵme combinaƟon in YYYY-MM-DD HH:MM:SS
-
-- 出处：`DDL.pdf`，第 19 页；原文提及：
-
-> sometime in 2037. This looks like the previous DATETIME format, only
+> Common Date and Time Types
+19
+DATE − A date in YYYY-MM-DD format, between 1000-01-01 and 9999-
+12-31. For example, December 30th, 1973 would be stored as 1973-12-
+30.
+DATETIME − A date and Ɵme combinaƟon in YYYY-MM-DD HH:MM:SS
+format, between 1000-01-01 00:00:00 and 9999-12-31 23:59:59. For
+example, 3:30 in the afternoon on December 30th, 1973 would be
+stored as 1973-12-30 15:30:00.
+TIMESTAMP − A Ɵmestamp between midnight, January 1st, 1970 and
+sometime in 2037. This looks like the previous DATETIME format, only
+without the hyphens between numbers; 3:30 in the afternoon on
+December 30th, 1973, would be stored as 19731230153000 (
+YYYYMMDDHHMMSS ).
+Common Date
+and Time Types TIMESTAMP
+DATETIME
+DATE
+TIME
+YEAR(M)
 
 ### TIMESTAMP
 
 - 出处：`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）
 
 ```sql
-SELECT most_rated.movieId, Nb_ratings, tag, userId, timestamp FROM tags RIGHT JOIN (SELECT movieId, COUNT(rating) AS Nb_ratings FROM ratings GROUP BY movieId ORDER BY Nb_ratings DESC LIMIT 5) AS most_rated ON tags.movieId = most_rated.movieId
+SELECT most_rated.movieId, Nb_ratings, tag, userId, timestamp
+ FROM tags
+ RIGHT JOIN (SELECT movieId, COUNT(rating) AS Nb_ratings FROM ratings
+ GROUP BY movieId ORDER BY Nb_ratings DESC LIMIT 5) AS most_rated
+ ON tags.movieId = most_rated.movieId
 ```
 
-- 出处：`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）
+- 出处：`DDL.pdf`，第 19 页（完整知识点块）
 
-```sql
-SELECT most_rated.movieId, Nb_ratings, tag, userId, timestamp FROM tags RIGHT JOIN (SELECT movieId, COUNT(rating) AS Nb_ratings FROM ratings GROUP BY movieId ORDER BY Nb_ratings DESC LIMIT 5) AS most_rated ON tags.movieId = most_rated.movieId WHERE tag IS NULL
-```
+> Common Date and Time Types
+19
+DATE − A date in YYYY-MM-DD format, between 1000-01-01 and 9999-
+12-31. For example, December 30th, 1973 would be stored as 1973-12-
+30.
+DATETIME − A date and Ɵme combinaƟon in YYYY-MM-DD HH:MM:SS
+format, between 1000-01-01 00:00:00 and 9999-12-31 23:59:59. For
+example, 3:30 in the afternoon on December 30th, 1973 would be
+stored as 1973-12-30 15:30:00.
+TIMESTAMP − A Ɵmestamp between midnight, January 1st, 1970 and
+sometime in 2037. This looks like the previous DATETIME format, only
+without the hyphens between numbers; 3:30 in the afternoon on
+December 30th, 1973, would be stored as 19731230153000 (
+YYYYMMDDHHMMSS ).
+Common Date
+and Time Types TIMESTAMP
+DATETIME
+DATE
+TIME
+YEAR(M)
+
+- 出处：`Question_with_Answers-2025mid_term_SET_A(updated).docx`，第 36 题（题干选项 + 正确答案）
+
+**题目**
+
+> 36. What will: SELECT CURDATE() return?
+A) Current time
+B) Current date
+C) Current timestamp
+D) Current year
+
+**正确答案**：B) Current date
 
 ### TIME
 
 - 出处：`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）
 
 ```sql
-SELECT most_rated.movieId, Nb_ratings, tag, userId, timestamp FROM tags RIGHT JOIN (SELECT movieId, COUNT(rating) AS Nb_ratings FROM ratings GROUP BY movieId ORDER BY Nb_ratings DESC LIMIT 5) AS most_rated ON tags.movieId = most_rated.movieId
+SELECT most_rated.movieId, Nb_ratings, tag, userId, timestamp
+ FROM tags
+ RIGHT JOIN (SELECT movieId, COUNT(rating) AS Nb_ratings FROM ratings
+ GROUP BY movieId ORDER BY Nb_ratings DESC LIMIT 5) AS most_rated
+ ON tags.movieId = most_rated.movieId
 ```
 
-- 出处：`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）
+- 出处：`Advanced-Data Manipulation 1.pdf`，第 17 页（完整知识点块）
 
-```sql
-SELECT most_rated.movieId, Nb_ratings, tag, userId, timestamp FROM tags RIGHT JOIN (SELECT movieId, COUNT(rating) AS Nb_ratings FROM ratings GROUP BY movieId ORDER BY Nb_ratings DESC LIMIT 5) AS most_rated ON tags.movieId = most_rated.movieId WHERE tag IS NULL
-```
+> DML - Data Manipulation Language
+17
+MySQL JOINS are used with SELECT
+statement. It is used to retrieve data from
+multiple tables. It is performed whenever
+you need to fetch records from two or more
+tables.
+There are three types of MySQL
+joins:
+1. MySQL INNER JOIN (or sometimes called
+simple join)
+2. MySQL LEFT OUTER JOIN (or sometimes
+called LEFT JOIN)
+3. MySQL RIGHT OUTER JOIN (or
+sometimes called RIGHT JOIN)
+MySQL
+joins
+MySQL RIGHT OUTER JOIN
+MySQL LEFT OUTER JOIN
+MySQL INNER JOIN
+
+- 出处：`Group Activity 2 – Design to SQL Workshop(1).docx`（练习题文档：场景说明）
+
+> Group Activity 2 – Build the FCI Database (Simple SQL)
+Case: Sino-French International Education Center (FCI), Shanghai
+Chapter: Building Tables with SQL
+Format: Team activity (5 students)
+Time: 45 minutes
+SQL you will use: CREATE DATABASE, USE, CREATE TABLE, ALTER TABLE (only to fix mistakes), INSERT INTO ... VALUES
+Not yet: SELECT, JOIN, UPDATE, DELETE
+Input: Your team's design sheet from the Group Activity 1 exercise (entities, columns, keys)
+Output: teamname_activity2.sql + this sheet filled in
+Rule: You do not see the template file until Part H. Build first, compare later.
+Part A – Review Your Design Sheet
+Open your Group Activity 1 design sheet. As a team, look at it and answer:
+A1. How many tables does your design have? ______
+A2. Read each table aloud. Does every table have:
+A3. Which table is your most important one? (usually Students, Courses, or the enrollment table)
+Part B – Create the Database
+B1. Type and run this:
+sql
+CREATE DATABASE FCI_Institute;
+USE FCI_Institute;
+B2. Did it run without error? ☐ Yes ☐ No — write the error: ______________
+Part C – List Your Tables in Order
+If a table uses an ID from another table, the other table must be created first.
+Write your t …
+
+- 出处：`Question_with_Answers-2025mid_term_SET_A(updated).docx`，第 36 题（题干选项 + 正确答案）
+
+**题目**
+
+> 36. What will: SELECT CURDATE() return?
+A) Current time
+B) Current date
+C) Current timestamp
+D) Current year
+
+**正确答案**：B) Current date
 
 ### YEAR
 
-- 出处：`DDL.pdf`，第 19 页；原文提及：
+- 出处：`DDL.pdf`，第 19 页（完整知识点块）
 
-> YEAR(M)
+> Common Date and Time Types
+19
+DATE − A date in YYYY-MM-DD format, between 1000-01-01 and 9999-
+12-31. For example, December 30th, 1973 would be stored as 1973-12-
+30.
+DATETIME − A date and Ɵme combinaƟon in YYYY-MM-DD HH:MM:SS
+format, between 1000-01-01 00:00:00 and 9999-12-31 23:59:59. For
+example, 3:30 in the afternoon on December 30th, 1973 would be
+stored as 1973-12-30 15:30:00.
+TIMESTAMP − A Ɵmestamp between midnight, January 1st, 1970 and
+sometime in 2037. This looks like the previous DATETIME format, only
+without the hyphens between numbers; 3:30 in the afternoon on
+December 30th, 1973, would be stored as 19731230153000 (
+YYYYMMDDHHMMSS ).
+Common Date
+and Time Types TIMESTAMP
+DATETIME
+DATE
+TIME
+YEAR(M)
 
-- 出处：`DDL.pdf`，第 20 页；原文提及：
+- 出处：`Question_with_Answers-2025mid_term_SET_A(updated).docx`，第 36 题（题干选项 + 正确答案）
 
-> YEAR(M) − Stores a year in a 2-digit or a 4-digit format. If the length is
+**题目**
+
+> 36. What will: SELECT CURDATE() return?
+A) Current time
+B) Current date
+C) Current timestamp
+D) Current year
+
+**正确答案**：B) Current date
 
 ## 15. 其他语法元素
 
@@ -1714,27 +7480,166 @@ SELECT most_rated.movieId, Nb_ratings, tag, userId, timestamp FROM tags RIGHT JO
 - 出处：`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）
 
 ```sql
-SELECT Playlist.Name, Playlist.PlaylistId, PlaylistTrack.TrackId FROM Playlist LEFT JOIN PlaylistTrack ON Playlist.PlaylistId = PlaylistTrack.PlaylistId WHERE PlaylistTrack.TrackId IS NULL
+SELECT Playlist.Name, Playlist.PlaylistId, PlaylistTrack.TrackId
+FROM Playlist
+LEFT JOIN PlaylistTrack
+ON Playlist.PlaylistId = PlaylistTrack.PlaylistId
+WHERE PlaylistTrack.TrackId IS NULL
 ```
 
-- 出处：`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）
+- 出处：`DDL.pdf`，第 18 页（完整知识点块）
 
-```sql
-SELECT rt.movieId, rating, userId, genres FROM movies AS mv RIGHT JOIN ratings AS rt ON mv.movieId = rt.movieId WHERE genres IS NULL
-```
+> Common String Types
+18
+ENUM − An enumeration, which is a fancy term for list. When defining
+an ENUM, you are creating a list of items from which the value must be
+selected (or it can be NULL). For example, if you wanted your field to
+contain "A" or "B" or "C", you would define your ENUM as ENUM ('A',
+'B', 'C') and only those values (or NULL) could ever populate that field.
+Common String
+Types
+BLOB or TEXT
+VARCHAR(M)
+CHAR(M)
+ENUM
+
+- 出处：`1. Class excercise question DML.docx`（练习题文档，题目 + 参考答案）
+
+**题目**
+
+> 7. Insert student with missing contact info:
+Student Code: STU2024008
+Name: Zhang Min
+Gender: Female
+Nationality: Chinese
+Level: B2
+Leave WeChat and Phone as NULL
+
+
+- 该题未在题目块内嵌 SQL，完整参考解答见文档文末 Part 参考答案汇总。
+
+- 出处：`Question_with_Answers-2025mid_term_SET_A(updated).docx`，第 23 题（题干选项 + 正确答案）
+
+**题目**
+
+> 23. Which constraint ensures a column cannot have NULL values?
+A) UNIQUE
+B) NOT NULL
+C) PRIMARY KEY
+D) CHECK
+
+**正确答案**：B) NOT NULL
 
 ### -- 单行注释
 
 - 出处：`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）
 
 ```sql
-SELECT A.AlbumId, Album.Title, Ar.Name -- <- (2) Select this FROM Album AS A INNER JOIN Artist AS Ar ON A.ArtistId = Ar.ArtistId
+SELECT A.AlbumId, Album.Title, Ar.Name -- <- (2) Select this
+FROM Album AS A INNER JOIN Artist AS Ar ON A.ArtistId = Ar.ArtistId
 ```
 
-- 出处：`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）
+- 出处：`Advanced-Data Manipulation 1.pdf`，第 11 页（完整知识点块）
+
+> sub-queries in SQL
+Organization 组
+织
+Step 1: Create Two Tables
+-- Create Employees table
+CREATE TABLE Employees (
+employee_id INT PRIMARY KEY,
+name VARCHAR(50),
+department_id INT,
+salary DECIMAL(10,2)
+);
+-- Create Departments table
+CREATE TABLE Departments (
+department_id INT PRIMARY KEY,
+department_name VARCHAR(50),
+budget DECIMAL(12,2)
+);
+Step 2: Insert Sample Data
+-- Insert into Departments
+INSERT INTO Departments VALUES
+(1, 'IT', 100000),
+(2, 'Sales', 80000),
+(3, 'HR', 60000);
+-- Insert into Employees
+INSERT INTO Employees VALUES
+(1, 'Alice Johnson', 1, 75000),
+(2, 'Bob Smith', 1, 82000),
+(3, 'Carol Davis', 2, 65000),
+(4, 'David Wilson', 2, 58000),
+(5, 'Eva Brown', 3, 55000),
+(6, 'Frank Miller', 1, 90000);
+Step 3: Subquery Examples
+Example 1: Subquery in WHERE
+clause (Single Value)
+Find employees who earn more than
+the average salary
+SELECT name, salary
+FROM Employees
+WHERE salary > (SELECT AVG(salary)
+FROM Employees);
+Example 2: Subquery with IN operator (Multiple
+Values)
+Find employees in departments with budget over
+$70,000
+SELECT name, department_id
+FROM Employees
+WHERE department_id IN (
+SELECT department_id
+FROM Departments
+WHERE budget > 70000 );
+
+- 出处：`1. Class excercise nested queries (Q&A).docx`（练习题文档：参考答案汇总 / 建表脚本）
+
+
+**参考答案 / 脚本**
 
 ```sql
-SELECT A.ArtistId, AlbumId, Title, name -- <- Retrieve this data FROM Album AS A INNER JOIN Artist AS Ar ON A.ArtistId = Ar.ArtistId
+Part 1:
+-- Q1 Solution
+SELECT student_code, full_name, enrollment_date
+FROM Students
+WHERE enrollment_date > (SELECT MIN(enrollment_date) FROM Students);
+-- Q2 Solution
+SELECT course_code, course_name
+FROM Courses
+WHERE course_id IN (SELECT DISTINCT course_id FROM Course_Assignments);
+-- Q3 Solution
+SELECT
+full_name,
+enrollment_date,
+(SELECT AVG(enrollment_date) FROM Students) as avg_enrollment_date
+FROM Students;
+-- Q4 Solution
+SELECT DISTINCT s.full_name, ca.attendance_rate
+FROM Students s, Course_Assignments ca
+WHERE s.student_id = ca.student_id
+AND ca.attendance_rate > (SELECT AVG(attendance_rate) FROM Course_Assignments);
+-- Q5 Solution
+SELECT employee_code, full_name
+FROM Instructors
+WHERE instructor_id NOT IN (SELECT DISTINCT instructor_id FROM Course_Assignments WHERE instructor_id IS NOT NULL);
+-- Q6 Solution
+SELECT student_code, full_name
+FROM Students s
+WHERE EXISTS (
+SELECT 1
+FROM Course_Assignments ca
+WHERE ca.student_id = s.student_id
+AND ca.final_grade > 85
+);
+-- Q7 Solution
+SELECT course_code, course_name, fee_amount
+FROM Courses
+WHERE fee_amount = (SELECT MAX(fee_amount) FROM Courses);
+-- Q8 Solution
+SELECT full_name
+FROM Students
+WHERE student_id IN (
+SELECT stude …
 ```
 
 ### /* ... */ 多行注释
@@ -1742,13 +7647,9 @@ SELECT A.ArtistId, AlbumId, Title, name -- <- Retrieve this data FROM Album AS A
 - 出处：`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）
 
 ```sql
-/*Did you see what's going on? Your query first performs a JOIN to form a table then retrieves the data you have asked for in the SELECT clause */ SELECT * FROM Album
-```
-
-- 出处：`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）
-
-```sql
-/*Again here, your query first performs a JOIN to form a table then retrieves the data you have asked for in the SELECT clause Did you notice that you can shortern the query by using aliases?*/ SELECT * FROM Playlist
+/*Did you see what's going on? Your query first performs a JOIN to form a table
+then retrieves the data you have asked for in the SELECT clause */
+SELECT * FROM Album
 ```
 
 ### 表别名 / 列别名
@@ -1756,18 +7657,59 @@ SELECT A.ArtistId, AlbumId, Title, name -- <- Retrieve this data FROM Album AS A
 - 出处：`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）
 
 ```sql
-SELECT PlaylistId, COUNT(TrackId) AS Nb_Track FROM PlaylistTrack GROUP BY PlaylistId ORDER BY Nb_Track DESC
+SELECT PlaylistId, COUNT(TrackId) AS Nb_Track
+FROM PlaylistTrack
+GROUP BY PlaylistId
+ORDER BY Nb_Track DESC
 ```
 
-- 出处：`Practice 2 - Session 8 Solutions.sql`（练习脚本，无页码）
+- 出处：`Advanced-Data Manipulation 1.pdf`，第 2 页（完整知识点块）
+
+> Contents
+Organization 组织
+1. Combining and casting data
+2. Subqueries
+3. Introduction to JOINS
+4. Step-by-step approach to writing advanced
+subqueries
+Lab work 2
+Reference: Harrington, J.L. 2016. Relational Database Design
+and Implementation. 4th Edition.
+Purchase 购买：https://shop.elsevier.com/books/relational-
+database-design-and-implementation/harrington/978-0-12-
+804399-8
+
+- 出处：`1. Class excercise nested queries (Q&A).docx`（练习题文档，题目 + 参考答案）
+
+**题目**
+
+> Question 1: Single-Value Subquery
+Task: Find students who enrolled after the earliest enrollment date in the system.
+Expected Output: Student codes, names, and enrollment dates of students who enrolled after the very first student.
+
+**参考答案**
 
 ```sql
-SELECT PlaylistId, COUNT(TrackId) as Nb_Playlist FROM PlaylistTrack GROUP BY PlaylistId HAVING Nb_Playlist >213 ORDER BY Nb_Playlist DESC
+SELECT student_code, full_name, enrollment_date
+FROM Students
+WHERE enrollment_date > (SELECT MIN(enrollment_date) FROM Students);
 ```
+
+- 出处：`Question_with_Answers-2025mid_term_SET_A(updated).docx`，第 1 题（题干选项 + 正确答案）
+
+**题目**
+
+> 1. What does DBMS stand for?
+A) Data Basic Management System
+B) Database Management Systems
+C) Digital Business Management System
+D) Data Batch Management Service
+
+**正确答案**：B) Database Management Systems
 
 ### SCHEMAS 面板刷新
 
-- 课件/资料中未扫描到代码示例。Workbench 执行 DDL 后需刷新面板才能看到新库表；非 SQL 关键字。
+- 课件/资料中未扫描到代码或题目。Workbench 执行 DDL 后刷新面板；非 SQL 关键字。
 
 ---
-**统计**：共 158 个条目；其中 1 个在可见资料中未给出可运行代码（课件概念提及或函数目录列出），其余均摘有原文例句并注明出处文件与页码。
+**统计**：共 158 个条目；1 个在可见资料中无对应代码 / 题目（课件概念提及）。
